@@ -1,3 +1,10 @@
+## 5.15.0 (2026-12-01)
+
+- 법원 경매 목록 검색 도구 `court_auction_search`(Business)를 문서에 반영했습니다. 법원·용도·시도·시군구·매각기일·최저매각가격 조건으로 전국 입찰 예정 물건 목록(한 번에 최대 100건, 매각기일 순)을 찾고, 호출 1회 40P입니다. 조건에 맞는 물건이 없어도 정상 조회로 과금되며 잘못된 조건은 과금 없이 오류로 옵니다. 응답의 `caseNo`·`courtCode` 를 `court_auction` 에 보내 사건 상세를 이어 받습니다.
+- Tool 수: all 252(domain 251 + `find_tools`), Business 106, 조회 전용 172.
+- Documented the new Business tool `court_auction_search`: search upcoming Korean court auction items by court, property kind, region, sale date and minimum bid price (up to 100 per call, ordered by sale date), 40P per call. An empty result is still a billed lookup; invalid conditions return an error without charge. Send an item's `caseNo` and `courtCode` to `court_auction` for case details.
+- Tool counts: 252 on `all` (251 domain + `find_tools`), 106 on Business, 172 read-only.
+
 ## 5.14.5 (2026-11-24)
 
 - 등기 열람·발급 도구(`registry_realestate_jobs_create`·`registry_corporate_jobs_create`) 설명의 요금을 현재 값으로 맞췄습니다: 열람 1300P · 발급 1700P(PDF 전송 포함). 2026-11-23 요금 변경 안내 문구는 지웠습니다.

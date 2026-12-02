@@ -1,3 +1,9 @@
+## 5.18.0 (2026-12-02)
+
+- `req_vehicle_register_doc`·`get_vehicle_register_doc` 와 `vehicle_model_info` 의 `제원` 에 타이어 추천 항목을 문서에 반영했습니다. `추천타이어`(`{전륜, 후륜, 기준}`)는 등급 확정 시 그 등급의 순정 규격이고, 등급이 없거나 부정확하면 같은 연식·엔진의 선택 규격 중 상위 사양(가장 큰 휠) 기준 추정값입니다. `등급별타이어`(`[{등급, 전륜, 후륜}]`, 규격이 갈릴 때만)·`타이어옵션`·`타이어안내` 가 함께 오고, 등급에 따라 갈리는 차는 `전륜타이어`·`후륜타이어` 가 비며 `타이어기준` 이 `등급에 따라 다름` 입니다.
+- 도구 이름·개수는 그대로이며 도구 정의는 서버에서 내려오므로 브릿지 코드 변경은 없습니다.
+- Documented the tire recommendation fields in `제원` for `req_vehicle_register_doc`, `get_vehicle_register_doc` and `vehicle_model_info`. `추천타이어` (`{전륜, 후륜, 기준}`) is the factory size of the confirmed trim, or an estimate from the top specification (largest wheel) among the sizes for the same year and engine when the trim is missing or inexact. `등급별타이어` (`[{등급, 전륜, 후륜}]`, only when sizes differ), `타이어옵션` and `타이어안내` come with it; for trim-dependent cars `전륜타이어` and `후륜타이어` stay empty and `타이어기준` is `등급에 따라 다름`.
+- Tool names and counts are unchanged; tool definitions come from the server, so the bridge code is unchanged.
 ## 5.17.0 (2026-12-02)
 
 - 법원 경매 신규·변경 피드 도구 `court_auction_changes`(Business)를 문서에 반영했습니다. `since`(ISO 시각) 이후 새로 올라오거나 매각기일·최저매각가격·매각결과가 바뀐 물건만 변경 순서로 받고(한 번에 최대 500건, 호출 1회 60P), 응답의 `next_cursor` 로 같은 변경을 두 번 받거나 빠뜨리지 않고 이어 받습니다. 변경이 없어도 정상 조회로 과금되며 잘못된 조건은 과금 없이 오류로 옵니다.

@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**251 tools** across **8 domain servers**, plus the combined `all` server.
-**Tool 251개**, 분야별 서버 8개와 통합 서버 `all`.
+**253 tools** across **8 domain servers**, plus the combined `all` server.
+**Tool 253개**, 분야별 서버 8개와 통합 서버 `all`.
 
-5.15.0 계약 기준입니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.16.0 계약 기준입니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,7 +18,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 106 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 108 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 7 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
@@ -26,11 +26,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 15 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **252** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **254** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 252 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 254 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial`
+`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial`
 
 `identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -153,11 +153,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 ## All server only · 통합 서버 전용
 
-`https://apick.app/mcp/all` — 1 tool in addition to the 251 domain tools
+`https://apick.app/mcp/all` — 1 tool in addition to the 253 domain tools
 
 Tools that exist only on the combined `all` server. Domain servers keep their own tool counts.
 
-분야별 Tool 251개에 더해 통합 서버 `all`에만 있는 Tool입니다. 분야별 서버의 Tool 수는 바뀌지 않습니다.
+분야별 Tool 253개에 더해 통합 서버 `all`에만 있는 Tool입니다. 분야별 서버의 Tool 수는 바뀌지 않습니다.
 
 <a id="find-tools"></a>
 
@@ -198,7 +198,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 106 tools
+`https://apick.app/mcp/business` — 108 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -304,6 +304,8 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`get_hometax_bundle`](#get-hometax-bundle) | 개인 국세 통합조회 결과 | `transactionId` |
 | [`req_hometax_biz_bundle`](#req-hometax-biz-bundle) | 사업자 국세 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `products`, `business_no` |
 | [`get_hometax_biz_bundle`](#get-hometax-biz-bundle) | 사업자 국세 통합조회 결과 | `transactionId` |
+| [`req_efine_bundle`](#req-efine-bundle) | 교통민원 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `products`, `rrn` |
+| [`get_efine_bundle`](#get-efine-bundle) | 교통민원 통합조회 결과 | `transactionId` |
 | [`registry_realestate_search`](#registry-realestate-search) | 부동산 등기 검색 | `query` |
 | [`registry_corporate_search`](#registry-corporate-search) | 법인 등기 검색 | — |
 | [`registry_realestate_jobs_create`](#registry-realestate-jobs-create) | 부동산 등기 열람·발급 접수 | — |
@@ -1231,6 +1233,34 @@ REST: `POST /rest/req_hometax_biz_bundle` · SDK: `requestHometaxBizBundle()`
 REST: `POST /rest/get_hometax_biz_bundle` · SDK: `getHometaxBizBundle()`
 
 필수: `transactionId`. 결과는 `result.businessSales`·`result.businessPurchase`·`result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`·`result.closureCert`·`result.taxClearanceCert`·`result.etaxSalesList`·`result.etaxPurchaseList`·`result.etaxSalesSummary`·`result.etaxPurchaseSummary`·`result.etaxStats`·`result.etaxClientList`·`result.etaxItemList`·`result.etaxStatus` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 최초 결과는 고른 상품 단가의 합이며, 성공 응답에 다음 조회에 쓸 `bind_id` 가 함께 올 수 있습니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-efine-bundle"></a>
+
+### `req_efine_bundle` — 교통민원 통합조회 인증 요청
+
+REST: `POST /rest/req_efine_bundle` · SDK: `requestEfineBundle()`
+
+경찰청 교통민원 12종 중 `products` 로 고른 조회만 간편인증 한 번으로 실행합니다(상품당 60P). 필수: `name`, `birthDate`, `phone`, `authProvider`, `products`, `rrn`(본인 주민등록번호 13자리 또는 뒤 7자리, 숫자만). 서버는 `rrn` 을 암호화해 보관하고 응답에는 싣지 않습니다. 고를 수 있는 키: `efine_license_info`, `efine_penalty_points`, `efine_license_suspension`, `efine_license_incapacity`, `efine_international_license`, `efine_muin_list`, `efine_fine_unpaid`, `efine_fine_paid`, `efine_penalty_unpaid`, `efine_penalty_paid`, `efine_violation_check`, `efine_accident_confirm`.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_bundle","arguments":{"name":"홍길동","birthDate":"19900101","phone":"01012345678","authProvider":"kakao","rrn":"9001011234567","products":["efine_penalty_points","efine_fine_unpaid"]}}}
+```
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-efine-bundle"></a>
+
+### `get_efine_bundle` — 교통민원 통합조회 결과 조회
+
+REST: `POST /rest/get_efine_bundle` · SDK: `getEfineBundle()`
+
+필수: `transactionId`. 결과는 `result.licenseInfo`·`result.penaltyPoints`·`result.licenseSuspension`·`result.licenseIncapacity`·`result.internationalLicense`·`result.muinList`·`result.fineUnpaid`·`result.finePaid`·`result.penaltyUnpaid`·`result.penaltyPaid`·`result.violationCheck`·`result.accidentConfirm` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 목록 상품은 `총건수`·`내역`(과태료·단속은 `사업자차량` 포함)을, 운전면허 상품은 항목별 값을 담습니다. 성명·주민등록번호·주소는 싣지 않습니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 

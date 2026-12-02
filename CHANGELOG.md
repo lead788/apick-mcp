@@ -1,3 +1,10 @@
+## 5.16.0 (2026-12-02)
+
+- 교통민원 통합조회 도구 `req_efine_bundle`·`get_efine_bundle`(Business)를 문서에 반영했습니다. 경찰청 교통민원 12종(운전면허 보유·상태, 벌점, 정지·결격기간, 국제운전면허, 무인단속내역, 미납·기납 과태료·범칙금, 위반 사실확인 요청, 교통사고 사실확인원 대상) 중 `products` 로 고른 조회만 간편인증 한 번으로 실행하며 상품당 60P입니다. 본인 주민등록번호 `rrn`(13자리 또는 뒤 7자리)이 필요하고 서버는 암호화해 보관하며 응답에 싣지 않습니다.
+- Tool 수: all 254(domain 253 + `find_tools`), Business 108, 조회 전용 172. 도구 정의는 서버에서 내려오므로 브릿지 코드는 그대로입니다.
+- Documented the new Business tools `req_efine_bundle` and `get_efine_bundle`: run only the products you pick from 12 police traffic civil-service lookups (licence status, penalty points, suspension and disqualification periods, international licence, automated enforcement records, unpaid and paid fines and penalties, violation confirmation requests, accident confirmation cases) under one approval, 60P per product. They need your own resident registration number `rrn` (13 digits or the last 7), which the server stores encrypted and never returns.
+- Tool counts: 254 on `all` (253 domain + `find_tools`), 108 on Business, 172 read-only. Tool definitions come from the server, so the bridge code is unchanged.
+
 ## 5.15.0 (2026-12-01)
 
 - 법원 경매 목록 검색 도구 `court_auction_search`(Business)를 문서에 반영했습니다. 법원·용도·시도·시군구·매각기일·최저매각가격 조건으로 전국 입찰 예정 물건 목록(한 번에 최대 100건, 매각기일 순)을 찾고, 호출 1회 40P입니다. 조건에 맞는 물건이 없어도 정상 조회로 과금되며 잘못된 조건은 과금 없이 오류로 옵니다. 응답의 `caseNo`·`courtCode` 를 `court_auction` 에 보내 사건 상세를 이어 받습니다.

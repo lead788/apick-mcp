@@ -1,3 +1,10 @@
+## 5.17.0 (2026-12-02)
+
+- 법원 경매 신규·변경 피드 도구 `court_auction_changes`(Business)를 문서에 반영했습니다. `since`(ISO 시각) 이후 새로 올라오거나 매각기일·최저매각가격·매각결과가 바뀐 물건만 변경 순서로 받고(한 번에 최대 500건, 호출 1회 60P), 응답의 `next_cursor` 로 같은 변경을 두 번 받거나 빠뜨리지 않고 이어 받습니다. 변경이 없어도 정상 조회로 과금되며 잘못된 조건은 과금 없이 오류로 옵니다.
+- Tool 수: all 255(domain 254 + `find_tools`), Business 109, 조회 전용 173. 물건 사진·문서는 파일 응답이라 MCP 도구가 아니며 `apick-api` 로 받습니다.
+- Documented the new Business tool `court_auction_changes`: items that are new or changed since a given time (ISO), in change order, up to 500 per call, 60P per call, continued through `next_cursor` without duplicates or gaps. An empty result is still a billed lookup; invalid conditions return an error without a charge.
+- Tool counts: 255 on `all` (254 domain + `find_tools`), 109 on Business, 173 read-only. Item photos and documents return files, so they are not MCP tools; use `apick-api` for them.
+
 ## 5.16.0 (2026-12-02)
 
 - 교통민원 통합조회 도구 `req_efine_bundle`·`get_efine_bundle`(Business)를 문서에 반영했습니다. 경찰청 교통민원 12종(운전면허 보유·상태, 벌점, 정지·결격기간, 국제운전면허, 무인단속내역, 미납·기납 과태료·범칙금, 위반 사실확인 요청, 교통사고 사실확인원 대상) 중 `products` 로 고른 조회만 간편인증 한 번으로 실행하며 상품당 60P입니다. 본인 주민등록번호 `rrn`(13자리 또는 뒤 7자리)이 필요하고 서버는 암호화해 보관하며 응답에 싣지 않습니다.

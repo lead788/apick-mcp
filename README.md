@@ -637,3 +637,9 @@ Storage and reads are free. AI writing costs 20P per successful request; initial
 `document_templates`, `document_template`, `document_workflow_quote/start/get/answer/apply/cancel`, `document_verify/finalize`, 첨부 관리, PDF·ZIP 출력을 지원합니다. 기존 문서 도구 8개는 유지합니다. 전체 입력과 요금은 [문서 도구](TOOLS.md#핵심-문서-작성검증--core-document-workflows)를 확인하세요.
 
 Core profiles, edition selection, persistent writing workflows, attachment review, version-bound verification, PDF and ZIP are supported. The original eight document tools remain compatible. See [TOOLS.md](TOOLS.md) for exact tool names, parameters and pricing.
+
+## Glama listing
+
+<a href="https://glama.ai/mcp/servers/lead788/apick-mcp"><img width="380" height="200" src="https://glama.ai/mcp/servers/lead788/apick-mcp/badge" alt="APICK MCP server on Glama" /></a>
+
+Browse the server's tools, check its quality score and try it online with [MCP Inspector](https://glama.ai/mcp/inspector) on the [Glama listing](https://glama.ai/mcp/servers/lead788/apick-mcp). Focused per-feature servers: https://apick.app/mcp-servers/

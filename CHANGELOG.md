@@ -1,3 +1,8 @@
+## 5.18.1 (2026-12-08)
+
+- 지원 서식을 338종으로 늘린 서버에 맞춰 문서의 서식 수를 갱신했습니다(신규 36종: 상속·가사·투자·금융·직장 내 괴롭힘·공문 등). 도구 이름·개수는 그대로이며 도구 정의는 서버에서 내려오므로 브릿지 코드 변경은 없습니다. 서식 키는 무료 `form_list` 로 확인합니다.
+- Updated the documented form count to 338 to match the server (36 new forms: inheritance, family, investment, finance, workplace harassment, official letters and more). Tool names and counts are unchanged; tool definitions come from the server, so the bridge code is unchanged. List the keys with the free `form_list`.
+
 ## 5.18.0 (2026-12-02)
 
 - `req_vehicle_register_doc`·`get_vehicle_register_doc` 와 `vehicle_model_info` 의 `제원` 에 타이어 추천 항목을 문서에 반영했습니다. `추천타이어`(`{전륜, 후륜, 기준}`)는 등급 확정 시 그 등급의 순정 규격이고, 등급이 없거나 부정확하면 같은 연식·엔진의 선택 규격 중 상위 사양(가장 큰 휠) 기준 추정값입니다. `등급별타이어`(`[{등급, 전륜, 후륜}]`, 규격이 갈릴 때만)·`타이어옵션`·`타이어안내` 가 함께 오고, 등급에 따라 갈리는 차는 `전륜타이어`·`후륜타이어` 가 비며 `타이어기준` 이 `등급에 따라 다름` 입니다.

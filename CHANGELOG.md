@@ -1,3 +1,8 @@
+## 5.18.3 (2026-12-09)
+
+- 서브에이전트 문서를 서버의 새 업무 종류(outline·answer·locate·triage·scan·changes)와 위임 기준에 맞췄습니다. 도구 이름과 개수는 그대로입니다.
+- Subagent docs now describe the server's new job kinds and delegation guidance. Tool names and counts are unchanged.
+
 ## 5.18.2 (2026-12-08)
 
 - README 에 에이픽 전체 지원 상품 표와 기능별 패키지·apick-api·REST API 이용 안내를 추가했습니다.

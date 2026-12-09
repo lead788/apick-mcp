@@ -4852,8 +4852,8 @@ Product-specific authenticated-data guides describe returned fields, source inst
 
 | 도구 / Tool | 기능 / Purpose |
 |---|---|
-| apick_status | 상태와 잔액 / Status and balance |
-| apick_dispatch | 멱등 접수 / Idempotent submission |
+| apick_status | 상태·잔액과 업무 종류별 쓰임새·위임 기준 / Status, balance, kind guide and delegation policy |
+| apick_dispatch | 멱등 접수. kind: outline·locate·answer·extract·triage·scan·changes·summarize·compare·inventory / Idempotent submission with ten job kinds |
 | apick_collect | 결과 페이지 / Result pages |
 | apick_evidence | 인용·해시 / Quotes and hashes |
 | apick_review | 검수 기록 / Record review |

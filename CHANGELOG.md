@@ -1,3 +1,8 @@
+## 5.18.4 (2026-12-10)
+
+- README 의 전체 상품 표를 서버에 열린 상품 353개·기능별 패키지 111종 기준으로 갱신했습니다. 도구 이름과 개수는 그대로입니다.
+- README product table refreshed (353 products, 111 per-feature packages). Tool names and counts unchanged.
+
 ## 5.18.3 (2026-12-09)
 
 - 서브에이전트 문서를 서버의 새 업무 종류(outline·answer·locate·triage·scan·changes)와 위임 기준에 맞췄습니다. 도구 이름과 개수는 그대로입니다.

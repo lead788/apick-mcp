@@ -1351,6 +1351,9 @@ Look up specifications of a Korean-market vehicle model (passenger cars and moto
 
 차명을 비운 목록 응답의 `차종목록[]` 에는 차종마다 `연식별등급`(연식 → 등급 배열)이 함께 나가 등급을 골라 다시 조회할 수 있습니다.
 
+제원 응답에는 공식 이미지가 있으면 `data.이미지`(주소·보기 종류·연식·등급·색상)가, 없으면 `data.대표이미지`(모델 대표 이미지, AI 편집)가 들어갑니다. `대표이미지` 의 `출처`(원본·원본주소·저작자·라이선스)는 원본 이미지의 라이선스에 따라 함께 표시해야 합니다.
+The response carries `data.이미지` (official images) when available, otherwise `data.대표이미지` (a representative model image, AI-edited). Show its `출처` (original, source URL, author, license) as the original image license requires.
+
 응답의 `제원` 은 값이 있는 항목만 담고, 항목 이름은 한글입니다(`제조사`, `차명`, `연식`, `등급`, `배기량`, `복합연비`, `전장`, `전륜타이어` 등). 표기 차이로 찾았거나 등급을 대신 골랐으면 `안내` 와 `추천`/`등급후보` 가 함께 나갑니다.
 
 타이어는 등급에 따라 순정 규격이 갈릴 수 있어 한 규격을 확정처럼 주지 않고 `제원.추천타이어`(`{전륜, 후륜, 기준}`), `제원.등급별타이어`(`[{등급, 전륜, 후륜}]`, 규격이 갈릴 때만), `제원.타이어옵션`, `제원.타이어안내` 를 함께 줍니다. `추천타이어` 의 `기준` 이 `등급 확정` 이면 그 등급의 순정 규격이고, 등급이 없거나 부정확하면 같은 연식·엔진의 선택 규격 중 상위 사양(가장 큰 휠) 기준 추정값입니다. 같은 `제원` 이 `req_vehicle_register_doc`·`get_vehicle_register_doc` 결과에도 항상 함께 옵니다.

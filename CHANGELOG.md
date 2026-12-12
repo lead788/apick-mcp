@@ -1,3 +1,8 @@
+## 5.18.5 (2026-12-12)
+
+- `vehicle_model_info` 응답 문서에 `data.이미지`(공식 이미지)와 `data.대표이미지`(공식 이미지가 없는 차종의 모델 대표 이미지, AI 편집)를 적었습니다. 원본 이미지의 라이선스에 따라 `출처` 를 함께 표시해야 합니다. 도구 이름과 개수는 그대로입니다.
+- Documented `data.이미지` (official images) and `data.대표이미지` (a representative model image, AI-edited, returned when a model has no official image) in the `vehicle_model_info` response; show the `출처` as the original image license requires. Tool names and counts unchanged.
+
 ## 5.18.4 (2026-12-10)
 
 - README 의 전체 상품 표를 서버에 열린 상품 353개·기능별 패키지 111종 기준으로 갱신했습니다. 도구 이름과 개수는 그대로입니다.

@@ -702,3 +702,7 @@ Adds the Subagent integration and usage-based installed-agent contract. Existing
 - 운영 `tools/list`와 공개 카탈로그를 전체 79개, AI 그룹 4개로 동기화했습니다.
 - OCR, Google Lens 이미지 역검색, 이미지 변환과 얼굴 검출 Tool은 그대로 유지합니다.
 
+## 5.19.1 (2026-12-14)
+
+- README 에 안내 이미지 4종(대표·가입 4단계·무료 체험·전체 API 분야)과 무료 가입·충전 안내를 추가했습니다. / Added four guide images and a start-free section to the README.
+- 도구 동작은 바뀌지 않았습니다. / No functional changes.

@@ -18,6 +18,7 @@ export const SERVERS = [
 	'ocr',
 	'finance',
 	'web',
+	'web-data',
 	'convert',
 	'vision',
 	'ai',

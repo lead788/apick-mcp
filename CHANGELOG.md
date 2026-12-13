@@ -1,7 +1,14 @@
+## 5.19.0 (2026-12-13)
+
+- `web-data` 서버(`https://apick.app/mcp/web-data`)를 추가했습니다. 한 페이지 Markdown 추출, 사이트맵·링크 지도, 구조화 추출·변경 감지, 검색·크롤·배치 접수와 상태 조회를 Jina Reader·Firecrawl 과 비슷한 도구 이름으로 제공합니다.
+- Added the `web-data` server for Korean-optimized page reading, mapping, extraction, change detection and crawl jobs.
+
+
 ## 5.18.6 (2026-12-13)
 
 - 상품별 사용법 문서(`reference/`) 112종과 README 구역을 추가했습니다: 입력값(한·영 설명), 응답 샘플(개인정보·키 가림), 응답 필드, 오류. 코드 동작 변경은 없습니다.
 - Added 112 per-product guides (`reference/`) and a README section: inputs (Korean and English), sample responses (personal data and keys masked), response fields and errors. No code changes.
+
 
 ## 5.18.5 (2026-12-12)
 

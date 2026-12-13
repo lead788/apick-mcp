@@ -157,6 +157,7 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 | [Business 사업자·커머스](TOOLS.md#business) | `https://apick.app/mcp/business` | 109 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래·입찰 분석, 건축물대장, 차량 이력·리콜·하이패스 미납·자동차세, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사 |
 | [Identity 신분증](TOOLS.md#identity) | `https://apick.app/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹 |
 | [Convert 파일변환](TOOLS.md#convert) | `https://apick.app/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·묶음·AI 채우기, STT, 비동기 TTS, 워터마크 |
+| [Web Data 웹 데이터](https://apick.app/mcp/web-data) | `https://apick.app/mcp/web-data` | 19 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 접수(Jina Reader·Firecrawl 호환) |
 | [Web 웹·검색](TOOLS.md#web) | `https://apick.app/mcp/web` | 35 | 도메인·IP·WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·댓글·자막·영상 정보), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고) |
 | [Vision 이미지·영상](TOOLS.md#vision) | `https://apick.app/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출 |
 | [OCR 문자인식](TOOLS.md#ocr) | `https://apick.app/mcp/ocr` | 7 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자등록증·신고증·법인 등기부·인감증명서 판독 |
@@ -267,7 +268,20 @@ Auto-detects the carrier from the number alone across **33 Korean carriers** (CJ
 Also: `html_to_pdf` for invoices and reports, `json_to_excel` for data exports, and `stt` for speech recognition.
 견적서·리포트는 `html_to_pdf`, 데이터 내보내기는 `json_to_excel`, 음성 인식은 `stt`를 사용합니다.
 
-### 5. Domain & fraud investigation — 도메인·사기 조사
+### 5. Korean web data for AI agents — AI용 한국 웹 데이터
+
+Connect to `web-data` and give an agent page reading, site mapping and structured extraction without writing a crawler. `web_reader` returns Markdown or text, `web_map` returns URLs, `web_extract` pulls a schema, and `web_crawl` accepts a job that `web_job_status` resolves. EUC-KR/CP949 pages and JavaScript-rendered pages are handled by the same key.
+
+`web-data` 서버에 연결하면 크롤러를 따로 만들지 않고 페이지 읽기·사이트 지도·구조화 추출을 에이전트에 맡길 수 있습니다. Jina Reader·Firecrawl 과 비슷한 도구 이름과 입력을 쓰고, 한국어 인코딩(EUC-KR·CP949)과 자바스크립트 렌더링 페이지도 같은 키로 처리합니다.
+
+```bash
+curl -s https://apick.app/mcp/web-data \
+  -H "Authorization: Bearer $APICK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"web_reader","arguments":{"url":"https://example.com","format":"markdown"}}}'
+```
+
+### 6. Domain & fraud investigation — 도메인·사기 조사
 
 > "이 사이트 IP, 위치, WHOIS 조사하고 우리 사이트랑 얼마나 비슷한지 봐줘"
 > "Investigate this site's IP, location and WHOIS, and compare it to ours"
@@ -277,14 +291,14 @@ Also: `html_to_pdf` for invoices and reports, `json_to_excel` for data exports, 
 Built for phishing and copycat-site investigation: resolve the host, trace its IP history, score how closely it clones your page, and capture a screenshot as evidence.
 피싱·모방 사이트 조사용입니다. 호스트를 확인하고 IP 이력을 추적한 뒤, 우리 페이지와의 유사도를 점수화하고 증거용 스크린샷까지 남깁니다.
 
-### 6. Content safety & media — 콘텐츠 검수
+### 7. Content safety & media — 콘텐츠 검수
 
 > "업로드된 이미지 중 유해한 거 걸러내고 사람 얼굴은 블러 처리해줘"
 > "Filter unsafe uploads and blur any faces"
 
 `nsfw_detection` → `face_detection` → `face_blur`
 
-### 7. Payout & account verification — 정산 계좌 검증
+### 8. Payout & account verification — 정산 계좌 검증
 
 > "정산 대상 계좌 예금주가 등록된 이름과 같은지 확인해줘"
 > "Check that the payout account holder matches the registered name"
@@ -297,7 +311,7 @@ Built for phishing and copycat-site investigation: resolve the host, trace its I
 Pass the same `idempotency_key` when retrying `transfer_1won` after a timeout; it returns the first result without depositing again.
 `transfer_1won` 을 응답 없이 다시 호출할 때는 같은 `idempotency_key` 를 넣으세요. 1원을 다시 보내지 않고 처음 결과를 돌려줍니다.
 
-### 8. AI video generation — AI 영상 생성
+### 9. AI video generation — AI 영상 생성
 
 > "제품 사진으로 4초짜리 짧은 홍보 영상 만들어줘"
 > "Turn this product photo into a short 4-second promo video"

@@ -274,9 +274,9 @@ Also: `html_to_pdf` for invoices and reports, `json_to_excel` for data exports, 
 
 ### 5. Korean web data for AI agents — AI용 한국 웹 데이터
 
-Connect to `web-data` and give an agent page reading, site mapping and structured extraction without writing a crawler. `web_reader` returns Markdown or text, `web_map` returns URLs, `web_extract` pulls a schema, and `web_crawl`·`web_batch_scrape`·`web_search` return results in the same call — charged only for successful results (0P for failures and empty results). EUC-KR/CP949 pages and JavaScript-rendered pages are handled by the same key.
+Connect to `web-data` and give an agent page reading, site mapping and structured extraction without writing a crawler. `web_reader` returns Markdown or text, `web_map` returns URLs, `web_extract` pulls a schema, `web_llmstxt` turns a site into llms.txt, `web_research` answers one question with numbered sources, and `web_crawl`·`web_batch_scrape`·`web_search` return results in the same call — charged only for successful results (0P for failures and empty results). EUC-KR/CP949 pages and JavaScript-rendered pages are handled by the same key.
 
-`web-data` 서버에 연결하면 크롤러를 따로 만들지 않고 페이지 읽기·사이트 지도·구조화 추출을 에이전트에 맡길 수 있습니다. `web_crawl`·`web_batch_scrape`·`web_search` 도 호출 안에서 바로 결과를 돌려주고, 성공한 결과만 과금합니다(실패·빈 결과 0P). Jina Reader·Firecrawl 과 비슷한 도구 이름과 입력을 쓰고, 한국어 인코딩(EUC-KR·CP949)과 자바스크립트 렌더링 페이지도 같은 키로 처리합니다.
+`web-data` 서버에 연결하면 크롤러를 따로 만들지 않고 페이지 읽기·사이트 지도·구조화 추출을 에이전트에 맡길 수 있습니다. `web_llmstxt`(llms.txt 생성)·`web_research`(근거 번호가 달린 딥 리서치)도 같은 서버에 있고, `web_crawl`·`web_batch_scrape`·`web_search` 도 호출 안에서 바로 결과를 돌려주고, 성공한 결과만 과금합니다(실패·빈 결과 0P). Jina Reader·Firecrawl 과 비슷한 도구 이름과 입력을 쓰고, 한국어 인코딩(EUC-KR·CP949)과 자바스크립트 렌더링 페이지도 같은 키로 처리합니다.
 
 ```bash
 curl -s https://apick.app/mcp/web-data \

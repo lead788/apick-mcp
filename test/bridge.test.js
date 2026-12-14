@@ -26,7 +26,7 @@ test('공개 메타데이터는 대상 255개·Convert 57개·AI 15개와 이미
 	const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 	const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 	const tools = readFileSync(new URL('../TOOLS.md', import.meta.url), 'utf8');
-	assert.equal(pkg.version, '5.20.0');
+	assert.equal(pkg.version, '5.21.0');
 	assert.match(pkg.description, /255 Korean data, AI, image & video tools/);
 	assert.match(readme, /\| \[AI · LLM\]\(TOOLS\.md#ai\) \| `https:\/\/apick\.app\/mcp\/ai` \| 15 \|/);
 	assert.match(tools, /\| \*\*All 통합\*\* \| `\/mcp\/all` \| \*\*255\*\* \|/);
@@ -121,4 +121,11 @@ test('문서 도구의 중첩 JSON과 요청 식별자를 그대로 전달한다
 
 test('문서 작업의 중첩 입력·예산·검증 결과를 변형하지 않는다',async()=>{
  const output=[],requests=[];const request={jsonrpc:'2.0',id:31,method:'tools/call',params:{name:'document_workflow_start',arguments:{text:'제안서',max_points:20,total_max_points:100,request_id:'document-request-01'}}};const reply={jsonrpc:'2.0',id:31,result:{content:[{type:'text',text:'접수됨'}],structuredContent:{job_id:'document-job-001',state:'queued',charged_points:0}}};const bridge=createBridge({server:'convert',write:line=>output.push(JSON.parse(line)),fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return new Response(JSON.stringify(reply),{headers:{'content-type':'application/json'}});}});await bridge.handleLine(JSON.stringify(request));assert.deepEqual(requests[0],request);assert.deepEqual(output[0],reply);
+});
+
+test('서버 이름은 형식만 검사한다(기능·상품·서비스별 서버 허용)', async () => {
+	const { isServerName, SERVERS } = await import('../src/bridge.js');
+	for (const name of SERVERS) assert.equal(isServerName(name), true, name);
+	for (const name of ['web-llmstxt', 'web-research', 'biz-detail', 'tool-ocr']) assert.equal(isServerName(name), true, name);
+	for (const name of ['', '../all', 'Web', 'a/b', 'x'.repeat(65), '-all']) assert.equal(isServerName(name), false, name);
 });

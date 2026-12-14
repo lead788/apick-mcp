@@ -1,3 +1,9 @@
+## 5.21.0 (2026-12-14)
+
+- `--server` 가 대표 분야 11개뿐 아니라 기능·상품·서비스별 서버 이름도 받습니다(예: `--server web-llmstxt`, `--server biz-detail`). 이름은 소문자·숫자·하이픈만 허용하고, 목록은 https://apick.app/mcp-servers/ 에 있습니다.
+- `web-data` 서버에 추가된 `web_llmstxt`(llms.txt 생성)·`web_research`(딥 리서치)와 `web_search` 의 `with_content`·`web_scrape` 의 `html`·`block_ads`·`remove_selector` 를 `TOOLS.md`·README 에 반영했습니다.
+- `--server` now accepts any per-feature, per-product or per-service server name (e.g. `web-llmstxt`, `biz-detail`), not just the 11 group servers. Documented `web_llmstxt`, `web_research`, `web_search` `with_content` and `web_scrape` `html`/`block_ads`/`remove_selector`.
+
 ## 5.20.0 (2026-12-14)
 
 - `web_search`·`web_crawl`·`web_batch_scrape` 가 접수형에서 **동기형**으로 바뀌었습니다. 호출 안에서 바로 결과를 돌려주고, 성공한 결과만 과금합니다(빈 결과·실패 0P). `web_crawl` 은 최대 100페이지, `web_batch_scrape` 는 최대 50 URL 입니다.

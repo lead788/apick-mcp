@@ -12,7 +12,7 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createBridge, DEFAULT_ENDPOINT, SERVERS } from './bridge.js';
+import { createBridge, DEFAULT_ENDPOINT, SERVERS, isServerName } from './bridge.js';
 
 const HELP = `apick-mcp - APICK MCP server over stdio
 
@@ -20,6 +20,9 @@ const HELP = `apick-mcp - APICK MCP server over stdio
 
 Options
   --server, -s <name>  ${SERVERS.join(', ')}  (default: all)
+                       or any per-feature/product/service server such as
+                       web-llmstxt, web-research, biz-detail
+                       (list: https://apick.app/mcp-servers/)
   --version, -v        print version
   --help, -h           print this message
 
@@ -67,9 +70,9 @@ async function main() {
 		process.stderr.write('SKILLS_MOVED: https://reqeo.com/mcp/skills — 계정·포인트·인증키는 별개입니다. Accounts, points and API keys are separate.\n');
 		process.exitCode = 2; return;
 	}
-	if (!SERVERS.includes(args.server)) {
+	if (!isServerName(args.server)) {
 		process.stderr.write(
-			'apick-mcp: unknown server "' + args.server + '". Available: ' + SERVERS.join(', ') + '\n'
+			'apick-mcp: invalid server name "' + args.server + '". Use lowercase letters, digits and hyphens, e.g. ' + SERVERS.join(', ') + ' or web-llmstxt (list: https://apick.app/mcp-servers/)\n'
 		);
 		process.exitCode = 2;
 		return;

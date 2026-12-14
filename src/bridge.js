@@ -11,6 +11,13 @@
 
 export const DEFAULT_ENDPOINT = 'https://apick.app/mcp';
 
+// 기능·상품·서비스별 서버 이름(예: web-llmstxt, biz-detail). 경로 한 칸만 허용한다.
+export const SERVER_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
+export function isServerName(name) {
+	return typeof name === 'string' && SERVER_NAME.test(name);
+}
+
+// 대표 분야 서버. 이 밖의 기능·상품·서비스별 서버 목록은 https://apick.app/mcp-servers/ 에 있다.
 export const SERVERS = [
 	'all',
 	'business',

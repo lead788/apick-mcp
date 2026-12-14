@@ -2979,7 +2979,9 @@ Daily international interest rates (overnight RFRs such as SOFR and ESTR, term r
 
 ## Web Data · 웹 데이터
 
-Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 수집합니다. 모든 도구가 호출 안에서 결과를 돌려주며, `web_search`·`web_crawl`·`web_batch_scrape` 도 동기 응답입니다(성공 결과만 과금, 빈 결과·실패 0P). 요청 본문은 JSON 이고 `formats`·`only_main_content`·`max_age_ms`·`actions`·`mobile` 같은 필드를 씁니다.
+Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 읽습니다. `web_scrape` 는 `url` 대신 `html` 을 받을 수 있고 `block_ads`(기본 켬)·`with_iframe`·`remove_selector`·`headers` 옵션을 씁니다. 도구마다 단독 서버(`https://apick.app/mcp/web-llmstxt` 처럼 도구 이름의 `_` 를 `-` 로)도 있습니다.
+
+ 모든 도구가 호출 안에서 결과를 돌려주며, `web_search`·`web_crawl`·`web_batch_scrape` 도 동기 응답입니다(성공 결과만 과금, 빈 결과·실패 0P). 요청 본문은 JSON 이고 `formats`·`only_main_content`·`max_age_ms`·`actions`·`mobile` 같은 필드를 씁니다.
 
 | Tool | 하는 일 |
 | --- | --- |
@@ -2991,7 +2993,9 @@ Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 수집�
 | [`web_diff`](#web-data) · [`price_watch`](#web-data) | 이전 텍스트·가격과 현재 페이지 비교. |
 | [`web_extract`](#web-data) | 선택자(schema) 또는 프롬프트로 원하는 값만. |
 | [`web_site_search`](#web-data) | 사이트 안에서 검색어가 든 URL 과 본문. |
-| [`web_search`](#web-data) · [`web_crawl`](#web-data) · [`web_batch_scrape`](#web-data) | 검색·크롤(최대 100페이지)·최대 50 URL 배치를 요청 안에서 수집. |
+| [`web_search`](#web-data) · [`web_crawl`](#web-data) · [`web_batch_scrape`](#web-data) | 검색·크롤(최대 100페이지)·최대 50 URL 배치를 요청 안에서 수집. `web_search` 는 `with_content: true` 로 결과 페이지 본문도 받는다(본문 1건당 추가 차감, `scrape_limit` 최대 10). |
+| [`web_llmstxt`](#web-data) | 사이트를 llms.txt(선택 시 llms-full.txt) 형식으로 요약. 읽은 페이지당 과금, `max_urls` 1~50. |
+| [`web_research`](#web-data) | 질문 하나로 검색·읽기·종합한 답변(`finalAnalysis`)과 근거(`sources`). `max_urls` 1~10, `max_depth` 1~3, 근거를 하나도 못 읽으면 0P. |
 | [`job_postings`](#web-data) · [`hiring_signal`](#web-data) | 국내 채용공고·기업 채용 신호. |
 | [`subsidy_program`](#web-data) · [`company_news`](#web-data) · [`realestate_news`](#web-data) | 지원사업·기업 뉴스·부동산 뉴스 피드. |
 

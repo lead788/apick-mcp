@@ -16,6 +16,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/apick-mcp?color=%230a7cff)](https://www.npmjs.com/package/apick-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-app.apick-black)](https://registry.modelcontextprotocol.io/v0/servers?search=app.apick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dapp.apick%252Fall%26metric%3Drelease)](https://hol.org/registry/plugins/app.apick%2Fall?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=app.apick%2Fall&ref=plugin-author-c4979a97)
 
 ### **[apick.app](https://apick.app)** — Official site 공식 사이트
 **[Integration guide 연동 가이드](https://apick.app/dev_guide/mcp)** · **[Full tool catalog 전체 Tool 목록](TOOLS.md)** · **[API list API 목록](https://apick.app/api_list)**

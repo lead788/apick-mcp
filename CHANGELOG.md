@@ -706,3 +706,8 @@ Adds the Subagent integration and usage-based installed-agent contract. Existing
 
 - README 에 안내 이미지 4종(대표·가입 4단계·무료 체험·전체 API 분야)과 무료 가입·충전 안내를 추가했습니다. / Added four guide images and a start-free section to the README.
 - 도구 동작은 바뀌지 않았습니다. / No functional changes.
+
+## 5.19.2 (2026-12-14)
+
+- 상품별 사용법 문서에 법원경매 분석·유튜브 계정·커머스 감시·URL 도구 등 신규 상품 문서를 추가하고 목록을 갱신했습니다. / Added per-product guides for the new products and refreshed the index.
+- 도구 동작은 바뀌지 않았습니다. / No functional changes.

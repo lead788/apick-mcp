@@ -115,7 +115,7 @@ _결과 도착 / When the result is ready_
         "면허상태": "적성검사 만료",
         "취소일자": "",
         "적성검사일자": "20240904",
-        "적성검사기관": "(기관명)",
+        "적성검사기관": "강남운전면허시험장",
         "적성검사유효기간": "20240905~20340904",
         "적성검사시작": "20250101",
         "적성검사종료": "20251231",
@@ -291,7 +291,7 @@ _결과 도착 / When the result is ready_
         "면허상태": "적성검사 만료",
         "취소일자": "",
         "적성검사일자": "20240904",
-        "적성검사기관": "(기관명)",
+        "적성검사기관": "강남운전면허시험장",
         "적성검사유효기간": "20240905~20340904",
         "적성검사시작": "20250101",
         "적성검사종료": "20251231",
@@ -876,6 +876,8 @@ curl -X POST https://apick.app/rest/get_pkg_traffic_accident_check \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
+_접수 직후 / Right after the request_
+
 ```json
 {
   "data": {
@@ -896,6 +898,110 @@ curl -X POST https://apick.app/rest/get_pkg_traffic_accident_check \
     "cost": 20,
     "ms": 1284,
     "pl_id": 4902
+  }
+}
+```
+
+_결과 도착 / When the result is ready_
+
+```json
+{
+  "data": {
+    "schemaVersion": "1.0",
+    "transactionId": "9f2c4a7b1d8e35c60a4f7b2d1e9c803a",
+    "product": "pkg_traffic_accident_check",
+    "status": "SUCCESS",
+    "resultAvailable": true,
+    "charged": true,
+    "sources": [
+      {
+        "source": "교통사고 사실확인원 대상 조회",
+        "type": "EFINE_ACCIDENT_CONFIRM",
+        "status": "SUCCESS"
+      },
+      {
+        "source": "자동차등록원부 등본 발급",
+        "type": "VEHICLE_REGISTER_DOC",
+        "status": "SUCCESS"
+      }
+    ],
+    "checkedAt": "2026-09-20T04:47:33+09:00",
+    "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
+    "result": {
+      "accidentConfirm": {
+        "총건수": 1,
+        "내역": [
+          {
+            "발생일자": "2026-10-15",
+            "접수번호": "2026-000001",
+            "사건죄명": "교통사고처리특례법위반",
+            "수사단서": "112신고",
+            "접수방법": "현장접수",
+            "구분": "가해"
+          }
+        ]
+      },
+      "vehicleRegisterDoc": {
+        "문서확인번호": "ABCD-EFGH-IJKL",
+        "발급일자": "20250314",
+        "성명": "홍길동"
+      },
+      "driverCareerCert": {
+        "문서확인번호": "ABCD-EFGH-IJKL",
+        "발급일자": "20250314",
+        "성명": "홍길동",
+        "발급문서": "JVBERi0xLjQK...",
+        "문서파일명": "운전경력증명서.pdf"
+      },
+      "licenseInfo": {
+        "면허보유": true,
+        "면허번호": "11-00-000000-00",
+        "주소지관서": "서울강남",
+        "소지종별": "1종보통",
+        "면허상태": "정상",
+        "취소내용": "",
+        "취소일자": "",
+        "면허조건": "",
+        "적성검사일자": "2024-09-04",
+        "적성검사지": "강남운전면허시험장",
+        "적성검사기간": "2034-01-01 ~ 2034-12-31",
+        "연기일자": "",
+        "연기사유": "",
+        "재발급일자": "",
+        "재발급사유": "",
+        "면허증제작일자": "2024-09-10",
+        "종별내역": [
+          {
+            "종별": "1종보통",
+            "발급일자": "2014-09-04",
+            "합격일자": "2014-09-03",
+            "발급지역": "서울",
+            "발급일련번호": "000000",
+            "학원명": "",
+            "졸업일자": "",
+            "발행시험장": "강남운전면허시험장",
+            "등록일자": "2014-09-04",
+            "면허조건": "",
+            "취소구분": "",
+            "취소일자": ""
+          }
+        ]
+      },
+      "licenseSuspension": {
+        "정지여부": false,
+        "면허번호": "",
+        "정지내역": [],
+        "추가항목": {}
+      }
+    },
+    "message": "인증이 완료되었습니다.",
+    "success": 1
+  },
+  "api": {
+    "success": true,
+    "cost": 224,
+    "ms": 318,
+    "pl_id": 4903
   }
 }
 ```
@@ -978,6 +1084,8 @@ curl -X POST https://apick.app/rest/get_pkg_rental_eligibility_check \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
+_접수 직후 / Right after the request_
+
 ```json
 {
   "data": {
@@ -998,6 +1106,124 @@ curl -X POST https://apick.app/rest/get_pkg_rental_eligibility_check \
     "cost": 20,
     "ms": 1284,
     "pl_id": 4902
+  }
+}
+```
+
+_결과 도착 / When the result is ready_
+
+```json
+{
+  "data": {
+    "schemaVersion": "1.0",
+    "transactionId": "9f2c4a7b1d8e35c60a4f7b2d1e9c803a",
+    "product": "pkg_rental_eligibility_check",
+    "status": "SUCCESS",
+    "resultAvailable": true,
+    "charged": true,
+    "sources": [
+      {
+        "source": "운전면허 보유·상태 조회",
+        "type": "EFINE_LICENSE_INFO",
+        "status": "SUCCESS"
+      },
+      {
+        "source": "운전면허 정지기간 조회",
+        "type": "EFINE_LICENSE_SUSPENSION",
+        "status": "SUCCESS"
+      }
+    ],
+    "checkedAt": "2026-09-20T04:47:33+09:00",
+    "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
+    "result": {
+      "licenseInfo": {
+        "면허보유": true,
+        "면허번호": "11-00-000000-00",
+        "주소지관서": "서울강남",
+        "소지종별": "1종보통",
+        "면허상태": "정상",
+        "취소내용": "",
+        "취소일자": "",
+        "면허조건": "",
+        "적성검사일자": "2024-09-04",
+        "적성검사지": "강남운전면허시험장",
+        "적성검사기간": "2034-01-01 ~ 2034-12-31",
+        "연기일자": "",
+        "연기사유": "",
+        "재발급일자": "",
+        "재발급사유": "",
+        "면허증제작일자": "2024-09-10",
+        "종별내역": [
+          {
+            "종별": "1종보통",
+            "발급일자": "2014-09-04",
+            "합격일자": "2014-09-03",
+            "발급지역": "서울",
+            "발급일련번호": "000000",
+            "학원명": "",
+            "졸업일자": "",
+            "발행시험장": "강남운전면허시험장",
+            "등록일자": "2014-09-04",
+            "면허조건": "",
+            "취소구분": "",
+            "취소일자": ""
+          }
+        ]
+      },
+      "licenseSuspension": {
+        "정지여부": false,
+        "면허번호": "",
+        "정지내역": [],
+        "추가항목": {}
+      },
+      "licenseIncapacity": {
+        "총건수": 0,
+        "내역": [
+          {
+            "면허번호": "11-00-000000-00",
+            "결격시작일": "2026-01-01",
+            "결격종료일": "2027-01-01",
+            "결격상태": "결격중"
+          }
+        ]
+      },
+      "penaltyPoints": {
+        "처분벌점": 10,
+        "1년누산점수": {
+          "점수": 10,
+          "누산시작일": "2026-01-01",
+          "최종위반일": "2026-05-01",
+          "누산종료일": "2026-12-31",
+          "내역여부": false,
+          "안내문구": "조회된 벌점내역이 없습니다"
+        },
+        "2년누산점수": {
+          "점수": 10,
+          "누산시작일": "2026-01-01",
+          "최종위반일": "2026-05-01",
+          "누산종료일": "2026-12-31",
+          "내역여부": false,
+          "안내문구": "조회된 벌점내역이 없습니다"
+        },
+        "3년누산점수": {
+          "점수": 10,
+          "누산시작일": "2026-01-01",
+          "최종위반일": "2026-05-01",
+          "누산종료일": "2026-12-31",
+          "내역여부": false,
+          "안내문구": "조회된 벌점내역이 없습니다"
+        },
+        "벌점내역여부": true
+      }
+    },
+    "message": "인증이 완료되었습니다.",
+    "success": 1
+  },
+  "api": {
+    "success": true,
+    "cost": 168,
+    "ms": 318,
+    "pl_id": 4903
   }
 }
 ```

@@ -1,6 +1,6 @@
 # apick-mcp 상품별 사용법 / Per-product usage
 
-기능 하나마다 입력값(한·영), 응답 샘플, 응답 필드, 오류를 정리한 문서 111개입니다. / 111 guides covering inputs (Korean and English), sample responses, response fields and errors for each feature.
+기능 하나마다 입력값(한·영), 응답 샘플, 응답 필드, 오류를 정리한 문서 120개입니다. / 120 guides covering inputs (Korean and English), sample responses, response fields and errors for each feature.
 
 | 기능 | Feature | 문서 Guide |
 | --- | --- | --- |
@@ -115,3 +115,12 @@
 | 입지 점수·주변 생활시설 분석 | Location score and neighborhood amenity analysis | [korean-location-score](korean-location-score.md) |
 | 택배 배송조회(운송사 자동 인식) | Korean parcel tracking with automatic carrier detection | [korean-parcel-auto-tracking](korean-parcel-auto-tracking.md) |
 | 링크드인 회사·채용공고 조회 | LinkedIn company and job posting lookup | [korean-linkedin-company](korean-linkedin-company.md) |
+| 법원경매 분석(주소 역조회·예상 낙찰가·권리 요약) | Korean court auction analysis | [korean-court-auction-analysis](korean-court-auction-analysis.md) |
+| 유튜브 계정 정보 조회 | YouTube account lookup | [korean-youtube-account](korean-youtube-account.md) |
+| 가격 변동 감지·검색 순위 확인 | Price change watch and search rank check | [korean-commerce-watch](korean-commerce-watch.md) |
+| 웹페이지 캡처+텍스트 좌표·URL 유사도 비교 | Web page capture with text boxes and URL similarity | [korean-url-tools](korean-url-tools.md) |
+| 한국어 웹페이지 읽기 | Korean web page reader | [korean-web-reader](korean-web-reader.md) |
+| 한국어 웹 검색 | Korean web search | [korean-web-search](korean-web-search.md) |
+| 한국어 사이트 크롤링 | Korean site crawl and URL map | [korean-web-crawl](korean-web-crawl.md) |
+| 웹 구조화 추출·변경 감지 | Structured web extraction and change detection | [korean-web-extract](korean-web-extract.md) |
+| 한국 지원사업·채용·뉴스 피드 | Korean subsidy, hiring and news feeds | [korean-web-feeds](korean-web-feeds.md) |

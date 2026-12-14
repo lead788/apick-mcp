@@ -118,7 +118,7 @@ curl -X POST https://apick.app/rest/identi_card/3 \
 | `licen_no1` | string | 필수 / Required | 면허번호 둘째 구획 2자리(그림 6번)입니다. `11-22-333333-44`라면 22입니다. | Second segment of the license number, 2 digits (figure no. 6). For `11-22-333333-44`, this is 22. |
 | `licen_no2` | string | 필수 / Required | 면허번호 셋째 구획 6자리(그림 7번)입니다. `11-22-333333-44`라면 333333입니다. | Third segment of the license number, 6 digits (figure no. 7). For `11-22-333333-44`, this is 333333. |
 | `licen_no3` | string | 필수 / Required | 면허번호 넷째 구획 2자리(그림 8번)입니다. `11-22-333333-44`라면 44입니다. | Fourth segment of the license number, 2 digits (figure no. 8). For `11-22-333333-44`, this is 44. |
-| `ghost_num` | string | 선택 / Optional | 면허증 앞면 오른쪽 작은 사진 아래의 암호일련번호(그림 9번, 영문·숫자 6자리)입니다. 보내면 암호일련번호 일치 여부까지 판정합니다. 생략·빈 값이면 면허번호와 인적사항만 판정합니다. 6자리가 아니면 입력 오류로 응답합니다. | Encrypted serial number (figure no. 9, 6 letters/digits) below the small photo on the right of the license front. If sent, the response also judges whether the encrypted serial number matches. If omitted or empty, only the license number and personal details are judged. A value that is not 6 characters returns an input error. |
+| `ghost_num` | string | 선택 / Optional | 면허증 앞면 오른쪽 작은 사진 아래의 암호일련번호(그림 9번)입니다. 생략하거나 빈 문자열로 보내도 조회되며, 보낸 값은 판정에 쓰이지 않습니다. | - |
 | `rrn1` | string | 선택 / Optional | 주민등록번호 앞 6자리입니다. 보내지 않아도 조회됩니다. 판정에 필요한 값은 생년월일·성명·면허번호입니다. | First 6 digits of the resident registration number. The lookup works without it. The values needed for the judgment are birth date, name, and license number. |
 | `rrn2` | string | 선택 / Optional | 주민등록번호 뒤 7자리입니다. 보내지 않아도 조회됩니다. 보낼 때는 하이픈 없이 숫자 7자리로 보냅니다. | Last 7 digits of the resident registration number. The lookup works without it. When sent, use exactly 7 digits without a hyphen. |
 
@@ -131,7 +131,6 @@ curl -X POST https://apick.app/rest/identi_card/3 \
     "type": 2,
     "result": 1,
     "msg": "운전면허 정보가 일치합니다.",
-    "ghost_match": 1,
     "success": 1
   },
   "api": {
@@ -150,9 +149,8 @@ curl -X POST https://apick.app/rest/identi_card/3 \
 | `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
 | `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 입력 오류로 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission due to input errors. |
 | `data.type` | integer | 신분증 종류입니다. 이 API는 항상 2입니다.1: 주민등록증2: 운전면허증3: 여권4: 주민등록등본5: 외국인등록증 | ID document type. Always 2 for this API.1: Resident registration card2: Driver's license3: Passport4: Resident registration extract5: Alien registration card |
-| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치0: 불일치(면허번호와 인적사항, 또는 암호일련번호가 맞지 않음. ghost_match로 구분)2: 판정 확인 실패(HTTP 424, 잠시 후 다시 요청)3: 처리 시간 초과(HT... | Verdict. Treat the verification as passed only when it is 1.1: Match0: Mismatch (license number and personal details, or the encrypted serial number, do not match. Distinguish using ghost_match)2: Verdict check failed (HTTP 424, request again shortly)3: Processing timed out (HT... |
-| `data.msg` | string | 결과 안내 문구입니다. 일치면 "운전면허 정보가 일치합니다.", 불일치면 result 0과 함께 불일치 안내 문구가 오며 빈 문자열일 수도 있습니다. 판정은 result와 ghost_match로 하세요. | Result message. For a match: "운전면허 정보가 일치합니다."; for a mismatch, a mismatch message is returned with result 0 and may be an empty string. Decide using result and ghost_match. |
-| `data.ghost_match` | integer | 암호일련번호 일치 여부입니다. ghost_num을 보낸 요청에만 들어가며, 보내지 않은 요청에는 필드가 없습니다(기존 응답과 같음).1: 암호일련번호 일치0: 암호일련번호 불일치판정이 끝난 응답(result 0·1)에만 있습니다. result는 ... | Whether the encrypted serial number matches. Included only in requests that sent ghost_num; the field is absent otherwise (same as the existing response).1: Encrypted serial number matches0: Encrypted serial number does not matchPresent only in responses with a finished verdict (result 0·1). result is ... |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치0: 불일치(면허번호와 인적사항이 맞지 않음)2: 판정 확인 실패(HTTP 424, 잠시 후 다시 요청)3: 처리 시간 초과(HTTP 408, 잠시 후 다시 요청)2·3은 판정이 ... | - |
+| `data.msg` | string | 결과 안내 문구입니다. 일치면 "운전면허 정보가 일치합니다.", 불일치면 "운전면허 정보가 일치하지 않습니다."이며 빈 문자열일 수도 있습니다. 판정은 result로 하세요. | - |
 | `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
 | `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
 | `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |

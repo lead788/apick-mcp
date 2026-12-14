@@ -136,7 +136,7 @@ curl -X POST https://apick.app/rest/business_doc_ocr \
       "공동사업자": "",
       "전자세금계산서전자우편": "user@example.com",
       "발급일자": "2021-06-03",
-      "발급기관": "(기관명)"
+      "발급기관": "강남세무서장"
     },
     "checks": {
       "사업자등록번호_형식": true,

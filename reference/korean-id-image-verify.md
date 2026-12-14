@@ -128,7 +128,6 @@ curl -X POST https://apick.app/rest/identi_card_image/3 \
     "type": 2,
     "result": 1,
     "msg": "운전면허 정보가 일치합니다.",
-    "ghost_match": 1,
     "parsed": {
       "name": "홍길동",
       "birth_y": "1990",
@@ -160,9 +159,8 @@ curl -X POST https://apick.app/rest/identi_card_image/3 \
 | `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
 | `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 값을 읽지 못해 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission because values could not be read. |
 | `data.type` | integer | 신분증 종류입니다. 이 API는 항상 2(운전면허증)입니다. | ID document type. Always 2 (driver's license) for this API. |
-| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치0: 불일치(면허번호·인적사항 또는 암호일련번호가 맞지 않음. ghost_match로 구분)2: 판정 확인 실패(HTTP 424, 잠시 후 다시 요청)3: 처리 시간 초과(HTTP... | Verdict. Treat the verification as passed only when it is 1.1: Match0: Mismatch (license number/personal details or encrypted serial number do not match. Distinguish using ghost_match)2: Verdict check failed (HTTP 424, request again shortly)3: Processing timed out (HTTP... |
-| `data.msg` | string | 결과 안내 문구입니다. 일치면 "운전면허 정보가 일치합니다.", 불일치면 result 0과 함께 불일치 안내 문구가 오며 빈 문자열일 수도 있습니다. 판정은 result와 ghost_match로 하세요. | Result message. For a match: "운전면허 정보가 일치합니다."; for a mismatch, a mismatch message is returned with result 0 and may be an empty string. Decide using result and ghost_match. |
-| `data.ghost_match` | integer | 이미지에서 읽은 암호일련번호의 일치 여부입니다. 판정이 끝난 응답(result 0·1)에만 들어가며, 암호일련번호를 읽지 못하면 필드가 없습니다.1: 일치0: 불일치result는 면허번호·인적사항 판정이고, 암호일련번호는 이 필드로 따로 확인하세요. | Whether the encrypted serial number read from the image matches. Included only in responses with a finished verdict (result 0·1); the field is absent if the encrypted serial number could not be read.1: Match0: Mismatchresult is the verdict for the license number and personal details; check the encrypted serial number separately with this field. |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치0: 불일치2: 판정 확인 실패(HTTP 424, 잠시 후 다시 요청)3: 처리 시간 초과(HTTP 408, 잠시 후 다시 요청) | - |
+| `data.msg` | string | 결과 안내 문구입니다. 일치면 "운전면허 정보가 일치합니다.", 불일치면 "운전면허 정보가 일치하지 않습니다."이며 빈 문자열일 수도 있습니다. 판정은 result로 하세요. | - |
 | `data.parsed` | object | 파일에서 읽은 값입니다. 판정에 쓴 값이 무엇인지 확인하거나, 실패했을 때 어느 항목을 읽지 못했는지 확인할 때 씁니다. 읽지 못한 항목은 null입니다. | Values read from the file. Use them to check which values were used for the verdict, or which item could not be read on failure. Items that could not be read are null. |
 | `data.parsed.name` | string | 읽은 성명입니다. | Name read. |
 | `data.parsed.birth_y` | string | 읽은 생년월일의 연도 4자리입니다. | Year of birth read (4 digits). |
@@ -174,13 +172,14 @@ curl -X POST https://apick.app/rest/identi_card_image/3 \
 | `data.parsed.licen_no1` | string | 읽은 면허번호 둘째 구획 2자리입니다. | Second group of the license number read (2 digits). |
 | `data.parsed.licen_no2` | string | 읽은 면허번호 셋째 구획 6자리입니다. | Third group of the license number read (6 digits). |
 | `data.parsed.licen_no3` | string | 읽은 면허번호 넷째 구획 2자리입니다. | Fourth group of the license number read (2 digits). |
-| `data.parsed.ghost_num` | string | 읽은 암호일련번호입니다. 판독에 성공하면 이 값으로 암호일련번호 일치 여부까지 판정하며, 판독하지 못하면 빈 값이고 면허번호·인적사항만 판정합니다. | Encrypted serial number read. If reading succeeds, the verdict also includes whether the encrypted serial number matches; if it could not be read, it is empty and only the license number and personal details are judged. |
+| `data.parsed.ghost_num` | string | 읽은 암호일련번호입니다. 판정에는 쓰이지 않습니다. | - |
 | `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
 | `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
 | `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
 | `api.success` | boolean | 요청을 정상적으로 받아 처리했는지 여부입니다. true여도 진위 판정은 data.result로 따로 확인해야 합니다. | Whether the request was received and processed normally. Even if true, check data.result separately for the verification verdict. |
 | `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. data.error가 있는 실패 응답은 0입니다. | Points charged for this call. 0 for failure responses that contain data.error. |
 | `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. 네트워크 왕복 시간은 뺍니다. | Time (milliseconds) taken from receiving the request to building the response. Network round-trip time is excluded. |
+| `api.pl_id` | integer | 포인트 차감 기록 번호입니다. 차감이 있었던 호출에만 값이 있으며 과금 문의 때 사용합니다. | Point charge record number. Present only for calls that were charged; use it for billing inquiries. |
 
 **오류 응답(요금 차감 없음) / Error responses (not charged)**
 

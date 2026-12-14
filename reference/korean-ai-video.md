@@ -69,7 +69,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "7f7e43f578cd459db04696416435c789",
     "status": "waiting",
-    "model": "MODEL_ID",
+    "model": "seedance",
     "mode": "text",
     "version": "2.5",
     "tier": "standard",
@@ -94,7 +94,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "7f7e43f578cd459db04696416435c789",
-    "model": "MODEL_ID",
+    "model": "seedance",
     "version": "2.5",
     "mode": "text",
     "tier": "standard",
@@ -195,7 +195,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
     "status": "waiting",
-    "model": "MODEL_ID",
+    "model": "veo",
     "mode": "text",
     "version": "3.1",
     "tier": "standard",
@@ -220,7 +220,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
-    "model": "MODEL_ID",
+    "model": "veo",
     "version": "3.1",
     "mode": "text",
     "tier": "standard",
@@ -322,7 +322,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f",
     "status": "waiting",
-    "model": "MODEL_ID",
+    "model": "kling",
     "mode": "image",
     "version": "3.0",
     "tier": "std",
@@ -347,7 +347,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f",
-    "model": "MODEL_ID",
+    "model": "kling",
     "version": "3.0",
     "mode": "image",
     "tier": "std",
@@ -427,7 +427,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
     "status": "waiting",
-    "model": "MODEL_ID",
+    "model": "veo",
     "mode": "text",
     "version": "3.1",
     "tier": "standard",
@@ -452,7 +452,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
-    "model": "MODEL_ID",
+    "model": "veo",
     "version": "3.1",
     "mode": "text",
     "tier": "standard",

@@ -53,7 +53,7 @@ curl -X POST https://apick.app/rest/llm/models \
 ```json
 {
   "data": {
-    "model": "MODEL_ID",
+    "model": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
     "message": {
       "role": "assistant",
       "content": "반갑습니다. 질문에 답하고 글을 정리해 드리는 AI 도우미입니다."

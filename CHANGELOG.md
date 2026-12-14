@@ -711,3 +711,9 @@ Adds the Subagent integration and usage-based installed-agent contract. Existing
 
 - 상품별 사용법 문서에 법원경매 분석·유튜브 계정·커머스 감시·URL 도구 등 신규 상품 문서를 추가하고 목록을 갱신했습니다. / Added per-product guides for the new products and refreshed the index.
 - 도구 동작은 바뀌지 않았습니다. / No functional changes.
+
+## 5.19.3 (2026-12-14)
+
+- `vehicle_model_info` 문서에 제원이 없는 차종도 "해당 차종을 찾을 수 없습니다" 안내와 함께 `data.대표이미지`만 들어갈 수 있다는 점을 적었습니다.
+- Documented that `vehicle_model_info` may return `data.대표이미지` alone with the not-found notice for a model with no spec data.
+- 도구 동작은 바뀌지 않았습니다. / No functional changes.

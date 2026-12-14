@@ -1352,8 +1352,8 @@ Look up specifications of a Korean-market vehicle model (passenger cars and moto
 
 차명을 비운 목록 응답의 `차종목록[]` 에는 차종마다 `연식별등급`(연식 → 등급 배열)이 함께 나가 등급을 골라 다시 조회할 수 있습니다.
 
-제원 응답에는 공식 이미지가 있으면 `data.이미지`(주소·보기 종류·연식·등급·색상)가, 없으면 `data.대표이미지`(모델 대표 이미지, AI 편집)가 들어갑니다. `대표이미지` 의 `출처`(원본·원본주소·저작자·라이선스)는 원본 이미지의 라이선스에 따라 함께 표시해야 합니다.
-The response carries `data.이미지` (official images) when available, otherwise `data.대표이미지` (a representative model image, AI-edited). Show its `출처` (original, source URL, author, license) as the original image license requires.
+제원 응답에는 공식 이미지가 있으면 `data.이미지`(주소·보기 종류·연식·등급·색상)가, 없으면 `data.대표이미지`(모델 대표 이미지, AI 편집)가 들어갑니다. 제원이 없는 차종은 "해당 차종을 찾을 수 없습니다" 안내와 함께 `data.대표이미지`만 들어갈 수 있습니다. `대표이미지` 의 `출처`(원본·원본주소·저작자·라이선스)는 원본 이미지의 라이선스에 따라 함께 표시해야 합니다.
+The response carries `data.이미지` (official images) when available, otherwise `data.대표이미지` (a representative model image, AI-edited). For a model with no spec data, `data.대표이미지` alone may accompany the not-found notice. Show its `출처` (original, source URL, author, license) as the original image license requires.
 
 응답의 `제원` 은 값이 있는 항목만 담고, 항목 이름은 한글입니다(`제조사`, `차명`, `연식`, `등급`, `배기량`, `복합연비`, `전장`, `전륜타이어` 등). 표기 차이로 찾았거나 등급을 대신 골랐으면 `안내` 와 `추천`/`등급후보` 가 함께 나갑니다.
 

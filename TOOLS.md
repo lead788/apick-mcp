@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**331 tools** across **8 domain servers**, plus the combined `all` server.
-**Tool 331개**, 분야별 서버 8개와 통합 서버 `all`.
+**332 tools** in the combined `all` server: 331 tools across **9 domain servers** (a tool can appear in more than one) plus `find_tools`.
+통합 서버 `all` 에 **Tool 332개**: 분야별 서버 9개의 Tool 331개(한 Tool 이 여러 서버에 들 수 있음)와 `find_tools`.
 
-5.22.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-332)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.22.1 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-332)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 

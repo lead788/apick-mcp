@@ -1,3 +1,8 @@
+## 5.22.1 (2026-12-14)
+
+- `TOOLS.md` 첫머리의 서버·Tool 수를 실제 구성(통합 332개 = 분야별 서버 9개의 331개 + `find_tools`)으로 바로잡았습니다. 코드 변경은 없습니다.
+- Corrected the server and tool counts at the top of `TOOLS.md` (332 in `all` = 331 across 9 domain servers + `find_tools`). No code changes.
+
 ## 5.22.0 (2026-12-14)
 
 - 공개 상품을 빠짐없이 Tool 로 제공합니다. 전체 Tool 이 332개(`all`)가 됐습니다.

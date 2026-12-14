@@ -1,3 +1,12 @@
+## 5.22.0 (2026-12-14)
+
+- 공개 상품을 빠짐없이 Tool 로 제공합니다. 전체 Tool 이 332개(`all`)가 됐습니다.
+  - 사업자 검색 27종: `biz_search`·`biz_search_pro`, 마케팅·휴대폰·이메일·온라인 셀러, 신설·휴폐업, 외식·카페·의료·뷰티·교육·제조·IT·건설·부동산 업종별, 지역·반경, 규모·재무·벤처·공공조달, `biz_search_stats` 통계, `biz_package_lead`·`biz_package_company`·`biz_package_region` 패키지. 새 기능 서버 `https://apick.app/mcp/business-search`.
+  - 법원 경매 사진·문서: `court_auction_photos`·`court_auction_jobs_status`, `court_auction_docs`·`court_auction_docs_status`.
+  - AI: `llm_sessions`(대화 세션 생성·목록·조회·초기화·삭제), `text_pronunciation`(숫자·단위·영문을 읽히는 한글로 바꾸는 TTS 전처리).
+- `TOOLS.md` 끝에 실서버 `tools/list` 기준 전체 Tool 목록(분야별, 필수 입력 포함)을 추가했고 README 의 개수를 맞췄습니다.
+- Every public APICK product is now an MCP tool (332 tools on `all`): 27 Korean business search tools (new `business-search` server), court auction photos and documents with job status, `llm_sessions` and `text_pronunciation`. `TOOLS.md` now ends with a complete per-server inventory generated from the live `tools/list`.
+
 ## 5.21.0 (2026-12-14)
 
 - `--server` 가 대표 분야 11개뿐 아니라 기능·상품·서비스별 서버 이름도 받습니다(예: `--server web-llmstxt`, `--server biz-detail`). 이름은 소문자·숫자·하이픈만 허용하고, 목록은 https://apick.app/mcp-servers/ 에 있습니다.

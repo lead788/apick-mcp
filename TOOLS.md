@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**254 tools** across **8 domain servers**, plus the combined `all` server.
-**Tool 254개**, 분야별 서버 8개와 통합 서버 `all`.
+**331 tools** across **8 domain servers**, plus the combined `all` server.
+**Tool 331개**, 분야별 서버 8개와 통합 서버 `all`.
 
-5.18.0 계약 기준입니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.22.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-332)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,36 +18,36 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 109 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 153 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
-| [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 7 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
+| [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
-| [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 19 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집. |
-| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 35 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
+| [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 27 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집. |
+| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 63 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
-| [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 15 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **255** | 아래 전부 + [`find_tools`](#find-tools) |
+| [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 19 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
+| **All 통합** | `/mcp/all` | **332** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 255 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 332 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial`
+`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status`
 
 `identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
-`ocr` · `business_doc_ocr` · `ocr_identi1` · `ocr_identi2` · `ocr_identi3` · `ocr_identi4` · `ocr_identi5`
+`ocr` · `business_doc_ocr` · `ocr_identi1` · `ocr_identi2` · `ocr_identi3` · `ocr_identi4` · `ocr_identi5` · `payment_card_ocr`
 
 `transfer_1won` · `account_realname` · `bank_code` · `crypto_market` · `exchange_rate` · `loan_interest_rate` · `intl_interest_rate`
 
-`nslookup` · `reverse_ip` · `location` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract`
+`nslookup` · `reverse_ip` · `location` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `ip_intel` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news`
 
 `stt` · `tts_jobs_create` · `tts_gemini_create` · `tts_gemini_voices` · `tts_openai_create` · `tts_openai_voices` · `tts_options` · `tts_quote` · `tts_jobs_status` · `tts_jobs_cancel` · `tts_jobs_result` · `tts_jobs_subtitles` · `voice_change` · `face_blur` · `pdf_to_docx` · `pdf_to_image` · `pdf_merge` · `html_to_pdf` · `docx_to_pdf` · `json_to_excel` · `form_document` · `form_list` · `form_fields` · `form_preview` · `form_bundle` · `form_ai_fill` · `base64_to_image` · `set_watermark` · `get_watermark` · `draw_watermark_pdf` · `draw_watermark_image`
 
 `nsfw_detection` · `image_similarity` · `video_to_mp3` · `extract_video_thumbnail` · `word_cloud` · `face_detection` · `face_similarity` · `kyc_verify`
 
-`llm_models` · `llm_chat` · `text_summary` · `text_polish` · `image_generate` · `image_edit` · `image_batch_create` · `image_batch_status` · `image_batch_result` · `seedance_jobs_create` · `seedance_jobs_status` · `veo_jobs_create` · `veo_jobs_status` · `kling_jobs_create` · `kling_jobs_status`
+`llm_models` · `llm_chat` · `text_summary` · `text_polish` · `image_generate` · `image_edit` · `image_batch_create` · `image_batch_status` · `image_batch_result` · `seedance_jobs_create` · `seedance_jobs_status` · `veo_jobs_create` · `veo_jobs_status` · `kling_jobs_create` · `kling_jobs_status` · `gemini_jobs_create` · `gemini_jobs_status` · `llm_sessions` · `text_pronunciation`
 
-`find_tools` (all only / 통합 서버 전용)
+`find_tools`
 
 `document_create` · `document_list` · `document_get` · `document_update` · `document_delete` · `document_ai_write` · `document_quote` · `document_download` · `document_quota` · `document_template` · `document_templates` · `document_assist` · `document_review` · `document_attachment_list` · `document_attachment_add` · `document_attachment_remove` · `document_download_bundle` · `document_download_pdf` · `document_workflow_quote` · `document_workflow_start` · `document_workflow_get` · `document_workflow_answer` · `document_workflow_apply` · `document_workflow_cancel` · `document_verify` · `document_finalize`
 
@@ -154,11 +154,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 ## All server only · 통합 서버 전용
 
-`https://apick.app/mcp/all` — 1 tool in addition to the 254 domain tools
+`https://apick.app/mcp/all` — 1 tool in addition to the 331 domain tools
 
 Tools that exist only on the combined `all` server. Domain servers keep their own tool counts.
 
-분야별 Tool 254개에 더해 통합 서버 `all`에만 있는 Tool입니다. 분야별 서버의 Tool 수는 바뀌지 않습니다.
+분야별 Tool 331개에 더해 통합 서버 `all`에만 있는 Tool입니다. 분야별 서버의 Tool 수는 바뀌지 않습니다.
 
 <a id="find-tools"></a>
 
@@ -199,7 +199,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 109 tools
+`https://apick.app/mcp/business` — 153 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -2671,7 +2671,7 @@ Extract key fields from a Korean driver license image and mask the last 6 digits
 
 ## OCR · OCR 문자인식
 
-`https://apick.app/mcp/ocr` — 7 tools
+`https://apick.app/mcp/ocr` — 8 tools
 
 Text extraction from images, structured field extraction from Korean ID documents, and business registration document reading.
 
@@ -3005,7 +3005,7 @@ Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 읽습�
 
 ## Web & Search · 웹 · 검색
 
-`https://apick.app/mcp/web` — 35 tools
+`https://apick.app/mcp/web` — 63 tools
 
 Domain and IP intelligence, WHOIS, page capture, Google search (web, images, news, shopping, maps, rank check), YouTube (search, channels, playlists, comments, subtitles), Instagram and X (profiles, posts), and Amazon (products).
 
@@ -4493,7 +4493,7 @@ Verify identity with an ID photo and a short selfie video or photo: ID screen-ca
 
 ## AI & LLM · AI · LLM
 
-`https://apick.app/mcp/ai` — 15 tools
+`https://apick.app/mcp/ai` — 19 tools
 
 LLM chat across multiple models, text summarization and polishing, and asynchronous AI video generation.
 
@@ -5229,3 +5229,389 @@ Finalize only if verification for the current version contains no blocking issue
 | `document_id` | `string` | 필수 / Yes | 내 문서 ID / Your document ID |
 | `version` | `integer` | 필수 / Yes | 마지막으로 읽은 문서 버전 / Last read document version |
 | `verification_hash` | `string` | 필수 / Yes | 직전 검증 응답의 검증 해시 / Verification hash returned for this document version |
+
+<!-- inventory:start (generated from live tools/list, 2026-12-14) -->
+
+## Complete inventory / 전체 Tool 목록 (332)
+
+Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
+`https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
+
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 153)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `biz_detail` | 사업자 정보 조회 | Look up general status information of a Korean business by its 10-digit business registration number. | `biz_no` |
+| `venture_biz_info` | 벤처기업 정보조회 | Look up venture company information of a Korean business, including financial statements and investment data. | `biz_no` |
+| `ecommerce_registration` | 통신판매업 신고 조회 | Look up every e-commerce (mail-order) business registration filed by a Korean business: registration number, trade name, representative, operating status, filing date, filing offic | `biz_no` |
+| `land_rt_price` | 부동산 실거래가 조회 | Look up real estate transaction price records in Korea by region, property type, and year. | `addr1`, `addr2`, `type`, `year` |
+| `req_pccc` | 개인통관고유부호 인증 요청 | Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean Personal Customs Clearance Code (PCCC). | `name`, `birthday`, `phone`, `provider` |
+| `get_pccc` | 개인통관고유부호 조회 | Retrieve a Korean Personal Customs Clearance Code (PCCC) by transaction ID. | `tx_id` |
+| `get_car_flooding` | 차량 침수차 여부 조회 | Check whether a Korean vehicle has a flood damage record, by VIN or license plate number. | `type`, `value` |
+| `get_car_scrap` | 차량 폐차사고처리 여부 조회 | Check whether a Korean vehicle has a scrap/total-loss accident record, by VIN or license plate number. | `type`, `value` |
+| `vehicle_model_info` | 차종별 차량정보 조회 | Look up specifications of a Korean-market vehicle model (passenger cars and motorcycles/scooters) by brand, model name, model year and trim. | — |
+| `vehicle_catalog` | 차량목록 조회 | List Korean-market vehicles as flat rows of brand, model, model year and trim, with tire sizes when known. | — |
+| `vehicle_parts` | 차량 적용부품 조회 | Look up vehicle parts that fit a Korean-market vehicle by brand, model name and model year. | `model` |
+| `vehicle_part` | 부품 품번 조회 | Look up a vehicle part and the vehicles it fits by OEM part number. | `partNo` |
+| `vehicle_emission` | 배출가스 인증정보 조회 | Look up Korean vehicle emission certification details by emission certification number. | `cert_no` |
+| `vehicle_recall` | 자동차 리콜 대상 조회 | Check whether a Korean vehicle is subject to recalls or free repair campaigns by plate number or VIN. | — |
+| `hipass_unpaid` | 하이패스 미납 여부 조회 | Check whether a Korean vehicle has unpaid expressway (Hi-pass) tolls by plate number. | `car_no` |
+| `vehicle_tax_calc` | 자동차세 계산 | Calculate the annual Korean automobile tax from vehicle type, displacement, age and business use. | — |
+| `parcel_tracking` | 택배 배송조회 | Track a Korean parcel in real time by carrier code and tracking number. | `carrier`, `trackingNumber` |
+| `parcel_tracking_auto` | 택배 배송조회(자동) | Track a Korean parcel in real time with automatic carrier detection from the tracking number alone. | `trackingNumber` |
+| `check_email_valid` | 이메일 유효성 검사 | Validate email syntax, MX availability, and free or disposable domain status. | `email` |
+| `email_risk_batch` | 이메일 위험도 일괄 검사 | Check up to 100 emails at once and return syntax, disposable, free, role-account flags and a risk level for each. | `emails` |
+| `check_phone_valid` | 전화번호 유효성 검사 | Validate and format a phone number and check the carrier and line type. | `number` |
+| `check_spam_number` | 스팸/광고/범죄 전화번호 조회 | Check whether a phone number has been reported for spam, advertising, or criminal use in Korea. | `number` |
+| `holiday_info` | 공휴일 조회 | Look up Korean public holidays for a given year and month. | `year`, `month` |
+| `search_juso` | 도로명주소 조회 | Search Korean road-name addresses by keyword. | `juso` |
+| `info` | 계정 정보 조회 | Check your APICK account balance and status. | — |
+| `bid_notice` | 입찰 기회 분석 | Analyze Korean public-sector bid notices: budget bands, agencies, industries, closing urgency and largest opportunities. | — |
+| `bid_award` | 낙찰 경쟁 분석 | Analyze Korean public-sector award results: success-rate distribution and averages, winner concentration, low-rate notices. | — |
+| `debarred_company` | 부정당제재 업체 조회 | Check whether a Korean business registration number currently has active debarment sanctions in public procurement, with sanction details. | `bizno` |
+| `dart_disclosure` | 공시 이벤트 분석 | Analyze Korean corporate disclosures into event types, per-company density and high-risk timelines. | — |
+| `dart_company` | 기업 스냅샷 | Build a Korean company snapshot: profile with listing status and age, recent 90-day disclosure events and risk flags. | `corpCode` |
+| `dart_financials` | 재무 건전성 분석 | Compute Korean company financial health: margins, debt and current ratios, ROE/ROA, year-over-year growth and distress flags. | `corpCode`, `bsnsYear` |
+| `corp_finance` | 기업 재무정보 | Get a company financial package by corporate registration number and year. | `crno` |
+| `rtms_trade` | 매매 시장 분석 | Analyze Korean apartment sale transactions into per-complex and per-area price statistics, direct-deal and cancellation shares, and price outliers. | `lawdCd`, `dealYmd` |
+| `rtms_rent` | 전월세 시장 분석 | Analyze Korean rent transactions into jeonse share, deposit and monthly-rent bands, annual-rent-to-deposit ratio, renewal share, and jeonse ratio against same-complex sale prices. | `lawdCd`, `dealYmd` |
+| `public_price` | 공시가격 추이 분석 | Analyze Korean official property price history: yearly change rates, CAGR, trend and range. | `pnu`, `stdrYear` |
+| `land_info` | 토지 종합 분석 | Analyze a Korean parcel: characteristics, land-use plan, official land price history with change rates and CAGR, regulation conflicts. | — |
+| `bldrgst` | 건축물대장 조회 | Look up a Korean building register by parcel number or lot address. | — |
+| `court_auction` | 법원 경매 사건 조회 | Look up a Korean court auction case by case number and court. | `case_no`, `court` |
+| `court_auction_search` | 법원 경매 목록 검색 | Search upcoming Korean court auction items by court, property kind, region, sale date and minimum bid price. | — |
+| `court_auction_changes` | 법원 경매 신규·변경 피드 | Get Korean court auction items that are new or changed since a given time, in change order. | — |
+| `court_auction_address` | 법원 경매 주소 역조회 | Find Korean court auction items by address. | `address` |
+| `court_auction_estimate` | 법원 경매 예상 낙찰가 | Estimate the likely winning bid range from appraisal price, failed count and comparable court auction sales. | — |
+| `court_auction_stats` | 법원 경매 지역·용도 통계 | Aggregate Korean court auction sale rate, failed rate and bid ratio by region, property kind and period. | — |
+| `court_auction_market` | 법원 경매 시세 비교 | Compare a court auction appraisal and minimum price with recent real transaction medians in the same district and property type. | — |
+| `court_auction_rights` | 법원 경매 권리관계 요약 | Summarize Korean court auction distribution claims, interested persons, related cases and risk signals. | `court`, `case_no` |
+| `court_auction_report` | 법원 경매 종합 보고서 | One court auction report combining estimated winning bid, regional stats, market comparison and rights summary. | — |
+| `registry_doc_verify` | 등기·증명서 발급확인 | Verify an issued Korean registration certificate by the verification number printed on it. | `issue_no` |
+| `geocode` | 주소·필지 입지 분석 | Resolve a Korean address into a parcel and analyze its location: PNU breakdown, administrative codes, official land price per square meter and coordinate. | — |
+| `tax_cert_verify` | 국세 증명서 원본 확인 | Verify a Korean tax certificate by the issuance number printed on it. | `cert_no`, `txpr_no` |
+| `tax_invoice_third_party_check` | 전자세금계산서 발급사실 확인 | Verify the issuance of a Korean electronic tax invoice or e-statement (제3자 발급사실 조회). | `splr_no`, `dmnr_no`, `etan`, `wrt_dt`, `sum_amt` |
+| `std_price_commercial` | 상가·오피스텔 기준시가 | Look up the official standard price of a commercial building unit or officetel in Korea by address. | — |
+| `app_reviews` | 앱 리뷰 조회 | Get iOS app metadata and customer reviews by numeric app id. | `appId` |
+| `geo_standardize` | 주소 표준화·코드 변환 | Normalize a Korean address into standard jibun/road text, administrative codes, coordinates and postal code in one response. | — |
+| `geo_batch_geocode` | 대량 주소 좌표 변환 | Geocode a list of Korean addresses at once, deduplicating repeats and summarizing successes and failures. | `addresses` |
+| `geo_reverse` | 좌표→주소·행정구역 | Convert coordinates into jibun and road addresses, postal code and administrative codes. | — |
+| `geo_address_search` | 주소 검색·정규화 | Search Korean road-name and jibun addresses and return standardized text, parcel number, region code and coordinates. | `query` |
+| `geo_place_search` | 장소 검색·거리 정렬 | Search places by name and enrich each result with category hierarchy, addresses, distance and bearing from an origin. | `query` |
+| `geo_admin_code` | 행정구역 코드 조회 | Extract administrative names and codes (sido, sigungu, eupmyeondong, admin dong, lawd code) from an address or coordinates. | — |
+| `geo_compare_address` | 주소 동일성 판정 | Decide whether two Korean addresses refer to the same parcel or building, with distance and text similarity. | `addressA`, `addressB` |
+| `geo_measure` | 좌표 거리·면적 측량 | Measure segment distances, bearings, total length, polygon area, perimeter, centroid and bounding box from a coordinate list. | `coordinates` |
+| `geo_geojson_analyze` | GeoJSON 면적·포함 분석 | Compute area, perimeter, centroid and bounding box of GeoJSON, check whether a point is inside, and return a simplified boundary. | `geojson` |
+| `geo_address_quality` | 주소 품질 진단 | Score a list of Korean addresses for validity and completeness, grade them, and suggest alternatives for addresses that fail. | `addresses` |
+| `geo_address_autocomplete` | 주소 자동완성 | Return ranked Korean address candidates for a partial input, merging road-name and jibun results. | `query` |
+| `geo_district_boundary` | 행정구역 경계·면적 분석 | Look up an administrative district boundary and compute its area, perimeter, centroid and bounding box with an optional simplified GeoJSON. | `query` |
+| `geo_neighborhood` | 주변 생활시설 분석 | Analyze daily-life facilities around an address or coordinate by category, with nearest lists and average distance within a radius. | — |
+| `geo_site_score` | 입지 종합 점수 | Score an address or coordinate for site selection by combining daily-infrastructure accessibility, category diversity and address confidence into a 0-100 score with components and  | — |
+| `geo_address_cleanup` | 주소록 중복·권역 정비 | Group an address list into real sites and report duplicate rate, district distribution and unmatched addresses with alternatives. | `addresses` |
+| `req_cash_receipt_deduction` | 현금영수증 소득공제 내역 인증 요청 | 현금영수증 소득공제 내역을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_cash_receipt_deduction` | 현금영수증 소득공제 내역 결과 | req_cash_receipt_deduction의 transactionId로 승인 상태와 현금영수증 소득공제 내역 결과를 조회합니다. | `transactionId` |
+| `req_tax_return_history` | 국세 신고내역 조회 인증 요청 | 국세 신고내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_tax_return_history` | 국세 신고내역 조회 결과 | req_tax_return_history의 transactionId로 승인 상태와 국세 신고내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_employment` | 재직·보험료 확인 인증 요청 | 재직·보험료 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_employment` | 재직·보험료 확인 결과 | req_employment의 transactionId로 승인 상태와 재직·보험료 확인 결과를 조회합니다. | `transactionId` |
+| `req_personal_income` | 금융소득(이자·배당) 조회 인증 요청 | 금융소득(이자·배당) 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_personal_income` | 금융소득(이자·배당) 조회 결과 | req_personal_income의 transactionId로 승인 상태와 금융소득(이자·배당) 조회 결과를 조회합니다. | `transactionId` |
+| `req_nps_join_history` | 국민연금 가입내역 조회 인증 요청 | 국민연금 가입내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_join_history` | 국민연금 가입내역 조회 결과 | req_nps_join_history의 transactionId로 승인 상태와 국민연금 가입내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_nps_deduction_cert` | 국민연금 소득공제용 납부확인서 인증 요청 | 국민연금 소득공제용 납부확인서를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_deduction_cert` | 국민연금 소득공제용 납부확인서 결과 | req_nps_deduction_cert의 transactionId로 승인 상태와 국민연금 소득공제용 납부확인서 결과를 조회합니다. | `transactionId` |
+| `req_nps_career_history` | 국민연금 경력 이력 조회 인증 요청 | 국민연금 경력 이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_career_history` | 국민연금 경력 이력 조회 결과 | req_nps_career_history의 transactionId로 승인 상태와 국민연금 경력 이력 조회 결과를 조회합니다. | `transactionId` |
+| `req_nps_join_cert` | 국민연금 가입자 가입증명 발급 인증 요청 | 국민연금 가입자 가입증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_join_cert` | 국민연금 가입자 가입증명 발급 결과 | req_nps_join_cert의 transactionId로 승인 상태와 국민연금 가입자 가입증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_career_cert` | 국민연금 연금산정용 가입내역 확인서 발급 인증 요청 | 국민연금 연금산정용 가입내역 확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_career_cert` | 국민연금 연금산정용 가입내역 확인서 발급 결과 | req_nps_career_cert의 transactionId로 승인 상태와 국민연금 연금산정용 가입내역 확인서 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_lump_sum_cert` | 국민연금 일시금 지급내역 발급 인증 요청 | 국민연금 일시금 지급내역 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_lump_sum_cert` | 국민연금 일시금 지급내역 발급 결과 | req_nps_lump_sum_cert의 transactionId로 승인 상태와 국민연금 일시금 지급내역 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_rehabilitation_cert` | 국민연금 개인회생 신청용 확인서 발급 인증 요청 | 국민연금 개인회생 신청용 확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_rehabilitation_cert` | 국민연금 개인회생 신청용 확인서 발급 결과 | req_nps_rehabilitation_cert의 transactionId로 승인 상태와 국민연금 개인회생 신청용 확인서 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_pension_tax_cert` | 국민연금 연금소득 원천징수영수증 발급 인증 요청 | 국민연금 연금소득 원천징수영수증 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_pension_tax_cert` | 국민연금 연금소득 원천징수영수증 발급 결과 | req_nps_pension_tax_cert의 transactionId로 승인 상태와 국민연금 연금소득 원천징수영수증 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_pension_payment_cert` | 국민연금 수급증명서 재발급 인증 요청 | 국민연금 수급증명서 재발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_pension_payment_cert` | 국민연금 수급증명서 재발급 결과 | req_nps_pension_payment_cert의 transactionId로 승인 상태와 국민연금 수급증명서 재발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_member_cert` | 국민연금 가입자증명서 발급 인증 요청 | 국민연금 가입자증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_member_cert` | 국민연금 가입자증명서 발급 결과 | req_nps_member_cert의 transactionId로 승인 상태와 국민연금 가입자증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_paid_cert` | 국민연금보험료 납부확인서 발급 인증 요청 | 국민연금보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_paid_cert` | 국민연금보험료 납부확인서 발급 결과 | req_nps_paid_cert의 transactionId로 승인 상태와 국민연금보험료 납부확인서 발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_contribution_unpaid_cert` | 국민연금보험료 미납증명 발급 인증 요청 | 국민연금보험료 미납증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_contribution_unpaid_cert` | 국민연금보험료 미납증명 발급 결과 | req_nps_contribution_unpaid_cert의 transactionId로 승인 상태와 국민연금보험료 미납증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_driving_license` | 운전면허 조회 인증 요청 | 운전면허 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_driving_license` | 운전면허 조회 결과 | req_driving_license의 transactionId로 승인 상태와 운전면허 조회 결과를 조회합니다. | `transactionId` |
+| `req_health_checkup` | 국가 건강검진 결과 조회 인증 요청 | 국가 건강검진 결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_health_checkup` | 국가 건강검진 결과 조회 결과 | req_health_checkup의 transactionId로 승인 상태와 국가 건강검진 결과 조회 결과를 조회합니다. | `transactionId` |
+| `req_income_cert_bundle` | 소득 증빙서류 통합발급 인증 요청 | 소득 증빙서류 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `use_purpose`, `submit_to`, `delivery` |
+| `get_income_cert_bundle` | 소득 증빙서류 통합발급 결과 | req_income_cert_bundle의 transactionId로 승인 상태와 소득 증빙서류 통합발급 결과를 조회합니다. | `transactionId` |
+| `req_business_cert_bundle` | 사업자 증빙서류 통합발급 인증 요청 | 사업자 증빙서류 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `use_purpose`, `submit_to`, `delivery` |
+| `get_business_cert_bundle` | 사업자 증빙서류 통합발급 결과 | req_business_cert_bundle의 transactionId로 승인 상태와 사업자 증빙서류 통합발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_bundle` | 국민연금 통합조회 인증 요청 | 국민연금 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_bundle` | 국민연금 통합조회 결과 | req_nps_bundle의 transactionId로 승인 상태와 국민연금 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_hometax_bundle` | 개인 국세 통합조회 인증 요청 | 개인 국세 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `products` |
+| `get_hometax_bundle` | 개인 국세 통합조회 결과 | req_hometax_bundle의 transactionId로 승인 상태와 개인 국세 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_hometax_biz_bundle` | 사업자 국세 통합조회 인증 요청 | 사업자 국세 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `products`, `business_no` |
+| `get_hometax_biz_bundle` | 사업자 국세 통합조회 결과 | req_hometax_biz_bundle의 transactionId로 승인 상태와 사업자 국세 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_bundle` | 교통민원 통합조회 인증 요청 | 교통민원 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `products`, `rrn` |
+| `get_efine_bundle` | 교통민원 통합조회 결과 | req_efine_bundle의 transactionId로 승인 상태와 교통민원 통합조회 결과를 조회합니다. | `transactionId` |
+| `registry_realestate_search` | 부동산 등기 검색 | Find real estate registry targets in Korea by road/lot address or 14-digit property number. | `query` |
+| `registry_corporate_search` | 법인 등기 검색 | Find corporate registry targets in Korea by 13-digit corporate registration number or 10-digit business number. | — |
+| `registry_realestate_jobs_create` | 부동산 등기 열람·발급 | View and issue a real estate registry certificate in one call. | — |
+| `registry_corporate_jobs_create` | 법인 등기 열람·발급 | View and issue a corporate registry certificate in one call. | — |
+| `kras_report_jobs_create` | 부동산종합보고서 접수 | Submit a real estate comprehensive report (부동산종합보고서) request for a land/building lot by legal district code (bjd_code) and lot number. | `bjd_code`, `bonbun` |
+| `kras_report_jobs_status` | 부동산종합보고서 결과 조회 | Get the result of a real estate comprehensive report (부동산종합보고서) job. | `job_id` |
+| `kras_report_jobs_pdf` | 부동산종합보고서 PDF 다운로드 | Download the PDF of a completed real estate comprehensive report (부동산종합보고서) job. | `job_id` |
+| `biz_search` | 사업자 통합 검색 | Search Korean businesses by name, CEO, address, industry, phone, email, status, founding date, size and contact type. | — |
+| `biz_search_pro` | 사업자 통합 검색 Pro | All-in-one Korean business search combining every filter (industry, region, size, finance, founding date, marketing channel) with up to 100 results per page. | — |
+| `biz_search_marketing` | 마케팅 채널 사업자 검색 | Search Korean businesses that have at least one marketing contact channel (mobile, email, landline or website). | — |
+| `biz_search_mobile` | 휴대폰 번호 보유 사업자 검색 | Search Korean businesses whose owner or contact person has a mobile (010) number. | — |
+| `biz_search_email` | 이메일 보유 사업자 검색 | Search Korean businesses with a verified business email address. | — |
+| `biz_search_seller` | 온라인 셀러·쇼핑몰 사업자 검색 | Search Korean online sellers and e-commerce (mail-order) businesses. | — |
+| `biz_search_fresh` | 신설 사업자·법인 검색 | Search newly founded Korean businesses and corporations (today, 7, 30, 90 days or 1 year). | — |
+| `biz_search_closed` | 휴·폐업 변동 사업자 검색 | Search Korean businesses that recently changed to suspended or closed status. | — |
+| `biz_search_food` | 외식·요식업 사업자 검색 | Search Korean restaurant and food-service businesses. | — |
+| `biz_search_cafe` | 카페·디저트 사업자 검색 | Search Korean cafes, bakeries and dessert shops. | — |
+| `biz_search_medical` | 병원·약국·의료기관 검색 | Search Korean clinics, hospitals, dental and oriental medicine clinics and pharmacies. | — |
+| `biz_search_beauty` | 뷰티·미용·헬스 사업자 검색 | Search Korean beauty, hair, nail, skin care and fitness businesses. | — |
+| `biz_search_academy` | 교육·학원·교습소 검색 | Search Korean private academies, language schools and tutoring centers. | — |
+| `biz_search_factory` | 전국 등록공장·제조업 검색 | Search registered Korean factories and manufacturers with their products. | — |
+| `biz_search_it` | IT·소프트웨어·스타트업 검색 | Search Korean IT, software, system integration, app and SaaS companies. | — |
+| `biz_search_construction` | 건설·건축·인테리어 사업자 검색 | Search Korean general and specialty construction, architecture and interior businesses. | — |
+| `biz_search_realty` | 부동산·공인중개사 검색 | Search Korean real estate agencies, brokerage firms and property businesses. | — |
+| `biz_search_region` | 지역별 사업자 검색 | Search Korean businesses inside an administrative region (province, city/district). | — |
+| `biz_search_nearby` | 위치 반경 기반 사업자 검색 | Search Korean businesses within a radius (km) of a latitude/longitude point. | — |
+| `biz_search_scale` | 근로자수·기업 규모별 검색 | Search Korean businesses by number of employees (1-4, 5-9, 10-49, 50-299, 300+). | — |
+| `biz_search_finance` | 기업 재무·상장사 검색 | Search Korean companies by revenue, operating income, capital and listing market. | — |
+| `biz_search_venture` | 벤처기업·투자유치 기업 검색 | Search certified Korean venture companies and companies with investment history. | — |
+| `biz_search_procurement` | 공공 입찰 참여 기업 검색 | Search Korean companies with public procurement bidding and award history. | — |
+| `biz_search_stats` | 사업자 통계·시장 분석 | Aggregate Korean business statistics by region, industry, size, status and contact-channel coverage. | — |
+| `biz_package_lead` | B2B 영업 리드 패키지 | B2B sales lead package: matching Korean businesses with mobile, landline, email, fax, website and full road address in one call. | — |
+| `biz_package_company` | 기업 종합 분석 패키지 | Company analysis package: business status, summary financials, employee count, certifications, listing and public procurement history for one company. | — |
+| `biz_package_region` | 상권·지역 분석 패키지 | Commercial area package: store counts by industry, new openings and closures, average business age and representative stores for a region or radius. | — |
+| `court_auction_photos` | 법원 경매 물건 사진 | Get all original-resolution photos of a Korean court auction item. | `court`, `case_no` |
+| `court_auction_docs` | 법원 경매 문서 | Get Korean court auction documents: the sale item specification (page images, image PDF and structured JSON) and the site survey report (structured JSON). | `court`, `case_no` |
+| `court_auction_docs_status` | 법원 경매 문서 작업 상태 | Check a Korean court auction documents job. | `job_id` |
+| `court_auction_jobs_status` | 법원 경매 사진 작업 상태 | Check a Korean court auction photo job. | `job_id` |
+
+### Identity · 신분증 (`/mcp/identity`, 16)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `identi_card1` | [Text] 주민등록증 진위 확인 | Verify the authenticity of a Korean resident registration card (jumin-deungnokjeung) using text input. | `name`, `rrn1`, `rrn2`, `date` |
+| `identi_card2` | [Text] 운전면허증 진위 확인 | Check Korean driver license number and personal details. | `birth_y`, `birth_m`, `birth_d`, `name`, `licen_no0`, `licen_no1`, `licen_no2`, `licen_no3` |
+| `identi_card3` | [Text] 여권 진위 확인 | Verify the authenticity of a Korean passport using text input. | `name`, `pass_num`, `made_date`, `exp_date`, `birth_date` |
+| `identi_card4` | [Text] 주민등록등본 진위 확인 | Verify the authenticity of a Korean resident registration certificate (jumin-deungnok-deungbon) using text input. | `doc_num1`, `doc_num2`, `doc_num3`, `doc_num4`, `type` |
+| `identi_card5` | [Text] 외국인등록증 진위 확인 | Verify the authenticity of a Korean alien registration card (residence card) using text input. | `rrn`, `made_date` |
+| `identi_card_image1` | [Image/PDF] 주민등록증 진위 확인 | Verify the authenticity of a Korean resident registration card from an image or PDF file. | `image_url` |
+| `identi_card_image2` | [Image/PDF] 운전면허증 진위 확인 | Verify the authenticity of a Korean driver license from an image or PDF file. | `image_url` |
+| `identi_card_image3` | [Image/PDF] 여권 진위 확인 | Verify the authenticity of a Korean passport from an image or PDF file. | `image_url` |
+| `identi_card_image4` | [Image/PDF] 주민등록등본 진위 확인 | Verify the authenticity of a Korean resident registration certificate from an image or PDF file. | `image_url` |
+| `identi_card_image5` | [Image/PDF] 외국인등록증 진위 확인 | Verify the authenticity of a Korean alien registration card (residence card) from an image or PDF file. | `image_url` |
+| `name_rrn_auth` | 성명/주민등록번호 실명확인 | Verify that a Korean name and resident registration number (RRN) match a real registered person. | `name`, `rrn1`, `rrn2` |
+| `hide_rrn` | 개인정보 마스킹(주민등록번호) | Mask resident registration numbers found in an image and return the masked image. | `type`, `image_url` |
+| `identity_document_residence_card` | 외국인등록증 개인정보 마스킹 | Extract key fields from a Korean residence card, permanent resident card, or overseas Korean resident card image and mask the last 6 digits of the registration or domestic residenc | `image_url` |
+| `identity_document_passport` | 여권 개인정보 마스킹 | Extract key fields from a passport image and mask the passport number and MRZ area. | `image_url` |
+| `identity_document_id_card` | 주민등록증 개인정보 마스킹 | Extract key fields from a Korean resident registration card image and mask the last 6 digits of the RRN. | `image_url` |
+| `identity_document_driver_license` | 운전면허증 개인정보 마스킹 | Extract key fields from a Korean driver license image and mask the last 6 digits of the RRN. | `image_url` |
+
+### OCR · 문자인식 (`/mcp/ocr`, 8)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `ocr` | 이미지 텍스트 추출(OCR) | Extract text from an image file (OCR). | `image_url` |
+| `business_doc_ocr` | 사업자 서류 판독(OCR) | Read a Korean business registration certificate, e-commerce (mail-order) business registration certificate, corporate registry certificate or seal certificate image and return each | `image_url` |
+| `payment_card_ocr` | 결제카드 판독(OCR) | Read a credit or debit card photo and return the masked card number (first 6 and last 4 digits only), expiry and cardholder name. | `image_url` |
+| `ocr_identi1` | 주민등록증 텍스트 추출(OCR) | Extract key fields from a Korean resident registration card (jumin card) image via OCR. | `image_url` |
+| `ocr_identi2` | 운전면허증 텍스트 추출(OCR) | Extract key fields from a Korean driver license image via OCR. | `image_url` |
+| `ocr_identi3` | 여권 텍스트 추출(OCR) | Extract key fields from a passport image via OCR. | `image_url` |
+| `ocr_identi4` | 주민등록등본 텍스트 추출(OCR) | Extract key fields from a Korean certified copy of resident registration (deungbon) image via OCR. | `image_url` |
+| `ocr_identi5` | 외국인등록증 텍스트 추출(OCR) | Extract key fields from a Korean alien registration card (residence card) image via OCR. | `image_url` |
+
+### Finance · 금융 (`/mcp/finance`, 7)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `transfer_1won` | 1원 인증 | Send a 1 KRW verification deposit to a Korean bank account and return the 4-character verification code printed on the transaction. | `account_num` |
+| `account_realname` | 계좌 예금주 실명 조회 | Look up the account holder name of a Korean bank account. | `account_num` |
+| `bank_code` | 은행코드 조회 | List Korean bank codes and names. | — |
+| `crypto_market` | 암호화폐 통합 시세·김치프리미엄 | Compare Korean-won crypto prices with global USDT prices and return the Korea premium (kimchi premium) per coin. | — |
+| `exchange_rate` | 환율 조회(월평균·연평균·일별) | Monthly and yearly average exchange rates, plus daily base rates, against the Korean won (KRW) for about 50 major currencies. | — |
+| `loan_interest_rate` | 대출금리 조회 | Daily fixed base rates and yields by loan term for the requested business day. | — |
+| `intl_interest_rate` | 국제금리 조회 | Daily international interest rates (overnight RFRs such as SOFR and ESTR, term rates and CIRR) by currency and term. | — |
+
+### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 63)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `nslookup` | 도메인으로 IP 조회 | Resolve a domain name to its currently registered IP addresses (DNS lookup). | `domain` |
+| `reverse_ip` | IP로 도메인 조회 | Reverse IP lookup: list domains that have been hosted on a given IP address. | `ip` |
+| `location` | 도메인/IP 위치 조회 | Look up the geographic location of a domain or IP address. | `address` |
+| `ip_intel` | IP 평판 조회 | Summarize IP reputation: country, ISP, ASN, and Tor/VPN/proxy/hosting signals. | `ip` |
+| `ip_history` | IP 변경 이력 조회 | Look up the historical IP address changes of a domain. | `domain` |
+| `whois` | WHOIS 조회 | WHOIS lookup for a domain or IP address, returning registration and ownership information. | `address` |
+| `url_html` | URL HTML 추출 | Fetch a web page and return its rendered HTML source. | `url` |
+| `url_screenshot` | URL 화면캡처 | Capture a screenshot of a web page and return it as a JPEG image. | `url` |
+| `url_similarity` | URL 유사도 비교 | Compare two web pages and judge how similar they are. | `url1`, `url2` |
+| `google_search` | 구글 키워드 검색 | Google keyword search: return web search results (link, title, snippet) for a keyword. | `keyword` |
+| `google_image_search` | 구글 이미지 검색(키워드로 검색) | Google image search by keyword: return image results (image URL, source link, title). | `keyword` |
+| `google_news_search` | 구글 뉴스 검색 | Google News search: return news results (title, publisher, published time, link) for a keyword. | `keyword` |
+| `google_shopping_search` | 구글 쇼핑 검색 | Google Shopping search: return product results (title, price, shop, rating, link) for a keyword. | `keyword` |
+| `google_maps_search` | 구글 지도 장소 검색 | Google Maps place search: return up to 20 places (name, address, phone, rating, reviews, hours, coordinates) for a keyword. | `keyword` |
+| `google_rank_check` | 구글 검색 순위 확인 | Google rank check: find where a domain ranks (1-100) in Google results for a keyword. | `keyword`, `domain` |
+| `google_lens_search` | 구글 렌즈 검색(이미지로 검색) | Reverse image search: upload an image and get visually matching web pages and labels. | `image_url` |
+| `crawl_youtube` | 유튜브 계정 정보 조회 | Look up a YouTube channel profile and its latest uploaded videos. | `user_id` |
+| `youtube_search` | 유튜브 검색 | Search YouTube by keyword and list videos, shorts, channels or playlists with title, channel, duration, views and thumbnail. | `query` |
+| `youtube_playlist` | 유튜브 재생목록 조회 | Look up a public YouTube playlist: title, channel, video count and the list of videos in it. | `url` |
+| `youtube_channel` | 유튜브 채널 조회 | Look up a YouTube channel (name, handle, subscribers, description) and list items of its videos, shorts, live or playlists tab. | `channel` |
+| `youtube_hashtag` | 유튜브 해시태그 영상 조회 | List videos on a YouTube hashtag page. | `hashtag` |
+| `youtube_comments` | 유튜브 댓글 조회 | List comments of a public YouTube video sorted by top or newest, with author, text, likes, pinned/hearted flags and optional replies. | `url` |
+| `youtube_metadata` | 유튜브 영상 정보 조회 | Look up metadata of a public YouTube video: title, channel, duration, views, likes, upload date, description, tags, chapters and thumbnails. | `url` |
+| `youtube_thumbnail` | 유튜브 썸네일 다운로드 | Download the largest thumbnail of a public YouTube video as a JPG image. | `url` |
+| `youtube_subtitle_list` | 유튜브 자막 목록 조회 | List the manual and auto-generated subtitle languages available for a public YouTube video. | `url` |
+| `youtube_subtitle` | 유튜브 자막 다운로드 | Download the subtitles of a public YouTube video in one language as VTT, SRT or plain text. | `url`, `lang` |
+| `instagram_profile` | 인스타그램 프로필 조회 | Instagram public profile: followers, following, posts count, bio, verification and the 12 latest posts. | — |
+| `instagram_post` | 인스타그램 게시물·릴스 조회 | Instagram post or reel by URL: likes, comments count, views, caption, hashtags and media URLs. | `url` |
+| `amazon_product` | 아마존 상품 정보 조회 | Amazon product by URL or ASIN: title, price, rating, reviews count, availability, seller, features, images. | — |
+| `x_profile` | X 프로필 조회 | X (Twitter) public profile: followers, following, posts count, bio, verification and recent posts with engagement. | — |
+| `x_post` | X 게시물 조회 | X (Twitter) post by URL: text, time, likes, reposts, replies, views, hashtags and media URLs. | `url` |
+| `coupang_product` | 쿠팡 상품 조회 | Coupang product by URL or product id: title, prices, discount, rating, reviews, stock, seller, options, categories and images. | — |
+| `linkedin_company` | 링크드인 회사 조회 | LinkedIn company page by URL: name, about, industries, company size, headquarters, followers, employees and updates. | `url` |
+| `linkedin_job` | 링크드인 채용공고 조회 | LinkedIn job posting by URL: title, company, location, employment type, seniority, industries, description, posted date and applicants. | `url` |
+| `url_to_markdown` | URL을 Markdown·JSON으로 변환 | Return the main content of a web page as clean Markdown and structured JSON (headings, links, images, plain text). | `url` |
+| `web_capture_extract` | 웹페이지 캡처+텍스트 좌표 | Capture a full-page screenshot and return the on-screen text blocks with their x/y/width/height coordinates. | `url` |
+| `web_scrape` | 웹페이지 본문 추출(Markdown·JSON) | 한 URL의 본문을 메뉴·광고를 걷어 내고 Markdown·텍스트·링크·메타데이터로 돌려줍니다. | `url` |
+| `web_reader` | URL 리더(Jina 호환) | URL 하나를 본문 Markdown으로 바꿔 돌려줍니다. | `url` |
+| `web_map` | 사이트 URL 지도 | robots.txt·sitemap을 따라 사이트의 URL 목록을 모읍니다. | `url` |
+| `web_links` | 페이지 링크 추출 | 한 페이지의 링크를 절대 주소·표시 글자와 함께 돌려줍니다. | `url` |
+| `web_metadata` | 페이지 메타데이터 | 제목·설명·OG·Twitter·canonical·JSON-LD·언어·응답 상태를 한 번에 돌려줍니다. | `url` |
+| `web_sitemap` | 사이트맵 URL 목록 | robots.txt 의 Sitemap 지시와 sitemap index 를 따라 URL 만 빠르게 모읍니다. | `url` |
+| `web_parse_pdf` | PDF 텍스트 추출 | PDF URL의 글자를 뽑아 텍스트·Markdown으로 돌려줍니다. | `url` |
+| `web_diff` | 페이지 변경 감지 | 이전 스냅샷 텍스트와 현재 URL(또는 현재 텍스트)을 비교해 바뀐 줄을 돌려줍니다. | `url` |
+| `web_extract` | 구조화 데이터 추출 | 선택자(schema) 또는 프롬프트·스키마 설명으로 페이지에서 원하는 값만 뽑습니다. | `url` |
+| `web_site_search` | 사이트 내 검색 | 사이트맵·링크에서 검색어가 들어간 URL을 찾아 상위 몇 건의 본문을 가져옵니다. | `url`, `search` |
+| `web_search` | 한국형 웹 검색 | 네이버·다음·구글에서 검색해 제목·링크·스니펫을 요청 안에서 바로 돌려줍니다. | `query` |
+| `web_crawl` | 사이트 전체 페이지 탐색 | 한 사이트를 깊이·페이지 수 조건으로 따라가며 본문을 요청 안에서 모읍니다. | `url` |
+| `web_batch_scrape` | 여러 URL 한 번에 | 최대 50개 URL의 본문을 요청 안에서 한 번에 모읍니다. | `urls` |
+| `web_llmstxt` | llms.txt 생성 | 사이트의 주요 페이지를 읽어 AI 에이전트용 llms.txt(목록)와 llms-full.txt(본문 전체)를 만들어 줍니다. | `url` |
+| `web_research` | 딥 리서치(근거 링크 포함 종합 답변) | 질문 하나로 웹을 검색하고 상위 페이지를 읽은 뒤, 근거 번호를 단 종합 답변을 돌려줍니다. | `query` |
+| `price_watch` | 가격 변동 감지 | 상품 페이지에서 가격을 뽑아 이전 값과 비교합니다. | `url` |
+| `naver_rank` | 네이버 검색 순위 | 네이버 검색 결과 상위 노출(제목·링크·요약)을 돌려줍니다. | `keyword` |
+| `job_postings` | 채용공고 검색 | 국내 채용공고를 검색해 기업·직무·지역·마감일을 돌려줍니다. | `keyword` |
+| `hiring_signal` | 채용 증가 신호 | 기업별 채용공고 수와 직무 분포로 성장 신호를 계산합니다. | `keyword` |
+| `subsidy_program` | 정부 지원사업 공고 | 기업마당 공개 피드에서 지원사업 공고를 검색해 제목·기관·기간·링크를 돌려줍니다. | `keyword` |
+| `company_news` | 기업 뉴스 조회 | 기업명으로 최근 뉴스를 모아 제목·날짜·언론사·링크를 돌려줍니다. | `keyword` |
+| `used_car_price` | 중고차 시세 | 차종·연식 기준 중고차 매물 가격 분포와 평균 시세를 돌려줍니다. | `keyword` |
+| `car_market_trend` | 차종별 시세 추이 | 차종별 매물 가격을 연식 구간으로 나눠 추이를 계산합니다. | `keyword` |
+| `apt_school` | 학교 기본정보·위치 조회 | 학교명(최대 10개)으로 NEIS 기본정보(주소·전화·홈페이지·설립 구분)를 돌려줍니다. | `keyword` |
+| `commercial_zone` | 상권 업종 분석 | 반경 내 점포 수와 업종 밀집도, 단위 면적당 점포 밀도를 공개 상가업소 목록으로 계산합니다. | `keyword` |
+| `auction_insight` | 경매 수익성 분석 | 경매 물건의 감정가·최저입찰가·유찰 횟수에 같은 지역 낙찰가율을 적용해 예상 낙찰가와 최저가 대비 격차를 계산합니다. | `keyword` |
+| `realestate_news` | 지역 부동산 뉴스 | 지역·정책 키워드로 최근 부동산 뉴스를 모읍니다. | `keyword` |
+
+### File Conversion · 파일 변환 (`/mcp/convert`, 57)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `stt` | 오디오 텍스트 변환(STT) | Convert a speech audio file to text (STT). | `audio_url` |
+| `tts_jobs_create` | TTS 작업 접수 | 한국어 TTS를 접수합니다. | — |
+| `tts_gemini_create` | Gemini TTS 작업 접수 | Gemini 음성에 목소리·낭독 스타일·본문 또는 화자별 발화를 전달합니다. | — |
+| `tts_gemini_voices` | Gemini TTS 목소리 목록 | 공개 기본·확장 목소리, 성별·공식 음색, 검증 시각을 조회합니다. | — |
+| `tts_openai_create` | ChatGPT TTS 작업 접수 | ChatGPT 음성으로 목소리·낭독 스타일·본문 또는 발화를 전달합니다. | — |
+| `tts_openai_voices` | ChatGPT TTS 목소리 목록 | ChatGPT TTS에서 사용할 수 있는 목소리와 음색 특성을 조회합니다. | — |
+| `tts_options` | TTS 표현·화자 옵션 | Gemini·ChatGPT의 표현 옵션과 화자 수 제한을 조회합니다. | — |
+| `tts_quote` | TTS 예상 요금 | 합성·정규화 예상 요금과 최대 예약금을 조회합니다. | — |
+| `tts_jobs_status` | TTS 작업 상태 조회 | Get the public status and result availability of a TTS job. | `job_id` |
+| `tts_jobs_cancel` | TTS 작업 취소 | waiting 또는 processing TTS 작업에 취소를 요청합니다. | `job_id` |
+| `tts_jobs_result` | TTS MP3 결과 다운로드 | Download the completed MP3 result once as base64. | `job_id` |
+| `tts_jobs_subtitles` | TTS ASS 자막 다운로드 | Download the completed ASS subtitles once as base64. | `job_id` |
+| `voice_change` | 음성 변조 | Modulate the voice in a video or audio file to a lower or higher pitch. | `type`, `media_url` |
+| `face_blur` | 얼굴 모자이크 처리 | Detect faces in an image and blur (mosaic) them. | `image_url` |
+| `pdf_to_docx` | PDF 파일 DOCX 변환 | Convert a PDF file to a DOCX (Word) file. | `pdf_url` |
+| `pdf_to_image` | PDF 파일 이미지 변환 | Convert each page of a PDF file to PNG images, returned as a ZIP archive. | `pdf_url` |
+| `pdf_merge` | PDF 파일 합치기 | Merge two PDF files into one. | `pdf_url_1`, `pdf_url_2` |
+| `html_to_pdf` | HTML PDF 변환 | Render HTML code into a PDF file. | `html` |
+| `docx_to_pdf` | DOCX 파일을 PDF 파일로 변환 | Convert a DOCX (Word) file to a PDF file. | `docx_url` |
+| `json_to_excel` | JSON 데이터 EXCEL 파일 변환 | Convert JSON data into an Excel (XLSX) file. | `data_list` |
+| `base64_to_image` | base64 이미지 변환 | Decode a base64-encoded image string back into an image file. | `base64` |
+| `set_watermark` | 비가시성 워터마크 삽입 | Embed an invisible watermark code into an image. | `code`, `image_url` |
+| `get_watermark` | 비가시성 워터마크 조회 | Read the invisible watermark code embedded in an image. | `image_url` |
+| `draw_watermark_pdf` | PDF 워터마크 삽입 | Draw a visible text watermark across every page of a PDF file. | `wm`, `pdf_url` |
+| `draw_watermark_image` | Image 워터마크 삽입 | Draw a visible text watermark across an image. | `wm`, `image_url` |
+| `form_document` | 서식 자동작성 | Generate a Korean business form (contract, certificate, application) from free-form text or explicit fields and return it as PDF, DOCX, HWPX, RTF, HTML, Markdown, TXT, JSON, or XLS | `form` |
+| `form_list` | 서식 목록 | List the Korean form documents that form_document can generate, with category, purpose, field counts, and availability status (free, no charge). | — |
+| `form_fields` | 서식 필드 정의 | Show the input fields of one Korean form document: key, label, type, required, example (free, no charge). | `form` |
+| `form_preview` | 서식 인식 미리보기 | Preview how a Korean form would be filled from free-form text or explicit fields without generating a file (free, no charge). | `form` |
+| `form_bundle` | 서식 묶음 ZIP | Generate up to 10 Korean forms in one call and return a single ZIP with the documents and an index file. | `forms` |
+| `form_ai_fill` | 서식 AI 채우기 | Read a plain-language description of a situation and fill the fields of one Korean form document, returning the values only (no file). | `form`, `text` |
+| `document_create` | 문서 만들기 | 빈 문서 또는 양식으로 새 문서를 만들고 문서함에 저장합니다. | `request_id` |
+| `document_list` | 내 문서 목록 | 보관 중인 내 문서 목록과 보관기한을 확인합니다. | — |
+| `document_get` | 내 문서 열기 | 저장한 문서의 제목·본문·버전을 확인합니다. | `document_id` |
+| `document_update` | 문서 수정 | 편집한 문서를 저장합니다. | `document_id`, `version`, `request_id` |
+| `document_delete` | 문서 삭제 | 내 문서와 다운로드 파일을 삭제합니다. | `document_id` |
+| `document_ai_write` | AI 문서 작성 | 에이픽에이전트로 문서 초안·양식 채우기·선택 문장 수정을 제안받습니다. | `text`, `request_id` |
+| `document_quote` | 문서 다운로드 견적 | 현재 내용의 DOCX 다운로드 가격과 무료 재다운로드 여부를 확인합니다. | `document_id`, `version` |
+| `document_download` | 문서 DOCX 다운로드 | 편집한 문서를 DOCX로 받습니다. | `document_id`, `version`, `content_hash`, `request_id` |
+| `document_quota` | 문서 AI 이용 기준 | 웹 무료 체험과 공개 API의 AI 이용 기준을 확인합니다. | — |
+| `document_template` | 서식·판본 불러오기 | 서식과 선택한 판본의 편집 문서를 불러옵니다. | `form` |
+| `document_templates` | 핵심 문서 작성 기준 | 핵심 서식의 목적·말투·필수 항목·작성 기준을 검색합니다. | — |
+| `document_assist` | 문서 작성 보조 | 입력 근거에 따른 항목 채우기·선택 문장 수정·서식 추천을 제안받습니다. | `text`, `request_id` |
+| `document_review` | 문서 검토 | 문서의 입력 오류와 확인할 문장을 검토합니다. | `document`, `request_id` |
+| `document_attachment_list` | 문서 첨부 목록 | 내 문서의 첨부 목록을 확인합니다. | `document_id` |
+| `document_attachment_add` | 문서 첨부 추가 | 내 문서에 파일을 추가합니다. | `document_id`, `name`, `base64`, `request_id` |
+| `document_attachment_remove` | 문서 첨부 삭제 | 내 문서의 지정 첨부를 삭제합니다. | `document_id`, `attachment_id` |
+| `document_download_bundle` | 문서·첨부 ZIP 다운로드 | DOCX와 첨부를 ZIP으로 받습니다. | `document_id`, `version`, `content_hash`, `request_id` |
+| `document_download_pdf` | 문서 PDF 다운로드 | 현재 문서를 PDF로 받습니다. | `document_id`, `version`, `content_hash`, `request_id` |
+| `document_workflow_quote` | 문서 작성 단계 견적 | 문서 분석 한 단계의 총 견적을 확인합니다. | — |
+| `document_workflow_start` | 대화 문서 작성 시작 | 최대 포인트 한도 내에서 문서 분석 작업을 접수합니다. | `max_points`, `request_id` |
+| `document_workflow_get` | 문서 작성 상태 | 내 문서 작업의 상태·확인 질문·초안·검증 결과를 조회합니다. | `job_id` |
+| `document_workflow_answer` | 문서 작성 추가 답변 | 확인 질문에 답변하여 다음 단계를 접수합니다. | `job_id`, `text`, `max_points`, `request_id` |
+| `document_workflow_apply` | 문서 초안 저장 | 작업에서 제안한 초안을 내 문서함에 저장합니다. | `job_id`, `request_id` |
+| `document_workflow_cancel` | 문서 작성 취소 | 미완료 작업을 취소하고 예약 포인트를 반환합니다. | `job_id` |
+| `document_verify` | 문서 자료·규칙 검증 | 저장된 문서를 입력 근거 및 필수 항목·계산 규칙과 대조합니다. | `document_id`, `version` |
+| `document_finalize` | 문서 완성본 확정 | 현재 버전의 검증에서 차단 항목이 없을 때만 완성본으로 확정합니다. | `document_id`, `version`, `verification_hash` |
+
+### Vision · 이미지·영상 분석 (`/mcp/vision`, 8)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `nsfw_detection` | 선정적인 컨텐츠(NSFW) 탐지 | Detect whether an image contains NSFW (violent or sexually explicit) content and return an nsfw_score. | `image_url` |
+| `image_similarity` | 이미지 유사도 비교 | Compare a base image with another image and return a similarity score. | `image_url`, `compare_image_url` |
+| `video_to_mp3` | 동영상 MP3 추출 | Extract the audio track of a video file as an MP3 file. | `video_url` |
+| `extract_video_thumbnail` | 동영상 미리보기 이미지 추출 | Extract preview thumbnail images from a video at regular intervals and return them as a ZIP file. | `video_url` |
+| `word_cloud` | 워드클라우드 생성 | Generate a word cloud image (JPEG) from input text, sizing each word by frequency. | `text` |
+| `face_detection` | 이미지 얼굴 인식 | Detect faces in an image and return their coordinates. | `image_url` |
+| `face_similarity` | 얼굴 유사도 비교 | Compare the main face in a reference image with the face in another image and return a 0-1 similarity score, a match decision and a level (high/medium/low). | `image_url`, `compare_image_url` |
+| `kyc_verify` | eKYC 본인확인 | Verify identity with an ID photo and a short selfie video or photo: ID screen-capture/editor detection, real-person liveness (turning the head left and right), and face match again | `session`, `document_image_url`, `face_video_url`, `face_image_url` |
+
+### AI & LLM (`/mcp/ai`, 19)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `llm_models` | LLM 모델 카탈로그 | List available text-generation LLM models with per-token pricing and max context. | — |
+| `llm_chat` | LLM 채팅 | Send a chat request to a selected LLM model and receive the assistant reply. | `model` |
+| `text_summary` | 텍스트 요약 AI | Summarize a long text (up to 100,000 characters) into a concise Korean summary. | `text` |
+| `text_polish` | 텍스트 다듬기 AI | Polish a text (up to 100,000 characters) by fixing grammar, spelling, and awkward phrasing. | `text` |
+| `image_generate` | 이미지 한 장 생성 | 텍스트만 사용하거나 참고 이미지와 텍스트를 함께 사용해 이미지 한 장을 생성합니다. | `prompt` |
+| `image_edit` | 이미지 한 장 편집 | 원본 이미지와 편집 지시로 이미지 한 장을 편집합니다. | `prompt`, `image_url` |
+| `image_batch_create` | 이미지 대량 작업 생성 | 이미지 1~50장의 비동기 생성 또는 편집 작업을 접수합니다. | `mode`, `prompt`, `image_count` |
+| `image_batch_status` | 이미지 대량 작업 상태 | 대량 이미지 작업의 진행 상태, 선차감·환급·현재 차감 포인트를 조회합니다. | `job_id` |
+| `image_batch_result` | 이미지 대량 작업 결과 | 완료된 대량 작업 결과 중 지정한 한 장을 이미지 콘텐츠로 반환합니다. | `job_id`, `index` |
+| `seedance_jobs_create` | Seedance 영상 작업 접수 | Submit an asynchronous Seedance video generation job. | `prompt` |
+| `seedance_jobs_status` | Seedance 영상 작업 상태 | Check the status of a Seedance video generation job submitted via seedance_jobs_create. | `job_id` |
+| `veo_jobs_create` | Veo 영상 작업 접수 | Submit an asynchronous Veo video generation job. | `prompt` |
+| `veo_jobs_status` | Veo 영상 작업 상태 | Check the status of a Veo video generation job submitted via veo_jobs_create. | `job_id` |
+| `kling_jobs_create` | Kling 영상 작업 접수 | Submit an asynchronous Kling video generation job. | `prompt` |
+| `kling_jobs_status` | Kling 영상 작업 상태 | Check the status of a Kling video generation job submitted via kling_jobs_create. | `job_id` |
+| `gemini_jobs_create` | Gemini 영상 작업 접수 | Submit an asynchronous Gemini video generation job. | `prompt` |
+| `gemini_jobs_status` | Gemini 영상 작업 상태 | Check the status of a Gemini video generation job submitted via gemini_jobs_create. | `job_id` |
+| `llm_sessions` | LLM 대화 세션 관리 | Manage server-side LLM conversation sessions (create, list, get, reset, delete) so llm_chat can continue a conversation with only session_id and the new question. | `action` |
+| `text_pronunciation` | 한글 표기 정규화 | Rewrite Korean text that mixes digits, units, symbols and English into plain Hangul a speech synthesizer reads correctly (e.g. | `text` |
+
+### All server only · 통합 서버 전용 (`/mcp/all`, 1)
+
+| Tool | 이름 | Summary | Required 필수 입력 |
+| --- | --- | --- | --- |
+| `find_tools` | APICK 도구 찾기 | Recommend the best-matching APICK tools for a task described in Korean or English (free, no key). | `task` |
+
+<!-- inventory:end -->

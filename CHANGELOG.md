@@ -1,3 +1,11 @@
+## 5.20.0 (2026-12-14)
+
+- `web_search`·`web_crawl`·`web_batch_scrape` 가 접수형에서 **동기형**으로 바뀌었습니다. 호출 안에서 바로 결과를 돌려주고, 성공한 결과만 과금합니다(빈 결과·실패 0P). `web_crawl` 은 최대 100페이지, `web_batch_scrape` 는 최대 50 URL 입니다.
+- `web_scrape`·`web_crawl`·`web_batch_scrape` 에 `actions`(wait·click·write·press·scroll), `mobile`, `wait_for`, `remove_base64_images`, `store_in_cache`, `only_main_content` 등 Firecrawl 호환 옵션과 크롤 경로 필터(`include_paths`·`exclude_paths`·`ignore_query_parameters`·`allow_external_links`·`delay`)를 문서에 반영했습니다.
+- `TOOLS.md`·README·`reference/korean-web-*.md` 를 동기 응답 기준으로 갱신했습니다.
+- Switched `web_search`, `web_crawl` and `web_batch_scrape` to synchronous responses (billed only for successful results; 0P for failures and empty results) and documented the Firecrawl-compatible scrape and crawl options.
+
+
 ## 5.19.0 (2026-12-13)
 
 - `web-data` 서버(`https://apick.app/mcp/web-data`)를 추가했습니다. 한 페이지 Markdown 추출, 사이트맵·링크 지도, 구조화 추출·변경 감지, 검색·크롤·배치 접수와 상태 조회를 Jina Reader·Firecrawl 과 비슷한 도구 이름으로 제공합니다.

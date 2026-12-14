@@ -22,7 +22,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 7 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
-| [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 19 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 접수. |
+| [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 19 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집. |
 | [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 35 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
@@ -2979,7 +2979,7 @@ Daily international interest rates (overnight RFRs such as SOFR and ESTR, term r
 
 ## Web Data · 웹 데이터
 
-Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 수집합니다. 동기 도구는 호출 안에서 결과를 돌려주고, `web_search`·`web_crawl`·`web_batch_scrape` 는 `job_id` 를 돌려주며 `web_job_status` 로 조회합니다. 요청 본문은 JSON 이고 `formats`·`only_main_content`·`max_age_ms` 같은 필드를 씁니다.
+Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 수집합니다. 모든 도구가 호출 안에서 결과를 돌려주며, `web_search`·`web_crawl`·`web_batch_scrape` 도 동기 응답입니다(성공 결과만 과금, 빈 결과·실패 0P). 요청 본문은 JSON 이고 `formats`·`only_main_content`·`max_age_ms`·`actions`·`mobile` 같은 필드를 씁니다.
 
 | Tool | 하는 일 |
 | --- | --- |
@@ -2991,7 +2991,7 @@ Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 수집�
 | [`web_diff`](#web-data) · [`price_watch`](#web-data) | 이전 텍스트·가격과 현재 페이지 비교. |
 | [`web_extract`](#web-data) | 선택자(schema) 또는 프롬프트로 원하는 값만. |
 | [`web_site_search`](#web-data) | 사이트 안에서 검색어가 든 URL 과 본문. |
-| [`web_search`](#web-data) · [`web_crawl`](#web-data) · [`web_batch_scrape`](#web-data) | 검색·크롤·최대 50 URL 배치 접수. |
+| [`web_search`](#web-data) · [`web_crawl`](#web-data) · [`web_batch_scrape`](#web-data) | 검색·크롤(최대 100페이지)·최대 50 URL 배치를 요청 안에서 수집. |
 | [`job_postings`](#web-data) · [`hiring_signal`](#web-data) | 국내 채용공고·기업 채용 신호. |
 | [`subsidy_program`](#web-data) · [`company_news`](#web-data) · [`realestate_news`](#web-data) | 지원사업·기업 뉴스·부동산 뉴스 피드. |
 

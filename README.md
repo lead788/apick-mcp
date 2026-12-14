@@ -161,7 +161,7 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 | [Business 사업자·커머스](TOOLS.md#business) | `https://apick.app/mcp/business` | 109 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래·입찰 분석, 건축물대장, 차량 이력·리콜·하이패스 미납·자동차세, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사 |
 | [Identity 신분증](TOOLS.md#identity) | `https://apick.app/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹 |
 | [Convert 파일변환](TOOLS.md#convert) | `https://apick.app/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·묶음·AI 채우기, STT, 비동기 TTS, 워터마크 |
-| [Web Data 웹 데이터](https://apick.app/mcp/web-data) | `https://apick.app/mcp/web-data` | 19 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 접수(Jina Reader·Firecrawl 호환) |
+| [Web Data 웹 데이터](https://apick.app/mcp/web-data) | `https://apick.app/mcp/web-data` | 19 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집(Jina Reader·Firecrawl 호환) |
 | [Web 웹·검색](TOOLS.md#web) | `https://apick.app/mcp/web` | 35 | 도메인·IP·WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·댓글·자막·영상 정보), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고) |
 | [Vision 이미지·영상](TOOLS.md#vision) | `https://apick.app/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출 |
 | [OCR 문자인식](TOOLS.md#ocr) | `https://apick.app/mcp/ocr` | 7 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자등록증·신고증·법인 등기부·인감증명서 판독 |
@@ -274,9 +274,9 @@ Also: `html_to_pdf` for invoices and reports, `json_to_excel` for data exports, 
 
 ### 5. Korean web data for AI agents — AI용 한국 웹 데이터
 
-Connect to `web-data` and give an agent page reading, site mapping and structured extraction without writing a crawler. `web_reader` returns Markdown or text, `web_map` returns URLs, `web_extract` pulls a schema, and `web_crawl` accepts a job that `web_job_status` resolves. EUC-KR/CP949 pages and JavaScript-rendered pages are handled by the same key.
+Connect to `web-data` and give an agent page reading, site mapping and structured extraction without writing a crawler. `web_reader` returns Markdown or text, `web_map` returns URLs, `web_extract` pulls a schema, and `web_crawl`·`web_batch_scrape`·`web_search` return results in the same call — charged only for successful results (0P for failures and empty results). EUC-KR/CP949 pages and JavaScript-rendered pages are handled by the same key.
 
-`web-data` 서버에 연결하면 크롤러를 따로 만들지 않고 페이지 읽기·사이트 지도·구조화 추출을 에이전트에 맡길 수 있습니다. Jina Reader·Firecrawl 과 비슷한 도구 이름과 입력을 쓰고, 한국어 인코딩(EUC-KR·CP949)과 자바스크립트 렌더링 페이지도 같은 키로 처리합니다.
+`web-data` 서버에 연결하면 크롤러를 따로 만들지 않고 페이지 읽기·사이트 지도·구조화 추출을 에이전트에 맡길 수 있습니다. `web_crawl`·`web_batch_scrape`·`web_search` 도 호출 안에서 바로 결과를 돌려주고, 성공한 결과만 과금합니다(실패·빈 결과 0P). Jina Reader·Firecrawl 과 비슷한 도구 이름과 입력을 쓰고, 한국어 인코딩(EUC-KR·CP949)과 자바스크립트 렌더링 페이지도 같은 키로 처리합니다.
 
 ```bash
 curl -s https://apick.app/mcp/web-data \

@@ -42,6 +42,7 @@ curl -X POST https://apick.app/rest/registry_corporate_jobs \
 | --- | --- | --- | --- | --- |
 | `corp_reg_no` | string | 조건부 / Conditional | 법인등록번호 13자리입니다. 하이픈(`110111-0000001`)을 넣어도 숫자만 남겨 처리합니다. 숫자가 13자리가 아니면 실패합니다. 예: `1100000000001` | 13-digit corporate registration number. Hyphens (`110111-0000001`) are accepted; only digits are kept. Fails if it is not 13 digits. Example: `1100000000001` |
 | `biz_no` | string | 조건부 / Conditional | 사업자등록번호 10자리입니다. `corp_reg_no`를 모를 때 씁니다. 하이픈은 지우고 읽으며 숫자가 10자리가 아니면 실패합니다. 예: `1230000000` | 10-digit business registration number. Use it when `corp_reg_no` is unknown. Hyphens are removed; fails if it is not 10 digits. Example: `1230000000` |
+| `page` | integer | 선택 / Optional | 결과 쪽 번호입니다(1~50, 쪽당 10건). 생략하면 한 번에 전체를 돌려줍니다. 쪽 번호를 주면 10건씩 나눠 받고, 응답의 `data.has_next`가 true이면 `page`를 1 올려 다음 쪽을 받습니다. 쪽마다 검색 1건(40P)으로 과금되며, 전체 쪽수를 넘기거나 1~50 정수가 아니면 400(`REGISTRY_BAD_REQUEST`)이고 0P입니다. | Result page number (1~50, 10 results per page). Omit it to get everything at once. With a page number the results come 10 at a time; when `data.has_next` is true, increase `page` by one for the next page. Each page is billed as one search (40P); a page past the last one or a value that is not an integer from 1 to 50 returns 400 (`REGISTRY_BAD_REQUEST`) at 0P. |
 | `items` | object[] | 조건부 / Conditional | 법인 여러 곳을 한 번에 조회하는 배열입니다(최대 50건). 각 항목은 `{"corp_reg_no":"…"}` 또는 `{"biz_no":"…"}` 모양입니다. `items`를 보내면 단건 번호는 쓰지 않습니다. 응답은 `data.items[]`에 항목별 결과가 순서대로 옵니다. 과금은 항목 건수만큼(P × 건수) 차감됩니다. | Array for looking up multiple corporations at once (up to 50). Each item has the form `{"corp_reg_no":"…"}` or `{"biz_no":"…"}`. If `items` is sent, the single-number parameters are not used. The response returns per-item results in order in `data.items[]`. Billing is per item (P × count). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
@@ -79,6 +80,10 @@ curl -X POST https://apick.app/rest/registry_corporate_jobs \
 | `data.corp_reg_no` | string | 검색에 쓴 법인등록번호(숫자 13자리)입니다. biz_no로 요청했으면 확인된 법인등록번호이니 저장해 두고 다음부터 직접 쓰세요. | Corporate registration number (13 digits) used for the search. If you requested with biz_no, this is the confirmed corporate registration number; store it and use it directly from then on. |
 | `data.corp_name` | string | 법인 이름입니다. biz_no로 요청했을 때만 채워지고, corp_reg_no로 요청하면 빈 값입니다. 상호는 targets[].name을 쓰세요. | Corporation name. Filled only when requested with biz_no; empty when requested with corp_reg_no. Use targets[].name for the company name. |
 | `data.targets[]` | array | 등기 대상 목록입니다. 결과가 비어 있으면 빈 배열이고 data.message에 안내 문구가 옵니다. | List of registry targets. If there are no results, it is an empty array and a guidance message is in data.message. |
+| `data.page` | integer | `page`를 보냈을 때 돌려준 쪽 번호입니다. | Returned page number when `page` was sent. |
+| `data.total` | integer | 전체 결과 건수입니다. | Total number of results. |
+| `data.total_pages` | integer | 전체 쪽수입니다. | Total number of pages. |
+| `data.has_next` | boolean | 다음 쪽이 있으면 true입니다. | True when a next page exists. |
 | `data.targets[].index` | integer | 행 번호(1부터)입니다. | Row number (from 1). |
 | `data.targets[].corp_reg_no` | string | 그 대상의 법인등록번호(숫자 13자리)입니다. | Corporate registration number (13 digits) of the target. |
 | `data.targets[].name` | string | 등기상 상호입니다. | Company name as recorded in the registry. |

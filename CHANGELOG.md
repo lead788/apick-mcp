@@ -717,3 +717,8 @@ Adds the Subagent integration and usage-based installed-agent contract. Existing
 - `vehicle_model_info` 문서에 제원이 없는 차종도 "해당 차종을 찾을 수 없습니다" 안내와 함께 `data.대표이미지`만 들어갈 수 있다는 점을 적었습니다.
 - Documented that `vehicle_model_info` may return `data.대표이미지` alone with the not-found notice for a model with no spec data.
 - 도구 동작은 바뀌지 않았습니다. / No functional changes.
+
+## 5.19.4 (2026-12-14)
+
+- `registry_realestate_search`·`registry_corporate_search` 도구에 `page`(1~50, 쪽당 10건, 쪽마다 40P)를 문서에 적었습니다. 응답의 `has_next` 가 true 이면 다음 쪽을 받습니다. 브릿지 동작은 바뀌지 않았고 서버가 `page` 를 처리합니다.
+- Documented the `page` argument (1~50, 10 results per page, 40P per page) of `registry_realestate_search` and `registry_corporate_search`; use `has_next` to fetch the next page. The bridge is unchanged; the server handles `page`.

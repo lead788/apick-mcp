@@ -2166,6 +2166,7 @@ Find real estate registry targets in Korea by road/lot address or 14-digit prope
 | Parameter | Type | Required | Description 설명 |
 | --- | --- | --- | --- |
 | `query` | `string` | **필수 / required** | 주소(도로명·지번) 또는 부동산고유번호 14자리 |
+| `page` | `integer` | 선택 / optional | 결과 쪽 번호(1~50, 쪽당 10건, 쪽마다 40P). 응답 `has_next`가 true면 다음 쪽 |
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_realestate_search","arguments":{"query":"<query>"}}}
@@ -2185,6 +2186,7 @@ Find corporate registry targets in Korea by 13-digit corporate registration numb
 | --- | --- | --- | --- |
 | `corp_reg_no` | `string` | 선택 / optional | 법인등록번호 13자리(하이픈 제외) |
 | `biz_no` | `string` | 선택 / optional | 사업자등록번호 10자리(하이픈 제외). corp_reg_no가 없을 때 사용 |
+| `page` | `integer` | 선택 / optional | 결과 쪽 번호(1~50, 쪽당 10건, 쪽마다 40P). 생략하면 전체 |
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_corporate_search","arguments":{}}}

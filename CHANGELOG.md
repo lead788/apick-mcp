@@ -1,3 +1,13 @@
+## 5.24.0 (2026-12-15)
+
+- 구매자가 바로 쓰는 예/아니오 판정 Tool 7개와 묶음 Tool 2개를 추가했습니다. 전체 Tool 이 343개(`all`), Business 가 164개가 됐습니다. 모두 읽기 전용이며 판정을 하지 못하면 과금되지 않습니다.
+  - 등기부 판정(이미 발급받은 부동산 등기부 `job_id` 를 다시 씀): `registry_owner_match`(집주인·소유자 일치), `registry_secured_rights`(근저당·전세권·임차권과 금액 합계), `registry_restrictions`(압류·가압류·가처분·경매·가등기·신탁).
+  - `building_use_check`: 건물 용도가 주거용인지 판정.
+  - `debarred_check`: 사업자의 공공조달 부정당제재 대상 여부.
+  - `vehicle_flood_check`: 차량의 침수 이력 여부. `vehicle_recall_check`: 리콜·무상점검 대상 여부(없는 차량은 판정하지 않음).
+  - 묶음: `pkg_jeonse_registry_check`(전세 계약 전 등기부 3종 판정), `pkg_used_car_check`(중고차 침수·리콜 판정). 일부 항목만 판정되면 판정된 항목만큼만 차감됩니다.
+- Added 7 yes/no judgment tools and 2 bundles for buyers (343 tools on `all`, 164 on `business`).
+
 ## 5.23.0 (2026-12-15)
 
 - 건축물대장 등본 발급 Tool 2개를 추가했습니다. 전체 Tool 이 334개(`all`), Business 가 155개가 됐습니다.

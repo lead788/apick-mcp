@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**334 tools** in the combined `all` server: 333 tools across **9 domain servers** (a tool can appear in more than one) plus `find_tools`.
-통합 서버 `all` 에 **Tool 334개**: 분야별 서버 9개의 Tool 333개(한 Tool 이 여러 서버에 들 수 있음)와 `find_tools`.
+**343 tools** in the combined `all` server: 342 tools across **9 domain servers** (a tool can appear in more than one) plus `find_tools`.
+통합 서버 `all` 에 **Tool 343개**: 분야별 서버 9개의 Tool 342개(한 Tool 이 여러 서버에 들 수 있음)와 `find_tools`.
 
-5.23.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-334)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.24.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-343)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,7 +18,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 155 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 164 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
@@ -27,11 +27,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 19 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **334** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **343** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 334 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 343 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `req_building_register` · `get_building_register` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status`
+`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `pkg_jeonse_registry_check` · `debarred_check` · `vehicle_flood_check` · `vehicle_recall_check` · `pkg_used_car_check` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `req_building_register` · `get_building_register` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status`
 
 `identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -199,7 +199,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 155 tools
+`https://apick.app/mcp/business` — 164 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -315,6 +315,15 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`registry_realestate_jobs_create`](#registry-realestate-jobs-create) | 부동산 등기 열람·발급 접수 | — |
 | [`registry_corporate_jobs_create` · `email_risk_batch`](#registry-corporate-jobs-create) | 법인 등기 열람·발급 | — |
 | [`debarred_company`](#debarred-company) | 부정당제재 업체 조회 | `bizno` |
+| [`building_use_check`](#building-use-check) | 건물 용도 확인(주거용·근생 여부) | — |
+| [`registry_owner_match`](#registry-owner-match) | 등기부 현재 소유자 일치 확인 | `job_id`, `owner_name` |
+| [`registry_secured_rights`](#registry-secured-rights) | 근저당·전세권 잔존 확인(금액 합계) | `job_id` |
+| [`registry_restrictions`](#registry-restrictions) | 압류·가압류·경매 잔존 확인 | `job_id` |
+| [`pkg_jeonse_registry_check`](#pkg-jeonse-registry-check) | 전세 계약 전 등기부 점검 묶음 | `job_id`, `owner_name` |
+| [`debarred_check`](#debarred-check) | 부정당 제재 여부 확인(예/아니오) | `bizno` |
+| [`vehicle_flood_check`](#vehicle-flood-check) | 침수 이력 확인(예/아니오) | — |
+| [`vehicle_recall_check`](#vehicle-recall-check) | 리콜·무상점검 대상 확인(예/아니오) | — |
+| [`pkg_used_car_check`](#pkg-used-car-check) | 중고차 매입 점검 묶음(침수·리콜) | — |
 | [`tax_cert_verify`](#tax-cert-verify) | 국세 증명서 원본 확인 | `cert_no`, `txpr_no` |
 | [`tax_invoice_third_party_check`](#tax-invoice-third-party-check) | 전자세금계산서 발급사실 확인 | `splr_no`, `dmnr_no`, `etan`, `wrt_dt`, `sum_amt` |
 | [`std_price_commercial`](#std-price-commercial) | 상가·오피스텔 기준시가 | — |
@@ -2299,6 +2308,161 @@ Check whether a Korean business registration number currently has active debarme
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"debarred_company","arguments":{"bizno":"<bizno>"}}}
+```
+
+<a id="building-use-check"></a>
+
+### `building_use_check` — 건물 용도 확인(주거용·근생 여부)
+
+Check from the Korean building register whether a building or unit is residential (house/apartment) or a neighborhood facility/officetel. 건축물대장의 주용도로 주거용(단독·공동주택)인지, 근린생활시설(근생)·오피스텔인지 판정합니다. 전세 계약·대출 심사 전에 '근생빌라'를 가려낼 때 씁니다. 동·호를 주면 그 호실의 전유 용도로, 주지 않으면 건물(동)별 주용도로 판정합니다. 주거용이 아니어도(근생·오피스텔) 조회가 정상으로 끝났으므로 과금됩니다. 대장을 찾지 못했거나 용도가 비어 있으면 과금되지 않습니다. 한 필지에 주거동과 상가동이 함께 있는데 동을 지정하지 않으면 판정하지 않고(과금 없음) 지정할 수 있는 동 이름을 알려 줍니다. 보일러실·기계실 같은 부속건축물은 판정에서 뺍니다. 건축물대장 기재 용도 기준 판정이며 법률 판단이 아닙니다. 실제 사용 용도·대출·보증 가능 여부는 해당 기관에 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `pnu` | `string` | 선택 / optional | 필지고유번호 19자리. 없으면 시군구·법정동·본번으로 보냅니다. |
+| `sigunguCd` | `string` | 선택 / optional | 시군구 코드 5자리(PNU 대신 쓸 때) |
+| `bjdongCd` | `string` | 선택 / optional | 법정동 코드 5자리(PNU 대신 쓸 때) |
+| `bun` | `string` | 선택 / optional | 본번(PNU 대신 쓸 때) |
+| `ji` | `string` | 선택 / optional | 부번. 없으면 0 |
+| `dongNm` | `string` | 선택 / optional | 동 이름. 예: 101동. 주거동·상가동이 함께 있는 단지는 동을 지정해야 판정합니다. 호실 판정 때도 씁니다. |
+| `hoNm` | `string` | 선택 / optional | 호 이름. 예: 301호. 주면 그 호실의 전유 용도로 판정합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"building_use_check","arguments":{"pnu":"<pnu>"}}}
+```
+
+<a id="registry-owner-match"></a>
+
+### `registry_owner_match` — 등기부 현재 소유자 일치 확인
+
+Check whether a given name is a current owner on an already-issued Korean real-estate registry document. 이미 발급받은 부동산 등기부로, 계약 상대방 이름이 현재 소유자(공유자 포함)와 일치하는지 판정합니다. 전세·매매 계약 전에 집주인 본인 여부를 확인할 때 씁니다. 등기부를 다시 발급하지 않습니다. 이미 발급받은 등기부를 다시 쓰므로 등기부 발급 비용은 따로 들지 않고 판정 1건만 과금됩니다. 일치하지 않아도(아니오) 판정이 정상으로 끝났으므로 과금됩니다. 작업을 찾지 못했거나 요약에서 소유자를 읽지 못하면 과금되지 않습니다. 응답에는 소유자 이름을 싣지 않고 일치 여부와 현재 소유자(공유자) 수만 싣습니다. 발급 시점 등기사항증명서의 '주요 등기사항 요약' 기재 기준 판정이며 법률 판단이 아닙니다. 계약 직전에는 최신 등기부로 다시 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `job_id` | `string` | **필수 / required** | 이미 발급받은 부동산 등기부 작업 번호(registry_realestate_jobs_create 응답의 job_id). 본인 작업만 됩니다. |
+| `owner_name` | `string` | **필수 / required** | 확인할 이름(개인 이름 또는 법인명). 공백·(주)·주식회사 표기 차이는 무시합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_owner_match","arguments":{"job_id":"<job_id>","owner_name":"<owner_name>"}}}
+```
+
+<a id="registry-secured-rights"></a>
+
+### `registry_secured_rights` — 근저당·전세권 잔존 확인(금액 합계)
+
+Check an already-issued Korean real-estate registry for un-cancelled mortgages, jeonse or lease rights and sum their registered amounts. 이미 발급받은 부동산 등기부로 말소되지 않은 근저당권·전세권·임차권이 있는지 판정하고 채권최고액·전세금 합계를 알려 줍니다. 전세 보증금 안전성·선순위 채권을 볼 때 씁니다. 등기부를 다시 발급하지 않습니다. 이미 발급받은 등기부를 다시 쓰므로 등기부 발급 비용은 따로 들지 않고 판정 1건만 과금됩니다. 없음(아니오)도 판정이 정상으로 끝났으므로 과금됩니다. 작업을 찾지 못했거나 요약을 읽지 못하면 과금되지 않습니다. 금액은 등기부에 적힌 채권최고액·전세금이며 실제 남은 대출 잔액이 아닙니다. 발급 시점 등기사항증명서의 '주요 등기사항 요약' 기재 기준 판정이며 법률 판단이 아닙니다. 계약 직전에는 최신 등기부로 다시 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `job_id` | `string` | **필수 / required** | 이미 발급받은 부동산 등기부 작업 번호(registry_realestate_jobs_create 응답의 job_id). 본인 작업만 됩니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_secured_rights","arguments":{"job_id":"<job_id>"}}}
+```
+
+<a id="registry-restrictions"></a>
+
+### `registry_restrictions` — 압류·가압류·경매 잔존 확인
+
+Check an already-issued Korean real-estate registry for un-cancelled seizures, provisional seizures, injunctions, auction orders or provisional registrations. 이미 발급받은 부동산 등기부로 말소되지 않은 압류·가압류·가처분·경매개시결정·가등기가 있는지 판정합니다. 신탁 등기가 있으면 따로 알려 줍니다. 전세·매매 계약 전 위험 확인에 씁니다. 등기부를 다시 발급하지 않습니다. 이미 발급받은 등기부를 다시 쓰므로 등기부 발급 비용은 따로 들지 않고 판정 1건만 과금됩니다. 없음(아니오)도 판정이 정상으로 끝났으므로 과금됩니다. 작업을 찾지 못했거나 요약을 읽지 못하면 과금되지 않습니다. 신탁 등기는 처분 제한 판정과 별도로 detail.trust 로 알려 줍니다. 발급 시점 등기사항증명서의 '주요 등기사항 요약' 기재 기준 판정이며 법률 판단이 아닙니다. 계약 직전에는 최신 등기부로 다시 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `job_id` | `string` | **필수 / required** | 이미 발급받은 부동산 등기부 작업 번호(registry_realestate_jobs_create 응답의 job_id). 본인 작업만 됩니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_restrictions","arguments":{"job_id":"<job_id>"}}}
+```
+
+<a id="pkg-jeonse-registry-check"></a>
+
+### `pkg_jeonse_registry_check` — 전세 계약 전 등기부 점검 묶음
+
+One-call pre-lease check on an already-issued Korean real-estate registry: owner match, mortgages/jeonse, seizures/auction. 이미 발급받은 부동산 등기부 하나로 현재 소유자 일치, 근저당·전세권 잔존(금액 합계), 압류·가압류·경매 잔존을 한 번에 판정합니다. 등기부를 다시 발급하지 않습니다. 세 항목이 모두 판정되면 50P, 일부만 판정되면 판정된 항목만큼만 과금됩니다. 모두 실패하면 과금되지 않습니다. summary.flagged 에 위험으로 나온 항목 키가 들어 있습니다(소유자 불일치, 근저당·압류 잔존). 등기부 발급은 이 묶음에 포함되지 않으며 정가로 따로 발급합니다. 발급 시점 등기사항증명서의 '주요 등기사항 요약' 기재 기준 판정이며 법률 판단이 아닙니다. 계약 직전에는 최신 등기부로 다시 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `job_id` | `string` | **필수 / required** | 이미 발급받은 부동산 등기부 작업 번호(registry_realestate_jobs_create 응답의 job_id). 본인 작업만 됩니다. |
+| `owner_name` | `string` | **필수 / required** | 계약 상대방(집주인) 이름. 공백·(주) 표기 차이는 무시합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"pkg_jeonse_registry_check","arguments":{"job_id":"<job_id>","owner_name":"<owner_name>"}}}
+```
+
+<a id="debarred-check"></a>
+
+### `debarred_check` — 부정당 제재 여부 확인(예/아니오)
+
+Check whether a Korean business (by registration number) is under a public-procurement debarment sanction (yes/no). 사업자등록번호로 공공조달 부정당제재 대상인지 예/아니오로 판정하고 제재 건수를 알려 줍니다. 조달·구매 거래처 등록과 입찰 참가 자격 확인에 씁니다. 제재가 없어도(아니오) 조회가 정상으로 끝났으므로 과금됩니다. 조회에 실패하면 과금되지 않습니다. 공공조달 부정당제재 정보 기준이며 법률 판단이 아닙니다. 계약 전에는 나라장터에서 제재 기간을 다시 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `bizno` | `string` | **필수 / required** | 사업자등록번호 10자리(하이픈 허용) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"debarred_check","arguments":{"bizno":"<bizno>"}}}
+```
+
+<a id="vehicle-flood-check"></a>
+
+### `vehicle_flood_check` — 침수 이력 확인(예/아니오)
+
+Check whether a Korean vehicle has an insured flood-damage record (yes/no). 차량번호 또는 차대번호로 보험 처리된 침수 사고 이력이 있는지 예/아니오로 판정합니다. 중고차 매입·할부·보험 인수 전에 씁니다. 이력이 없어도(아니오) 조회가 정상으로 끝났으므로 과금됩니다. 조회 결과를 받지 못하면 과금되지 않습니다. 보험으로 처리하지 않은 침수는 기록에 없으므로 '아니오'가 침수가 없었다는 보증은 아닙니다. 보험 처리된 침수 사고 기록 기준이며, 보험 처리하지 않은 침수는 나타나지 않습니다. 법률·기술 판단이 아닙니다.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `car_no` | `string` | 선택 / optional | 차량번호. 예: 12가3456. vin 과 둘 중 하나만 보냅니다. |
+| `vin` | `string` | 선택 / optional | 차대번호 17자리. car_no 와 둘 중 하나만 보냅니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vehicle_flood_check","arguments":{"car_no":"<car_no>"}}}
+```
+
+<a id="vehicle-recall-check"></a>
+
+### `vehicle_recall_check` — 리콜·무상점검 대상 확인(예/아니오)
+
+Check whether a Korean vehicle is subject to any recall or free-inspection notice (yes/no with counts). 차량번호 또는 차대번호로 이 차량이 리콜·무상점검 공지 대상인지 예/아니오로 판정하고 건수와 공지 제목을 알려 줍니다. 중고차 매입·정비 안내에 씁니다. 대상이 아니어도(아니오) 조회가 정상으로 끝났으므로 과금됩니다. 차량을 찾지 못했거나 조회에 실패하면 과금되지 않습니다. 수리(시정) 완료 여부는 알 수 없습니다. 대상이면 제작사 서비스센터에서 조치 여부를 확인하세요. 자동차리콜센터의 차량별 리콜·무상점검 공지 기준이며, 실제 수리(시정) 완료 여부는 포함하지 않습니다. 제작사 서비스센터에서 조치 여부를 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `car_no` | `string` | 선택 / optional | 차량번호. 예: 12가3456. vin 과 둘 중 하나만 보냅니다. |
+| `vin` | `string` | 선택 / optional | 차대번호 17자리. car_no 와 둘 중 하나만 보냅니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vehicle_recall_check","arguments":{"car_no":"<car_no>"}}}
+```
+
+<a id="pkg-used-car-check"></a>
+
+### `pkg_used_car_check` — 중고차 매입 점검 묶음(침수·리콜)
+
+One-call used-car check for a Korean vehicle: insured flood-damage record and recall/free-inspection notices. 차량번호 또는 차대번호 하나로 침수 이력과 리콜·무상점검 대상 여부를 한 번에 판정합니다. 단품으로 따로 부르는 것보다 저렴하고, 판정하지 못한 항목은 과금하지 않습니다. 두 항목이 모두 판정되면 90P, 한 항목만 판정되면 그 항목만큼만 과금됩니다. 둘 다 실패하면 과금되지 않습니다. summary.flagged 에 '예'(위험)로 나온 항목 키가 들어 있습니다. 각 항목은 해당 원천 기록 기준 판정이며 차량 상태 보증이나 법률 판단이 아닙니다. 항목별 면책 문구를 함께 확인하세요.
+
+> 읽기 전용 / read-only · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `car_no` | `string` | 선택 / optional | 차량번호. 예: 12가3456. vin 과 둘 중 하나만 보냅니다. |
+| `vin` | `string` | 선택 / optional | 차대번호 17자리. car_no 와 둘 중 하나만 보냅니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"pkg_used_car_check","arguments":{"car_no":"<car_no>"}}}
 ```
 
 <a id="tax-cert-verify"></a>
@@ -5278,12 +5442,12 @@ Finalize only if verification for the current version contains no blocking issue
 
 <!-- inventory:start (generated from live tools/list, 2026-12-14) -->
 
-## Complete inventory / 전체 Tool 목록 (334)
+## Complete inventory / 전체 Tool 목록 (343)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 155)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 164)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -5315,6 +5479,15 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `bid_notice` | 입찰 기회 분석 | Analyze Korean public-sector bid notices: budget bands, agencies, industries, closing urgency and largest opportunities. | — |
 | `bid_award` | 낙찰 경쟁 분석 | Analyze Korean public-sector award results: success-rate distribution and averages, winner concentration, low-rate notices. | — |
 | `debarred_company` | 부정당제재 업체 조회 | Check whether a Korean business registration number currently has active debarment sanctions in public procurement, with sanction details. | `bizno` |
+| `building_use_check` | 건물 용도 확인(주거용·근생 여부) | Check from the Korean building register whether a building or unit is residential (house/apartment) or a neighborhood facility/officetel. | — |
+| `registry_owner_match` | 등기부 현재 소유자 일치 확인 | Check whether a given name is a current owner on an already-issued Korean real-estate registry document. | `job_id`, `owner_name` |
+| `registry_secured_rights` | 근저당·전세권 잔존 확인(금액 합계) | Check an already-issued Korean real-estate registry for un-cancelled mortgages, jeonse or lease rights and sum their registered amounts. | `job_id` |
+| `registry_restrictions` | 압류·가압류·경매 잔존 확인 | Check an already-issued Korean real-estate registry for un-cancelled seizures, provisional seizures, injunctions, auction orders or provisional registrations. | `job_id` |
+| `pkg_jeonse_registry_check` | 전세 계약 전 등기부 점검 묶음 | One-call pre-lease check on an already-issued Korean real-estate registry: owner match, mortgages/jeonse, seizures/auction. | `job_id`, `owner_name` |
+| `debarred_check` | 부정당 제재 여부 확인(예/아니오) | Check whether a Korean business (by registration number) is under a public-procurement debarment sanction (yes/no). | `bizno` |
+| `vehicle_flood_check` | 침수 이력 확인(예/아니오) | Check whether a Korean vehicle has an insured flood-damage record (yes/no). | — |
+| `vehicle_recall_check` | 리콜·무상점검 대상 확인(예/아니오) | Check whether a Korean vehicle is subject to any recall or free-inspection notice (yes/no with counts). | — |
+| `pkg_used_car_check` | 중고차 매입 점검 묶음(침수·리콜) | One-call used-car check for a Korean vehicle: insured flood-damage record and recall/free-inspection notices. | — |
 | `dart_disclosure` | 공시 이벤트 분석 | Analyze Korean corporate disclosures into event types, per-company density and high-risk timelines. | — |
 | `dart_company` | 기업 스냅샷 | Build a Korean company snapshot: profile with listing status and age, recent 90-day disclosure events and risk flags. | `corpCode` |
 | `dart_financials` | 재무 건전성 분석 | Compute Korean company financial health: margins, debt and current ratios, ROE/ROA, year-over-year growth and distress flags. | `corpCode`, `bsnsYear` |

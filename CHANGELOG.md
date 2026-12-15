@@ -1,3 +1,12 @@
+## 5.23.0 (2026-12-15)
+
+- 건축물대장 등본 발급 Tool 2개를 추가했습니다. 전체 Tool 이 334개(`all`), Business 가 155개가 됐습니다.
+  - `req_building_register`: 이용자 본인인증 없이 주소(`address`)와 대장 구분(`ledgerSe`: 일반·집합)으로 등본 발급을 접수하고 `transactionId` 를 돌려줍니다. 접수 성공 시 20P.
+  - `get_building_register`: `transactionId` 로 결과를 받습니다. `result.buildingRegisterDoc` 에 문서확인번호·발급일자·소유자정보·발급문서(PDF base64)가 담깁니다. 최초 결과 80P, 준비 중 조회와 유효기간 안 재조회는 무료.
+  - 두 Tool 모두 과금이 있어 `readOnlyHint: false` 입니다. 기능 서버 `https://apick.app/mcp/building-register` 에도 들어 있습니다.
+- `reference/korean-building-register.md` 의 도구 표와 결과 조회 REST 예시를 바로잡았습니다.
+- Added `req_building_register` and `get_building_register` to issue a certified Korean building register copy by address without end-user authentication (334 tools on `all`, 155 on `business`).
+
 ## 5.22.1 (2026-12-14)
 
 - `TOOLS.md` 첫머리의 서버·Tool 수를 실제 구성(통합 332개 = 분야별 서버 9개의 331개 + `find_tools`)으로 바로잡았습니다. 코드 변경은 없습니다.

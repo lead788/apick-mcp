@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**332 tools** in the combined `all` server: 331 tools across **9 domain servers** (a tool can appear in more than one) plus `find_tools`.
-통합 서버 `all` 에 **Tool 332개**: 분야별 서버 9개의 Tool 331개(한 Tool 이 여러 서버에 들 수 있음)와 `find_tools`.
+**334 tools** in the combined `all` server: 333 tools across **9 domain servers** (a tool can appear in more than one) plus `find_tools`.
+통합 서버 `all` 에 **Tool 334개**: 분야별 서버 9개의 Tool 333개(한 Tool 이 여러 서버에 들 수 있음)와 `find_tools`.
 
-5.22.1 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-332)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.23.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-334)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,7 +18,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 153 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 155 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
@@ -27,11 +27,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 19 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **332** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **334** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 332 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 334 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status`
+`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `req_building_register` · `get_building_register` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status`
 
 `identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -199,7 +199,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 153 tools
+`https://apick.app/mcp/business` — 155 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -239,6 +239,8 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`rtms_trade`](#rtms-trade) | 매매 시장 분석 | `lawdCd`, `dealYmd` |
 | [`rtms_rent`](#rtms-rent) | 전월세 시장 분석 | `lawdCd`, `dealYmd` |
 | [`bldrgst`](#bldrgst) | 건축물대장 조회 | — |
+| [`req_building_register`](#req-building-register) | 건축물대장 등본 발급 접수 | `address`, `ledgerSe` |
+| [`get_building_register`](#get-building-register) | 건축물대장 등본 발급 결과 | `transactionId` |
 | [`court_auction`](#court-auction) | 법원 경매 사건 조회 | `case_no`, `court` |
 | [`court_auction_search`](#court-auction-search) | 법원 경매 목록 검색 | — |
 | [`court_auction_changes`](#court-auction-changes) | 법원 경매 신규·변경 피드 | — |
@@ -445,6 +447,50 @@ Look up a Korean building register by parcel number or lot address, across ten r
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"bldrgst","arguments":{"pnu":"<pnu>","type":"title","pageNo":1,"numOfRows":20}}}
+```
+
+<a id="req-building-register"></a>
+
+### `req_building_register` — 건축물대장 등본 발급 접수
+
+Request issuance of a certified copy of a Korean building register by address, without end-user authentication.
+
+건축물대장 등본 발급을 접수합니다. 건물 소유자·면적·용도·사용승인일과 위반건축물 표기 여부를 등본 원문으로 확인할 때 씁니다. 이용자 본인인증 없이 발급 대상 주소로만 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. REST `POST /rest/req_building_register` 와 같습니다. 응답의 `transactionId` 를 저장하고 문서가 준비되는 1~2분 뒤 `get_building_register` 에 넣으세요. 같은 건물을 반복 접수하지 마세요. 접수 성공 시 20P 입니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `address` | `string` | **필수 / required** | 건물 소재지. 시도·시군구를 뺀 도로명과 건물번호(본번). 예: 세종대로 110 |
+| `ledgerSe` | `string` (일반 / 집합) | **필수 / required** | 대장 구분. 일반(단독주택·다가구) 또는 집합(아파트·연립·다세대·오피스텔) |
+| `kind` | `string` (총괄 / 일반 / 다가구) | 선택 / optional | 대장 종류(대장 구분이 일반일 때) |
+| `part` | `string` (총괄 / 표제부 / 전유부 / 임대형기숙사) | 선택 / optional | 대장 종류(대장 구분이 집합일 때) |
+| `addrSe` | `string` (01 / 02) | 선택 / optional | 주소 구분. 01 도로명(기본), 02 지번 |
+| `ground` | `string` (지상 / 지하 / 공중) | 선택 / optional | 건축물 구분 (생략 시 지상) |
+| `bubun` | `string` | 선택 / optional | 부번 (숫자만, 없으면 0 또는 생략) |
+| `dngNm` | `string` | 선택 / optional | 동명 (집합 건물 전유부 발급 시). 예: 101동 |
+| `hoNm` | `string` | 선택 / optional | 호명 (집합 건물 전유부 발급 시). 예: 1001호 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_building_register","arguments":{"address":"세종대로 110","ledgerSe":"일반","kind":"일반"}}}
+```
+
+<a id="get-building-register"></a>
+
+### `get_building_register` — 건축물대장 등본 발급 결과
+
+Get the issued Korean building register copy (document number, issue date, owner details and the PDF) by transaction ID.
+
+`req_building_register` 의 `transactionId` 로 발급 결과를 조회합니다. REST `POST /rest/get_building_register` 와 같습니다. `COLLECTING` 이면 문서를 준비 중이니 5초→10초→20초→30초 간격으로 같은 ID 로 다시 조회하세요. 결과는 `result.buildingRegisterDoc` 에 있으며 문서확인번호·발급일자·소유자정보와 발급문서(PDF base64)가 담깁니다. 최초 결과 반환 시 80P 가 과금되고, 준비 중 조회와 유효기간 안의 재조회는 무료입니다. `resultExpiresAt` 이 지나면 `RESULT_EXPIRED` 가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | `req_building_register` 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_building_register","arguments":{"transactionId":"<transactionId>"}}}
 ```
 
 <a id="court-auction"></a>
@@ -5232,12 +5278,12 @@ Finalize only if verification for the current version contains no blocking issue
 
 <!-- inventory:start (generated from live tools/list, 2026-12-14) -->
 
-## Complete inventory / 전체 Tool 목록 (332)
+## Complete inventory / 전체 Tool 목록 (334)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 153)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 155)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -5278,6 +5324,8 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `public_price` | 공시가격 추이 분석 | Analyze Korean official property price history: yearly change rates, CAGR, trend and range. | `pnu`, `stdrYear` |
 | `land_info` | 토지 종합 분석 | Analyze a Korean parcel: characteristics, land-use plan, official land price history with change rates and CAGR, regulation conflicts. | — |
 | `bldrgst` | 건축물대장 조회 | Look up a Korean building register by parcel number or lot address. | — |
+| `req_building_register` | 건축물대장 등본 발급 접수 | Request a certified copy of a Korean building register by address, without end-user authentication. | `address`, `ledgerSe` |
+| `get_building_register` | 건축물대장 등본 발급 결과 | Get the issued building register copy (document number, owner details, PDF) by transaction ID. | `transactionId` |
 | `court_auction` | 법원 경매 사건 조회 | Look up a Korean court auction case by case number and court. | `case_no`, `court` |
 | `court_auction_search` | 법원 경매 목록 검색 | Search upcoming Korean court auction items by court, property kind, region, sale date and minimum bid price. | — |
 | `court_auction_changes` | 법원 경매 신규·변경 피드 | Get Korean court auction items that are new or changed since a given time, in change order. | — |

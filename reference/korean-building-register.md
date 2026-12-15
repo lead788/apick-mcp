@@ -12,8 +12,8 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 건축물대장 조회 요청 | (REST 전용 / REST only) | - |
-| 건축물대장 결과 조회 | (REST 전용 / REST only) | - |
+| 건축물대장 등본 발급 접수 | `req_building_register` | Request a certified copy of a Korean building register by address, without end-user authentication. 이용자 본인인증 없이 주소·대장 구분으로 등본 발급을 접수하고 `transactionId` 를 돌려줍니다(접수 성공 시 20P). |
+| 건축물대장 등본 발급 결과 | `get_building_register` | Get the issued copy by transaction ID. `result.buildingRegisterDoc` 에 문서확인번호·발급일자·소유자정보·발급문서(PDF base64)가 담깁니다(최초 결과 80P, 재조회 무료). |
 | 건축물대장 즉시 조회 | `bldrgst` | Look up a Korean building register by parcel number or lot address. PNU 또는 시군구·법정동·번지로 표제부·총괄표제부·기본개요·층별개요·전유부·전유공용면적·주택가격·오수정화시설·부속지번·지역지구구역을 조회합니다. PNU(19자리) 또는 sigunguCd·bjdongCd 중 하나가 필요합니다. |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
@@ -22,9 +22,9 @@
 
 함수마다 호출 방법, 입력값(한국어·영어 설명), 응답 샘플, 응답 필드, 오류를 정리했습니다. / For each function: how to call it, inputs (Korean and English descriptions), a sample response, response fields and errors.
 
-### 건축물대장 조회 요청 / Building register lookup request
+### 건축물대장 등본 발급 접수 / Building register copy request
 
-- **하는 일 / Purpose**: 건축물대장 조회 요청 / Building register lookup request. REST `POST /rest/req_building_register`, 20P / 20 P.
+- **하는 일 / Purpose**: 건축물대장 등본 발급 접수 / Building register copy request. REST `POST /rest/req_building_register`, MCP `req_building_register`, 20P / 20 P. 이용자 본인인증 없이 접수합니다 / No end-user authentication.
 - **필수 입력 / Required input**: `address`, `ledgerSe`.
 
 **REST 호출 예 / REST example**
@@ -148,18 +148,18 @@ _결과 도착 / When the result is ready_
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 | `data.progress` | object | 진행률(COLLECTING 일 때). total(전체 항목), completed(완료 항목) | Progress (when COLLECTING). total (all items), completed (completed items) |
 
-### 건축물대장 결과 조회 / Building register lookup result
+### 건축물대장 등본 발급 결과 / Building register copy result
 
-- **하는 일 / Purpose**: 건축물대장 결과 조회 / Building register lookup result. REST `POST /rest/get_building_register`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 건축물대장 등본 발급 결과 / Building register copy result. REST `POST /rest/get_building_register`, MCP `get_building_register`, 최초 결과 80P(준비 중·재조회 무료) / 80 P on the first result.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
 
 ```bash
-curl -X POST https://apick.app/rest/bldrgst \
+curl -X POST https://apick.app/rest/get_building_register \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"pnu":"sample-pnu"}'
+  -d '{"transactionId":"0123456789abcdef0123456789abcdef"}'
 ```
 
 **입력값 / Parameters**

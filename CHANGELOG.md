@@ -1,3 +1,8 @@
+## 5.28.0 (2026-12-16)
+
+- Tool 4개를 더했습니다(전체 578개, Business 399개). `vehicle_part_fit`(차량 부품 적용성 확인)은 부품 품번이 지정한 차종에 맞는지 확인합니다. `pkg_sale_registry_check`(매매 계약 전 등기부 점검 묶음, 80P)는 이미 발급한 등기부 하나로 소유자 일치·근저당·압류·신탁·공유 소유를 한 번에 판정합니다. `req_driving_license_valid`·`get_driving_license_valid`(운전면허 유효 확인, 접수 20P·결과 60P)는 본인 간편인증으로 면허의 취소·정지·갱신기간 경과 여부를 예/아니오로 답합니다.
+- Added 4 tools (578 total, 399 in Business): `vehicle_part_fit` (part fitment check), `pkg_sale_registry_check` (pre-purchase registry check bundle) and `req_driving_license_valid`/`get_driving_license_valid` (driving licence validity verdict).
+
 ## 5.27.0 (2026-12-16)
 
 - `registry_ai_analysis`·`registry_realestate_ai` 에 입력을 더했습니다. `auction_lookup`(법원 경매 진행 정보 결합, 성공 시 80P)·`case_no`·`court`·`item_no`, 그리고 결과가 갈릴 수 있는 가정을 고르는 `subrogee_small_tenant`(보증기관 승계분 최우선변제 `deny`|`allow`)·`claim_basis`(신청채권자 청구액 `max`|`claim`)입니다. 반대 가정으로 다시 계산한 배당표는 응답 `alternatives` 에 함께 담깁니다.

@@ -1,4 +1,4 @@
-# APICK MCP — 343 Korean Data, AI, Image & Video Tools
+# APICK MCP — 568 Korean Data, AI, Image & Video Tools
 
 <!-- hero-image:start -->
 [![apick-mcp — 에이픽 API](https://raw.githubusercontent.com/lead788/apick-mcp/main/assets/hero.png)](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-mcp)
@@ -27,9 +27,9 @@
 
 ## What is this? / 이게 뭔가요?
 
-**EN** — APICK is a Korean data and AI API platform. This MCP server exposes **343 tools** for Korean business data, identity verification, OCR, parcel tracking, image and video generation, file conversion, web intelligence, and LLM calls.
+**EN** — APICK is a Korean data and AI API platform. This MCP server exposes **568 tools** for Korean business data, identity verification, OCR, parcel tracking, image and video generation, file conversion, web intelligence, and LLM calls.
 
-**KO** — 에이픽(APICK)은 대한민국 데이터·AI API 플랫폼입니다. 이 MCP 서버는 **Tool 343개**로 사업자 조회, 신분증 진위확인, 택배 배송조회, OCR, 이미지·영상 생성, 파일 변환, 웹 검색과 LLM 호출을 **인증키 하나로** 제공합니다.
+**KO** — 에이픽(APICK)은 대한민국 데이터·AI API 플랫폼입니다. 이 MCP 서버는 **Tool 568개**로 사업자 조회, 신분증 진위확인, 택배 배송조회, OCR, 이미지·영상 생성, 파일 변환, 웹 검색과 LLM 호출을 **인증키 하나로** 제공합니다.
 
 **The server is hosted by APICK. Nothing to install, build, or keep running.**
 **서버는 에이픽이 운영합니다. 설치할 것도, 띄워둘 것도 없습니다.**
@@ -47,8 +47,8 @@ https://apick.app/mcp/all
 Sign up at **[apick.app](https://apick.app)** and copy your license key from the dashboard. New accounts get **1,000 free points**.
 **[apick.app](https://apick.app)** 에서 가입하고 대시보드에서 인증키를 복사하세요. 신규 가입 시 **1,000포인트 무료**.
 
-> `tools/list` works **without** a key — a client can connect and discover all 343 tools before you sign up. Only `tools/call` validates the key and allowed IP.
-> `tools/list`는 **인증 없이** 동작합니다. 가입 전에도 클라이언트가 연결해 343개 Tool을 확인할 수 있고, 키와 허용 IP는 `tools/call`부터 검증합니다.
+> `tools/list` works **without** a key — a client can connect and discover all 568 tools before you sign up. Only `tools/call` validates the key and allowed IP.
+> `tools/list`는 **인증 없이** 동작합니다. 가입 전에도 클라이언트가 연결해 568개 Tool을 확인할 수 있고, 키와 허용 IP는 `tools/call`부터 검증합니다.
 
 Leave the allowed-IP list blank for unrestricted access. To restrict access, register the public IPv4 address seen by APICK as an exact address or CIDR such as `/32`. Changes apply immediately with no separate synchronization.
 마이페이지의 허용 IP가 공란이면 제한 없이 사용할 수 있습니다. 제한하려면 APICK에 도착하는 공인 IPv4를 단일 주소 또는 CIDR(`/32` 등)로 등록하세요. 저장 즉시 반영되며 별도 동기화는 필요하지 않습니다.
@@ -158,8 +158,8 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| **All 통합** | `https://apick.app/mcp/all` | **343** | 아래 전부 + `find_tools` |
-| [Business 사업자·커머스](TOOLS.md#business) | `https://apick.app/mcp/business` | 164 | 사업자·법인 조회, 업종·지역·반경·규모·재무 조건 사업자 검색(27종)·영업 리드·상권 분석 패키지, 법원 경매 사진·문서, 택배 배송조회, 부동산 실거래·입찰 분석, 건축물대장, 차량 이력·리콜·하이패스 미납·자동차세, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사 |
+| **All 통합** | `https://apick.app/mcp/all` | **568** | 아래 전부 + `find_tools` |
+| [Business 사업자·커머스](TOOLS.md#business) | `https://apick.app/mcp/business` | 389 | 사업자·법인 조회, 업종·지역·반경·규모·재무 조건 사업자 검색(27종)·영업 리드·상권 분석 패키지, 법원 경매 사진·문서, 택배 배송조회, 부동산 실거래·입찰 분석, 건축물대장 등본·초본·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 차량 이력·리콜·하이패스 미납·자동차세, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사 |
 | [Identity 신분증](TOOLS.md#identity) | `https://apick.app/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹 |
 | [Convert 파일변환](TOOLS.md#convert) | `https://apick.app/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·묶음·AI 채우기, STT, 비동기 TTS, 워터마크 |
 | [Web Data 웹 데이터](https://apick.app/mcp/web-data) | `https://apick.app/mcp/web-data` | 27 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집(Jina Reader·Firecrawl 호환) |
@@ -171,8 +171,8 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 ### Every tool / 전체 Tool
 
-**[→ TOOLS.md](TOOLS.md)** — the current 343-tool inventory and detailed examples for common tools.
-**[→ TOOLS.md](TOOLS.md)** — 현재 343개 목록과 주요 도구의 파라미터·타입·호출 예시를 정리했습니다.
+**[→ TOOLS.md](TOOLS.md)** — the current 568-tool inventory and detailed examples for common tools.
+**[→ TOOLS.md](TOOLS.md)** — 현재 568개 목록과 주요 도구의 파라미터·타입·호출 예시를 정리했습니다.
 
 <details>
 <summary><b>Tool names at a glance / Tool 이름 한눈에 보기</b></summary>
@@ -201,9 +201,9 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 ### Find the right tool / 알맞은 Tool 찾기 — `find_tools`
 
-**EN** — The `all` server has 343 tools. `find_tools` recommends the best-matching APICK tools for a task described in natural language (Korean or English). It returns each tool's name, title, description and a relevance label (`high`, `medium`, `low`). It is free, works without an API key, and is available on the `all` server only; domain servers are small enough to choose from `tools/list` directly.
+**EN** — The `all` server has 568 tools. `find_tools` recommends the best-matching APICK tools for a task described in natural language (Korean or English). It returns each tool's name, title, description and a relevance label (`high`, `medium`, `low`). It is free, works without an API key, and is available on the `all` server only; domain servers are small enough to choose from `tools/list` directly.
 
-**KO** — `all` 서버에는 Tool이 343개 있습니다. `find_tools`는 자연어(한국어·영어)로 설명한 작업에 가장 알맞은 에이픽 Tool을 추천하고, Tool 이름·제목·설명과 관련도(`high`·`medium`·`low`)를 돌려줍니다. 무료이며 인증키 없이 호출할 수 있고, `all` 서버에서만 제공합니다. 분야별 서버는 Tool 수가 적어 `tools/list`만으로 고를 수 있습니다.
+**KO** — `all` 서버에는 Tool이 568개 있습니다. `find_tools`는 자연어(한국어·영어)로 설명한 작업에 가장 알맞은 에이픽 Tool을 추천하고, Tool 이름·제목·설명과 관련도(`high`·`medium`·`low`)를 돌려줍니다. 무료이며 인증키 없이 호출할 수 있고, `all` 서버에서만 제공합니다. 분야별 서버는 Tool 수가 적어 `tools/list`만으로 고를 수 있습니다.
 
 | Parameter | Type | Required | Description 설명 |
 | --- | --- | --- | --- |
@@ -337,7 +337,7 @@ Seedance 참조 소재 모드는 지원 버전에서 참조 이미지·영상·�
 | **Transport** | Streamable HTTP — one endpoint per server, JSON-RPC 2.0 over HTTPS POST, stateless | 서버당 단일 엔드포인트, HTTPS POST로 JSON-RPC 2.0, 세션 없이 요청 단위 |
 | **Protocol** | MCP `2026-07-28`, auto-compatible with earlier client versions | MCP `2026-07-28` 기본, 이전 규격 클라이언트 자동 호환 |
 | **Discovery** | `tools/list` returns every tool with JSON Schema, description and live price — no key needed | `tools/list`가 스키마·설명·실시간 단가를 반환, 인증 불필요 |
-| **Annotations** | Every tool declares `title`, `readOnlyHint`, `openWorldHint`. 89 of 343 are not read-only | 전 Tool이 `title`·`readOnlyHint`·`openWorldHint` 선언. 334개 중 상태 변경 Tool은 89개 |
+| **Annotations** | Every tool declares `title`, `readOnlyHint`, `openWorldHint`. 298 of 568 are not read-only | 전 Tool이 `title`·`readOnlyHint`·`openWorldHint` 선언. 568개 중 상태 변경 Tool은 298개 |
 | **Results** | Text (JSON) + `structuredContent`. Images as image content; files up to 8MB as base64 | 텍스트(JSON)와 `structuredContent` 동시 반환. 이미지는 이미지 콘텐츠, 8MB 이하 파일은 base64 |
 | **File input** | File-taking tools accept a public `https` URL (`image_url`, `pdf_url`, …) — APICK downloads and processes it | 파일 Tool은 공개 `https` URL을 받습니다. 에이픽 서버가 내려받아 처리합니다 |
 | **Errors** | Delivered via `isError`; identity masking also preserves `structuredContent.error_code` | `isError`로 전달되며 신분증 마스킹은 `structuredContent.error_code`도 보존합니다 |
@@ -399,8 +399,8 @@ Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. T
 
 ### Tools with side effects / 부작용이 있는 Tool
 
-254 of 343 tools are read-only. The other 89 change state, charge points, cancel work, or consume a result and carry `readOnlyHint: false` so your client can require approval:
-343개 중 254개는 조회입니다. 나머지 89개는 과금·취소·결과 생성 등 상태를 바꾸므로 `readOnlyHint: false`가 붙습니다.
+270 of 568 tools are read-only. The other 298 change state, charge points, cancel work, or consume a result and carry `readOnlyHint: false` so your client can require approval:
+568개 중 270개는 조회입니다. 나머지 298개는 과금·취소·결과 생성 등 상태를 바꾸므로 `readOnlyHint: false`가 붙습니다.
 
 | Tool | What it does / 하는 일 |
 | --- | --- |
@@ -468,6 +468,215 @@ Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. T
 | `seedance_jobs_create` | Submits and charges an async Seedance video job · Seedance 영상 작업을 접수하고 과금합니다 |
 | `veo_jobs_create` | Submits and charges an async Veo video job · Veo 영상 작업을 접수하고 과금합니다 |
 | `kling_jobs_create` | Submits and charges an async Kling video job · Kling 영상 작업을 접수하고 과금합니다 |
+| `req_efine_penalty_points` | Sends an approval request or issues a document and charges acceptance · 운전면허 벌점 조회 인증 요청·접수 과금 |
+| `get_efine_penalty_points` | Collects and bills the first result; repeat reads are free · 운전면허 벌점 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_muin_list` | Sends an approval request or issues a document and charges acceptance · 무인단속내역 조회 인증 요청·접수 과금 |
+| `get_efine_muin_list` | Collects and bills the first result; repeat reads are free · 무인단속내역 조회 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_basic` | Sends an approval request or issues a document and charges acceptance · 기본증명서 발급 인증 요청·접수 과금 |
+| `get_family_cert_basic` | Collects and bills the first result; repeat reads are free · 기본증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_family` | Sends an approval request or issues a document and charges acceptance · 가족관계증명서 발급 인증 요청·접수 과금 |
+| `get_family_cert_family` | Collects and bills the first result; repeat reads are free · 가족관계증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_marriage` | Sends an approval request or issues a document and charges acceptance · 혼인관계증명서 발급 인증 요청·접수 과금 |
+| `get_family_cert_marriage` | Collects and bills the first result; repeat reads are free · 혼인관계증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_basic_detail` | Sends an approval request or issues a document and charges acceptance · 기본증명서 상세 발급 인증 요청·접수 과금 |
+| `get_family_cert_basic_detail` | Collects and bills the first result; repeat reads are free · 기본증명서 상세 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_family_detail` | Sends an approval request or issues a document and charges acceptance · 가족관계증명서 상세 발급 인증 요청·접수 과금 |
+| `get_family_cert_family_detail` | Collects and bills the first result; repeat reads are free · 가족관계증명서 상세 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_marriage_detail` | Sends an approval request or issues a document and charges acceptance · 혼인관계증명서 상세 발급 인증 요청·접수 과금 |
+| `get_family_cert_marriage_detail` | Collects and bills the first result; repeat reads are free · 혼인관계증명서 상세 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_adoption` | Sends an approval request or issues a document and charges acceptance · 입양관계증명서 발급 인증 요청·접수 과금 |
+| `get_family_cert_adoption` | Collects and bills the first result; repeat reads are free · 입양관계증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_adoption_detail` | Sends an approval request or issues a document and charges acceptance · 입양관계증명서 상세 발급 인증 요청·접수 과금 |
+| `get_family_cert_adoption_detail` | Collects and bills the first result; repeat reads are free · 입양관계증명서 상세 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_full_adoption` | Sends an approval request or issues a document and charges acceptance · 친양자입양관계증명서 발급 인증 요청·접수 과금 |
+| `get_family_cert_full_adoption` | Collects and bills the first result; repeat reads are free · 친양자입양관계증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_full_adoption_detail` | Sends an approval request or issues a document and charges acceptance · 친양자입양관계증명서 상세 발급 인증 요청·접수 과금 |
+| `get_family_cert_full_adoption_detail` | Collects and bills the first result; repeat reads are free · 친양자입양관계증명서 상세 발급 결과, 최초 결과 반환 시 과금 |
+| `req_nhis_payment_certificate` | Sends an approval request or issues a document and charges acceptance · 건강보험료 납부확인서 발급 인증 요청·접수 과금 |
+| `get_nhis_payment_certificate` | Collects and bills the first result; repeat reads are free · 건강보험료 납부확인서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_efine_license_info` | Sends an approval request or issues a document and charges acceptance · 운전면허 보유·상태 조회 인증 요청·접수 과금 |
+| `get_efine_license_info` | Collects and bills the first result; repeat reads are free · 운전면허 보유·상태 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_license_suspension` | Sends an approval request or issues a document and charges acceptance · 운전면허 정지기간 조회 인증 요청·접수 과금 |
+| `get_efine_license_suspension` | Collects and bills the first result; repeat reads are free · 운전면허 정지기간 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_license_incapacity` | Sends an approval request or issues a document and charges acceptance · 운전면허 결격기간 조회 인증 요청·접수 과금 |
+| `get_efine_license_incapacity` | Collects and bills the first result; repeat reads are free · 운전면허 결격기간 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_international_license` | Sends an approval request or issues a document and charges acceptance · 국제운전면허 발급 조회 인증 요청·접수 과금 |
+| `get_efine_international_license` | Collects and bills the first result; repeat reads are free · 국제운전면허 발급 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_fine_unpaid` | Sends an approval request or issues a document and charges acceptance · 교통 미납과태료 조회 인증 요청·접수 과금 |
+| `get_efine_fine_unpaid` | Collects and bills the first result; repeat reads are free · 교통 미납과태료 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_fine_paid` | Sends an approval request or issues a document and charges acceptance · 교통 기납과태료 조회 인증 요청·접수 과금 |
+| `get_efine_fine_paid` | Collects and bills the first result; repeat reads are free · 교통 기납과태료 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_penalty_unpaid` | Sends an approval request or issues a document and charges acceptance · 교통 미납범칙금 조회 인증 요청·접수 과금 |
+| `get_efine_penalty_unpaid` | Collects and bills the first result; repeat reads are free · 교통 미납범칙금 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_penalty_paid` | Sends an approval request or issues a document and charges acceptance · 교통 기납범칙금 조회 인증 요청·접수 과금 |
+| `get_efine_penalty_paid` | Collects and bills the first result; repeat reads are free · 교통 기납범칙금 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_violation_check` | Sends an approval request or issues a document and charges acceptance · 교통법규 위반 사실확인 요청 조회 인증 요청·접수 과금 |
+| `get_efine_violation_check` | Collects and bills the first result; repeat reads are free · 교통법규 위반 사실확인 요청 조회 결과, 최초 결과 반환 시 과금 |
+| `req_efine_accident_confirm` | Sends an approval request or issues a document and charges acceptance · 교통사고 사실확인원 대상 조회 인증 요청·접수 과금 |
+| `get_efine_accident_confirm` | Collects and bills the first result; repeat reads are free · 교통사고 사실확인원 대상 조회 결과, 최초 결과 반환 시 과금 |
+| `req_cash_receipt_issue` | Sends an approval request or issues a document and charges acceptance · 현금영수증 발급 인증 요청·접수 과금 |
+| `get_cash_receipt_issue` | Collects and bills the first result; repeat reads are free · 현금영수증 발급 결과, 최초 결과 반환 시 과금 |
+| `req_cash_receipt_cancel` | Sends an approval request or issues a document and charges acceptance · 현금영수증 취소 인증 요청·접수 과금 |
+| `get_cash_receipt_cancel` | Collects and bills the first result; repeat reads are free · 현금영수증 취소 결과, 최초 결과 반환 시 과금 |
+| `req_cash_receipt_amend` | Sends an approval request or issues a document and charges acceptance · 현금영수증 정정 인증 요청·접수 과금 |
+| `get_cash_receipt_amend` | Collects and bills the first result; repeat reads are free · 현금영수증 정정 결과, 최초 결과 반환 시 과금 |
+| `req_cash_receipt_list` | Sends an approval request or issues a document and charges acceptance · 현금영수증 발급내역 조회 인증 요청·접수 과금 |
+| `get_cash_receipt_list` | Collects and bills the first result; repeat reads are free · 현금영수증 발급내역 조회 결과, 최초 결과 반환 시 과금 |
+| `req_income_by_payer` | Sends an approval request or issues a document and charges acceptance · 일용·간이·용역 소득내역 인증 요청·접수 과금 |
+| `get_income_by_payer` | Collects and bills the first result; repeat reads are free · 일용·간이·용역 소득내역 결과, 최초 결과 반환 시 과금 |
+| `req_income_data_check` | Sends an approval request or issues a document and charges acceptance · 소득자료 확인 인증 요청·접수 과금 |
+| `get_income_data_check` | Collects and bills the first result; repeat reads are free · 소득자료 확인 결과, 최초 결과 반환 시 과금 |
+| `req_withholding_submit_history` | Sends an approval request or issues a document and charges acceptance · 지급명세서 제출내역조회 인증 요청·접수 과금 |
+| `get_withholding_submit_history` | Collects and bills the first result; repeat reads are free · 지급명세서 제출내역조회 결과, 최초 결과 반환 시 과금 |
+| `req_wage_income_statement` | Sends an approval request or issues a document and charges acceptance · 근로소득지급명세서 조회 인증 요청·접수 과금 |
+| `get_wage_income_statement` | Collects and bills the first result; repeat reads are free · 근로소득지급명세서 조회 결과, 최초 결과 반환 시 과금 |
+| `req_tax_payment_history` | Sends an approval request or issues a document and charges acceptance · 국세 납부·환급·체납조회 인증 요청·접수 과금 |
+| `get_tax_payment_history` | Collects and bills the first result; repeat reads are free · 국세 납부·환급·체납조회 결과, 최초 결과 반환 시 과금 |
+| `req_local_tax_payment` | Sends an approval request or issues a document and charges acceptance · 지방세 납부·환급조회 인증 요청·접수 과금 |
+| `get_local_tax_payment` | Collects and bills the first result; repeat reads are free · 지방세 납부·환급조회 결과, 최초 결과 반환 시 과금 |
+| `req_police_penalty` | Sends an approval request or issues a document and charges acceptance · 기납 과태료·범칙금 조회 인증 요청·접수 과금 |
+| `get_police_penalty` | Collects and bills the first result; repeat reads are free · 기납 과태료·범칙금 조회 결과, 최초 결과 반환 시 과금 |
+| `req_mortgage_loan` | Sends an approval request or issues a document and charges acceptance · 주택담보대출 조회 인증 요청·접수 과금 |
+| `get_mortgage_loan` | Collects and bills the first result; repeat reads are free · 주택담보대출 조회 결과, 최초 결과 반환 시 과금 |
+| `req_housing_refund_balance` | Sends an approval request or issues a document and charges acceptance · 주택자금대출 보증료 미환급금 조회 인증 요청·접수 과금 |
+| `get_housing_refund_balance` | Collects and bills the first result; repeat reads are free · 주택자금대출 보증료 미환급금 조회 결과, 최초 결과 반환 시 과금 |
+| `req_housing_pension_balance` | Sends an approval request or issues a document and charges acceptance · 주택연금 보증잔액 조회 인증 요청·접수 과금 |
+| `get_housing_pension_balance` | Collects and bills the first result; repeat reads are free · 주택연금 보증잔액 조회 결과, 최초 결과 반환 시 과금 |
+| `req_housing_loan_stage` | Sends an approval request or issues a document and charges acceptance · 주택금융 대출진행단계 조회 인증 요청·접수 과금 |
+| `get_housing_loan_stage` | Collects and bills the first result; repeat reads are free · 주택금융 대출진행단계 조회 결과, 최초 결과 반환 시 과금 |
+| `req_mortgage_application` | Sends an approval request or issues a document and charges acceptance · 모기지론 신청결과 조회 인증 요청·접수 과금 |
+| `get_mortgage_application` | Collects and bills the first result; repeat reads are free · 모기지론 신청결과 조회 결과, 최초 결과 반환 시 과금 |
+| `req_parking_fine_target` | Sends an approval request or issues a document and charges acceptance · 주정차 과태료 납부 대상 확인 인증 요청·접수 과금 |
+| `get_parking_fine_target` | Collects and bills the first result; repeat reads are free · 주정차 과태료 납부 대상 확인 결과, 최초 결과 반환 시 과금 |
+| `req_confirm_verify` | Sends an approval request or issues a document and charges acceptance · 자격 확인서 진위확인 인증 요청·접수 과금 |
+| `get_confirm_verify` | Collects and bills the first result; repeat reads are free · 자격 확인서 진위확인 결과, 최초 결과 반환 시 과금 |
+| `req_power_bill` | Sends an approval request or issues a document and charges acceptance · 전기요금 납부내역 조회 인증 요청·접수 과금 |
+| `get_power_bill` | Collects and bills the first result; repeat reads are free · 전기요금 납부내역 조회 결과, 최초 결과 반환 시 과금 |
+| `req_employment_insurance_burden` | Sends an approval request or issues a document and charges acceptance · 고용·산재보험 사업장 부과내역 조회 인증 요청·접수 과금 |
+| `get_employment_insurance_burden` | Collects and bills the first result; repeat reads are free · 고용·산재보험 사업장 부과내역 조회 결과, 최초 결과 반환 시 과금 |
+| `req_gwangju_water_bill` | Sends an approval request or issues a document and charges acceptance · 광주 상수도요금 전자고지 신청 결과 조회 인증 요청·접수 과금 |
+| `get_gwangju_water_bill` | Collects and bills the first result; repeat reads are free · 광주 상수도요금 전자고지 신청 결과 조회 결과, 최초 결과 반환 시 과금 |
+| `req_tech_cert_verify` | Sends an approval request or issues a document and charges acceptance · 국가기술자격증 진위확인 인증 요청·접수 과금 |
+| `get_tech_cert_verify` | Collects and bills the first result; repeat reads are free · 국가기술자격증 진위확인 결과, 최초 결과 반환 시 과금 |
+| `req_social_insurance_workplace` | Sends an approval request or issues a document and charges acceptance · 사업장 4대 사회보험료 조회 인증 요청·접수 과금 |
+| `get_social_insurance_workplace` | Collects and bills the first result; repeat reads are free · 사업장 4대 사회보험료 조회 결과, 최초 결과 반환 시 과금 |
+| `req_nhis_premium_status` | Sends an approval request or issues a document and charges acceptance · 건강·연금보험료 납부 현황 조회 인증 요청·접수 과금 |
+| `get_nhis_premium_status` | Collects and bills the first result; repeat reads are free · 건강·연금보험료 납부 현황 조회 결과, 최초 결과 반환 시 과금 |
+| `req_accident_free_7y` | Sends an approval request or issues a document and charges acceptance · 7년 무사고 조회 인증 요청·접수 과금 |
+| `get_accident_free_7y` | Collects and bills the first result; repeat reads are free · 7년 무사고 조회 결과, 최초 결과 반환 시 과금 |
+| `req_franchise_sales_total` | Sends an approval request or issues a document and charges acceptance · 가맹점 매출내역 누계 조회 인증 요청·접수 과금 |
+| `get_franchise_sales_total` | Collects and bills the first result; repeat reads are free · 가맹점 매출내역 누계 조회 결과, 최초 결과 반환 시 과금 |
+| `req_biz_purchase_total` | Sends an approval request or issues a document and charges acceptance · 사업자 매입내역 누계 조회 인증 요청·접수 과금 |
+| `get_biz_purchase_total` | Collects and bills the first result; repeat reads are free · 사업자 매입내역 누계 조회 결과, 최초 결과 반환 시 과금 |
+| `req_consumer_usage_total` | Sends an approval request or issues a document and charges acceptance · 소비자 사용내역 누계 조회 인증 요청·접수 과금 |
+| `get_consumer_usage_total` | Collects and bills the first result; repeat reads are free · 소비자 사용내역 누계 조회 결과, 최초 결과 반환 시 과금 |
+| `req_standard_pay_history` | Sends an approval request or issues a document and charges acceptance · 중소기업사업주 기준보수이력 조회 인증 요청·접수 과금 |
+| `get_standard_pay_history` | Collects and bills the first result; repeat reads are free · 중소기업사업주 기준보수이력 조회 결과, 최초 결과 반환 시 과금 |
+| `req_passport_status` | Sends an approval request or issues a document and charges acceptance · 여권 발급 상태 조회 인증 요청·접수 과금 |
+| `get_passport_status` | Collects and bills the first result; repeat reads are free · 여권 발급 상태 조회 결과, 최초 결과 반환 시 과금 |
+| `req_passport_history` | Sends an approval request or issues a document and charges acceptance · 여권 발급 이력 조회 인증 요청·접수 과금 |
+| `get_passport_history` | Collects and bills the first result; repeat reads are free · 여권 발급 이력 조회 결과, 최초 결과 반환 시 과금 |
+| `req_military_service_cert` | Sends an approval request or issues a document and charges acceptance · 병적증명서 발급 인증 요청·접수 과금 |
+| `get_military_service_cert` | Collects and bills the first result; repeat reads are free · 병적증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_vehicle_register_doc` | Sends an approval request or issues a document and charges acceptance · 자동차등록원부 조회 접수·접수 과금 |
+| `get_vehicle_register_doc` | Collects and bills the first result; repeat reads are free · 자동차등록원부 조회 결과, 최초 결과 반환 시 과금 |
+| `req_vehicle_owner_verify` | Sends an approval request or issues a document and charges acceptance · 차량 소유자 확인 접수·접수 과금 |
+| `get_vehicle_owner_verify` | Collects and bills the first result; repeat reads are free · 차량 소유자 확인 결과, 최초 결과 반환 시 과금 |
+| `req_driver_career_cert` | Sends an approval request or issues a document and charges acceptance · 운전경력증명서 발급 인증 요청·접수 과금 |
+| `get_driver_career_cert` | Collects and bills the first result; repeat reads are free · 운전경력증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_local_tax_clearance_cert` | Sends an approval request or issues a document and charges acceptance · 지방세 납세증명서 발급 인증 요청·접수 과금 |
+| `get_local_tax_clearance_cert` | Collects and bills the first result; repeat reads are free · 지방세 납세증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_immigration_fact_cert` | Sends an approval request or issues a document and charges acceptance · 출입국에 관한 사실증명 발급 인증 요청·접수 과금 |
+| `get_immigration_fact_cert` | Collects and bills the first result; repeat reads are free · 출입국에 관한 사실증명 발급 결과, 최초 결과 반환 시 과금 |
+| `req_building_register_cho` | Sends an approval request or issues a document and charges acceptance · 건축물대장 초본 발급 접수·접수 과금 |
+| `get_building_register_cho` | Collects and bills the first result; repeat reads are free · 건축물대장 초본 발급 결과, 최초 결과 반환 시 과금 |
+| `req_land_register` | Sends an approval request or issues a document and charges acceptance · 토지(임야)대장 등본 발급 접수·접수 과금 |
+| `get_land_register` | Collects and bills the first result; repeat reads are free · 토지(임야)대장 등본 발급 결과, 최초 결과 반환 시 과금 |
+| `req_tax_return_pdf` | Sends an approval request or issues a document and charges acceptance · 국세 신고서 원본 PDF 인증 요청·접수 과금 |
+| `get_tax_return_pdf` | Collects and bills the first result; repeat reads are free · 국세 신고서 원본 PDF 결과, 최초 결과 반환 시 과금 |
+| `req_income_amount_cert` | Sends an approval request or issues a document and charges acceptance · 소득금액증명 발급 인증 요청·접수 과금 |
+| `get_income_amount_cert` | Collects and bills the first result; repeat reads are free · 소득금액증명 발급 결과, 최초 결과 반환 시 과금 |
+| `req_pension_credit_cert` | Sends an approval request or issues a document and charges acceptance · 연금보험료등 소득세액 공제확인서 발급 인증 요청·접수 과금 |
+| `get_pension_credit_cert` | Collects and bills the first result; repeat reads are free · 연금보험료등 소득세액 공제확인서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_business_registration_cert` | Sends an approval request or issues a document and charges acceptance · 사업자등록증명 발급 인증 요청·접수 과금 |
+| `get_business_registration_cert` | Collects and bills the first result; repeat reads are free · 사업자등록증명 발급 결과, 최초 결과 반환 시 과금 |
+| `req_vat_tax_base_cert` | Sends an approval request or issues a document and charges acceptance · 부가가치세 과세표준증명 발급 인증 요청·접수 과금 |
+| `get_vat_tax_base_cert` | Collects and bills the first result; repeat reads are free · 부가가치세 과세표준증명 발급 결과, 최초 결과 반환 시 과금 |
+| `req_financial_statement_cert` | Sends an approval request or issues a document and charges acceptance · 표준재무제표증명 발급 인증 요청·접수 과금 |
+| `get_financial_statement_cert` | Collects and bills the first result; repeat reads are free · 표준재무제표증명 발급 결과, 최초 결과 반환 시 과금 |
+| `req_fact_cert` | Sends an approval request or issues a document and charges acceptance · 납부내역증명(납세사실증명) 발급 인증 요청·접수 과금 |
+| `get_fact_cert` | Collects and bills the first result; repeat reads are free · 납부내역증명(납세사실증명) 발급 결과, 최초 결과 반환 시 과금 |
+| `req_tax_clearance_cert` | Sends an approval request or issues a document and charges acceptance · 납세증명서 발급 인증 요청·접수 과금 |
+| `get_tax_clearance_cert` | Collects and bills the first result; repeat reads are free · 납세증명서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_closure_cert` | Sends an approval request or issues a document and charges acceptance · 폐업사실증명 발급 인증 요청·접수 과금 |
+| `get_closure_cert` | Collects and bills the first result; repeat reads are free · 폐업사실증명 발급 결과, 최초 결과 반환 시 과금 |
+| `req_resident_registration` | Sends an approval request or issues a document and charges acceptance · 주민등록표등본 발급 인증 요청·접수 과금 |
+| `get_resident_registration` | Collects and bills the first result; repeat reads are free · 주민등록표등본 발급 결과, 최초 결과 반환 시 과금 |
+| `req_resident_registration_cho` | Sends an approval request or issues a document and charges acceptance · 주민등록표초본 발급 인증 요청·접수 과금 |
+| `get_resident_registration_cho` | Collects and bills the first result; repeat reads are free · 주민등록표초본 발급 결과, 최초 결과 반환 시 과금 |
+| `req_business_sales` | Sends an approval request or issues a document and charges acceptance · 사업자 매출조회 인증 요청·접수 과금 |
+| `get_business_sales` | Collects and bills the first result; repeat reads are free · 사업자 매출조회 결과, 최초 결과 반환 시 과금 |
+| `req_business_purchase` | Sends an approval request or issues a document and charges acceptance · 사업자 매입조회 인증 요청·접수 과금 |
+| `get_business_purchase` | Collects and bills the first result; repeat reads are free · 사업자 매입조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_sales_list` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 매출내역 조회 인증 요청·접수 과금 |
+| `get_etax_sales_list` | Collects and bills the first result; repeat reads are free · 전자세금계산서 매출내역 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_purchase_list` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 매입내역 조회 인증 요청·접수 과금 |
+| `get_etax_purchase_list` | Collects and bills the first result; repeat reads are free · 전자세금계산서 매입내역 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_sales_summary` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 매출 합계표 조회 인증 요청·접수 과금 |
+| `get_etax_sales_summary` | Collects and bills the first result; repeat reads are free · 전자세금계산서 매출 합계표 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_purchase_summary` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 매입 합계표 조회 인증 요청·접수 과금 |
+| `get_etax_purchase_summary` | Collects and bills the first result; repeat reads are free · 전자세금계산서 매입 합계표 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_stats` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 매입·매출 통계 조회 인증 요청·접수 과금 |
+| `get_etax_stats` | Collects and bills the first result; repeat reads are free · 전자세금계산서 매입·매출 통계 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_client_list` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 거래처 목록 조회 인증 요청·접수 과금 |
+| `get_etax_client_list` | Collects and bills the first result; repeat reads are free · 전자세금계산서 거래처 목록 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_item_list` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 내품목 목록 조회 인증 요청·접수 과금 |
+| `get_etax_item_list` | Collects and bills the first result; repeat reads are free · 전자세금계산서 내품목 목록 조회 결과, 최초 결과 반환 시 과금 |
+| `req_etax_issue` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 발급 인증 요청·접수 과금 |
+| `get_etax_issue` | Collects and bills the first result; repeat reads are free · 전자세금계산서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_etax_amend` | Sends an approval request or issues a document and charges acceptance · 수정세금계산서 발급 인증 요청·접수 과금 |
+| `get_etax_amend` | Collects and bills the first result; repeat reads are free · 수정세금계산서 발급 결과, 최초 결과 반환 시 과금 |
+| `req_etax_status` | Sends an approval request or issues a document and charges acceptance · 전자세금계산서 전송 상태 조회 인증 요청·접수 과금 |
+| `get_etax_status` | Collects and bills the first result; repeat reads are free · 전자세금계산서 전송 상태 조회 결과, 최초 결과 반환 시 과금 |
+| `req_vehicle_history` | Sends an approval request or issues a document and charges acceptance · 차량 통합이력조회 인증 요청·접수 과금 |
+| `get_vehicle_history` | Collects and bills the first result; repeat reads are free · 차량 통합이력조회 결과, 최초 결과 반환 시 과금 |
+| `req_income_bundle` | Sends an approval request or issues a document and charges acceptance · 소득 통합조회 인증 요청·접수 과금 |
+| `get_income_bundle` | Collects and bills the first result; repeat reads are free · 소득 통합조회 결과, 최초 결과 반환 시 과금 |
+| `req_tax_bundle` | Sends an approval request or issues a document and charges acceptance · 국세 신고·납부 통합조회 인증 요청·접수 과금 |
+| `get_tax_bundle` | Collects and bills the first result; repeat reads are free · 국세 신고·납부 통합조회 결과, 최초 결과 반환 시 과금 |
+| `req_housing_bundle` | Sends an approval request or issues a document and charges acceptance · 주택금융 통합조회 인증 요청·접수 과금 |
+| `get_housing_bundle` | Collects and bills the first result; repeat reads are free · 주택금융 통합조회 결과, 최초 결과 반환 시 과금 |
+| `req_license_bundle` | Sends an approval request or issues a document and charges acceptance · 운전·차량 행정 통합조회 인증 요청·접수 과금 |
+| `get_license_bundle` | Collects and bills the first result; repeat reads are free · 운전·차량 행정 통합조회 결과, 최초 결과 반환 시 과금 |
+| `req_nhis_bundle` | Sends an approval request or issues a document and charges acceptance · 건강보험 통합조회·발급 인증 요청·접수 과금 |
+| `get_nhis_bundle` | Collects and bills the first result; repeat reads are free · 건강보험 통합조회·발급 결과, 최초 결과 반환 시 과금 |
+| `req_family_cert_bundle` | Sends an approval request or issues a document and charges acceptance · 가족관계 증명서 통합발급 인증 요청·접수 과금 |
+| `get_family_cert_bundle` | Collects and bills the first result; repeat reads are free · 가족관계 증명서 통합발급 결과, 최초 결과 반환 시 과금 |
+| `req_nps_cert_bundle` | Sends an approval request or issues a document and charges acceptance · 국민연금 증명서 통합발급 인증 요청·접수 과금 |
+| `get_nps_cert_bundle` | Collects and bills the first result; repeat reads are free · 국민연금 증명서 통합발급 결과, 최초 결과 반환 시 과금 |
+| `req_nps_insolvency_bundle` | Sends an approval request or issues a document and charges acceptance · 개인회생 국민연금 증빙 통합발급 인증 요청·접수 과금 |
+| `get_nps_insolvency_bundle` | Collects and bills the first result; repeat reads are free · 개인회생 국민연금 증빙 통합발급 결과, 최초 결과 반환 시 과금 |
+| `req_gov24_bundle` | Sends an approval request or issues a document and charges acceptance · 민원서류 통합조회 인증 요청·접수 과금 |
+| `get_gov24_bundle` | Collects and bills the first result; repeat reads are free · 민원서류 통합조회 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_driver_hiring_check` | Sends an approval request or issues a document and charges acceptance · 운전직 채용 패키지 인증 요청·접수 과금 |
+| `get_pkg_driver_hiring_check` | Collects and bills the first result; repeat reads are free · 운전직 채용 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_career_verification` | Sends an approval request or issues a document and charges acceptance · 경력 검증 패키지 인증 요청·접수 과금 |
+| `get_pkg_career_verification` | Collects and bills the first result; repeat reads are free · 경력 검증 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_year_end_tax_check` | Sends an approval request or issues a document and charges acceptance · 연말정산·종소세 패키지 인증 요청·접수 과금 |
+| `get_pkg_year_end_tax_check` | Collects and bills the first result; repeat reads are free · 연말정산·종소세 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_personal_rehabilitation_check` | Sends an approval request or issues a document and charges acceptance · 개인회생·파산 신청 패키지 인증 요청·접수 과금 |
+| `get_pkg_personal_rehabilitation_check` | Collects and bills the first result; repeat reads are free · 개인회생·파산 신청 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_business_loan_check` | Sends an approval request or issues a document and charges acceptance · 사업자 대출·정책자금 패키지 인증 요청·접수 과금 |
+| `get_pkg_business_loan_check` | Collects and bills the first result; repeat reads are free · 사업자 대출·정책자금 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_business_closure_check` | Sends an approval request or issues a document and charges acceptance · 폐업 정리 패키지 인증 요청·접수 과금 |
+| `get_pkg_business_closure_check` | Collects and bills the first result; repeat reads are free · 폐업 정리 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_rental_eligibility_check` | Sends an approval request or issues a document and charges acceptance · 대여 자격 확인 패키지 인증 요청·접수 과금 |
+| `get_pkg_rental_eligibility_check` | Collects and bills the first result; repeat reads are free · 대여 자격 확인 패키지 결과, 최초 결과 반환 시 과금 |
+| `req_pkg_traffic_accident_check` | Sends an approval request or issues a document and charges acceptance · 교통사고 처리 패키지 인증 요청·접수 과금 |
+| `get_pkg_traffic_accident_check` | Collects and bills the first result; repeat reads are free · 교통사고 처리 패키지 결과, 최초 결과 반환 시 과금 |
+| `registry_ai_analysis` | Charges points on success · 등기부등본 AI 권리분석·성공 시 과금 |
+| `registry_realestate_ai` | Charges points on success · 부동산 등기 열람 + AI 권리분석·성공 시 과금 |
+| `iros_monitor_register` | Prepays a monitoring period · 등기 변동 모니터링 기간 선결제 등록 |
 
 현재 목소리는 `tts_gemini_voices` 또는 `tts_openai_voices`로 조회합니다.
 

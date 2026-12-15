@@ -18,7 +18,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 164 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 간편인증 데이터 조회·세무 증빙서류 발급, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 389 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
@@ -27,11 +27,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 19 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **343** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **568** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 343 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 568 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `pkg_jeonse_registry_check` · `debarred_check` · `vehicle_flood_check` · `vehicle_recall_check` · `pkg_used_car_check` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `req_building_register` · `get_building_register` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status`
+`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `pkg_jeonse_registry_check` · `debarred_check` · `vehicle_flood_check` · `vehicle_recall_check` · `pkg_used_car_check` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `req_building_register` · `get_building_register` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_pro` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_jobs_status` · `vehicle_vin` · `vehicle_maintenance_kit` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `lease_safety_check` · `counterparty_compliance_report` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `registry_risk` · `registry_ai_analysis` · `registry_realestate_ai` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list`
 
 `identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -199,7 +199,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 164 tools
+`https://apick.app/mcp/business` — 389 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -327,6 +327,231 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`tax_cert_verify`](#tax-cert-verify) | 국세 증명서 원본 확인 | `cert_no`, `txpr_no` |
 | [`tax_invoice_third_party_check`](#tax-invoice-third-party-check) | 전자세금계산서 발급사실 확인 | `splr_no`, `dmnr_no`, `etan`, `wrt_dt`, `sum_amt` |
 | [`std_price_commercial`](#std-price-commercial) | 상가·오피스텔 기준시가 | — |
+| [`vehicle_vin`](#vehicle-vin) | 차대번호(VIN) 해석 | `vin` |
+| [`vehicle_maintenance_kit`](#vehicle-maintenance-kit) | 정비 소모품 키트 조회 | `model` |
+| [`court_auction_ai`](#court-auction-ai) | 법원 경매 AI 분석 | — |
+| [`court_auction_bid_calc`](#court-auction-bid-calc) | 법원 경매 입찰가 계산 | `acquisition_price` |
+| [`court_auction_batch`](#court-auction-batch) | 법원 경매 대량 일괄 분석 | `items` |
+| [`court_auction_brief`](#court-auction-brief) | 법원 경매 고객 브리핑 | — |
+| [`court_auction_recommend`](#court-auction-recommend) | 법원 경매 조건 맞춤 추천 | — |
+| [`court_auction_compare`](#court-auction-compare) | 법원 경매 물건 비교 분석 | `items` |
+| [`court_auction_investment`](#court-auction-investment) | 법원 경매 수익형 투자·대출 분석 | `acquisition_price` |
+| [`court_auction_market_report`](#court-auction-market-report) | 법원 경매 시장 리포트 | — |
+| [`lease_safety_check`](#lease-safety-check) | 전세·임대차 안전 점검 | — |
+| [`counterparty_compliance_report`](#counterparty-compliance-report) | 거래처 컴플라이언스 리포트 | — |
+| [`req_efine_penalty_points`](#req-efine-penalty-points) | 운전면허 벌점 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_penalty_points`](#get-efine-penalty-points) | 운전면허 벌점 조회 결과 | `transactionId` |
+| [`req_efine_muin_list`](#req-efine-muin-list) | 무인단속내역 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_muin_list`](#get-efine-muin-list) | 무인단속내역 조회 결과 | `transactionId` |
+| [`req_family_cert_basic`](#req-family-cert-basic) | 기본증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_basic`](#get-family-cert-basic) | 기본증명서 발급 결과 | `transactionId` |
+| [`req_family_cert_family`](#req-family-cert-family) | 가족관계증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_family`](#get-family-cert-family) | 가족관계증명서 발급 결과 | `transactionId` |
+| [`req_family_cert_marriage`](#req-family-cert-marriage) | 혼인관계증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_marriage`](#get-family-cert-marriage) | 혼인관계증명서 발급 결과 | `transactionId` |
+| [`req_family_cert_basic_detail`](#req-family-cert-basic-detail) | 기본증명서 상세 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_basic_detail`](#get-family-cert-basic-detail) | 기본증명서 상세 발급 결과 | `transactionId` |
+| [`req_family_cert_family_detail`](#req-family-cert-family-detail) | 가족관계증명서 상세 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_family_detail`](#get-family-cert-family-detail) | 가족관계증명서 상세 발급 결과 | `transactionId` |
+| [`req_family_cert_marriage_detail`](#req-family-cert-marriage-detail) | 혼인관계증명서 상세 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_marriage_detail`](#get-family-cert-marriage-detail) | 혼인관계증명서 상세 발급 결과 | `transactionId` |
+| [`req_family_cert_adoption`](#req-family-cert-adoption) | 입양관계증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_adoption`](#get-family-cert-adoption) | 입양관계증명서 발급 결과 | `transactionId` |
+| [`req_family_cert_adoption_detail`](#req-family-cert-adoption-detail) | 입양관계증명서 상세 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_adoption_detail`](#get-family-cert-adoption-detail) | 입양관계증명서 상세 발급 결과 | `transactionId` |
+| [`req_family_cert_full_adoption`](#req-family-cert-full-adoption) | 친양자입양관계증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_full_adoption`](#get-family-cert-full-adoption) | 친양자입양관계증명서 발급 결과 | `transactionId` |
+| [`req_family_cert_full_adoption_detail`](#req-family-cert-full-adoption-detail) | 친양자입양관계증명서 상세 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_full_adoption_detail`](#get-family-cert-full-adoption-detail) | 친양자입양관계증명서 상세 발급 결과 | `transactionId` |
+| [`req_nhis_payment_certificate`](#req-nhis-payment-certificate) | 건강보험료 납부확인서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_nhis_payment_certificate`](#get-nhis-payment-certificate) | 건강보험료 납부확인서 발급 결과 | `transactionId` |
+| [`req_efine_license_info`](#req-efine-license-info) | 운전면허 보유·상태 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_license_info`](#get-efine-license-info) | 운전면허 보유·상태 조회 결과 | `transactionId` |
+| [`req_efine_license_suspension`](#req-efine-license-suspension) | 운전면허 정지기간 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_license_suspension`](#get-efine-license-suspension) | 운전면허 정지기간 조회 결과 | `transactionId` |
+| [`req_efine_license_incapacity`](#req-efine-license-incapacity) | 운전면허 결격기간 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_license_incapacity`](#get-efine-license-incapacity) | 운전면허 결격기간 조회 결과 | `transactionId` |
+| [`req_efine_international_license`](#req-efine-international-license) | 국제운전면허 발급 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_international_license`](#get-efine-international-license) | 국제운전면허 발급 조회 결과 | `transactionId` |
+| [`req_efine_fine_unpaid`](#req-efine-fine-unpaid) | 교통 미납과태료 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_fine_unpaid`](#get-efine-fine-unpaid) | 교통 미납과태료 조회 결과 | `transactionId` |
+| [`req_efine_fine_paid`](#req-efine-fine-paid) | 교통 기납과태료 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_fine_paid`](#get-efine-fine-paid) | 교통 기납과태료 조회 결과 | `transactionId` |
+| [`req_efine_penalty_unpaid`](#req-efine-penalty-unpaid) | 교통 미납범칙금 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_penalty_unpaid`](#get-efine-penalty-unpaid) | 교통 미납범칙금 조회 결과 | `transactionId` |
+| [`req_efine_penalty_paid`](#req-efine-penalty-paid) | 교통 기납범칙금 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_penalty_paid`](#get-efine-penalty-paid) | 교통 기납범칙금 조회 결과 | `transactionId` |
+| [`req_efine_violation_check`](#req-efine-violation-check) | 교통법규 위반 사실확인 요청 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_violation_check`](#get-efine-violation-check) | 교통법규 위반 사실확인 요청 조회 결과 | `transactionId` |
+| [`req_efine_accident_confirm`](#req-efine-accident-confirm) | 교통사고 사실확인원 대상 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_efine_accident_confirm`](#get-efine-accident-confirm) | 교통사고 사실확인원 대상 조회 결과 | `transactionId` |
+| [`req_cash_receipt_issue`](#req-cash-receipt-issue) | 현금영수증 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `receipt_no`, `amount`, `idempotency_key` |
+| [`get_cash_receipt_issue`](#get-cash-receipt-issue) | 현금영수증 발급 결과 | `transactionId` |
+| [`req_cash_receipt_cancel`](#req-cash-receipt-cancel) | 현금영수증 취소 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no` |
+| [`get_cash_receipt_cancel`](#get-cash-receipt-cancel) | 현금영수증 취소 결과 | `transactionId` |
+| [`req_cash_receipt_amend`](#req-cash-receipt-amend) | 현금영수증 정정 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no`, `amount` |
+| [`get_cash_receipt_amend`](#get-cash-receipt-amend) | 현금영수증 정정 결과 | `transactionId` |
+| [`req_cash_receipt_list`](#req-cash-receipt-list) | 현금영수증 발급내역 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_cash_receipt_list`](#get-cash-receipt-list) | 현금영수증 발급내역 조회 결과 | `transactionId` |
+| [`req_income_by_payer`](#req-income-by-payer) | 일용·간이·용역 소득내역 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_income_by_payer`](#get-income-by-payer) | 일용·간이·용역 소득내역 결과 | `transactionId` |
+| [`req_income_data_check`](#req-income-data-check) | 소득자료 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_income_data_check`](#get-income-data-check) | 소득자료 확인 결과 | `transactionId` |
+| [`req_withholding_submit_history`](#req-withholding-submit-history) | 지급명세서 제출내역조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_withholding_submit_history`](#get-withholding-submit-history) | 지급명세서 제출내역조회 결과 | `transactionId` |
+| [`req_wage_income_statement`](#req-wage-income-statement) | 근로소득지급명세서 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_wage_income_statement`](#get-wage-income-statement) | 근로소득지급명세서 조회 결과 | `transactionId` |
+| [`req_tax_payment_history`](#req-tax-payment-history) | 국세 납부·환급·체납조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_tax_payment_history`](#get-tax-payment-history) | 국세 납부·환급·체납조회 결과 | `transactionId` |
+| [`req_local_tax_payment`](#req-local-tax-payment) | 지방세 납부·환급조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_local_tax_payment`](#get-local-tax-payment) | 지방세 납부·환급조회 결과 | `transactionId` |
+| [`req_police_penalty`](#req-police-penalty) | 기납 과태료·범칙금 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_police_penalty`](#get-police-penalty) | 기납 과태료·범칙금 조회 결과 | `transactionId` |
+| [`req_mortgage_loan`](#req-mortgage-loan) | 주택담보대출 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_mortgage_loan`](#get-mortgage-loan) | 주택담보대출 조회 결과 | `transactionId` |
+| [`req_housing_refund_balance`](#req-housing-refund-balance) | 주택자금대출 보증료 미환급금 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_housing_refund_balance`](#get-housing-refund-balance) | 주택자금대출 보증료 미환급금 조회 결과 | `transactionId` |
+| [`req_housing_pension_balance`](#req-housing-pension-balance) | 주택연금 보증잔액 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_housing_pension_balance`](#get-housing-pension-balance) | 주택연금 보증잔액 조회 결과 | `transactionId` |
+| [`req_housing_loan_stage`](#req-housing-loan-stage) | 주택금융 대출진행단계 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_housing_loan_stage`](#get-housing-loan-stage) | 주택금융 대출진행단계 조회 결과 | `transactionId` |
+| [`req_mortgage_application`](#req-mortgage-application) | 모기지론 신청결과 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_mortgage_application`](#get-mortgage-application) | 모기지론 신청결과 조회 결과 | `transactionId` |
+| [`req_parking_fine_target`](#req-parking-fine-target) | 주정차 과태료 납부 대상 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_parking_fine_target`](#get-parking-fine-target) | 주정차 과태료 납부 대상 확인 결과 | `transactionId` |
+| [`req_confirm_verify`](#req-confirm-verify) | 자격 확인서 진위확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `docNo` |
+| [`get_confirm_verify`](#get-confirm-verify) | 자격 확인서 진위확인 결과 | `transactionId` |
+| [`req_power_bill`](#req-power-bill) | 전기요금 납부내역 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `customerNo` |
+| [`get_power_bill`](#get-power-bill) | 전기요금 납부내역 조회 결과 | `transactionId` |
+| [`req_employment_insurance_burden`](#req-employment-insurance-burden) | 고용·산재보험 사업장 부과내역 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `bizRegNo` |
+| [`get_employment_insurance_burden`](#get-employment-insurance-burden) | 고용·산재보험 사업장 부과내역 조회 결과 | `transactionId` |
+| [`req_gwangju_water_bill`](#req-gwangju-water-bill) | 광주 상수도요금 전자고지 신청 결과 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `receiptNo` |
+| [`get_gwangju_water_bill`](#get-gwangju-water-bill) | 광주 상수도요금 전자고지 신청 결과 조회 결과 | `transactionId` |
+| [`req_tech_cert_verify`](#req-tech-cert-verify) | 국가기술자격증 진위확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `certNo` |
+| [`get_tech_cert_verify`](#get-tech-cert-verify) | 국가기술자격증 진위확인 결과 | `transactionId` |
+| [`req_social_insurance_workplace`](#req-social-insurance-workplace) | 사업장 4대 사회보험료 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `unifiedNo` |
+| [`get_social_insurance_workplace`](#get-social-insurance-workplace) | 사업장 4대 사회보험료 조회 결과 | `transactionId` |
+| [`req_nhis_premium_status`](#req-nhis-premium-status) | 건강·연금보험료 납부 현황 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_nhis_premium_status`](#get-nhis-premium-status) | 건강·연금보험료 납부 현황 조회 결과 | `transactionId` |
+| [`req_accident_free_7y`](#req-accident-free-7y) | 7년 무사고 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_accident_free_7y`](#get-accident-free-7y) | 7년 무사고 조회 결과 | `transactionId` |
+| [`req_franchise_sales_total`](#req-franchise-sales-total) | 가맹점 매출내역 누계 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
+| [`get_franchise_sales_total`](#get-franchise-sales-total) | 가맹점 매출내역 누계 조회 결과 | `transactionId` |
+| [`req_biz_purchase_total`](#req-biz-purchase-total) | 사업자 매입내역 누계 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
+| [`get_biz_purchase_total`](#get-biz-purchase-total) | 사업자 매입내역 누계 조회 결과 | `transactionId` |
+| [`req_consumer_usage_total`](#req-consumer-usage-total) | 소비자 사용내역 누계 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_consumer_usage_total`](#get-consumer-usage-total) | 소비자 사용내역 누계 조회 결과 | `transactionId` |
+| [`req_standard_pay_history`](#req-standard-pay-history) | 중소기업사업주 기준보수이력 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `workplaceName`, `ownerName`, `ownerRrno` |
+| [`get_standard_pay_history`](#get-standard-pay-history) | 중소기업사업주 기준보수이력 조회 결과 | `transactionId` |
+| [`req_passport_status`](#req-passport-status) | 여권 발급 상태 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `unityRcptNo` |
+| [`get_passport_status`](#get-passport-status) | 여권 발급 상태 조회 결과 | `transactionId` |
+| [`req_passport_history`](#req-passport-history) | 여권 발급 이력 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_passport_history`](#get-passport-history) | 여권 발급 이력 조회 결과 | `transactionId` |
+| [`req_military_service_cert`](#req-military-service-cert) | 병적증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| [`get_military_service_cert`](#get-military-service-cert) | 병적증명서 발급 결과 | `transactionId` |
+| [`req_vehicle_register_doc`](#req-vehicle-register-doc) | 자동차등록원부 조회 접수 | `carNumber`, `ownerName` |
+| [`get_vehicle_register_doc`](#get-vehicle-register-doc) | 자동차등록원부 조회 결과 | `transactionId` |
+| [`req_vehicle_owner_verify`](#req-vehicle-owner-verify) | 차량 소유자 확인 접수 | `carNumber`, `ownerName` |
+| [`get_vehicle_owner_verify`](#get-vehicle-owner-verify) | 차량 소유자 확인 결과 | `transactionId` |
+| [`req_driver_career_cert`](#req-driver-career-cert) | 운전경력증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `licenseNo` |
+| [`get_driver_career_cert`](#get-driver-career-cert) | 운전경력증명서 발급 결과 | `transactionId` |
+| [`req_local_tax_clearance_cert`](#req-local-tax-clearance-cert) | 지방세 납세증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `address` |
+| [`get_local_tax_clearance_cert`](#get-local-tax-clearance-cert) | 지방세 납세증명서 발급 결과 | `transactionId` |
+| [`req_immigration_fact_cert`](#req-immigration-fact-cert) | 출입국에 관한 사실증명 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `period_start`, `period_end` |
+| [`get_immigration_fact_cert`](#get-immigration-fact-cert) | 출입국에 관한 사실증명 발급 결과 | `transactionId` |
+| [`req_building_register_cho`](#req-building-register-cho) | 건축물대장 초본 발급 접수 | `address`, `ledgerSe` |
+| [`get_building_register_cho`](#get-building-register-cho) | 건축물대장 초본 발급 결과 | `transactionId` |
+| [`req_land_register`](#req-land-register) | 토지(임야)대장 등본 발급 접수 | `address` |
+| [`get_land_register`](#get-land-register) | 토지(임야)대장 등본 발급 결과 | `transactionId` |
+| [`req_tax_return_pdf`](#req-tax-return-pdf) | 국세 신고서 원본 PDF 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `docs` |
+| [`get_tax_return_pdf`](#get-tax-return-pdf) | 국세 신고서 원본 PDF 결과 | `transactionId` |
+| [`req_income_amount_cert`](#req-income-amount-cert) | 소득금액증명 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| [`get_income_amount_cert`](#get-income-amount-cert) | 소득금액증명 발급 결과 | `transactionId` |
+| [`req_pension_credit_cert`](#req-pension-credit-cert) | 연금보험료등 소득세액 공제확인서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| [`get_pension_credit_cert`](#get-pension-credit-cert) | 연금보험료등 소득세액 공제확인서 발급 결과 | `transactionId` |
+| [`req_business_registration_cert`](#req-business-registration-cert) | 사업자등록증명 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
+| [`get_business_registration_cert`](#get-business-registration-cert) | 사업자등록증명 발급 결과 | `transactionId` |
+| [`req_vat_tax_base_cert`](#req-vat-tax-base-cert) | 부가가치세 과세표준증명 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| [`get_vat_tax_base_cert`](#get-vat-tax-base-cert) | 부가가치세 과세표준증명 발급 결과 | `transactionId` |
+| [`req_financial_statement_cert`](#req-financial-statement-cert) | 표준재무제표증명 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| [`get_financial_statement_cert`](#get-financial-statement-cert) | 표준재무제표증명 발급 결과 | `transactionId` |
+| [`req_fact_cert`](#req-fact-cert) | 납부내역증명(납세사실증명) 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| [`get_fact_cert`](#get-fact-cert) | 납부내역증명(납세사실증명) 발급 결과 | `transactionId` |
+| [`req_tax_clearance_cert`](#req-tax-clearance-cert) | 납세증명서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| [`get_tax_clearance_cert`](#get-tax-clearance-cert) | 납세증명서 발급 결과 | `transactionId` |
+| [`req_closure_cert`](#req-closure-cert) | 폐업사실증명 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
+| [`get_closure_cert`](#get-closure-cert) | 폐업사실증명 발급 결과 | `transactionId` |
+| [`req_resident_registration`](#req-resident-registration) | 주민등록표등본 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| [`get_resident_registration`](#get-resident-registration) | 주민등록표등본 발급 결과 | `transactionId` |
+| [`req_resident_registration_cho`](#req-resident-registration-cho) | 주민등록표초본 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| [`get_resident_registration_cho`](#get-resident-registration-cho) | 주민등록표초본 발급 결과 | `transactionId` |
+| [`req_business_sales`](#req-business-sales) | 사업자 매출조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_business_sales`](#get-business-sales) | 사업자 매출조회 결과 | `transactionId` |
+| [`req_business_purchase`](#req-business-purchase) | 사업자 매입조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_business_purchase`](#get-business-purchase) | 사업자 매입조회 결과 | `transactionId` |
+| [`req_etax_sales_list`](#req-etax-sales-list) | 전자세금계산서 매출내역 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_sales_list`](#get-etax-sales-list) | 전자세금계산서 매출내역 조회 결과 | `transactionId` |
+| [`req_etax_purchase_list`](#req-etax-purchase-list) | 전자세금계산서 매입내역 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_purchase_list`](#get-etax-purchase-list) | 전자세금계산서 매입내역 조회 결과 | `transactionId` |
+| [`req_etax_sales_summary`](#req-etax-sales-summary) | 전자세금계산서 매출 합계표 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_sales_summary`](#get-etax-sales-summary) | 전자세금계산서 매출 합계표 조회 결과 | `transactionId` |
+| [`req_etax_purchase_summary`](#req-etax-purchase-summary) | 전자세금계산서 매입 합계표 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_purchase_summary`](#get-etax-purchase-summary) | 전자세금계산서 매입 합계표 조회 결과 | `transactionId` |
+| [`req_etax_stats`](#req-etax-stats) | 전자세금계산서 매입·매출 통계 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_stats`](#get-etax-stats) | 전자세금계산서 매입·매출 통계 조회 결과 | `transactionId` |
+| [`req_etax_client_list`](#req-etax-client-list) | 전자세금계산서 거래처 목록 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_client_list`](#get-etax-client-list) | 전자세금계산서 거래처 목록 조회 결과 | `transactionId` |
+| [`req_etax_item_list`](#req-etax-item-list) | 전자세금계산서 내품목 목록 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| [`get_etax_item_list`](#get-etax-item-list) | 전자세금계산서 내품목 목록 조회 결과 | `transactionId` |
+| [`req_etax_issue`](#req-etax-issue) | 전자세금계산서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `buyerNo`, `buyerName`, `items` |
+| [`get_etax_issue`](#get-etax-issue) | 전자세금계산서 발급 결과 | `transactionId` |
+| [`req_etax_amend`](#req-etax-amend) | 수정세금계산서 발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `originApprovalNo`, `amendCode`, `buyerNo`, `buyerName`, `items` |
+| [`get_etax_amend`](#get-etax-amend) | 수정세금계산서 발급 결과 | `transactionId` |
+| [`req_etax_status`](#req-etax-status) | 전자세금계산서 전송 상태 조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `approval_nos` |
+| [`get_etax_status`](#get-etax-status) | 전자세금계산서 전송 상태 조회 결과 | `transactionId` |
+| [`req_vehicle_history`](#req-vehicle-history) | 차량 통합이력조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_vehicle_history`](#get-vehicle-history) | 차량 통합이력조회 결과 | `transactionId` |
+| [`req_income_bundle`](#req-income-bundle) | 소득 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_income_bundle`](#get-income-bundle) | 소득 통합조회 결과 | `transactionId` |
+| [`req_tax_bundle`](#req-tax-bundle) | 국세 신고·납부 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_tax_bundle`](#get-tax-bundle) | 국세 신고·납부 통합조회 결과 | `transactionId` |
+| [`req_housing_bundle`](#req-housing-bundle) | 주택금융 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_housing_bundle`](#get-housing-bundle) | 주택금융 통합조회 결과 | `transactionId` |
+| [`req_license_bundle`](#req-license-bundle) | 운전·차량 행정 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_license_bundle`](#get-license-bundle) | 운전·차량 행정 통합조회 결과 | `transactionId` |
+| [`req_nhis_bundle`](#req-nhis-bundle) | 건강보험 통합조회·발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_nhis_bundle`](#get-nhis-bundle) | 건강보험 통합조회·발급 결과 | `transactionId` |
+| [`req_family_cert_bundle`](#req-family-cert-bundle) | 가족관계 증명서 통합발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| [`get_family_cert_bundle`](#get-family-cert-bundle) | 가족관계 증명서 통합발급 결과 | `transactionId` |
+| [`req_nps_cert_bundle`](#req-nps-cert-bundle) | 국민연금 증명서 통합발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_nps_cert_bundle`](#get-nps-cert-bundle) | 국민연금 증명서 통합발급 결과 | `transactionId` |
+| [`req_nps_insolvency_bundle`](#req-nps-insolvency-bundle) | 개인회생 국민연금 증빙 통합발급 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_nps_insolvency_bundle`](#get-nps-insolvency-bundle) | 개인회생 국민연금 증빙 통합발급 결과 | `transactionId` |
+| [`req_gov24_bundle`](#req-gov24-bundle) | 민원서류 통합조회 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| [`get_gov24_bundle`](#get-gov24-bundle) | 민원서류 통합조회 결과 | `transactionId` |
+| [`req_pkg_driver_hiring_check`](#req-pkg-driver-hiring-check) | 운전직 채용 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `licenseNo` |
+| [`get_pkg_driver_hiring_check`](#get-pkg-driver-hiring-check) | 운전직 채용 패키지 결과 | `transactionId` |
+| [`req_pkg_career_verification`](#req-pkg-career-verification) | 경력 검증 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| [`get_pkg_career_verification`](#get-pkg-career-verification) | 경력 검증 패키지 결과 | `transactionId` |
+| [`req_pkg_year_end_tax_check`](#req-pkg-year-end-tax-check) | 연말정산·종소세 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year`, `sido`, `sigungu` |
+| [`get_pkg_year_end_tax_check`](#get-pkg-year-end-tax-check) | 연말정산·종소세 패키지 결과 | `transactionId` |
+| [`req_pkg_personal_rehabilitation_check`](#req-pkg-personal-rehabilitation-check) | 개인회생·파산 신청 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `year`, `address`, `sido`, `sigungu`, `carNumber`, `ownerName`, `rrn`, `add_info` |
+| [`get_pkg_personal_rehabilitation_check`](#get-pkg-personal-rehabilitation-check) | 개인회생·파산 신청 패키지 결과 | `transactionId` |
+| [`req_pkg_business_loan_check`](#req-pkg-business-loan-check) | 사업자 대출·정책자금 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `address`, `unifiedNo`, `businessNo` |
+| [`get_pkg_business_loan_check`](#get-pkg-business-loan-check) | 사업자 대출·정책자금 패키지 결과 | `transactionId` |
+| [`req_pkg_business_closure_check`](#req-pkg-business-closure-check) | 폐업 정리 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `unifiedNo`, `businessNo` |
+| [`get_pkg_business_closure_check`](#get-pkg-business-closure-check) | 폐업 정리 패키지 결과 | `transactionId` |
+| [`req_pkg_rental_eligibility_check`](#req-pkg-rental-eligibility-check) | 대여 자격 확인 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| [`get_pkg_rental_eligibility_check`](#get-pkg-rental-eligibility-check) | 대여 자격 확인 패키지 결과 | `transactionId` |
+| [`req_pkg_traffic_accident_check`](#req-pkg-traffic-accident-check) | 교통사고 처리 패키지 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `carNumber`, `ownerName`, `licenseNo` |
+| [`get_pkg_traffic_accident_check`](#get-pkg-traffic-accident-check) | 교통사고 처리 패키지 결과 | `transactionId` |
+| [`registry_risk`](#registry-risk) | 등기부등본 위험 분석 | — |
+| [`registry_ai_analysis`](#registry-ai-analysis) | 등기부등본 AI 권리분석 | — |
+| [`registry_realestate_ai`](#registry-realestate-ai) | 부동산 등기 열람 + AI 권리분석 | — |
+| [`iros_monitor_register`](#iros-monitor-register) | 등기 변동 모니터링 등록 | `target_type` |
+| [`iros_monitor_status`](#iros-monitor-status) | 등기 변동 모니터링 상태 | `target_id` |
+| [`iros_monitor_changed`](#iros-monitor-changed) | 등기 변동 감지 대상 목록 | — |
+| [`iros_monitor_list`](#iros-monitor-list) | 등기 변동 모니터링 목록 | — |
 
 <a id="biz-detail"></a>
 
@@ -2521,6 +2746,5045 @@ Look up the official standard price of a commercial building unit or officetel i
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"std_price_commercial","arguments":{}}}
+```
+
+<a id="business-more"></a>
+
+### 추가 조회·발급 Tool (5.25.0) / More lookup & issuance tools
+
+간편인증 조회·발급 상품(가족관계증명서, 주민등록표 등·초본, 교통민원, 국세 증명, 전자세금계산서, 현금영수증, 주택금융, 사회보험, 통합 묶음·패키지)과 운영자 발급 상품(건축물대장 초본, 토지·임야대장 등본, 자동차등록원부, 차량 소유자 확인), 등기부 AI 권리분석·등기 변동 모니터링, 경매·임대차·거래처 점검 Tool 입니다. 간편인증 상품은 모두 `req_*` 로 접수하고 휴대폰 승인 뒤 같은 상품의 `get_*` 에 `transactionId` 를 넘겨 결과를 받습니다. 운영자 발급 상품은 이용자 인증 없이 접수합니다.
+
+Simple-auth lookups and certificate issuance follow request → phone approval → result. Operator-issued documents (building register abstract, land register, vehicle register) need no end-user authentication. Every request and result tool here is non-read-only because it sends notifications, issues documents or charges points.
+
+<a id="vehicle-vin"></a>
+
+### `vehicle_vin` — 차대번호(VIN) 해석
+
+REST: `POST /rest/vehicle_vin`
+
+Decode a 17-character VIN into manufacturer, country, model year and candidate Korean-market vehicles. 17자리 차대번호(VIN)의 제조사·제조국·연식과 제원의 후보 차량을 로컬 규칙으로 해석합니다. 후보 차량의 model·maker·modelYear 를 vehicle_parts 나 vehicle_maintenance_kit 에 그대로 넣어 이어서 조회할 수 있습니다. 결과가 0건이거나 입력이 잘못되면 과금되지 않습니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `vin` | `string` | **필수 / required** | 17자리 차대번호. 예: KMHDN41DBEU123456 |
+| `limit` | `integer` | 선택 / optional | 후보 차량 최대 건수. 기본 10, 최대 20 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vehicle_vin","arguments":{"vin":"<vin>"}}}
+```
+
+<a id="vehicle-maintenance-kit"></a>
+
+### `vehicle_maintenance_kit` — 정비 소모품 키트 조회
+
+REST: `POST /rest/vehicle_maintenance_kit`
+
+Look up a maintenance consumable parts kit for a Korean-market vehicle in one call. 제조사·차명·연식(또는 차대번호)으로 오일·에어·에어컨·연료 필터, 점화, 브레이크 패드·디스크, 와이퍼, 벨트를 묶어 조회합니다. 세부분류마다 최대 5개, 전체는 limit 범위에서 돌려주며 결과가 0건이거나 입력이 잘못되면 과금되지 않습니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `model` | `string` | **필수 / required** | 차명. 예: 아반떼, 그랜저, K5 |
+| `maker` | `string` | 선택 / optional | 제조사. 예: 현대, 기아, 제네시스 |
+| `modelYear` | `integer` | 선택 / optional | 연식. 예: 2022 |
+| `vin` | `string` | 선택 / optional | 17자리 차대번호. 비어 있는 제조사·연식을 해석할 때 함께 사용 |
+| `limit` | `integer` | 선택 / optional | 전체 최대 건수. 기본 30, 최대 100 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vehicle_maintenance_kit","arguments":{"model":"<model>"}}}
+```
+
+<a id="court-auction-ai"></a>
+
+### `court_auction_ai` — 법원 경매 AI 분석
+
+REST: `POST /rest/court_auction_ai`
+
+AI analysis of one court auction item: summary, points to note, risk factors and things to check, built from the item data and rights summary. 한 경매 물건의 요약·주목할 점·위험 요인·확인할 일을 구조화해 돌려줍니다. 참고 정보이며 투자 권유가 아닙니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `court` | `string` | 선택 / optional | 법원 이름 또는 법원 코드 |
+| `case_no` | `string` | 선택 / optional | 사건번호 |
+| `item_no` | `integer` | 선택 / optional | 물건 번호 |
+| `address` | `string` | 선택 / optional | 주소로 찾을 때 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_ai","arguments":{}}}
+```
+
+<a id="court-auction-bid-calc"></a>
+
+### `court_auction_bid_calc` — 법원 경매 입찰가 계산
+
+REST: `POST /rest/court_auction_bid_calc`
+
+Calculate break-even bid price and expected gain for a Korean court auction item from your cost assumptions. 희망 수익률과 취득·보유 비용 가정을 넣어 시나리오별 손익분기 입찰가와 예상 차익을 계산합니다. 물건을 찾지 못해도 입력 금액으로 바로 계산합니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `acquisition_price` | `integer` | **필수 / required** | 입찰가·취득가 (원). 별칭 bid_price |
+| `expected_price` | `integer` | 선택 / optional | 예상 낙찰가(원). 주면 목표 수익률을 만족하는 최대 입찰가를 계산합니다 |
+| `market_price` | `integer` | 선택 / optional | 시세 중위금액(원). 주면 as_market 손익을 함께 돌려줍니다 |
+| `target_return_pct` | `number` | 선택 / optional | 목표 수익률 % (기본 10) |
+| `acquisition_tax_pct` | `number` | 선택 / optional | 취득세율 % (기본 4.6) |
+| `repair_cost` | `integer` | 선택 / optional | 수리비(원, 기본 0) |
+| `movein_cost` | `integer` | 선택 / optional | 명도비(원, 기본 0) |
+| `financing_cost` | `integer` | 선택 / optional | 금융비용(원, 기본 0) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_bid_calc","arguments":{"acquisition_price":"<acquisition_price>"}}}
+```
+
+<a id="court-auction-batch"></a>
+
+### `court_auction_batch` — 법원 경매 대량 일괄 분석
+
+REST: `POST /rest/court_auction_batch`
+
+Batch-analyze up to 100 Korean court auction items by address or case numbers. 주소·사건 목록을 한 번에 보내 물건별로 예상 낙찰가 구간과 권리 위험 플래그를 받습니다. CSV 원문을 함께 돌려줘 표로 바로 가져갈 수 있습니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `items` | `array` | **필수 / required** | 주소 문자열 또는 {court, case_no, item_no, address} 객체 최대 100건. 줄바꿈 텍스트도 받습니다 |
+| `include` | `array` | 선택 / optional | 포함할 항목: estimate, rights, summary (기본 전부) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_batch","arguments":{"items":"<items>"}}}
+```
+
+<a id="court-auction-brief"></a>
+
+### `court_auction_brief` — 법원 경매 고객 브리핑
+
+REST: `POST /rest/court_auction_brief`
+
+Build a one-page client brief from a Korean court auction report in JSON, text or HTML. 종합 보고서를 고객에게 그대로 전달할 1장 요약으로 만듭니다. 원문 서류·사진 본문은 넣지 않습니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `court` | `string` | 선택 / optional | 법원 이름 또는 법원 코드 |
+| `case_no` | `string` | 선택 / optional | 사건번호 |
+| `item_no` | `integer` | 선택 / optional | 물건 번호 |
+| `address` | `string` | 선택 / optional | 주소로 찾을 때 |
+| `format` | `string` (text / json / html) | 선택 / optional | 출력 형식 (기본 text) |
+| `title` | `string` | 선택 / optional | 브리핑 제목 (최대 80자) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_brief","arguments":{}}}
+```
+
+<a id="court-auction-recommend"></a>
+
+### `court_auction_recommend` — 법원 경매 조건 맞춤 추천
+
+REST: `POST /rest/court_auction_recommend`
+
+Score Korean court auction items by strategy and refine the top five with expected price and bid calculation. 지역·용도·가격대·기일 조건과 투자 성향(안정·균형·공격)을 넣으면 후보를 점수화해 추천하고, 상위 5건의 예상 낙찰가와 입찰가 수익성을 함께 계산합니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `sido` | `string` | 선택 / optional | 시도. 예: 서울특별시, 서울, 경기도 |
+| `sigungu` | `string` | 선택 / optional | 시군구. 예: 강남구 |
+| `kind` | `string` | 선택 / optional | 용도. 예: 아파트, 오피스텔, 상가 |
+| `strategy` | `string` (stable / balanced / aggressive) | 선택 / optional | 투자 성향 (기본 balanced) |
+| `min_price` | `integer` | 선택 / optional | 최저매각가격 하한(원) |
+| `max_price` | `integer` | 선택 / optional | 최저매각가격 상한(원) |
+| `max_days_to_sale` | `integer` | 선택 / optional | 매각기일까지 최대 일수 (기본 60, 1~365) |
+| `limit` | `integer` | 선택 / optional | 추천 개수 (기본 10, 1~20) |
+| `target_return_pct` | `number` | 선택 / optional | 목표 수익률 % (기본 10) |
+| `repair_cost` | `integer` | 선택 / optional | 수리비(원, 기본 0) |
+| `movein_cost` | `integer` | 선택 / optional | 명도비(원, 기본 0) |
+| `include_ai` | `boolean` | 선택 / optional | AI 요약 포함 여부 (기본 true) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_recommend","arguments":{}}}
+```
+
+<a id="court-auction-compare"></a>
+
+### `court_auction_compare` — 법원 경매 물건 비교 분석
+
+REST: `POST /rest/court_auction_compare`
+
+Compare two to five Korean court auction items side by side with estimates, market references, bid calculations and optional rights. 예상 낙찰가·시세·입찰가 수익성·권리관계를 같은 기준으로 비교해 순위·차이·CSV를 돌려줍니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `items` | `array` | **필수 / required** | 주소 문자열, {court, case_no, item_no, address} 객체, 또는 줄바꿈 텍스트 2~5건 |
+| `include` | `array` | 선택 / optional | estimate, market, calc, rights 중 선택 (기본 estimate, market, calc) |
+| `include_rights` | `boolean` | 선택 / optional | 권리관계 비교 포함 여부 |
+| `include_ai` | `boolean` | 선택 / optional | AI 요약 포함 여부 (기본 true) |
+| `target_return_pct` | `number` | 선택 / optional | 목표 수익률 % (기본 10) |
+| `repair_cost` | `integer` | 선택 / optional | 수리비(원, 기본 0) |
+| `movein_cost` | `integer` | 선택 / optional | 명도비(원, 기본 0) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_compare","arguments":{"items":"<items>"}}}
+```
+
+<a id="court-auction-investment"></a>
+
+### `court_auction_investment` — 법원 경매 수익형 투자·대출 분석
+
+REST: `POST /rest/court_auction_investment`
+
+Calculate LTV, loan amortization, NOI, cap rate, DSCR, IRR, break-even and sensitivity for a Korean court auction investment. 취득가·임대료·대출 조건으로 수익형 투자 지표와 출구 시나리오를 계산합니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `acquisition_price` | `integer` | **필수 / required** | 취득가·입찰가(원) |
+| `monthly_rent` | `integer` | 선택 / optional | 월 임대료(원). annual_rent와 둘 중 하나 필수 |
+| `annual_rent` | `integer` | 선택 / optional | 연 임대료(원) |
+| `acquisition_tax_pct` | `number` | 선택 / optional | 취득세율 % (기본 4.6) |
+| `brokerage_pct` | `number` | 선택 / optional | 중개보수율 % (기본 0.9) |
+| `repair_cost` | `integer` | 선택 / optional | 수리비(원) |
+| `movein_cost` | `integer` | 선택 / optional | 명도비(원) |
+| `financing_cost` | `integer` | 선택 / optional | 금융비용(원) |
+| `ltv_pct` | `number` | 선택 / optional | LTV % (기본 60) |
+| `loan_amount` | `integer` | 선택 / optional | 대출액(원). 주면 ltv_pct보다 우선 |
+| `annual_interest_rate_pct` | `number` | 선택 / optional | 연 금리 % (기본 4.5) |
+| `loan_term_years` | `integer` | 선택 / optional | 대출 기간(년, 기본 20) |
+| `repayment_type` | `string` (amortizing / equal_principal / interest_only) | 선택 / optional | 상환 방식 (기본 amortizing) |
+| `vacancy_rate_pct` | `number` | 선택 / optional | 공실률 % (기본 5) |
+| `operating_expense_pct` | `number` | 선택 / optional | 운영비율 % (기본 25) |
+| `holding_years` | `integer` | 선택 / optional | 보유 기간(년, 기본 5) |
+| `annual_appreciation_pct` | `number` | 선택 / optional | 연 상승률 % (기본 0) |
+| `exit_cap_rate_pct` | `number` | 선택 / optional | 출구 Cap Rate % |
+| `exit_price` | `integer` | 선택 / optional | 출구 매도가(원). 주면 우선 적용 |
+| `selling_cost_pct` | `number` | 선택 / optional | 매도 비용률 % (기본 1.5) |
+| `include_ai` | `boolean` | 선택 / optional | AI 요약 포함 여부 (기본 true) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_investment","arguments":{"acquisition_price":"<acquisition_price>"}}}
+```
+
+<a id="court-auction-market-report"></a>
+
+### `court_auction_market_report` — 법원 경매 시장 리포트
+
+REST: `POST /rest/court_auction_market_report`
+
+Build a Korean court auction market report by region, property kind and period with period-over-period change, monthly trend and highlights. 지역·용도·기간별 매각률·낙찰가율·유찰 추이를 JSON·텍스트·HTML 리포트로 만듭니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `sido` | `string` | 선택 / optional | 시도. 예: 서울특별시, 서울, 경기도 |
+| `sigungu` | `string` | 선택 / optional | 시군구. 예: 강남구 |
+| `kind` | `string` | 선택 / optional | 용도. 예: 아파트, 오피스텔, 상가 |
+| `period` | `integer` | 선택 / optional | 최근 며칠 (기본 90, 7~365) |
+| `limit` | `integer` | 선택 / optional | 상위 시군구·용도 개수 (기본 10, 1~20) |
+| `format` | `string` (json / text / html) | 선택 / optional | 출력 형식 (기본 text) |
+| `title` | `string` | 선택 / optional | 리포트 제목 (최대 80자) |
+| `compare_previous` | `boolean` | 선택 / optional | 직전 동일 기간 비교 포함 여부 (기본 true) |
+| `include_ai` | `boolean` | 선택 / optional | AI 요약 포함 여부 (기본 true) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"court_auction_market_report","arguments":{}}}
+```
+
+<a id="lease-safety-check"></a>
+
+### `lease_safety_check` — 전세·임대차 안전 점검
+
+REST: `POST /rest/lease_safety_check`
+
+Check lease safety in Korea by combining registry risk with official price, market trades and building register. 등기부등본 텍스트와 보증금으로 안전 등급을 냅니다. pnu(19자리)를 넣으면 공시가격·건축물대장, lawd_cd(5자리)를 넣으면 최근 3개월 실거래가도 함께 조회합니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `text` | `string` | 선택 / optional | 등기부등본 텍스트 |
+| `deposit` | `integer` | 선택 / optional | 임차보증금(원) |
+| `pnu` | `string` | 선택 / optional | 토지·건물 고유번호 19자리 |
+| `lawd_cd` | `string` | 선택 / optional | 법정동코드 앞 5자리 |
+| `property_type` | `string` (apt / villa / house / officetel) | 선택 / optional | 부동산 유형, 기본 apt |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"lease_safety_check","arguments":{}}}
+```
+
+<a id="counterparty-compliance-report"></a>
+
+### `counterparty_compliance_report` — 거래처 컴플라이언스 리포트
+
+REST: `POST /rest/counterparty_compliance_report`
+
+Build a counterparty compliance report for a Korean company. 사업자등록번호(bizno)·기업 고유번호(corp_code)·기업명(name) 중 하나로 사업자 상태, 제재 명단 대조, 기업 개황을 한 번에 조회해 위험 등급과 근거를 돌려줍니다. 확인하지 못한 항목은 warnings에 표시합니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `bizno` | `string` | 선택 / optional | 사업자등록번호 10자리 |
+| `corp_code` | `string` | 선택 / optional | 기업 고유번호 8자리 |
+| `name` | `string` | 선택 / optional | 기업명 |
+| `country` | `string` | 선택 / optional | 제재 명단 기준 국가 코드, 기본 KR |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"counterparty_compliance_report","arguments":{}}}
+```
+
+<a id="req-efine-penalty-points"></a>
+
+### `req_efine_penalty_points` — 운전면허 벌점 조회 인증 요청
+
+REST: `POST /rest/req_efine_penalty_points` · 요금: 인증 발송 성공 시 20P
+
+운전면허 벌점 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_penalty_points에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_penalty_points","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-penalty-points"></a>
+
+### `get_efine_penalty_points` — 운전면허 벌점 조회 결과
+
+REST: `POST /rest/get_efine_penalty_points` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_penalty_points 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_penalty_points","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-muin-list"></a>
+
+### `req_efine_muin_list` — 무인단속내역 조회 인증 요청
+
+REST: `POST /rest/req_efine_muin_list` · 요금: 인증 발송 성공 시 20P
+
+무인단속내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_muin_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_muin_list","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-muin-list"></a>
+
+### `get_efine_muin_list` — 무인단속내역 조회 결과
+
+REST: `POST /rest/get_efine_muin_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_muin_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_muin_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-basic"></a>
+
+### `req_family_cert_basic` — 기본증명서 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_basic` · 요금: 인증 발송 성공 시 20P
+
+기본증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_basic에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_basic","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-basic"></a>
+
+### `get_family_cert_basic` — 기본증명서 발급 결과
+
+REST: `POST /rest/get_family_cert_basic` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_basic 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_basic","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-family"></a>
+
+### `req_family_cert_family` — 가족관계증명서 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_family` · 요금: 인증 발송 성공 시 20P
+
+가족관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_family에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_family","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-family"></a>
+
+### `get_family_cert_family` — 가족관계증명서 발급 결과
+
+REST: `POST /rest/get_family_cert_family` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_family 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_family","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-marriage"></a>
+
+### `req_family_cert_marriage` — 혼인관계증명서 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_marriage` · 요금: 인증 발송 성공 시 20P
+
+혼인관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_marriage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_marriage","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-marriage"></a>
+
+### `get_family_cert_marriage` — 혼인관계증명서 발급 결과
+
+REST: `POST /rest/get_family_cert_marriage` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_marriage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_marriage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-basic-detail"></a>
+
+### `req_family_cert_basic_detail` — 기본증명서 상세 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_basic_detail` · 요금: 인증 발송 성공 시 20P
+
+기본증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_basic_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_basic_detail","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-basic-detail"></a>
+
+### `get_family_cert_basic_detail` — 기본증명서 상세 발급 결과
+
+REST: `POST /rest/get_family_cert_basic_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_basic_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_basic_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-family-detail"></a>
+
+### `req_family_cert_family_detail` — 가족관계증명서 상세 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_family_detail` · 요금: 인증 발송 성공 시 20P
+
+가족관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_family_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_family_detail","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-family-detail"></a>
+
+### `get_family_cert_family_detail` — 가족관계증명서 상세 발급 결과
+
+REST: `POST /rest/get_family_cert_family_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_family_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_family_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-marriage-detail"></a>
+
+### `req_family_cert_marriage_detail` — 혼인관계증명서 상세 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_marriage_detail` · 요금: 인증 발송 성공 시 20P
+
+혼인관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_marriage_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_marriage_detail","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-marriage-detail"></a>
+
+### `get_family_cert_marriage_detail` — 혼인관계증명서 상세 발급 결과
+
+REST: `POST /rest/get_family_cert_marriage_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_marriage_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_marriage_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-adoption"></a>
+
+### `req_family_cert_adoption` — 입양관계증명서 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_adoption` · 요금: 인증 발송 성공 시 20P
+
+입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_adoption에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_adoption","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-adoption"></a>
+
+### `get_family_cert_adoption` — 입양관계증명서 발급 결과
+
+REST: `POST /rest/get_family_cert_adoption` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_adoption 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_adoption","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-adoption-detail"></a>
+
+### `req_family_cert_adoption_detail` — 입양관계증명서 상세 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_adoption_detail` · 요금: 인증 발송 성공 시 20P
+
+입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_adoption_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_adoption_detail","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-adoption-detail"></a>
+
+### `get_family_cert_adoption_detail` — 입양관계증명서 상세 발급 결과
+
+REST: `POST /rest/get_family_cert_adoption_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_adoption_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_adoption_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-full-adoption"></a>
+
+### `req_family_cert_full_adoption` — 친양자입양관계증명서 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_full_adoption` · 요금: 인증 발송 성공 시 20P
+
+친양자입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_full_adoption에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_full_adoption","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-full-adoption"></a>
+
+### `get_family_cert_full_adoption` — 친양자입양관계증명서 발급 결과
+
+REST: `POST /rest/get_family_cert_full_adoption` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_full_adoption 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_full_adoption","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-full-adoption-detail"></a>
+
+### `req_family_cert_full_adoption_detail` — 친양자입양관계증명서 상세 발급 인증 요청
+
+REST: `POST /rest/req_family_cert_full_adoption_detail` · 요금: 인증 발송 성공 시 20P
+
+친양자입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_full_adoption_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_full_adoption_detail","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-full-adoption-detail"></a>
+
+### `get_family_cert_full_adoption_detail` — 친양자입양관계증명서 상세 발급 결과
+
+REST: `POST /rest/get_family_cert_full_adoption_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_full_adoption_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_full_adoption_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhis-payment-certificate"></a>
+
+### `req_nhis_payment_certificate` — 건강보험료 납부확인서 발급 인증 요청
+
+REST: `POST /rest/req_nhis_payment_certificate` · 요금: 인증 발송 성공 시 20P
+
+건강보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_payment_certificate에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_no` | `string` | 선택 / optional | 사업장 납부확인서의 PDF 비밀번호로 쓸 사업자등록번호(숫자 10자리) |
+| `year` | `string` | 선택 / optional | 조회 연도 4자리. 없으면 올해 |
+| `yearFrom` | `string` | 선택 / optional | 조회 시작 연도 4자리 |
+| `yearTo` | `string` | 선택 / optional | 조회 종료 연도 4자리 |
+| `monthFrom` | `string` | 선택 / optional | 조회 시작 월 1~12. 없으면 1 |
+| `monthTo` | `string` | 선택 / optional | 조회 종료 월 1~12. 없으면 12 |
+| `purpose` | `string` | 선택 / optional | 발급 용도. payment(납부확인용, 기본)·year_end(연말정산용)·school(학교제출용)·income_tax(종합소득세신고용) |
+| `language` | `string` | 선택 / optional | 국문(ko, 기본) 또는 영문(en) |
+| `insurance` | `string` | 선택 / optional | all(건강·장기요양, 기본)·health(건강만)·longterm(장기요양만) |
+| `workplace` | `string` | 선택 / optional | 발급할 사업장. 사업장명·사업장관리번호·1부터 시작하는 순번. 없으면 첫 번째 |
+| `format` | `string` | 선택 / optional | pdf(기본) 또는 both. both 는 문서와 조회 요약을 함께 준다 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhis_payment_certificate","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-nhis-payment-certificate"></a>
+
+### `get_nhis_payment_certificate` — 건강보험료 납부확인서 발급 결과
+
+REST: `POST /rest/get_nhis_payment_certificate` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhis_payment_certificate 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhis_payment_certificate","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-license-info"></a>
+
+### `req_efine_license_info` — 운전면허 보유·상태 조회 인증 요청
+
+REST: `POST /rest/req_efine_license_info` · 요금: 인증 발송 성공 시 20P
+
+운전면허 보유·상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_license_info에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_license_info","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-license-info"></a>
+
+### `get_efine_license_info` — 운전면허 보유·상태 조회 결과
+
+REST: `POST /rest/get_efine_license_info` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_license_info 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_license_info","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-license-suspension"></a>
+
+### `req_efine_license_suspension` — 운전면허 정지기간 조회 인증 요청
+
+REST: `POST /rest/req_efine_license_suspension` · 요금: 인증 발송 성공 시 20P
+
+운전면허 정지기간 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_license_suspension에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_license_suspension","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-license-suspension"></a>
+
+### `get_efine_license_suspension` — 운전면허 정지기간 조회 결과
+
+REST: `POST /rest/get_efine_license_suspension` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_license_suspension 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_license_suspension","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-license-incapacity"></a>
+
+### `req_efine_license_incapacity` — 운전면허 결격기간 조회 인증 요청
+
+REST: `POST /rest/req_efine_license_incapacity` · 요금: 인증 발송 성공 시 20P
+
+운전면허 결격기간 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_license_incapacity에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_license_incapacity","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-license-incapacity"></a>
+
+### `get_efine_license_incapacity` — 운전면허 결격기간 조회 결과
+
+REST: `POST /rest/get_efine_license_incapacity` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_license_incapacity 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_license_incapacity","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-international-license"></a>
+
+### `req_efine_international_license` — 국제운전면허 발급 조회 인증 요청
+
+REST: `POST /rest/req_efine_international_license` · 요금: 인증 발송 성공 시 20P
+
+국제운전면허 발급 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_international_license에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_international_license","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-international-license"></a>
+
+### `get_efine_international_license` — 국제운전면허 발급 조회 결과
+
+REST: `POST /rest/get_efine_international_license` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_international_license 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_international_license","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-fine-unpaid"></a>
+
+### `req_efine_fine_unpaid` — 교통 미납과태료 조회 인증 요청
+
+REST: `POST /rest/req_efine_fine_unpaid` · 요금: 인증 발송 성공 시 20P
+
+교통 미납과태료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_fine_unpaid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_fine_unpaid","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-fine-unpaid"></a>
+
+### `get_efine_fine_unpaid` — 교통 미납과태료 조회 결과
+
+REST: `POST /rest/get_efine_fine_unpaid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_fine_unpaid 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_fine_unpaid","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-fine-paid"></a>
+
+### `req_efine_fine_paid` — 교통 기납과태료 조회 인증 요청
+
+REST: `POST /rest/req_efine_fine_paid` · 요금: 인증 발송 성공 시 20P
+
+교통 기납과태료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_fine_paid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_fine_paid","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-fine-paid"></a>
+
+### `get_efine_fine_paid` — 교통 기납과태료 조회 결과
+
+REST: `POST /rest/get_efine_fine_paid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_fine_paid 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_fine_paid","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-penalty-unpaid"></a>
+
+### `req_efine_penalty_unpaid` — 교통 미납범칙금 조회 인증 요청
+
+REST: `POST /rest/req_efine_penalty_unpaid` · 요금: 인증 발송 성공 시 20P
+
+교통 미납범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_penalty_unpaid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_penalty_unpaid","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-penalty-unpaid"></a>
+
+### `get_efine_penalty_unpaid` — 교통 미납범칙금 조회 결과
+
+REST: `POST /rest/get_efine_penalty_unpaid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_penalty_unpaid 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_penalty_unpaid","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-penalty-paid"></a>
+
+### `req_efine_penalty_paid` — 교통 기납범칙금 조회 인증 요청
+
+REST: `POST /rest/req_efine_penalty_paid` · 요금: 인증 발송 성공 시 20P
+
+교통 기납범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_penalty_paid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_penalty_paid","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-penalty-paid"></a>
+
+### `get_efine_penalty_paid` — 교통 기납범칙금 조회 결과
+
+REST: `POST /rest/get_efine_penalty_paid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_penalty_paid 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_penalty_paid","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-violation-check"></a>
+
+### `req_efine_violation_check` — 교통법규 위반 사실확인 요청 조회 인증 요청
+
+REST: `POST /rest/req_efine_violation_check` · 요금: 인증 발송 성공 시 20P
+
+교통법규 위반 사실확인 요청 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_violation_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_violation_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-violation-check"></a>
+
+### `get_efine_violation_check` — 교통법규 위반 사실확인 요청 조회 결과
+
+REST: `POST /rest/get_efine_violation_check` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_violation_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_violation_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-efine-accident-confirm"></a>
+
+### `req_efine_accident_confirm` — 교통사고 사실확인원 대상 조회 인증 요청
+
+REST: `POST /rest/req_efine_accident_confirm` · 요금: 인증 발송 성공 시 20P
+
+교통사고 사실확인원 대상 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_accident_confirm에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_efine_accident_confirm","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-efine-accident-confirm"></a>
+
+### `get_efine_accident_confirm` — 교통사고 사실확인원 대상 조회 결과
+
+REST: `POST /rest/get_efine_accident_confirm` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_efine_accident_confirm 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_efine_accident_confirm","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-cash-receipt-issue"></a>
+
+### `req_cash_receipt_issue` — 현금영수증 발급 인증 요청
+
+REST: `POST /rest/req_cash_receipt_issue` · 요금: 인증 발송 성공 시 20P
+
+현금영수증 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_issue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `receipt_no` | `string` | **필수 / required** | 발급수단번호(휴대전화·주민등록번호·카드·사업자등록번호) |
+| `amount` | `number` | **필수 / required** | 총 거래금액(원) |
+| `idempotency_key` | `string` | **필수 / required** | 같은 발급을 두 번 처리하지 않게 하는 요청 키 |
+| `purpose` | `string` | 선택 / optional | 용도구분 0 소득공제 · 1 지출증빙. 기본 0 |
+| `transaction_type` | `string` | 선택 / optional | 거래유형 01 과세 · 02 면세 · 03 간이. 기본 01 |
+| `transaction_date` | `string` | 선택 / optional | 거래일자 8자리. 없으면 오늘 |
+| `memo` | `string` | 선택 / optional | 거래 메모 |
+| `tin` | `string` | 선택 / optional | 가맹점 사업자등록번호. 없으면 로그인 세션 값 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_cash_receipt_issue","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","receipt_no":"<receipt_no>","amount":"<amount>","idempotency_key":"<idempotency_key>"}}}
+```
+
+<a id="get-cash-receipt-issue"></a>
+
+### `get_cash_receipt_issue` — 현금영수증 발급 결과
+
+REST: `POST /rest/get_cash_receipt_issue` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_cash_receipt_issue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_cash_receipt_issue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-cash-receipt-cancel"></a>
+
+### `req_cash_receipt_cancel` — 현금영수증 취소 인증 요청
+
+REST: `POST /rest/req_cash_receipt_cancel` · 요금: 인증 발송 성공 시 20P
+
+현금영수증 취소를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_cancel에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approval_no` | `string` | **필수 / required** | 당초 발급 승인번호 |
+| `cancel_reason` | `string` | 선택 / optional | 취소사유 1 거래취소 · 2 발급오류 · 3 기타. 기본 1 |
+| `origin_transaction_date` | `string` | 선택 / optional | 당초 거래일자 8자리. 없으면 발급내역에서 찾는다 |
+| `receipt_no` | `string` | **필수 / required** | 당초 발급 때 쓴 발급수단번호(휴대전화·주민등록번호·카드·사업자등록번호) |
+| `amount` | `number` | 선택 / optional | 당초 총 거래금액. 없으면 발급내역 값 |
+| `purpose` | `string` | 선택 / optional | 용도구분 0 소득공제 · 1 지출증빙. 없으면 발급내역 값 |
+| `lookup_from` | `string` | 선택 / optional | 당초 거래를 찾을 조회 시작일 8자리. 없으면 최근 31일을 최신부터 찾는다 |
+| `lookup_to` | `string` | 선택 / optional | 당초 거래를 찾을 조회 종료일 8자리. 없으면 조회 시작일까지 |
+| `tin` | `string` | 선택 / optional | 가맹점 사업자등록번호. 없으면 로그인 세션 값 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_cash_receipt_cancel","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","approval_no":"<approval_no>","receipt_no":"<receipt_no>"}}}
+```
+
+<a id="get-cash-receipt-cancel"></a>
+
+### `get_cash_receipt_cancel` — 현금영수증 취소 결과
+
+REST: `POST /rest/get_cash_receipt_cancel` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_cash_receipt_cancel 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_cash_receipt_cancel","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-cash-receipt-amend"></a>
+
+### `req_cash_receipt_amend` — 현금영수증 정정 인증 요청
+
+REST: `POST /rest/req_cash_receipt_amend` · 요금: 인증 발송 성공 시 20P
+
+현금영수증 정정을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_amend에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approval_no` | `string` | **필수 / required** | 당초 발급 승인번호 |
+| `receipt_no` | `string` | **필수 / required** | 발급수단번호(휴대전화·주민등록번호·카드·사업자등록번호) |
+| `amount` | `number` | **필수 / required** | 정정할 총 거래금액(원) |
+| `purpose` | `string` | 선택 / optional | 용도구분 0 소득공제 · 1 지출증빙. 기본 0 |
+| `transaction_type` | `string` | 선택 / optional | 거래유형 01 과세 · 02 면세 · 03 간이. 기본 01 |
+| `tin` | `string` | 선택 / optional | 가맹점 사업자등록번호. 없으면 로그인 세션 값 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_cash_receipt_amend","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","approval_no":"<approval_no>","receipt_no":"<receipt_no>","amount":"<amount>"}}}
+```
+
+<a id="get-cash-receipt-amend"></a>
+
+### `get_cash_receipt_amend` — 현금영수증 정정 결과
+
+REST: `POST /rest/get_cash_receipt_amend` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_cash_receipt_amend 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_cash_receipt_amend","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-cash-receipt-list"></a>
+
+### `req_cash_receipt_list` — 현금영수증 발급내역 조회 인증 요청
+
+REST: `POST /rest/req_cash_receipt_list` · 요금: 인증 발송 성공 시 20P
+
+현금영수증 발급내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리. 없으면 오늘 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리. 없으면 오늘 |
+| `approval_no` | `string` | 선택 / optional | 승인번호로 한 건만 조회 |
+| `receipt_no` | `string` | 선택 / optional | 발급수단번호로 조회 |
+| `transaction_class` | `string` | 선택 / optional | 거래구분 0 승인 · 1 취소 |
+| `transaction_type` | `string` | 선택 / optional | 거래유형 01 과세 · 02 면세 · 03 간이 |
+| `tin` | `string` | 선택 / optional | 가맹점 사업자등록번호. 없으면 로그인 세션 값 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_cash_receipt_list","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-cash-receipt-list"></a>
+
+### `get_cash_receipt_list` — 현금영수증 발급내역 조회 결과
+
+REST: `POST /rest/get_cash_receipt_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_cash_receipt_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_cash_receipt_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-income-by-payer"></a>
+
+### `req_income_by_payer` — 일용·간이·용역 소득내역 인증 요청
+
+REST: `POST /rest/req_income_by_payer` · 요금: 인증 발송 성공 시 20P
+
+일용·간이·용역 소득내역을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_by_payer에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `incomeYears` | `integer` | 선택 / optional | 소득 조회 연수(1~3). 기본 1 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_income_by_payer","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-income-by-payer"></a>
+
+### `get_income_by_payer` — 일용·간이·용역 소득내역 결과
+
+REST: `POST /rest/get_income_by_payer` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_income_by_payer 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_income_by_payer","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-income-data-check"></a>
+
+### `req_income_data_check` — 소득자료 확인 인증 요청
+
+REST: `POST /rest/req_income_data_check` · 요금: 인증 발송 성공 시 20P
+
+소득자료 확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_data_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `incomeYears` | `integer` | 선택 / optional | 소득자료 조회 연수(1~3). 기본 1 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_income_data_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-income-data-check"></a>
+
+### `get_income_data_check` — 소득자료 확인 결과
+
+REST: `POST /rest/get_income_data_check` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_income_data_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_income_data_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-withholding-submit-history"></a>
+
+### `req_withholding_submit_history` — 지급명세서 제출내역조회 인증 요청
+
+REST: `POST /rest/req_withholding_submit_history` · 요금: 인증 발송 성공 시 20P
+
+지급명세서 제출내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_withholding_submit_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `year` | `number` | 선택 / optional | 귀속연도 4자리. 없으면 올해 |
+| `kind` | `string` | 선택 / optional | 지급명세서 종류 코드. 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_withholding_submit_history","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-withholding-submit-history"></a>
+
+### `get_withholding_submit_history` — 지급명세서 제출내역조회 결과
+
+REST: `POST /rest/get_withholding_submit_history` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_withholding_submit_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_withholding_submit_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wage-income-statement"></a>
+
+### `req_wage_income_statement` — 근로소득지급명세서 조회 인증 요청
+
+REST: `POST /rest/req_wage_income_statement` · 요금: 인증 발송 성공 시 20P
+
+근로소득지급명세서 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wage_income_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `year` | `string` | 선택 / optional | 귀속연도 4자리. 없으면 전체 |
+| `kind` | `string` | 선택 / optional | 지급명세서 종류 코드(예: A0051). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wage_income_statement","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-wage-income-statement"></a>
+
+### `get_wage_income_statement` — 근로소득지급명세서 조회 결과
+
+REST: `POST /rest/get_wage_income_statement` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wage_income_statement 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wage_income_statement","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-tax-payment-history"></a>
+
+### `req_tax_payment_history` — 국세 납부·환급·체납조회 인증 요청
+
+REST: `POST /rest/req_tax_payment_history` · 요금: 인증 발송 성공 시 20P
+
+국세 납부·환급·체납조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_payment_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `years` | `integer` | 선택 / optional | 조회 연수(1~10). 기본 1 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_tax_payment_history","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-tax-payment-history"></a>
+
+### `get_tax_payment_history` — 국세 납부·환급·체납조회 결과
+
+REST: `POST /rest/get_tax_payment_history` · 요금: 최초 결과 240P; 대기·유효기간 내 재조회 무료
+
+req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_tax_payment_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_tax_payment_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-local-tax-payment"></a>
+
+### `req_local_tax_payment` — 지방세 납부·환급조회 인증 요청
+
+REST: `POST /rest/req_local_tax_payment` · 요금: 인증 발송 성공 시 20P
+
+지방세 납부·환급조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_local_tax_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `months` | `integer` | 선택 / optional | 조회 기간 개월 수(1~24). 기본 12 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_local_tax_payment","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-local-tax-payment"></a>
+
+### `get_local_tax_payment` — 지방세 납부·환급조회 결과
+
+REST: `POST /rest/get_local_tax_payment` · 요금: 최초 결과 240P; 대기·유효기간 내 재조회 무료
+
+req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_local_tax_payment 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_local_tax_payment","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-police-penalty"></a>
+
+### `req_police_penalty` — 기납 과태료·범칙금 조회 인증 요청
+
+REST: `POST /rest/req_police_penalty` · 요금: 인증 발송 성공 시 20P
+
+기납 과태료·범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_police_penalty에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_police_penalty","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-police-penalty"></a>
+
+### `get_police_penalty` — 기납 과태료·범칙금 조회 결과
+
+REST: `POST /rest/get_police_penalty` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_police_penalty 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_police_penalty","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-mortgage-loan"></a>
+
+### `req_mortgage_loan` — 주택담보대출 조회 인증 요청
+
+REST: `POST /rest/req_mortgage_loan` · 요금: 인증 발송 성공 시 20P
+
+주택담보대출 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_mortgage_loan에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_mortgage_loan","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-mortgage-loan"></a>
+
+### `get_mortgage_loan` — 주택담보대출 조회 결과
+
+REST: `POST /rest/get_mortgage_loan` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_mortgage_loan 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_mortgage_loan","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-housing-refund-balance"></a>
+
+### `req_housing_refund_balance` — 주택자금대출 보증료 미환급금 조회 인증 요청
+
+REST: `POST /rest/req_housing_refund_balance` · 요금: 인증 발송 성공 시 20P
+
+주택자금대출 보증료 미환급금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_refund_balance에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_housing_refund_balance","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-housing-refund-balance"></a>
+
+### `get_housing_refund_balance` — 주택자금대출 보증료 미환급금 조회 결과
+
+REST: `POST /rest/get_housing_refund_balance` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_housing_refund_balance 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_housing_refund_balance","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-housing-pension-balance"></a>
+
+### `req_housing_pension_balance` — 주택연금 보증잔액 조회 인증 요청
+
+REST: `POST /rest/req_housing_pension_balance` · 요금: 인증 발송 성공 시 20P
+
+주택연금 보증잔액 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_pension_balance에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_housing_pension_balance","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-housing-pension-balance"></a>
+
+### `get_housing_pension_balance` — 주택연금 보증잔액 조회 결과
+
+REST: `POST /rest/get_housing_pension_balance` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_housing_pension_balance 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_housing_pension_balance","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-housing-loan-stage"></a>
+
+### `req_housing_loan_stage` — 주택금융 대출진행단계 조회 인증 요청
+
+REST: `POST /rest/req_housing_loan_stage` · 요금: 인증 발송 성공 시 20P
+
+주택금융 대출진행단계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_loan_stage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_housing_loan_stage","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-housing-loan-stage"></a>
+
+### `get_housing_loan_stage` — 주택금융 대출진행단계 조회 결과
+
+REST: `POST /rest/get_housing_loan_stage` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_housing_loan_stage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_housing_loan_stage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-mortgage-application"></a>
+
+### `req_mortgage_application` — 모기지론 신청결과 조회 인증 요청
+
+REST: `POST /rest/req_mortgage_application` · 요금: 인증 발송 성공 시 20P
+
+모기지론 신청결과 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_mortgage_application에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_mortgage_application","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-mortgage-application"></a>
+
+### `get_mortgage_application` — 모기지론 신청결과 조회 결과
+
+REST: `POST /rest/get_mortgage_application` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_mortgage_application 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_mortgage_application","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-parking-fine-target"></a>
+
+### `req_parking_fine_target` — 주정차 과태료 납부 대상 확인 인증 요청
+
+REST: `POST /rest/req_parking_fine_target` · 요금: 인증 발송 성공 시 20P
+
+주정차 과태료 납부 대상 확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_parking_fine_target에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_parking_fine_target","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-parking-fine-target"></a>
+
+### `get_parking_fine_target` — 주정차 과태료 납부 대상 확인 결과
+
+REST: `POST /rest/get_parking_fine_target` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_parking_fine_target 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_parking_fine_target","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-confirm-verify"></a>
+
+### `req_confirm_verify` — 자격 확인서 진위확인 인증 요청
+
+REST: `POST /rest/req_confirm_verify` · 요금: 인증 발송 성공 시 20P
+
+자격 확인서 진위확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_confirm_verify에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `docNo` | `string` | **필수 / required** | 확인서 문서번호(예: HRD-0000-0000) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_confirm_verify","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","docNo":"<docNo>"}}}
+```
+
+<a id="get-confirm-verify"></a>
+
+### `get_confirm_verify` — 자격 확인서 진위확인 결과
+
+REST: `POST /rest/get_confirm_verify` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_confirm_verify 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_confirm_verify","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-power-bill"></a>
+
+### `req_power_bill` — 전기요금 납부내역 조회 인증 요청
+
+REST: `POST /rest/req_power_bill` · 요금: 인증 발송 성공 시 20P
+
+전기요금 납부내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_power_bill에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `customerNo` | `string` | **필수 / required** | 전기요금 고객번호 10자리 |
+| `billYm` | `string` | 선택 / optional | 청구년월 YYYYMM. 기본 이번 달 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_power_bill","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","customerNo":"<customerNo>"}}}
+```
+
+<a id="get-power-bill"></a>
+
+### `get_power_bill` — 전기요금 납부내역 조회 결과
+
+REST: `POST /rest/get_power_bill` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_power_bill 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_power_bill","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-employment-insurance-burden"></a>
+
+### `req_employment_insurance_burden` — 고용·산재보험 사업장 부과내역 조회 인증 요청
+
+REST: `POST /rest/req_employment_insurance_burden` · 요금: 인증 발송 성공 시 20P
+
+고용·산재보험 사업장 부과내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_employment_insurance_burden에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `bizRegNo` | `string` | **필수 / required** | 사업자관리번호(사업장의 고용·산재보험 사업자관리번호) |
+| `insuranceYear` | `string` | 선택 / optional | 보험연도 4자리. 기본 올해 |
+| `rounding` | `string` | 선택 / optional | 단수처리 여부. Y 또는 N. 기본 빈 값(화면 기본) |
+| `repRrno` | `string` | 선택 / optional | 대표자 주민등록번호 앞자리 6자리. 개인 사업장이면 생략(로그인 세션 값 사용) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_employment_insurance_burden","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","bizRegNo":"<bizRegNo>"}}}
+```
+
+<a id="get-employment-insurance-burden"></a>
+
+### `get_employment_insurance_burden` — 고용·산재보험 사업장 부과내역 조회 결과
+
+REST: `POST /rest/get_employment_insurance_burden` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_employment_insurance_burden 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_employment_insurance_burden","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-gwangju-water-bill"></a>
+
+### `req_gwangju_water_bill` — 광주 상수도요금 전자고지 신청 결과 조회 인증 요청
+
+REST: `POST /rest/req_gwangju_water_bill` · 요금: 인증 발송 성공 시 20P
+
+광주 상수도요금 전자고지 신청 결과 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_gwangju_water_bill에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `receiptNo` | `string` | **필수 / required** | 민원접수번호 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_gwangju_water_bill","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","receiptNo":"<receiptNo>"}}}
+```
+
+<a id="get-gwangju-water-bill"></a>
+
+### `get_gwangju_water_bill` — 광주 상수도요금 전자고지 신청 결과 조회 결과
+
+REST: `POST /rest/get_gwangju_water_bill` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_gwangju_water_bill 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_gwangju_water_bill","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-tech-cert-verify"></a>
+
+### `req_tech_cert_verify` — 국가기술자격증 진위확인 인증 요청
+
+REST: `POST /rest/req_tech_cert_verify` · 요금: 인증 발송 성공 시 20P
+
+국가기술자격증 진위확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tech_cert_verify에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `certNo` | `string` | **필수 / required** | 자격증번호 |
+| `instCd` | `string` | 선택 / optional | 요청기관코드. 생략 가능 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_tech_cert_verify","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","certNo":"<certNo>"}}}
+```
+
+<a id="get-tech-cert-verify"></a>
+
+### `get_tech_cert_verify` — 국가기술자격증 진위확인 결과
+
+REST: `POST /rest/get_tech_cert_verify` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_tech_cert_verify 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_tech_cert_verify","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-social-insurance-workplace"></a>
+
+### `req_social_insurance_workplace` — 사업장 4대 사회보험료 조회 인증 요청
+
+REST: `POST /rest/req_social_insurance_workplace` · 요금: 인증 발송 성공 시 20P
+
+사업장 4대 사회보험료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_social_insurance_workplace에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `unifiedNo` | `string` | **필수 / required** | 통합납부번호 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_social_insurance_workplace","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","unifiedNo":"<unifiedNo>"}}}
+```
+
+<a id="get-social-insurance-workplace"></a>
+
+### `get_social_insurance_workplace` — 사업장 4대 사회보험료 조회 결과
+
+REST: `POST /rest/get_social_insurance_workplace` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_social_insurance_workplace 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_social_insurance_workplace","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhis-premium-status"></a>
+
+### `req_nhis_premium_status` — 건강·연금보험료 납부 현황 조회 인증 요청
+
+REST: `POST /rest/req_nhis_premium_status` · 요금: 인증 발송 성공 시 20P
+
+건강·연금보험료 납부 현황 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_premium_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `se` | `string` | 선택 / optional | 구분 코드. 기본 01. 실측에서 확정한다. |
+| `fromYm` | `string` | 선택 / optional | 조회시작년월 YYYYMM. 기본 올해 1월 |
+| `toYm` | `string` | 선택 / optional | 조회종료년월 YYYYMM. 기본 이번 달 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhis_premium_status","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-nhis-premium-status"></a>
+
+### `get_nhis_premium_status` — 건강·연금보험료 납부 현황 조회 결과
+
+REST: `POST /rest/get_nhis_premium_status` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhis_premium_status 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhis_premium_status","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-accident-free-7y"></a>
+
+### `req_accident_free_7y` — 7년 무사고 조회 인증 요청
+
+REST: `POST /rest/req_accident_free_7y` · 요금: 인증 발송 성공 시 20P
+
+7년 무사고 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_accident_free_7y에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_accident_free_7y","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-accident-free-7y"></a>
+
+### `get_accident_free_7y` — 7년 무사고 조회 결과
+
+REST: `POST /rest/get_accident_free_7y` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_accident_free_7y 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_accident_free_7y","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-franchise-sales-total"></a>
+
+### `req_franchise_sales_total` — 가맹점 매출내역 누계 조회 인증 요청
+
+REST: `POST /rest/req_franchise_sales_total` · 요금: 인증 발송 성공 시 20P
+
+가맹점 매출내역 누계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_franchise_sales_total에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `bizNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `year` | `string` | 선택 / optional | 조회연도 4자리. 기본 올해 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_franchise_sales_total","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","bizNo":"<bizNo>"}}}
+```
+
+<a id="get-franchise-sales-total"></a>
+
+### `get_franchise_sales_total` — 가맹점 매출내역 누계 조회 결과
+
+REST: `POST /rest/get_franchise_sales_total` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_franchise_sales_total 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_franchise_sales_total","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-biz-purchase-total"></a>
+
+### `req_biz_purchase_total` — 사업자 매입내역 누계 조회 인증 요청
+
+REST: `POST /rest/req_biz_purchase_total` · 요금: 인증 발송 성공 시 20P
+
+사업자 매입내역 누계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_biz_purchase_total에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `bizNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `year` | `string` | 선택 / optional | 조회연도 4자리. 기본 올해 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_biz_purchase_total","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","bizNo":"<bizNo>"}}}
+```
+
+<a id="get-biz-purchase-total"></a>
+
+### `get_biz_purchase_total` — 사업자 매입내역 누계 조회 결과
+
+REST: `POST /rest/get_biz_purchase_total` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_biz_purchase_total 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_biz_purchase_total","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-consumer-usage-total"></a>
+
+### `req_consumer_usage_total` — 소비자 사용내역 누계 조회 인증 요청
+
+REST: `POST /rest/req_consumer_usage_total` · 요금: 인증 발송 성공 시 20P
+
+소비자 사용내역 누계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_consumer_usage_total에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `year` | `string` | 선택 / optional | 조회연도 4자리. 기본 올해 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_consumer_usage_total","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-consumer-usage-total"></a>
+
+### `get_consumer_usage_total` — 소비자 사용내역 누계 조회 결과
+
+REST: `POST /rest/get_consumer_usage_total` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_consumer_usage_total 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_consumer_usage_total","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-standard-pay-history"></a>
+
+### `req_standard_pay_history` — 중소기업사업주 기준보수이력 조회 인증 요청
+
+REST: `POST /rest/req_standard_pay_history` · 요금: 인증 발송 성공 시 20P
+
+중소기업사업주 기준보수이력 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_standard_pay_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `insrncSe` | `string` | 선택 / optional | 보험구분 코드. 실측에서 확정한다. 생략 가능 |
+| `workplaceName` | `string` | **필수 / required** | 사업장명 |
+| `ownerName` | `string` | **필수 / required** | 대표자명 |
+| `ownerRrno` | `string` | **필수 / required** | 대표자 주민등록번호 13자리 |
+| `insuranceYear` | `string` | 선택 / optional | 보험연도 4자리. 기본 올해 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_standard_pay_history","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","workplaceName":"<workplaceName>","ownerName":"<ownerName>","ownerRrno":"<ownerRrno>"}}}
+```
+
+<a id="get-standard-pay-history"></a>
+
+### `get_standard_pay_history` — 중소기업사업주 기준보수이력 조회 결과
+
+REST: `POST /rest/get_standard_pay_history` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_standard_pay_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_standard_pay_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-passport-status"></a>
+
+### `req_passport_status` — 여권 발급 상태 조회 인증 요청
+
+REST: `POST /rest/req_passport_status` · 요금: 인증 발송 성공 시 20P
+
+여권 발급 상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_passport_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `unityRcptNo` | `string` | **필수 / required** | 통합접수번호 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_passport_status","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","unityRcptNo":"<unityRcptNo>"}}}
+```
+
+<a id="get-passport-status"></a>
+
+### `get_passport_status` — 여권 발급 상태 조회 결과
+
+REST: `POST /rest/get_passport_status` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_passport_status 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_passport_status","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-passport-history"></a>
+
+### `req_passport_history` — 여권 발급 이력 조회 인증 요청
+
+REST: `POST /rest/req_passport_history` · 요금: 인증 발송 성공 시 20P
+
+여권 발급 이력 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_passport_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_passport_history","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-passport-history"></a>
+
+### `get_passport_history` — 여권 발급 이력 조회 결과
+
+REST: `POST /rest/get_passport_history` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_passport_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_passport_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-military-service-cert"></a>
+
+### `req_military_service_cert` — 병적증명서 발급 인증 요청
+
+REST: `POST /rest/req_military_service_cert` · 요금: 인증 발송 성공 시 20P
+
+병적증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_military_service_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `sido` | `string` | **필수 / required** | 본거지(주민등록상 주소)의 시도. 예: 서울특별시 |
+| `sigungu` | `string` | **필수 / required** | 본거지(주민등록상 주소)의 시군구. 시도까지 함께 보내야 법정동 코드를 찾습니다. 예: 구로구 |
+| `address` | `string` | 선택 / optional | 본거지의 도로명주소. 시도·시군구를 뺀 도로명과 건물번호를 넣습니다. 예: 경인로 123. 넣으면 신청서의 번지·상세주소를 주소검색 결과로 채웁니다. |
+| `bungi` | `string` | 선택 / optional | 본거지의 지번(본번-부번). address 를 넣지 않을 때 대신 씁니다. 예: 123-4 |
+| `serviceStatus` | `string` | 선택 / optional | 복무 상태. '복무 마침' 또는 '복무 안마침'(최근 1개월 이내 전역자 포함) 중 하나입니다. 생략하면 복무 안마침(미필)으로 발급합니다. 군필자는 '복무 마침'을 넣습니다. |
+| `language` | `string` | 선택 / optional | 언어구분. 국문(한글)만 지원합니다. 영문은 사람이 직접 승인해야 해서 즉시 발급되지 않으므로 영문을 넣으면 접수 전에 거절합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_military_service_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-military-service-cert"></a>
+
+### `get_military_service_cert` — 병적증명서 발급 결과
+
+REST: `POST /rest/get_military_service_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_military_service_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_military_service_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-vehicle-register-doc"></a>
+
+### `req_vehicle_register_doc` — 자동차등록원부 조회 접수
+
+REST: `POST /rest/req_vehicle_register_doc` · 요금: 접수 성공 시 20P
+
+자동차등록원부 조회를 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_vehicle_register_doc에 전달하세요. 같은 대상을 반복 접수하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `carNumber` | `string` | **필수 / required** | 자동차 등록번호. 예: 12가1234 |
+| `ownerName` | `string` | **필수 / required** | 차량 소유자명. 법인차는 법인명(예: 주식회사 에이픽)을 씁니다. (주)·주식회사·띄어쓰기 표기가 달라도 자동으로 변형해 대조합니다. 소유자 주민(법인)등록번호는 입력하지 않습니다. |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식. json=등록원부를 파싱한 차량정보(기본)·pdf=원본 PDF(base64)·both=둘 다 |
+| `privacy` | `string` | 선택 / optional | 소유자 주민등록번호 공개 여부. 공개·비공개·비공개(주민번호)·비공개(사용본거지). 기본 비공개(주민번호) |
+| `scope` | `string` | 선택 / optional | 자동차 등록내역 표시. 전체 내역 또는 최종 내역. 기본 전체 내역 |
+| `admdstCd` | `string` | 선택 / optional | 사용본거지 법정동코드. 생략 가능 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_vehicle_register_doc","arguments":{"carNumber":"<carNumber>","ownerName":"<ownerName>"}}}
+```
+
+<a id="get-vehicle-register-doc"></a>
+
+### `get_vehicle_register_doc` — 자동차등록원부 조회 결과
+
+REST: `POST /rest/get_vehicle_register_doc` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_vehicle_register_doc 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_vehicle_register_doc","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-vehicle-owner-verify"></a>
+
+### `req_vehicle_owner_verify` — 차량 소유자 확인 접수
+
+REST: `POST /rest/req_vehicle_owner_verify` · 요금: 접수 성공 시 20P
+
+차량 소유자 확인을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_vehicle_owner_verify에 전달하세요. 같은 대상을 반복 접수하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `carNumber` | `string` | **필수 / required** | 자동차 등록번호. 예: 12가1234 |
+| `ownerName` | `string` | **필수 / required** | 차량 소유자명. 법인차는 법인명(예: 주식회사 에이픽)을 씁니다. (주)·주식회사·띄어쓰기 표기가 달라도 자동으로 변형해 대조합니다. 소유자 주민(법인)등록번호는 입력하지 않습니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_vehicle_owner_verify","arguments":{"carNumber":"<carNumber>","ownerName":"<ownerName>"}}}
+```
+
+<a id="get-vehicle-owner-verify"></a>
+
+### `get_vehicle_owner_verify` — 차량 소유자 확인 결과
+
+REST: `POST /rest/get_vehicle_owner_verify` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_vehicle_owner_verify 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_vehicle_owner_verify","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-driver-career-cert"></a>
+
+### `req_driver_career_cert` — 운전경력증명서 발급 인증 요청
+
+REST: `POST /rest/req_driver_career_cert` · 요금: 인증 발송 성공 시 20P
+
+운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_driver_career_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `licenseNo` | `string` | **필수 / required** | 운전면허번호 12자리. 예: 111465276810 |
+| `reason` | `string` | 선택 / optional | 발급 사유. 신청서의 '용도' 칸에 들어간다. 생략하면 '기타' |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_driver_career_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","licenseNo":"<licenseNo>"}}}
+```
+
+<a id="get-driver-career-cert"></a>
+
+### `get_driver_career_cert` — 운전경력증명서 발급 결과
+
+REST: `POST /rest/get_driver_career_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_driver_career_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_driver_career_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-local-tax-clearance-cert"></a>
+
+### `req_local_tax_clearance_cert` — 지방세 납세증명서 발급 인증 요청
+
+REST: `POST /rest/req_local_tax_clearance_cert` · 요금: 인증 발송 성공 시 20P
+
+지방세 납세증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_local_tax_clearance_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `address` | `string` | **필수 / required** | 납세자 주소(기본주소). 예: 서울특별시 구로구 디지털로 1 |
+| `zipcode` | `string` | 선택 / optional | 우편번호 5자리. 생략 가능 |
+| `addressDetail` | `string` | 선택 / optional | 상세주소. 예: 101동 1001호 |
+| `purpose` | `string` | 선택 / optional | 용도. 대금수령·해외이주·부동산신탁동기·기타 중 하나. 기본 기타 |
+| `rrnoDisplay` | `string` | 선택 / optional | 주민등록번호 표기. 전체표기 또는 일부표기. 기본 일부표기 |
+| `payer` | `string` | 선택 / optional | 납세자명. 생략하면 신청인 성명 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_local_tax_clearance_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","address":"<address>"}}}
+```
+
+<a id="get-local-tax-clearance-cert"></a>
+
+### `get_local_tax_clearance_cert` — 지방세 납세증명서 발급 결과
+
+REST: `POST /rest/get_local_tax_clearance_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_local_tax_clearance_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_local_tax_clearance_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-immigration-fact-cert"></a>
+
+### `req_immigration_fact_cert` — 출입국에 관한 사실증명 발급 인증 요청
+
+REST: `POST /rest/req_immigration_fact_cert` · 요금: 인증 발송 성공 시 20P
+
+출입국에 관한 사실증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_immigration_fact_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `period_start` | `string` | **필수 / required** | 기록 대조 시작일. YYYYMMDD 또는 YYYY-MM-DD. 예: 2020-10-10 |
+| `period_end` | `string` | **필수 / required** | 기록 대조 종료일. YYYYMMDD 또는 YYYY-MM-DD. 예: 2023-01-01 |
+| `english_name` | `string` | 선택 / optional | 영문명 병기 여부 Y/N. 기본 N |
+| `show_rrno_back` | `string` | 선택 / optional | 주민등록번호 뒷자리 표시 여부 Y/N. 기본 Y |
+| `sailor_record` | `string` | 선택 / optional | 선원기록 포함 여부 Y/N. 기본 N |
+| `north_korea_visit` | `string` | 선택 / optional | 남북왕래 기록 포함 여부 Y/N. 기본 N |
+| `immigration_record` | `string` | 선택 / optional | 출입국 기록 포함 여부 Y/N. 기본 Y |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_immigration_fact_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","period_start":"<period_start>","period_end":"<period_end>"}}}
+```
+
+<a id="get-immigration-fact-cert"></a>
+
+### `get_immigration_fact_cert` — 출입국에 관한 사실증명 발급 결과
+
+REST: `POST /rest/get_immigration_fact_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_immigration_fact_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_immigration_fact_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-building-register-cho"></a>
+
+### `req_building_register_cho` — 건축물대장 초본 발급 접수
+
+REST: `POST /rest/req_building_register_cho` · 요금: 접수 성공 시 20P
+
+건축물대장 초본 발급을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_building_register_cho에 전달하세요. 같은 대상을 반복 접수하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `address` | `string` | **필수 / required** | 건물 소재지. 시도·시군구를 뺀 도로명과 건물번호(본번). 예: 세종대로 110 |
+| `addrSe` | `string` (01 / 02) | 선택 / optional | 주소 구분. 01 도로명, 02 지번. 기본 도로명 |
+| `ground` | `string` (지상 / 지하 / 공중) | 선택 / optional | 건축물 구분. 지상(0)·지하(1)·공중(2). 기본 지상 |
+| `bubun` | `string` | 선택 / optional | 부번. 없으면 0 |
+| `dngNo` | `string` | 선택 / optional | 동 코드(동 목록 조회 결과). 예: 01 |
+| `dngNm` | `string` | 선택 / optional | 동명. 예: 101동 |
+| `hoNm` | `string` | 선택 / optional | 호명. 예: 1001호 |
+| `ledgerSe` | `string` (일반 / 집합) | **필수 / required** | 대장 구분. 일반(단독주택·다가구) 또는 집합(아파트·연립·다세대·오피스텔) |
+| `kind` | `string` (총괄 / 일반 / 다가구) | 선택 / optional | 대장 종류(대장 구분이 일반일 때). 총괄·일반·다가구 |
+| `part` | `string` (총괄 / 표제부 / 전유부 / 임대형기숙사) | 선택 / optional | 대장 종류(대장 구분이 집합일 때). 총괄·표제부·전유부·임대형기숙사 |
+| `receive` | `string` | 선택 / optional | 수령방법. 예: 0533\|온라인발급(본인출력) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_building_register_cho","arguments":{"address":"<address>","ledgerSe":"일반"}}}
+```
+
+<a id="get-building-register-cho"></a>
+
+### `get_building_register_cho` — 건축물대장 초본 발급 결과
+
+REST: `POST /rest/get_building_register_cho` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_building_register_cho 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_building_register_cho","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-land-register"></a>
+
+### `req_land_register` — 토지(임야)대장 등본 발급 접수
+
+REST: `POST /rest/req_land_register` · 요금: 접수 성공 시 20P
+
+토지(임야)대장 등본 발급을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_land_register에 전달하세요. 같은 대상을 반복 접수하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `address` | `string` | **필수 / required** | 토지 소재지 주소. 예: 서울특별시 구로구 구로동 1-1 |
+| `bungi` | `string` | 선택 / optional | 지번(본번-부번). 생략하면 주소검색 결과의 지번을 쓴다. 예: 1-1 |
+| `san` | `string` (0 / 1) | 선택 / optional | 대지 여부. '1' 이면 산(임야), 기본 0 |
+| `ledger` | `string` (토지 / 임야) | 선택 / optional | 대장 구분. 토지 또는 임야. 기본 토지 |
+| `zipcode` | `string` | 선택 / optional | 우편번호 5자리. 생략 가능 |
+| `admdstCd` | `string` | 선택 / optional | 법정동코드. 주소검색 결과값이 있으면 넘긴다 |
+| `lctnCd` | `string` | 선택 / optional | 위치코드. 주소검색 결과값이 있으면 넘긴다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_land_register","arguments":{"address":"<address>"}}}
+```
+
+<a id="get-land-register"></a>
+
+### `get_land_register` — 토지(임야)대장 등본 발급 결과
+
+REST: `POST /rest/get_land_register` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_land_register 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_land_register","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-tax-return-pdf"></a>
+
+### `req_tax_return_pdf` — 국세 신고서 원본 PDF 인증 요청
+
+REST: `POST /rest/req_tax_return_pdf` · 요금: 인증 발송 성공 시 20P
+
+국세 신고서 원본 PDF를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_return_pdf에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `docs` | `array` | **필수 / required** | 받을 신고서 선택(최대 10건). 항목: year(연도 4자리)·taxType(세목명). 같은 연도·세목 신고가 여러 건이면 formName(신고서명)·reportDate(신고일)를 함께 주세요. 예: [{"year":"2023","taxType":"부가가치세"}] |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_tax_return_pdf","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","docs":"<docs>"}}}
+```
+
+<a id="get-tax-return-pdf"></a>
+
+### `get_tax_return_pdf` — 국세 신고서 원본 PDF 결과
+
+REST: `POST /rest/get_tax_return_pdf` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_tax_return_pdf 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_tax_return_pdf","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-income-amount-cert"></a>
+
+### `req_income_amount_cert` — 소득금액증명 발급 인증 요청
+
+REST: `POST /rest/req_income_amount_cert` · 요금: 인증 발송 성공 시 20P
+
+소득금액증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_amount_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `amount_open_yn` | `string` | 선택 / optional | 금액 공개 여부 Y/N(생략 시 N) |
+| `income_source_open_yn` | `string` | 선택 / optional | 소득발생처 공개 여부 Y/N(생략 시 Y) |
+| `withholding_all_print_yn` | `string` | 선택 / optional | 원천징수의무자 전체 표시 Y/N(생략 시 N) |
+| `address_open_yn` | `string` | 선택 / optional | 주소 공개 여부 Y/N(생략 시 N) |
+| `resno_open_yn` | `string` | 선택 / optional | 주민등록번호 공개 여부 Y/N(생략 시 N) |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_income_amount_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>"}}}
+```
+
+<a id="get-income-amount-cert"></a>
+
+### `get_income_amount_cert` — 소득금액증명 발급 결과
+
+REST: `POST /rest/get_income_amount_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_income_amount_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_income_amount_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pension-credit-cert"></a>
+
+### `req_pension_credit_cert` — 연금보험료등 소득세액 공제확인서 발급 인증 요청
+
+REST: `POST /rest/req_pension_credit_cert` · 요금: 인증 발송 성공 시 20P
+
+연금보험료등 소득세액 공제확인서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pension_credit_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `address_open_yn` | `string` | 선택 / optional | 주소 공개 여부 Y/N(생략 시 N) |
+| `resno_open_yn` | `string` | 선택 / optional | 주민등록번호 공개 여부 Y/N(생략 시 N) |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pension_credit_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>"}}}
+```
+
+<a id="get-pension-credit-cert"></a>
+
+### `get_pension_credit_cert` — 연금보험료등 소득세액 공제확인서 발급 결과
+
+REST: `POST /rest/get_pension_credit_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pension_credit_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pension_credit_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-business-registration-cert"></a>
+
+### `req_business_registration_cert` — 사업자등록증명 발급 인증 요청
+
+REST: `POST /rest/req_business_registration_cert` · 요금: 인증 발송 성공 시 20P
+
+사업자등록증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_business_registration_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_business_registration_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","business_no":"<business_no>"}}}
+```
+
+<a id="get-business-registration-cert"></a>
+
+### `get_business_registration_cert` — 사업자등록증명 발급 결과
+
+REST: `POST /rest/get_business_registration_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_business_registration_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_business_registration_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-vat-tax-base-cert"></a>
+
+### `req_vat_tax_base_cert` — 부가가치세 과세표준증명 발급 인증 요청
+
+REST: `POST /rest/req_vat_tax_base_cert` · 요금: 인증 발송 성공 시 20P
+
+부가가치세 과세표준증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_vat_tax_base_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `period` | `string` | 선택 / optional | 과세기간(1=1기, 2=2기, all=연간) |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_vat_tax_base_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","business_no":"<business_no>","year":"<year>"}}}
+```
+
+<a id="get-vat-tax-base-cert"></a>
+
+### `get_vat_tax_base_cert` — 부가가치세 과세표준증명 발급 결과
+
+REST: `POST /rest/get_vat_tax_base_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_vat_tax_base_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_vat_tax_base_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-financial-statement-cert"></a>
+
+### `req_financial_statement_cert` — 표준재무제표증명 발급 인증 요청
+
+REST: `POST /rest/req_financial_statement_cert` · 요금: 인증 발송 성공 시 20P
+
+표준재무제표증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_financial_statement_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_financial_statement_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","business_no":"<business_no>","year":"<year>"}}}
+```
+
+<a id="get-financial-statement-cert"></a>
+
+### `get_financial_statement_cert` — 표준재무제표증명 발급 결과
+
+REST: `POST /rest/get_financial_statement_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_financial_statement_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_financial_statement_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-fact-cert"></a>
+
+### `req_fact_cert` — 납부내역증명(납세사실증명) 발급 인증 요청
+
+REST: `POST /rest/req_fact_cert` · 요금: 인증 발송 성공 시 20P
+
+납부내역증명(납세사실증명) 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_fact_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_fact_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>"}}}
+```
+
+<a id="get-fact-cert"></a>
+
+### `get_fact_cert` — 납부내역증명(납세사실증명) 발급 결과
+
+REST: `POST /rest/get_fact_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_fact_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_fact_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-tax-clearance-cert"></a>
+
+### `req_tax_clearance_cert` — 납세증명서 발급 인증 요청
+
+REST: `POST /rest/req_tax_clearance_cert` · 요금: 인증 발송 성공 시 20P
+
+납세증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_clearance_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_tax_clearance_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>"}}}
+```
+
+<a id="get-tax-clearance-cert"></a>
+
+### `get_tax_clearance_cert` — 납세증명서 발급 결과
+
+REST: `POST /rest/get_tax_clearance_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_tax_clearance_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_tax_clearance_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-closure-cert"></a>
+
+### `req_closure_cert` — 폐업사실증명 발급 인증 요청
+
+REST: `POST /rest/req_closure_cert` · 요금: 인증 발송 성공 시 20P
+
+폐업사실증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_closure_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_closure_cert","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","business_no":"<business_no>"}}}
+```
+
+<a id="get-closure-cert"></a>
+
+### `get_closure_cert` — 폐업사실증명 발급 결과
+
+REST: `POST /rest/get_closure_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_closure_cert 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_closure_cert","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-resident-registration"></a>
+
+### `req_resident_registration` — 주민등록표등본 발급 인증 요청
+
+REST: `POST /rest/req_resident_registration` · 요금: 인증 발송 성공 시 20P
+
+주민등록표등본 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_resident_registration에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시) |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구) |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_resident_registration","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-resident-registration"></a>
+
+### `get_resident_registration` — 주민등록표등본 발급 결과
+
+REST: `POST /rest/get_resident_registration` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_resident_registration 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_resident_registration","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-resident-registration-cho"></a>
+
+### `req_resident_registration_cho` — 주민등록표초본 발급 인증 요청
+
+REST: `POST /rest/req_resident_registration_cho` · 요금: 인증 발송 성공 시 20P
+
+주민등록표초본 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_resident_registration_cho에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시) |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구) |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includePersonalHistory` | `string` | 선택 / optional | Y 이면 개인 인적사항 변동 이력을 포함한다. 기본 N |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_resident_registration_cho","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-resident-registration-cho"></a>
+
+### `get_resident_registration_cho` — 주민등록표초본 발급 결과
+
+REST: `POST /rest/get_resident_registration_cho` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+
+req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_resident_registration_cho 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_resident_registration_cho","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-business-sales"></a>
+
+### `req_business_sales` — 사업자 매출조회 인증 요청
+
+REST: `POST /rest/req_business_sales` · 요금: 인증 발송 성공 시 20P
+
+사업자 매출조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_business_sales에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `businessYear` | `string` | 선택 / optional | 귀속연도 4자리. 없으면 지난해 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+| `businessMonths` | `integer` | 선택 / optional | 조회 반기 기준 개월 수(1~12). 6 이하면 상반기, 7 이상이면 하반기입니다. 기본 12 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_business_sales","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-business-sales"></a>
+
+### `get_business_sales` — 사업자 매출조회 결과
+
+REST: `POST /rest/get_business_sales` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_business_sales 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_business_sales","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-business-purchase"></a>
+
+### `req_business_purchase` — 사업자 매입조회 인증 요청
+
+REST: `POST /rest/req_business_purchase` · 요금: 인증 발송 성공 시 20P
+
+사업자 매입조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_business_purchase에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `businessYear` | `string` | 선택 / optional | 귀속연도 4자리. 없으면 지난해 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+| `businessMonths` | `integer` | 선택 / optional | 조회 반기 기준 개월 수(1~12). 6 이하면 상반기, 7 이상이면 하반기입니다. 기본 12 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_business_purchase","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-business-purchase"></a>
+
+### `get_business_purchase` — 사업자 매입조회 결과
+
+REST: `POST /rest/get_business_purchase` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_business_purchase 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_business_purchase","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-sales-list"></a>
+
+### `req_etax_sales_list` — 전자세금계산서 매출내역 조회 인증 요청
+
+REST: `POST /rest/req_etax_sales_list` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 매출내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_sales_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_sales_list","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-sales-list"></a>
+
+### `get_etax_sales_list` — 전자세금계산서 매출내역 조회 결과
+
+REST: `POST /rest/get_etax_sales_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_sales_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_sales_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-purchase-list"></a>
+
+### `req_etax_purchase_list` — 전자세금계산서 매입내역 조회 인증 요청
+
+REST: `POST /rest/req_etax_purchase_list` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 매입내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_purchase_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_purchase_list","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-purchase-list"></a>
+
+### `get_etax_purchase_list` — 전자세금계산서 매입내역 조회 결과
+
+REST: `POST /rest/get_etax_purchase_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_purchase_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_purchase_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-sales-summary"></a>
+
+### `req_etax_sales_summary` — 전자세금계산서 매출 합계표 조회 인증 요청
+
+REST: `POST /rest/req_etax_sales_summary` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 매출 합계표 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_sales_summary에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_sales_summary","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-sales-summary"></a>
+
+### `get_etax_sales_summary` — 전자세금계산서 매출 합계표 조회 결과
+
+REST: `POST /rest/get_etax_sales_summary` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_sales_summary 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_sales_summary","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-purchase-summary"></a>
+
+### `req_etax_purchase_summary` — 전자세금계산서 매입 합계표 조회 인증 요청
+
+REST: `POST /rest/req_etax_purchase_summary` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 매입 합계표 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_purchase_summary에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_purchase_summary","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-purchase-summary"></a>
+
+### `get_etax_purchase_summary` — 전자세금계산서 매입 합계표 조회 결과
+
+REST: `POST /rest/get_etax_purchase_summary` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_purchase_summary 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_purchase_summary","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-stats"></a>
+
+### `req_etax_stats` — 전자세금계산서 매입·매출 통계 조회 인증 요청
+
+REST: `POST /rest/req_etax_stats` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 매입·매출 통계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_stats에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `from` | `string` | 선택 / optional | 조회 시작 연월 6자리(YYYYMM). 없으면 올해 1월 |
+| `to` | `string` | 선택 / optional | 조회 종료 연월 6자리(YYYYMM). 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_stats","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-stats"></a>
+
+### `get_etax_stats` — 전자세금계산서 매입·매출 통계 조회 결과
+
+REST: `POST /rest/get_etax_stats` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_stats 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_stats","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-client-list"></a>
+
+### `req_etax_client_list` — 전자세금계산서 거래처 목록 조회 인증 요청
+
+REST: `POST /rest/req_etax_client_list` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 거래처 목록 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_client_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `keyword` | `string` | 선택 / optional | 거래처 이름 일부로 걸러 볼 때 쓴다(40자 이내) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_client_list","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-client-list"></a>
+
+### `get_etax_client_list` — 전자세금계산서 거래처 목록 조회 결과
+
+REST: `POST /rest/get_etax_client_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_client_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_client_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-item-list"></a>
+
+### `req_etax_item_list` — 전자세금계산서 내품목 목록 조회 인증 요청
+
+REST: `POST /rest/req_etax_item_list` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 내품목 목록 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_item_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `keyword` | `string` | 선택 / optional | 품목 이름 일부로 걸러 볼 때 쓴다(40자 이내) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `agreed` | `boolean` | 선택 / optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. |
+| `bind_id` | `string` | 선택 / optional | 이전 사업자 조회 결과에서 받은 bind_id. 같은 계정·같은 사업자등록번호이고 유효기간(90일) 안이면 agreed 없이 접수합니다. |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_item_list","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-etax-item-list"></a>
+
+### `get_etax_item_list` — 전자세금계산서 내품목 목록 조회 결과
+
+REST: `POST /rest/get_etax_item_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_item_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_item_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-issue"></a>
+
+### `req_etax_issue` — 전자세금계산서 발급 인증 요청
+
+REST: `POST /rest/req_etax_issue` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_issue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 발행자 사업자등록번호 10자리 |
+| `idempotency_key` | `string` | **필수 / required** | 같은 발급을 두 번 처리하지 않게 하는 요청 키 |
+| `buyerNo` | `string` | **필수 / required** | 공급받는자 사업자등록번호 10자리 |
+| `buyerName` | `string` | **필수 / required** | 공급받는자 상호 |
+| `writtenDate` | `string` | 선택 / optional | 작성일자 8자리(YYYYMMDD). 없으면 오늘 |
+| `purpose` | `string` | 선택 / optional | 영수/청구 구분. 영수(01) 또는 청구(02, 기본) |
+| `remark` | `string` | 선택 / optional | 비고(200자 이내, 넘으면 ETAX_ISSUE_REMARK_TOO_LONG 으로 거절) |
+| `items` | `array` | **필수 / required** | 품목 목록(itemName·quantity·unitPrice·supplyAmount·taxAmount) |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_issue","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>","idempotency_key":"<idempotency_key>","buyerNo":"<buyerNo>","buyerName":"<buyerName>","items":"<items>"}}}
+```
+
+<a id="get-etax-issue"></a>
+
+### `get_etax_issue` — 전자세금계산서 발급 결과
+
+REST: `POST /rest/get_etax_issue` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_issue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_issue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-amend"></a>
+
+### `req_etax_amend` — 수정세금계산서 발급 인증 요청
+
+REST: `POST /rest/req_etax_amend` · 요금: 인증 발송 성공 시 20P
+
+수정세금계산서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_amend에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 발행자 사업자등록번호 10자리 |
+| `idempotency_key` | `string` | **필수 / required** | 같은 발급을 두 번 처리하지 않게 하는 요청 키 |
+| `originApprovalNo` | `string` | **필수 / required** | 수정 대상 원본 승인번호 |
+| `amendCode` | `string` | **필수 / required** | 수정사유 코드 1~6 |
+| `amendReason` | `string` | 선택 / optional | 수정사유 설명 |
+| `buyerNo` | `string` | **필수 / required** | 공급받는자 사업자등록번호 10자리 |
+| `buyerName` | `string` | **필수 / required** | 공급받는자 상호 |
+| `writtenDate` | `string` | 선택 / optional | 작성일자 8자리(YYYYMMDD). 없으면 오늘 |
+| `items` | `array` | **필수 / required** | 품목 목록(itemName·quantity·unitPrice·supplyAmount·taxAmount) |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_amend","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>","idempotency_key":"<idempotency_key>","originApprovalNo":"<originApprovalNo>","amendCode":"<amendCode>","buyerNo":"<buyerNo>","buyerName":"<buyerName>","items":"<items>"}}}
+```
+
+<a id="get-etax-amend"></a>
+
+### `get_etax_amend` — 수정세금계산서 발급 결과
+
+REST: `POST /rest/get_etax_amend` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_amend 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_amend","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-etax-status"></a>
+
+### `req_etax_status` — 전자세금계산서 전송 상태 조회 인증 요청
+
+REST: `POST /rest/req_etax_status` · 요금: 인증 발송 성공 시 20P
+
+전자세금계산서 전송 상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `approval_nos` | `array` | **필수 / required** | 확인할 승인번호 목록(최대 100건) |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_etax_status","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","businessNo":"<businessNo>","approval_nos":"<approval_nos>"}}}
+```
+
+<a id="get-etax-status"></a>
+
+### `get_etax_status` — 전자세금계산서 전송 상태 조회 결과
+
+REST: `POST /rest/get_etax_status` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+
+req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_etax_status 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_etax_status","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-vehicle-history"></a>
+
+### `req_vehicle_history` — 차량 통합이력조회 인증 요청
+
+REST: `POST /rest/req_vehicle_history` · 요금: 인증 발송 성공 시 20P
+
+차량 통합이력조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_vehicle_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `products` | `array` | 선택 / optional | 받을 항목을 고릅니다. 상품 키 또는 한글 이름을 배열로 보내거나 쉼표로 구분합니다. 주지 않으면 전체를 받고 전체 단가로 과금하며, 주면 고른 항목만 인증·조회하고 고른 항목 단가의 합으로 과금합니다. 항목별 단가는 '받을 수 있는 항목' 목록에 표시됩니다. |
+| `carNumber` | `string` | 선택 / optional | 자동차등록번호 ('차량 통합이력조회'를 고를 때 필요) |
+| `rrn` | `string` | 선택 / optional | 조회자 본인의 주민등록번호 뒤 7자리 또는 전체 13자리. 타인차량을 조회할 때도 조회자 본인의 값을 입력합니다. ('차량 통합이력조회'를 고를 때 필요) |
+| `ownerName` | `string` | 선택 / optional | 차량 소유자명. 법인차는 법인명(예: 주식회사 에이픽)을 씁니다. (주)·주식회사·띄어쓰기 표기가 달라도 자동으로 변형해 대조합니다. 소유자 주민(법인)등록번호는 입력하지 않습니다. ('gov24_vehicle_register_doc'를 고를 때 필요) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식. json=등록원부를 파싱한 차량정보(기본)·pdf=원본 PDF(base64)·both=둘 다 |
+| `privacy` | `string` | 선택 / optional | 소유자 주민등록번호 공개 여부. 공개·비공개·비공개(주민번호)·비공개(사용본거지). 기본 비공개(주민번호) |
+| `scope` | `string` | 선택 / optional | 자동차 등록내역 표시. 전체 내역 또는 최종 내역. 기본 전체 내역 |
+| `admdstCd` | `string` | 선택 / optional | 사용본거지 법정동코드. 생략 가능 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_vehicle_history","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-vehicle-history"></a>
+
+### `get_vehicle_history` — 차량 통합이력조회 결과
+
+REST: `POST /rest/get_vehicle_history` · 요금: 최초 결과 468P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_vehicle_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_vehicle_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-income-bundle"></a>
+
+### `req_income_bundle` — 소득 통합조회 인증 요청
+
+REST: `POST /rest/req_income_bundle` · 요금: 인증 발송 성공 시 20P
+
+소득 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `incomeYears` | `integer` | 선택 / optional | 소득 조회 연수(1~5). 기본 1 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_income_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-income-bundle"></a>
+
+### `get_income_bundle` — 소득 통합조회 결과
+
+REST: `POST /rest/get_income_bundle` · 요금: 최초 결과 168P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_income_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_income_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-tax-bundle"></a>
+
+### `req_tax_bundle` — 국세 신고·납부 통합조회 인증 요청
+
+REST: `POST /rest/req_tax_bundle` · 요금: 인증 발송 성공 시 20P
+
+국세 신고·납부 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `years` | `integer` | 선택 / optional | 조회 연수(1~10). 기본 1 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_tax_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-tax-bundle"></a>
+
+### `get_tax_bundle` — 국세 신고·납부 통합조회 결과
+
+REST: `POST /rest/get_tax_bundle` · 요금: 최초 결과 210P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_tax_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_tax_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-housing-bundle"></a>
+
+### `req_housing_bundle` — 주택금융 통합조회 인증 요청
+
+REST: `POST /rest/req_housing_bundle` · 요금: 인증 발송 성공 시 20P
+
+주택금융 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_housing_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-housing-bundle"></a>
+
+### `get_housing_bundle` — 주택금융 통합조회 결과
+
+REST: `POST /rest/get_housing_bundle` · 요금: 최초 결과 210P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_housing_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_housing_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-license-bundle"></a>
+
+### `req_license_bundle` — 운전·차량 행정 통합조회 인증 요청
+
+REST: `POST /rest/req_license_bundle` · 요금: 인증 발송 성공 시 20P
+
+운전·차량 행정 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_license_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_license_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-license-bundle"></a>
+
+### `get_license_bundle` — 운전·차량 행정 통합조회 결과
+
+REST: `POST /rest/get_license_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_license_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_license_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhis-bundle"></a>
+
+### `req_nhis_bundle` — 건강보험 통합조회·발급 인증 요청
+
+REST: `POST /rest/req_nhis_bundle` · 요금: 인증 발송 성공 시 20P
+
+건강보험 통합조회·발급을 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `products` | `array` | 선택 / optional | 받을 항목을 고릅니다. 상품 키 또는 한글 이름을 배열로 보내거나 쉼표로 구분합니다. 주지 않으면 전체를 받고 전체 단가로 과금하며, 주면 고른 항목만 인증·조회하고 고른 항목 단가의 합으로 과금합니다. 항목별 단가는 '받을 수 있는 항목' 목록에 표시됩니다. |
+| `insuranceYears` | `number` | 선택 / optional | 보험료 조회 연수(1~3). 기본 1 |
+| `business_no` | `string` | 선택 / optional | 사업장 납부확인서의 PDF 비밀번호로 쓸 사업자등록번호(숫자 10자리) |
+| `year` | `string` | 선택 / optional | 조회 연도 4자리. 없으면 올해 |
+| `yearFrom` | `string` | 선택 / optional | 조회 시작 연도 4자리 |
+| `yearTo` | `string` | 선택 / optional | 조회 종료 연도 4자리 |
+| `monthFrom` | `string` | 선택 / optional | 조회 시작 월 1~12. 없으면 1 |
+| `monthTo` | `string` | 선택 / optional | 조회 종료 월 1~12. 없으면 12 |
+| `purpose` | `string` | 선택 / optional | 발급 용도. payment(납부확인용, 기본)·year_end(연말정산용)·school(학교제출용)·income_tax(종합소득세신고용) |
+| `language` | `string` | 선택 / optional | 국문(ko, 기본) 또는 영문(en) |
+| `insurance` | `string` | 선택 / optional | all(건강·장기요양, 기본)·health(건강만)·longterm(장기요양만) |
+| `workplace` | `string` | 선택 / optional | 발급할 사업장. 사업장명·사업장관리번호·1부터 시작하는 순번. 없으면 첫 번째 |
+| `format` | `string` | 선택 / optional | pdf(기본) 또는 both. both 는 문서와 조회 요약을 함께 준다 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhis_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-nhis-bundle"></a>
+
+### `get_nhis_bundle` — 건강보험 통합조회·발급 결과
+
+REST: `POST /rest/get_nhis_bundle` · 요금: 최초 결과 180P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhis_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhis_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-family-cert-bundle"></a>
+
+### `req_family_cert_bundle` — 가족관계 증명서 통합발급 인증 요청
+
+REST: `POST /rest/req_family_cert_bundle` · 요금: 인증 발송 성공 시 20P
+
+가족관계 증명서 통합발급을 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. simple(간편인증, 기본)·certificate(공동인증서) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 결과 형식. pdf(PDF 원본 포함, 기본)·json(발급 정보만) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_family_cert_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-family-cert-bundle"></a>
+
+### `get_family_cert_bundle` — 가족관계 증명서 통합발급 결과
+
+REST: `POST /rest/get_family_cert_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_family_cert_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_family_cert_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nps-cert-bundle"></a>
+
+### `req_nps_cert_bundle` — 국민연금 증명서 통합발급 인증 요청
+
+REST: `POST /rest/req_nps_cert_bundle` · 요금: 인증 발송 성공 시 20P
+
+국민연금 증명서 통합발급을 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_cert_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `lang` | `string` | 선택 / optional | 발급 언어. K 국문(기본) · E 영문 |
+| `purpose` | `string` | 선택 / optional | 발급 용도. 01 개인 확인용(기본) · 02 공공기관 제출용 · 03 금융기관 제출용 · 04 기타 |
+| `pdf` | `boolean` | 선택 / optional | true 이면 증명서 PDF를 함께 발급합니다. 기본 false(조회만) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 발급 형식. json 조회값만(기본) · pdf PDF만 · both 둘 다 |
+| `maskRrn` | `boolean` | 선택 / optional | 주민등록번호 뒤 6자리 가림. 기본 true(부분표출) |
+| `workplaceNo` | `string` | 선택 / optional | 사업장관리번호. 생략하면 가장 최근 사업장으로 발급합니다. |
+| `fromYear` | `string` | 선택 / optional | 조회 시작 연도 4자리. 기본 1988 |
+| `toYear` | `string` | 선택 / optional | 조회 끝 연도 4자리. 기본 올해 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nps_cert_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-nps-cert-bundle"></a>
+
+### `get_nps_cert_bundle` — 국민연금 증명서 통합발급 결과
+
+REST: `POST /rest/get_nps_cert_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nps_cert_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nps_cert_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nps-insolvency-bundle"></a>
+
+### `req_nps_insolvency_bundle` — 개인회생 국민연금 증빙 통합발급 인증 요청
+
+REST: `POST /rest/req_nps_insolvency_bundle` · 요금: 인증 발송 성공 시 20P
+
+개인회생 국민연금 증빙 통합발급을 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_insolvency_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `purpose` | `string` | 선택 / optional | 발급 용도. 01 개인 확인용(기본) · 02 공공기관 제출용 · 03 금융기관 제출용 · 04 기타 |
+| `pdf` | `boolean` | 선택 / optional | true 이면 증명서 PDF를 함께 발급합니다. 기본 false(조회만) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 발급 형식. json 조회값만(기본) · pdf PDF만 · both 둘 다 |
+| `lang` | `string` | 선택 / optional | 발급 언어. K 국문(기본) · E 영문 |
+| `maskRrn` | `boolean` | 선택 / optional | 주민등록번호 뒤 6자리 가림. 기본 true(부분표출) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nps_insolvency_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-nps-insolvency-bundle"></a>
+
+### `get_nps_insolvency_bundle` — 개인회생 국민연금 증빙 통합발급 결과
+
+REST: `POST /rest/get_nps_insolvency_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nps_insolvency_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nps_insolvency_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-gov24-bundle"></a>
+
+### `req_gov24_bundle` — 민원서류 통합조회 인증 요청
+
+REST: `POST /rest/req_gov24_bundle` · 요금: 인증 발송 성공 시 20P
+
+민원서류 통합조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_gov24_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `products` | `array` | 선택 / optional | 받을 항목을 고릅니다. 상품 키 또는 한글 이름을 배열로 보내거나 쉼표로 구분합니다. 주지 않으면 전체를 받고 전체 단가로 과금하며, 주면 고른 항목만 인증·조회하고 고른 항목 단가의 합으로 과금합니다. 항목별 단가는 '받을 수 있는 항목' 목록에 표시됩니다. |
+| `sido` | `string` | 선택 / optional | 주민등록 주소지의 시도(예: 서울특별시) ('gov24_resident_registration'를 고를 때 필요) |
+| `sigungu` | `string` | 선택 / optional | 주민등록 주소지의 시군구(예: 구로구) ('gov24_resident_registration'를 고를 때 필요) |
+| `docNo` | `string` | 선택 / optional | 확인서 문서번호(예: HRD-0000-0000) ('gov24_confirm_verify'를 고를 때 필요) |
+| `customerNo` | `string` | 선택 / optional | 한전 고객번호 10자리 ('gov24_power_bill'를 고를 때 필요) |
+| `carNumber` | `string` | 선택 / optional | 자동차 등록번호. 예: 12가1234 ('gov24_vehicle_register_doc'를 고를 때 필요) |
+| `ownerName` | `string` | 선택 / optional | 차량 소유자명. 법인차는 법인명(예: 주식회사 에이픽)을 씁니다. (주)·주식회사·띄어쓰기 표기가 달라도 자동으로 변형해 대조합니다. 소유자 주민(법인)등록번호는 입력하지 않습니다. ('gov24_vehicle_register_doc'를 고를 때 필요) |
+| `licenseNo` | `string` | 선택 / optional | 운전면허번호 12자리. 예: 111465276810 ('gov24_driver_career_cert'를 고를 때 필요) |
+| `address` | `string` | 선택 / optional | 납세자 주소(기본주소). 예: 서울특별시 구로구 디지털로 1 ('gov24_local_tax_clearance_cert'를 고를 때 필요) |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+| `includePersonalHistory` | `string` | 선택 / optional | Y 이면 개인 인적사항 변동 이력을 포함한다. 기본 N |
+| `billYm` | `string` | 선택 / optional | 청구년월 YYYYMM. 기본 이번 달 |
+| `bungi` | `string` | 선택 / optional | 본거지의 지번(본번-부번). address 를 넣지 않을 때 대신 씁니다. 예: 123-4 |
+| `serviceStatus` | `string` | 선택 / optional | 복무 상태. '복무 마침' 또는 '복무 안마침'(최근 1개월 이내 전역자 포함) 중 하나입니다. 생략하면 복무 안마침(미필)으로 발급합니다. 군필자는 '복무 마침'을 넣습니다. |
+| `language` | `string` | 선택 / optional | 언어구분. 국문(한글)만 지원합니다. 영문은 사람이 직접 승인해야 해서 즉시 발급되지 않으므로 영문을 넣으면 접수 전에 거절합니다. |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식. json=등록원부를 파싱한 차량정보(기본)·pdf=원본 PDF(base64)·both=둘 다 |
+| `privacy` | `string` | 선택 / optional | 소유자 주민등록번호 공개 여부. 공개·비공개·비공개(주민번호)·비공개(사용본거지). 기본 비공개(주민번호) |
+| `scope` | `string` | 선택 / optional | 자동차 등록내역 표시. 전체 내역 또는 최종 내역. 기본 전체 내역 |
+| `admdstCd` | `string` | 선택 / optional | 사용본거지 법정동코드. 생략 가능 |
+| `reason` | `string` | 선택 / optional | 발급 사유. 신청서의 '용도' 칸에 들어간다. 생략하면 '기타' |
+| `zipcode` | `string` | 선택 / optional | 우편번호 5자리. 생략 가능 |
+| `addressDetail` | `string` | 선택 / optional | 상세주소. 예: 101동 1001호 |
+| `purpose` | `string` | 선택 / optional | 용도. 대금수령·해외이주·부동산신탁동기·기타 중 하나. 기본 기타 |
+| `rrnoDisplay` | `string` | 선택 / optional | 주민등록번호 표기. 전체표기 또는 일부표기. 기본 일부표기 |
+| `payer` | `string` | 선택 / optional | 납세자명. 생략하면 신청인 성명 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_gov24_bundle","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao"}}}
+```
+
+<a id="get-gov24-bundle"></a>
+
+### `get_gov24_bundle` — 민원서류 통합조회 결과
+
+REST: `POST /rest/get_gov24_bundle` · 요금: 최초 결과 1120P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_gov24_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_gov24_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-driver-hiring-check"></a>
+
+### `req_pkg_driver_hiring_check` — 운전직 채용 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_driver_hiring_check` · 요금: 인증 발송 성공 시 20P
+
+운전직 채용 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_driver_hiring_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `licenseNo` | `string` | **필수 / required** | 운전면허번호 12자리. 예: 111465276810 |
+| `reason` | `string` | 선택 / optional | 발급 사유. 신청서의 '용도' 칸에 들어간다. 생략하면 '기타' |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_driver_hiring_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","licenseNo":"<licenseNo>"}}}
+```
+
+<a id="get-pkg-driver-hiring-check"></a>
+
+### `get_pkg_driver_hiring_check` — 운전직 채용 패키지 결과
+
+REST: `POST /rest/get_pkg_driver_hiring_check` · 요금: 최초 결과 434P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_driver_hiring_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_driver_hiring_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-career-verification"></a>
+
+### `req_pkg_career_verification` — 경력 검증 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_career_verification` · 요금: 인증 발송 성공 시 20P
+
+경력 검증 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_career_verification에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `from` | `string` | 선택 / optional | 조회 시작 연월(YYYY-MM). 기본 1988-01 |
+| `to` | `string` | 선택 / optional | 조회 종료 연월(YYYY-MM). 기본 이번 달 |
+| `insuranceYears` | `number` | 선택 / optional | 보험료 조회 연수(1~3). 기본 1 |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `se` | `string` | 선택 / optional | 구분 코드. 기본 01. 실측에서 확정한다. |
+| `fromYm` | `string` | 선택 / optional | 조회시작년월 YYYYMM. 기본 올해 1월 |
+| `toYm` | `string` | 선택 / optional | 조회종료년월 YYYYMM. 기본 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `amount_open_yn` | `string` | 선택 / optional | 금액 공개 여부 Y/N(생략 시 N) |
+| `income_source_open_yn` | `string` | 선택 / optional | 소득발생처 공개 여부 Y/N(생략 시 Y) |
+| `withholding_all_print_yn` | `string` | 선택 / optional | 원천징수의무자 전체 표시 Y/N(생략 시 N) |
+| `address_open_yn` | `string` | 선택 / optional | 주소 공개 여부 Y/N(생략 시 N) |
+| `resno_open_yn` | `string` | 선택 / optional | 주민등록번호 공개 여부 Y/N(생략 시 N) |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_career_verification","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>"}}}
+```
+
+<a id="get-pkg-career-verification"></a>
+
+### `get_pkg_career_verification` — 경력 검증 패키지 결과
+
+REST: `POST /rest/get_pkg_career_verification` · 요금: 최초 결과 210P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_career_verification 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_career_verification","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-year-end-tax-check"></a>
+
+### `req_pkg_year_end_tax_check` — 연말정산·종소세 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_year_end_tax_check` · 요금: 인증 발송 성공 시 20P
+
+연말정산·종소세 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_year_end_tax_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `incomeYears` | `number` | 선택 / optional | 조회 연수(1~5). 기본 1 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `years` | `number` | 선택 / optional | 조회 연수(1~5). 기본 1 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `address_open_yn` | `string` | 선택 / optional | 주소 공개 여부 Y/N(생략 시 N) |
+| `resno_open_yn` | `string` | 선택 / optional | 주민등록번호 공개 여부 Y/N(생략 시 N) |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시) |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구) |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_year_end_tax_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>","sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-pkg-year-end-tax-check"></a>
+
+### `get_pkg_year_end_tax_check` — 연말정산·종소세 패키지 결과
+
+REST: `POST /rest/get_pkg_year_end_tax_check` · 요금: 최초 결과 308P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_year_end_tax_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_year_end_tax_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-personal-rehabilitation-check"></a>
+
+### `req_pkg_personal_rehabilitation_check` — 개인회생·파산 신청 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_personal_rehabilitation_check` · 요금: 인증 발송 성공 시 20P
+
+개인회생·파산 신청 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_personal_rehabilitation_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `amount_open_yn` | `string` | 선택 / optional | 금액 공개 여부 Y/N(생략 시 N) |
+| `income_source_open_yn` | `string` | 선택 / optional | 소득발생처 공개 여부 Y/N(생략 시 Y) |
+| `withholding_all_print_yn` | `string` | 선택 / optional | 원천징수의무자 전체 표시 Y/N(생략 시 N) |
+| `address_open_yn` | `string` | 선택 / optional | 주소 공개 여부 Y/N(생략 시 N) |
+| `resno_open_yn` | `string` | 선택 / optional | 주민등록번호 공개 여부 Y/N(생략 시 N) |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `address` | `string` | **필수 / required** | 납세자 주소(기본주소). 예: 서울특별시 구로구 디지털로 1 |
+| `zipcode` | `string` | 선택 / optional | 우편번호 5자리. 생략 가능 |
+| `addressDetail` | `string` | 선택 / optional | 상세주소. 예: 101동 1001호 |
+| `purpose` | `string` | 선택 / optional | 용도. 대금수령·해외이주·부동산신탁동기·기타 중 하나. 기본 기타 |
+| `rrnoDisplay` | `string` | 선택 / optional | 주민등록번호 표기. 전체표기 또는 일부표기. 기본 일부표기 |
+| `payer` | `string` | 선택 / optional | 납세자명. 생략하면 신청인 성명 |
+| `years` | `number` | 선택 / optional | 납부내역 조회 연수(1~10). 기본 1 |
+| `pdf` | `boolean` | 선택 / optional | true 이면 증명서 PDF를 함께 발급합니다. 기본 false(조회만) |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시) |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구) |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+| `includePersonalHistory` | `string` | 선택 / optional | Y 이면 개인 인적사항 변동 이력을 포함한다. 기본 N |
+| `incomeYears` | `number` | 선택 / optional | 조회 연수(1~5). 기본 1 |
+| `carNumber` | `string` | **필수 / required** | 자동차 등록번호. 예: 12가1234 |
+| `ownerName` | `string` | **필수 / required** | 차량 소유자명. 법인차는 법인명(예: 주식회사 에이픽)을 씁니다. (주)·주식회사·띄어쓰기 표기가 달라도 자동으로 변형해 대조합니다. 소유자 주민(법인)등록번호는 입력하지 않습니다. |
+| `privacy` | `string` | 선택 / optional | 소유자 주민등록번호 공개 여부. 공개·비공개·비공개(주민번호)·비공개(사용본거지). 기본 비공개(주민번호) |
+| `scope` | `string` | 선택 / optional | 자동차 등록내역 표시. 전체 내역 또는 최종 내역. 기본 전체 내역 |
+| `admdstCd` | `string` | 선택 / optional | 사용본거지 법정동코드. 생략 가능 |
+| `rrn` | `string` | **필수 / required** | 발급받는 본인의 주민등록번호 13자리 또는 뒤 7자리. 로그인에 필요합니다. |
+| `add_info` | `string` | **필수 / required** | 추가정보확인 대상. 부·모·배우자·자녀·등록기준지 중 하나(또는 01~05) |
+| `add_name` | `string` | 선택 / optional | 추가정보확인 대상의 성명. add_info 가 등록기준지가 아닐 때 필수입니다. |
+| `add_cntr` | `string` | 선택 / optional | 등록기준지 주소. add_info 가 등록기준지일 때 필수입니다. |
+| `issue_reason` | `string` | 선택 / optional | 신청 사유. 개인 신분 또는 가족관계 확인(11, 기본)·국내 기관 제출(12)·연말정산(13)·해외 제출(14)·본인 확인 등 기타(15) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_personal_rehabilitation_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","year":"<year>","address":"<address>","sido":"<sido>","sigungu":"<sigungu>","carNumber":"<carNumber>","ownerName":"<ownerName>","rrn":"<rrn>","add_info":"<add_info>"}}}
+```
+
+<a id="get-pkg-personal-rehabilitation-check"></a>
+
+### `get_pkg_personal_rehabilitation_check` — 개인회생·파산 신청 패키지 결과
+
+REST: `POST /rest/get_pkg_personal_rehabilitation_check` · 요금: 최초 결과 630P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_personal_rehabilitation_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_personal_rehabilitation_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-business-loan-check"></a>
+
+### `req_pkg_business_loan_check` — 사업자 대출·정책자금 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_business_loan_check` · 요금: 인증 발송 성공 시 20P
+
+사업자 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_business_loan_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `period` | `string` | 선택 / optional | 과세기간(1=1기, 2=2기, all=연간) |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `address` | `string` | **필수 / required** | 납세자 주소(기본주소). 예: 서울특별시 구로구 디지털로 1 |
+| `zipcode` | `string` | 선택 / optional | 우편번호 5자리. 생략 가능 |
+| `addressDetail` | `string` | 선택 / optional | 상세주소. 예: 101동 1001호 |
+| `purpose` | `string` | 선택 / optional | 용도. 대금수령·해외이주·부동산신탁동기·기타 중 하나. 기본 기타 |
+| `rrnoDisplay` | `string` | 선택 / optional | 주민등록번호 표기. 전체표기 또는 일부표기. 기본 일부표기 |
+| `payer` | `string` | 선택 / optional | 납세자명. 생략하면 신청인 성명 |
+| `unifiedNo` | `string` | **필수 / required** | 통합납부번호 |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `businessYear` | `string` | 선택 / optional | 귀속연도 4자리. 없으면 지난해 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_business_loan_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","business_no":"<business_no>","year":"<year>","address":"<address>","unifiedNo":"<unifiedNo>","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-pkg-business-loan-check"></a>
+
+### `get_pkg_business_loan_check` — 사업자 대출·정책자금 패키지 결과
+
+REST: `POST /rest/get_pkg_business_loan_check` · 요금: 최초 결과 434P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_business_loan_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_business_loan_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-business-closure-check"></a>
+
+### `req_pkg_business_closure_check` — 폐업 정리 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_business_closure_check` · 요금: 인증 발송 성공 시 20P
+
+폐업 정리 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_business_closure_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `years` | `number` | 선택 / optional | 조회 연수(1~10). 기본 1 |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `period` | `string` | 선택 / optional | 과세기간(1=1기, 2=2기, all=연간) |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `unifiedNo` | `string` | **필수 / required** | 통합납부번호 |
+| `businessNo` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_business_closure_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","business_no":"<business_no>","year":"<year>","unifiedNo":"<unifiedNo>","businessNo":"<businessNo>"}}}
+```
+
+<a id="get-pkg-business-closure-check"></a>
+
+### `get_pkg_business_closure_check` — 폐업 정리 패키지 결과
+
+REST: `POST /rest/get_pkg_business_closure_check` · 요금: 최초 결과 294P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_business_closure_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_business_closure_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-rental-eligibility-check"></a>
+
+### `req_pkg_rental_eligibility_check` — 대여 자격 확인 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_rental_eligibility_check` · 요금: 인증 발송 성공 시 20P
+
+대여 자격 확인 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_rental_eligibility_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_rental_eligibility_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>"}}}
+```
+
+<a id="get-pkg-rental-eligibility-check"></a>
+
+### `get_pkg_rental_eligibility_check` — 대여 자격 확인 패키지 결과
+
+REST: `POST /rest/get_pkg_rental_eligibility_check` · 요금: 최초 결과 168P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_rental_eligibility_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_rental_eligibility_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-traffic-accident-check"></a>
+
+### `req_pkg_traffic_accident_check` — 교통사고 처리 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_traffic_accident_check` · 요금: 인증 발송 성공 시 20P
+
+교통사고 처리 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_traffic_accident_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `rrn` | `string` | **필수 / required** | 조회자 본인의 주민등록번호 13자리 또는 뒤 7자리 |
+| `carNumber` | `string` | **필수 / required** | 자동차 등록번호. 예: 12가1234 |
+| `ownerName` | `string` | **필수 / required** | 차량 소유자명. 법인차는 법인명(예: 주식회사 에이픽)을 씁니다. (주)·주식회사·띄어쓰기 표기가 달라도 자동으로 변형해 대조합니다. 소유자 주민(법인)등록번호는 입력하지 않습니다. |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식. json=등록원부를 파싱한 차량정보(기본)·pdf=원본 PDF(base64)·both=둘 다 |
+| `privacy` | `string` | 선택 / optional | 소유자 주민등록번호 공개 여부. 공개·비공개·비공개(주민번호)·비공개(사용본거지). 기본 비공개(주민번호) |
+| `scope` | `string` | 선택 / optional | 자동차 등록내역 표시. 전체 내역 또는 최종 내역. 기본 전체 내역 |
+| `admdstCd` | `string` | 선택 / optional | 사용본거지 법정동코드. 생략 가능 |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `licenseNo` | `string` | **필수 / required** | 운전면허번호 12자리. 예: 111465276810 |
+| `reason` | `string` | 선택 / optional | 발급 사유. 신청서의 '용도' 칸에 들어간다. 생략하면 '기타' |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_traffic_accident_check","arguments":{"name":"<name>","birthDate":"<birthDate>","phone":"<phone>","authProvider":"kakao","rrn":"<rrn>","carNumber":"<carNumber>","ownerName":"<ownerName>","licenseNo":"<licenseNo>"}}}
+```
+
+<a id="get-pkg-traffic-accident-check"></a>
+
+### `get_pkg_traffic_accident_check` — 교통사고 처리 패키지 결과
+
+REST: `POST /rest/get_pkg_traffic_accident_check` · 요금: 최초 결과 224P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+
+req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_traffic_accident_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_traffic_accident_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="registry-risk"></a>
+
+### `registry_risk` — 등기부등본 위험 분석
+
+REST: `POST /rest/registry_risk`
+
+Analyze a Korean real estate registry certificate text for risk. 등기부등본 텍스트 또는 파싱 결과를 입력하면 권리 목록·위험 점수(0~100)·위험 사유와 체크리스트를 돌려줍니다. claim_amount(보증금)와 estimated_value(추정 시세)를 넣으면 담보비율과 회수 여력도 계산합니다. 법적 판단이 아닌 참고 분석입니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `text` | `string` | 선택 / optional | 등기부등본 텍스트 |
+| `claim_amount` | `integer` | 선택 / optional | 임차보증금 등 채권액(원) |
+| `estimated_value` | `integer` | 선택 / optional | 추정 시세(원) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_risk","arguments":{}}}
+```
+
+<a id="registry-ai-analysis"></a>
+
+### `registry_ai_analysis` — 등기부등본 AI 권리분석
+
+REST: `POST /rest/registry_ai_analysis` · 요금: 분석 성공 시 40P (입력 오류·판독 실패·분석 실패는 0P)
+
+Analyze a Korean real estate registry certificate for auction rights. 등기부등본 원문(text)·PDF(base64)·등기 열람 작업 ID(job_id) 중 하나를 주면 말소기준권리, 인수·소멸 권리, 대항력 있는 임차인, 배당 예상을 정리합니다. 여러 등기부(최대 4)와 매각물건명세서(1)는 documents 로 함께 보내 종합 분석합니다. 분석이 성공했을 때만 40P 가 차감됩니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `text` | `string` | 선택 / optional | 등기사항증명서 원문 텍스트. text·pdf·job_id·documents 중 하나가 필요 |
+| `pdf` | `string` | 선택 / optional | 등기사항증명서 PDF 파일의 base64 문자열 (최대 약 10MB) |
+| `job_id` | `string` | 선택 / optional | registry_realestate_jobs_create 로 열람한 작업 ID. 열람이 끝나지 않았으면 무과금으로 준비 중을 알려준다 |
+| `documents` | `array` | 선택 / optional | 여러 문서를 함께 분석할 때 쓴다. 각 항목은 { text } 또는 { pdf(base64) } 이며 등기부 최대 4개·매각물건명세서 1개 |
+| `expected_price` | `number` | 선택 / optional | 예상 낙찰가(원). 주면 배당 시뮬레이션에 쓴다(선택) |
+| `auction_cost` | `number` | 선택 / optional | 경매 집행비용(원, 선택) |
+| `price_round` | `integer` | 선택 / optional | 매각물건명세서의 몇 회차 최저가를 기준으로 할지(1~20, 선택) |
+| `tenants` | `array` | 선택 / optional | 알고 있는 임차인 정보 배열(최대 20건, 선택). 각 항목은 unit(호실)·deposit(보증금)·move_in(전입일)·fixed_date(확정일자) 등을 담는다 |
+| `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식과 무관하게 40P |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_ai_analysis","arguments":{}}}
+```
+
+<a id="registry-realestate-ai"></a>
+
+### `registry_realestate_ai` — 부동산 등기 열람 + AI 권리분석
+
+REST: `POST /rest/registry_realestate_ai` · 요금: 열람 1300P(접수 때) + 분석 성공 시 40P
+
+View a Korean real estate registry and analyze its rights in two steps. 1단계: pin(부동산고유번호) 또는 query(주소)로 호출하면 등기 열람을 접수하고 job_id 를 돌려줍니다(열람 1300P). 2단계: 같은 Tool 에 job_id 를 넣어 다시 호출하면 열람이 끝난 등기부를 AI 로 분석합니다(성공 40P). 아직 열람 중이면 무과금으로 준비 중을 알려주니 잠시 뒤 다시 호출하세요. 열람 과금이 크므로 사용자 확인 후 호출하세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `pin` | `string` | 선택 / optional | 부동산고유번호 14자리. 특정 대상을 정확히 열람하려면 권장(1단계) |
+| `query` | `string` | 선택 / optional | 주소 또는 부동산고유번호(1단계). 주소면 맞는 결과 중 맨 위 대상을 열람 |
+| `job_id` | `string` | 선택 / optional | 1단계 응답의 job_id (2단계 분석) |
+| `idempotency_key` | `string` | 선택 / optional | 중복 열람 방지 키(1단계, 권장) |
+| `expected_price` | `number` | 선택 / optional | 예상 낙찰가(원). 주면 배당 시뮬레이션에 쓴다(선택) |
+| `auction_cost` | `number` | 선택 / optional | 경매 집행비용(원, 선택) |
+| `price_round` | `integer` | 선택 / optional | 매각물건명세서의 몇 회차 최저가를 기준으로 할지(1~20, 선택) |
+| `tenants` | `array` | 선택 / optional | 알고 있는 임차인 정보 배열(최대 20건, 선택). 각 항목은 unit(호실)·deposit(보증금)·move_in(전입일)·fixed_date(확정일자) 등을 담는다 |
+| `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식과 무관하게 40P |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_realestate_ai","arguments":{}}}
+```
+
+<a id="iros-monitor-register"></a>
+
+### `iros_monitor_register` — 등기 변동 모니터링 등록
+
+REST: `POST /rest/iros_monitor` · 요금: 등록 50P + 60P × duration_days 를 등록 때 한 번에 차감 (중도 해지·환불 없음)
+
+Register a Korean real estate or corporate registry for daily change monitoring. 부동산(target_type=realestate: lot_no 부동산고유번호 + owner_name 소유자명) 또는 법인(target_type=corporation: corp_reg_no 법인등록번호 또는 corp_biz_no 사업자등록번호)을 등록하면 매일 등기 변동을 확인하고 변동 시 알립니다. 기간(duration_days, 2~1000일) 이용료를 등록 때 한 번에 결제하며 중도에 멈출 수 없으므로 반드시 사용자에게 기간과 금액을 확인한 뒤 호출하세요. 결과는 iros_monitor_status·iros_monitor_changed 로 확인합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `target_type` | `string` (realestate / corporation) | **필수 / required** | 대상 종류. realestate(부동산) 또는 corporation(법인) |
+| `lot_no` | `string` | 선택 / optional | 부동산고유번호 14자리 (realestate 필수) |
+| `owner_name` | `string` | 선택 / optional | 등기상 소유자(또는 신청인) 이름 (realestate 필수) |
+| `name_type` | `string` (owner / applicant) | 선택 / optional | owner_name 이 소유자(owner, 기본)인지 신청인(applicant)인지 |
+| `corp_reg_no` | `string` | 선택 / optional | 법인등록번호 13자리 (corporation, corp_biz_no 와 둘 중 하나) |
+| `corp_biz_no` | `string` | 선택 / optional | 사업자등록번호 10자리 (corporation, corp_reg_no 와 둘 중 하나) |
+| `duration_days` | `integer` | 선택 / optional | 모니터링 기간(일, 2~1000, 생략 시 30). 기간 이용료를 한 번에 차감 |
+| `notify_channel` | `string` (Y / N / S / B) | 선택 / optional | 변동 알림 채널. Y 메일(기본)·S 문자·B 메일과 문자·N 받지 않음. 휴대폰 미인증 회원은 메일로 바뀜 |
+| `idempotency_key` | `string` | 선택 / optional | 중복 등록 방지 키(권장). 같은 키로 다시 호출하면 기존 등록을 돌려준다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"iros_monitor_register","arguments":{"target_type":"realestate"}}}
+```
+
+<a id="iros-monitor-status"></a>
+
+### `iros_monitor_status` — 등기 변동 모니터링 상태
+
+REST: `POST /rest/iros_monitor/status` · 요금: 무료
+
+Get the status and detected changes of one Korean registry monitoring target. iros_monitor_register 가 돌려준 target_id 로 대상 1건의 상태·기간·최근 확인 결과와 감지된 변동을 조회합니다. 무료입니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `target_id` | `string` | **필수 / required** | iros_monitor_register 응답의 target_id |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"iros_monitor_status","arguments":{"target_id":"<target_id>"}}}
+```
+
+<a id="iros-monitor-changed"></a>
+
+### `iros_monitor_changed` — 등기 변동 감지 대상 목록
+
+REST: `POST /rest/iros_monitor/changed` · 요금: 무료
+
+List Korean registry monitoring targets with detected changes. 내 모니터링 대상 중 등기 변동이 감지된 대상만 묶어서 돌려줍니다. 무료입니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+입력 없음 / no input.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"iros_monitor_changed","arguments":{}}}
+```
+
+<a id="iros-monitor-list"></a>
+
+### `iros_monitor_list` — 등기 변동 모니터링 목록
+
+REST: `POST /rest/iros_monitor/list` · 요금: 무료
+
+List all of my Korean registry monitoring targets. 등록한 모니터링 대상 전체의 상태·기간을 돌려줍니다(변동 내용은 iros_monitor_status·iros_monitor_changed 로 확인). 무료입니다.
+
+> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
+
+입력 없음 / no input.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"iros_monitor_list","arguments":{}}}
 ```
 
 <a id="identity"></a>
@@ -5440,14 +10704,14 @@ Finalize only if verification for the current version contains no blocking issue
 | `version` | `integer` | 필수 / Yes | 마지막으로 읽은 문서 버전 / Last read document version |
 | `verification_hash` | `string` | 필수 / Yes | 직전 검증 응답의 검증 해시 / Verification hash returned for this document version |
 
-<!-- inventory:start (generated from live tools/list, 2026-12-14) -->
+<!-- inventory:start (generated from live tools/list, 2026-12-15) -->
 
-## Complete inventory / 전체 Tool 목록 (343)
+## Complete inventory / 전체 Tool 목록 (568)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 164)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 389)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -5615,6 +10879,231 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `court_auction_docs` | 법원 경매 문서 | Get Korean court auction documents: the sale item specification (page images, image PDF and structured JSON) and the site survey report (structured JSON). | `court`, `case_no` |
 | `court_auction_docs_status` | 법원 경매 문서 작업 상태 | Check a Korean court auction documents job. | `job_id` |
 | `court_auction_jobs_status` | 법원 경매 사진 작업 상태 | Check a Korean court auction photo job. | `job_id` |
+| `vehicle_vin` | 차대번호(VIN) 해석 | Decode a 17-character VIN into manufacturer, country, model year and candidate Korean-market vehicles. | `vin` |
+| `vehicle_maintenance_kit` | 정비 소모품 키트 조회 | Look up a maintenance consumable parts kit for a Korean-market vehicle in one call. | `model` |
+| `court_auction_ai` | 법원 경매 AI 분석 | AI analysis of one court auction item: summary, points to note, risk factors and things to check, built from the item data and rights summary. | — |
+| `court_auction_bid_calc` | 법원 경매 입찰가 계산 | Calculate break-even bid price and expected gain for a Korean court auction item from your cost assumptions. | `acquisition_price` |
+| `court_auction_batch` | 법원 경매 대량 일괄 분석 | Batch-analyze up to 100 Korean court auction items by address or case numbers. | `items` |
+| `court_auction_brief` | 법원 경매 고객 브리핑 | Build a one-page client brief from a Korean court auction report in JSON, text or HTML. | — |
+| `court_auction_recommend` | 법원 경매 조건 맞춤 추천 | Score Korean court auction items by strategy and refine the top five with expected price and bid calculation. | — |
+| `court_auction_compare` | 법원 경매 물건 비교 분석 | Compare two to five Korean court auction items side by side with estimates, market references, bid calculations and optional rights. | `items` |
+| `court_auction_investment` | 법원 경매 수익형 투자·대출 분석 | Calculate LTV, loan amortization, NOI, cap rate, DSCR, IRR, break-even and sensitivity for a Korean court auction investment. | `acquisition_price` |
+| `court_auction_market_report` | 법원 경매 시장 리포트 | Build a Korean court auction market report by region, property kind and period with period-over-period change, monthly trend and highlights. | — |
+| `lease_safety_check` | 전세·임대차 안전 점검 | Check lease safety in Korea by combining registry risk with official price, market trades and building register. | — |
+| `counterparty_compliance_report` | 거래처 컴플라이언스 리포트 | Build a counterparty compliance report for a Korean company. | — |
+| `req_efine_penalty_points` | 운전면허 벌점 조회 인증 요청 | 운전면허 벌점 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_penalty_points` | 운전면허 벌점 조회 결과 | req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_muin_list` | 무인단속내역 조회 인증 요청 | 무인단속내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_muin_list` | 무인단속내역 조회 결과 | req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_basic` | 기본증명서 발급 인증 요청 | 기본증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_basic` | 기본증명서 발급 결과 | req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_family` | 가족관계증명서 발급 인증 요청 | 가족관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_family` | 가족관계증명서 발급 결과 | req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_marriage` | 혼인관계증명서 발급 인증 요청 | 혼인관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_marriage` | 혼인관계증명서 발급 결과 | req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_basic_detail` | 기본증명서 상세 발급 인증 요청 | 기본증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_basic_detail` | 기본증명서 상세 발급 결과 | req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_family_detail` | 가족관계증명서 상세 발급 인증 요청 | 가족관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_family_detail` | 가족관계증명서 상세 발급 결과 | req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_marriage_detail` | 혼인관계증명서 상세 발급 인증 요청 | 혼인관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_marriage_detail` | 혼인관계증명서 상세 발급 결과 | req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_adoption` | 입양관계증명서 발급 인증 요청 | 입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_adoption` | 입양관계증명서 발급 결과 | req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_adoption_detail` | 입양관계증명서 상세 발급 인증 요청 | 입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_adoption_detail` | 입양관계증명서 상세 발급 결과 | req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_full_adoption` | 친양자입양관계증명서 발급 인증 요청 | 친양자입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_full_adoption` | 친양자입양관계증명서 발급 결과 | req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_full_adoption_detail` | 친양자입양관계증명서 상세 발급 인증 요청 | 친양자입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_full_adoption_detail` | 친양자입양관계증명서 상세 발급 결과 | req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
+| `req_nhis_payment_certificate` | 건강보험료 납부확인서 발급 인증 요청 | 건강보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_payment_certificate` | 건강보험료 납부확인서 발급 결과 | req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. | `transactionId` |
+| `req_efine_license_info` | 운전면허 보유·상태 조회 인증 요청 | 운전면허 보유·상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_license_info` | 운전면허 보유·상태 조회 결과 | req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_license_suspension` | 운전면허 정지기간 조회 인증 요청 | 운전면허 정지기간 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_license_suspension` | 운전면허 정지기간 조회 결과 | req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_license_incapacity` | 운전면허 결격기간 조회 인증 요청 | 운전면허 결격기간 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_license_incapacity` | 운전면허 결격기간 조회 결과 | req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_international_license` | 국제운전면허 발급 조회 인증 요청 | 국제운전면허 발급 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_international_license` | 국제운전면허 발급 조회 결과 | req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_fine_unpaid` | 교통 미납과태료 조회 인증 요청 | 교통 미납과태료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_fine_unpaid` | 교통 미납과태료 조회 결과 | req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_fine_paid` | 교통 기납과태료 조회 인증 요청 | 교통 기납과태료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_fine_paid` | 교통 기납과태료 조회 결과 | req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_penalty_unpaid` | 교통 미납범칙금 조회 인증 요청 | 교통 미납범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_penalty_unpaid` | 교통 미납범칙금 조회 결과 | req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_penalty_paid` | 교통 기납범칙금 조회 인증 요청 | 교통 기납범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_penalty_paid` | 교통 기납범칙금 조회 결과 | req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_violation_check` | 교통법규 위반 사실확인 요청 조회 인증 요청 | 교통법규 위반 사실확인 요청 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_violation_check` | 교통법규 위반 사실확인 요청 조회 결과 | req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. | `transactionId` |
+| `req_efine_accident_confirm` | 교통사고 사실확인원 대상 조회 인증 요청 | 교통사고 사실확인원 대상 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_accident_confirm` | 교통사고 사실확인원 대상 조회 결과 | req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. | `transactionId` |
+| `req_cash_receipt_issue` | 현금영수증 발급 인증 요청 | 현금영수증 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `receipt_no`, `amount`, `idempotency_key` |
+| `get_cash_receipt_issue` | 현금영수증 발급 결과 | req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. | `transactionId` |
+| `req_cash_receipt_cancel` | 현금영수증 취소 인증 요청 | 현금영수증 취소를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no` |
+| `get_cash_receipt_cancel` | 현금영수증 취소 결과 | req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. | `transactionId` |
+| `req_cash_receipt_amend` | 현금영수증 정정 인증 요청 | 현금영수증 정정을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no`, `amount` |
+| `get_cash_receipt_amend` | 현금영수증 정정 결과 | req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. | `transactionId` |
+| `req_cash_receipt_list` | 현금영수증 발급내역 조회 인증 요청 | 현금영수증 발급내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_cash_receipt_list` | 현금영수증 발급내역 조회 결과 | req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_income_by_payer` | 일용·간이·용역 소득내역 인증 요청 | 일용·간이·용역 소득내역을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_income_by_payer` | 일용·간이·용역 소득내역 결과 | req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. | `transactionId` |
+| `req_income_data_check` | 소득자료 확인 인증 요청 | 소득자료 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_income_data_check` | 소득자료 확인 결과 | req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. | `transactionId` |
+| `req_withholding_submit_history` | 지급명세서 제출내역조회 인증 요청 | 지급명세서 제출내역조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_withholding_submit_history` | 지급명세서 제출내역조회 결과 | req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. | `transactionId` |
+| `req_wage_income_statement` | 근로소득지급명세서 조회 인증 요청 | 근로소득지급명세서 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_wage_income_statement` | 근로소득지급명세서 조회 결과 | req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. | `transactionId` |
+| `req_tax_payment_history` | 국세 납부·환급·체납조회 인증 요청 | 국세 납부·환급·체납조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_tax_payment_history` | 국세 납부·환급·체납조회 결과 | req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. | `transactionId` |
+| `req_local_tax_payment` | 지방세 납부·환급조회 인증 요청 | 지방세 납부·환급조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_local_tax_payment` | 지방세 납부·환급조회 결과 | req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. | `transactionId` |
+| `req_police_penalty` | 기납 과태료·범칙금 조회 인증 요청 | 기납 과태료·범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_police_penalty` | 기납 과태료·범칙금 조회 결과 | req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. | `transactionId` |
+| `req_mortgage_loan` | 주택담보대출 조회 인증 요청 | 주택담보대출 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_mortgage_loan` | 주택담보대출 조회 결과 | req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. | `transactionId` |
+| `req_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회 인증 요청 | 주택자금대출 보증료 미환급금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회 결과 | req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. | `transactionId` |
+| `req_housing_pension_balance` | 주택연금 보증잔액 조회 인증 요청 | 주택연금 보증잔액 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_pension_balance` | 주택연금 보증잔액 조회 결과 | req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. | `transactionId` |
+| `req_housing_loan_stage` | 주택금융 대출진행단계 조회 인증 요청 | 주택금융 대출진행단계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_loan_stage` | 주택금융 대출진행단계 조회 결과 | req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. | `transactionId` |
+| `req_mortgage_application` | 모기지론 신청결과 조회 인증 요청 | 모기지론 신청결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_mortgage_application` | 모기지론 신청결과 조회 결과 | req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. | `transactionId` |
+| `req_parking_fine_target` | 주정차 과태료 납부 대상 확인 인증 요청 | 주정차 과태료 납부 대상 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_parking_fine_target` | 주정차 과태료 납부 대상 확인 결과 | req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. | `transactionId` |
+| `req_confirm_verify` | 자격 확인서 진위확인 인증 요청 | 자격 확인서 진위확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `docNo` |
+| `get_confirm_verify` | 자격 확인서 진위확인 결과 | req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. | `transactionId` |
+| `req_power_bill` | 전기요금 납부내역 조회 인증 요청 | 전기요금 납부내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `customerNo` |
+| `get_power_bill` | 전기요금 납부내역 조회 결과 | req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회 인증 요청 | 고용·산재보험 사업장 부과내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizRegNo` |
+| `get_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회 결과 | req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_gwangju_water_bill` | 광주 상수도요금 전자고지 신청 결과 조회 인증 요청 | 광주 상수도요금 전자고지 신청 결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `receiptNo` |
+| `get_gwangju_water_bill` | 광주 상수도요금 전자고지 신청 결과 조회 결과 | req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. | `transactionId` |
+| `req_tech_cert_verify` | 국가기술자격증 진위확인 인증 요청 | 국가기술자격증 진위확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `certNo` |
+| `get_tech_cert_verify` | 국가기술자격증 진위확인 결과 | req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. | `transactionId` |
+| `req_social_insurance_workplace` | 사업장 4대 사회보험료 조회 인증 요청 | 사업장 4대 사회보험료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `unifiedNo` |
+| `get_social_insurance_workplace` | 사업장 4대 사회보험료 조회 결과 | req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. | `transactionId` |
+| `req_nhis_premium_status` | 건강·연금보험료 납부 현황 조회 인증 요청 | 건강·연금보험료 납부 현황 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_premium_status` | 건강·연금보험료 납부 현황 조회 결과 | req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. | `transactionId` |
+| `req_accident_free_7y` | 7년 무사고 조회 인증 요청 | 7년 무사고 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_accident_free_7y` | 7년 무사고 조회 결과 | req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. | `transactionId` |
+| `req_franchise_sales_total` | 가맹점 매출내역 누계 조회 인증 요청 | 가맹점 매출내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
+| `get_franchise_sales_total` | 가맹점 매출내역 누계 조회 결과 | req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. | `transactionId` |
+| `req_biz_purchase_total` | 사업자 매입내역 누계 조회 인증 요청 | 사업자 매입내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
+| `get_biz_purchase_total` | 사업자 매입내역 누계 조회 결과 | req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. | `transactionId` |
+| `req_consumer_usage_total` | 소비자 사용내역 누계 조회 인증 요청 | 소비자 사용내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_consumer_usage_total` | 소비자 사용내역 누계 조회 결과 | req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. | `transactionId` |
+| `req_standard_pay_history` | 중소기업사업주 기준보수이력 조회 인증 요청 | 중소기업사업주 기준보수이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `workplaceName`, `ownerName`, `ownerRrno` |
+| `get_standard_pay_history` | 중소기업사업주 기준보수이력 조회 결과 | req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. | `transactionId` |
+| `req_passport_status` | 여권 발급 상태 조회 인증 요청 | 여권 발급 상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `unityRcptNo` |
+| `get_passport_status` | 여권 발급 상태 조회 결과 | req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. | `transactionId` |
+| `req_passport_history` | 여권 발급 이력 조회 인증 요청 | 여권 발급 이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_passport_history` | 여권 발급 이력 조회 결과 | req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. | `transactionId` |
+| `req_military_service_cert` | 병적증명서 발급 인증 요청 | 병적증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| `get_military_service_cert` | 병적증명서 발급 결과 | req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_register_doc` | 자동차등록원부 조회 접수 | 자동차등록원부 조회를 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_register_doc` | 자동차등록원부 조회 결과 | req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_owner_verify` | 차량 소유자 확인 접수 | 차량 소유자 확인을 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_owner_verify` | 차량 소유자 확인 결과 | req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. | `transactionId` |
+| `req_driver_career_cert` | 운전경력증명서 발급 인증 요청 | 운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `licenseNo` |
+| `get_driver_career_cert` | 운전경력증명서 발급 결과 | req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_local_tax_clearance_cert` | 지방세 납세증명서 발급 인증 요청 | 지방세 납세증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `address` |
+| `get_local_tax_clearance_cert` | 지방세 납세증명서 발급 결과 | req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_immigration_fact_cert` | 출입국에 관한 사실증명 발급 인증 요청 | 출입국에 관한 사실증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `period_start`, `period_end` |
+| `get_immigration_fact_cert` | 출입국에 관한 사실증명 발급 결과 | req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_building_register_cho` | 건축물대장 초본 발급 접수 | 건축물대장 초본 발급을 접수합니다. | `address`, `ledgerSe` |
+| `get_building_register_cho` | 건축물대장 초본 발급 결과 | req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. | `transactionId` |
+| `req_land_register` | 토지(임야)대장 등본 발급 접수 | 토지(임야)대장 등본 발급을 접수합니다. | `address` |
+| `get_land_register` | 토지(임야)대장 등본 발급 결과 | req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. | `transactionId` |
+| `req_tax_return_pdf` | 국세 신고서 원본 PDF 인증 요청 | 국세 신고서 원본 PDF를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `docs` |
+| `get_tax_return_pdf` | 국세 신고서 원본 PDF 결과 | req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. | `transactionId` |
+| `req_income_amount_cert` | 소득금액증명 발급 인증 요청 | 소득금액증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_income_amount_cert` | 소득금액증명 발급 결과 | req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_pension_credit_cert` | 연금보험료등 소득세액 공제확인서 발급 인증 요청 | 연금보험료등 소득세액 공제확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_pension_credit_cert` | 연금보험료등 소득세액 공제확인서 발급 결과 | req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. | `transactionId` |
+| `req_business_registration_cert` | 사업자등록증명 발급 인증 요청 | 사업자등록증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
+| `get_business_registration_cert` | 사업자등록증명 발급 결과 | req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_vat_tax_base_cert` | 부가가치세 과세표준증명 발급 인증 요청 | 부가가치세 과세표준증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| `get_vat_tax_base_cert` | 부가가치세 과세표준증명 발급 결과 | req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_financial_statement_cert` | 표준재무제표증명 발급 인증 요청 | 표준재무제표증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| `get_financial_statement_cert` | 표준재무제표증명 발급 결과 | req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_fact_cert` | 납부내역증명(납세사실증명) 발급 인증 요청 | 납부내역증명(납세사실증명) 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_fact_cert` | 납부내역증명(납세사실증명) 발급 결과 | req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. | `transactionId` |
+| `req_tax_clearance_cert` | 납세증명서 발급 인증 요청 | 납세증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_tax_clearance_cert` | 납세증명서 발급 결과 | req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. | `transactionId` |
+| `req_closure_cert` | 폐업사실증명 발급 인증 요청 | 폐업사실증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
+| `get_closure_cert` | 폐업사실증명 발급 결과 | req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. | `transactionId` |
+| `req_resident_registration` | 주민등록표등본 발급 인증 요청 | 주민등록표등본 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| `get_resident_registration` | 주민등록표등본 발급 결과 | req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. | `transactionId` |
+| `req_resident_registration_cho` | 주민등록표초본 발급 인증 요청 | 주민등록표초본 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| `get_resident_registration_cho` | 주민등록표초본 발급 결과 | req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. | `transactionId` |
+| `req_business_sales` | 사업자 매출조회 인증 요청 | 사업자 매출조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_business_sales` | 사업자 매출조회 결과 | req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. | `transactionId` |
+| `req_business_purchase` | 사업자 매입조회 인증 요청 | 사업자 매입조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_business_purchase` | 사업자 매입조회 결과 | req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_sales_list` | 전자세금계산서 매출내역 조회 인증 요청 | 전자세금계산서 매출내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_sales_list` | 전자세금계산서 매출내역 조회 결과 | req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_purchase_list` | 전자세금계산서 매입내역 조회 인증 요청 | 전자세금계산서 매입내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_purchase_list` | 전자세금계산서 매입내역 조회 결과 | req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_sales_summary` | 전자세금계산서 매출 합계표 조회 인증 요청 | 전자세금계산서 매출 합계표 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_sales_summary` | 전자세금계산서 매출 합계표 조회 결과 | req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회 인증 요청 | 전자세금계산서 매입 합계표 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회 결과 | req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_stats` | 전자세금계산서 매입·매출 통계 조회 인증 요청 | 전자세금계산서 매입·매출 통계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_stats` | 전자세금계산서 매입·매출 통계 조회 결과 | req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_client_list` | 전자세금계산서 거래처 목록 조회 인증 요청 | 전자세금계산서 거래처 목록 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_client_list` | 전자세금계산서 거래처 목록 조회 결과 | req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_item_list` | 전자세금계산서 내품목 목록 조회 인증 요청 | 전자세금계산서 내품목 목록 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_item_list` | 전자세금계산서 내품목 목록 조회 결과 | req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. | `transactionId` |
+| `req_etax_issue` | 전자세금계산서 발급 인증 요청 | 전자세금계산서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `buyerNo`, `buyerName`, `items` |
+| `get_etax_issue` | 전자세금계산서 발급 결과 | req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. | `transactionId` |
+| `req_etax_amend` | 수정세금계산서 발급 인증 요청 | 수정세금계산서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `originApprovalNo`, `amendCode`, `buyerNo`, `buyerName`, `items` |
+| `get_etax_amend` | 수정세금계산서 발급 결과 | req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. | `transactionId` |
+| `req_etax_status` | 전자세금계산서 전송 상태 조회 인증 요청 | 전자세금계산서 전송 상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `approval_nos` |
+| `get_etax_status` | 전자세금계산서 전송 상태 조회 결과 | req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_history` | 차량 통합이력조회 인증 요청 | 차량 통합이력조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_vehicle_history` | 차량 통합이력조회 결과 | req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. | `transactionId` |
+| `req_income_bundle` | 소득 통합조회 인증 요청 | 소득 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_income_bundle` | 소득 통합조회 결과 | req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_tax_bundle` | 국세 신고·납부 통합조회 인증 요청 | 국세 신고·납부 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_tax_bundle` | 국세 신고·납부 통합조회 결과 | req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_housing_bundle` | 주택금융 통합조회 인증 요청 | 주택금융 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_bundle` | 주택금융 통합조회 결과 | req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_license_bundle` | 운전·차량 행정 통합조회 인증 요청 | 운전·차량 행정 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_license_bundle` | 운전·차량 행정 통합조회 결과 | req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_nhis_bundle` | 건강보험 통합조회·발급 인증 요청 | 건강보험 통합조회·발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_bundle` | 건강보험 통합조회·발급 결과 | req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. | `transactionId` |
+| `req_family_cert_bundle` | 가족관계 증명서 통합발급 인증 요청 | 가족관계 증명서 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_bundle` | 가족관계 증명서 통합발급 결과 | req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_cert_bundle` | 국민연금 증명서 통합발급 인증 요청 | 국민연금 증명서 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_cert_bundle` | 국민연금 증명서 통합발급 결과 | req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. | `transactionId` |
+| `req_nps_insolvency_bundle` | 개인회생 국민연금 증빙 통합발급 인증 요청 | 개인회생 국민연금 증빙 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_insolvency_bundle` | 개인회생 국민연금 증빙 통합발급 결과 | req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. | `transactionId` |
+| `req_gov24_bundle` | 민원서류 통합조회 인증 요청 | 민원서류 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_gov24_bundle` | 민원서류 통합조회 결과 | req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_pkg_driver_hiring_check` | 운전직 채용 패키지 인증 요청 | 운전직 채용 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `licenseNo` |
+| `get_pkg_driver_hiring_check` | 운전직 채용 패키지 결과 | req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_career_verification` | 경력 검증 패키지 인증 요청 | 경력 검증 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_pkg_career_verification` | 경력 검증 패키지 결과 | req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_year_end_tax_check` | 연말정산·종소세 패키지 인증 요청 | 연말정산·종소세 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `sido`, `sigungu` |
+| `get_pkg_year_end_tax_check` | 연말정산·종소세 패키지 결과 | req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지 인증 요청 | 개인회생·파산 신청 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `address`, `sido`, `sigungu`, `carNumber`, `ownerName`, `rrn`, `add_info` |
+| `get_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지 결과 | req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_business_loan_check` | 사업자 대출·정책자금 패키지 인증 요청 | 사업자 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `address`, `unifiedNo`, `businessNo` |
+| `get_pkg_business_loan_check` | 사업자 대출·정책자금 패키지 결과 | req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_business_closure_check` | 폐업 정리 패키지 인증 요청 | 폐업 정리 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `unifiedNo`, `businessNo` |
+| `get_pkg_business_closure_check` | 폐업 정리 패키지 결과 | req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_rental_eligibility_check` | 대여 자격 확인 패키지 인증 요청 | 대여 자격 확인 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_pkg_rental_eligibility_check` | 대여 자격 확인 패키지 결과 | req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_traffic_accident_check` | 교통사고 처리 패키지 인증 요청 | 교통사고 처리 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `carNumber`, `ownerName`, `licenseNo` |
+| `get_pkg_traffic_accident_check` | 교통사고 처리 패키지 결과 | req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. | `transactionId` |
+| `registry_risk` | 등기부등본 위험 분석 | Analyze a Korean real estate registry certificate text for risk. | — |
+| `registry_ai_analysis` | 등기부등본 AI 권리분석 | Analyze a Korean real estate registry certificate for auction rights. | — |
+| `registry_realestate_ai` | 부동산 등기 열람 + AI 권리분석 | View a Korean real estate registry and analyze its rights in two steps. | — |
+| `iros_monitor_register` | 등기 변동 모니터링 등록 | Register a Korean real estate or corporate registry for daily change monitoring. | `target_type` |
+| `iros_monitor_status` | 등기 변동 모니터링 상태 | Get the status and detected changes of one Korean registry monitoring target. | `target_id` |
+| `iros_monitor_changed` | 등기 변동 감지 대상 목록 | List Korean registry monitoring targets with detected changes. | — |
+| `iros_monitor_list` | 등기 변동 모니터링 목록 | List all of my Korean registry monitoring targets. | — |
 
 ### Identity · 신분증 (`/mcp/identity`, 16)
 

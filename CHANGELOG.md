@@ -1,3 +1,13 @@
+## 5.25.0 (2026-12-15)
+
+- 실서버에 열려 있던 Tool 225개를 문서에 추가했습니다. 전체 Tool 이 568개(`all`), Business 가 389개가 됐습니다.
+  - 운영자 발급(이용자 인증 없음): `req_building_register_cho`·`get_building_register_cho`(건축물대장 초본), `req_land_register`·`get_land_register`(토지·임야대장 등본), `req_vehicle_register_doc`·`get_vehicle_register_doc`(자동차등록원부), `req_vehicle_owner_verify`·`get_vehicle_owner_verify`(차량 소유자 확인).
+  - 간편인증 조회·발급 접수·결과 Tool 쌍: 가족관계증명서 11종(`family_cert_*`), 주민등록표 등본·초본, 병적증명서, 출입국 사실증명, 여권 발급 상태, 교통민원(벌점·면허 정지·과태료·범칙금 등), 국세 증명(소득금액·납세·사업자등록·폐업사실 등), 근로소득·지급명세, 전자세금계산서 10종(`etax_*`), 현금영수증 발급·취소·내역, 주택금융, 건강·사회보험, 통합 묶음과 경력·대출·폐업·개인회생 패키지.
+  - 등기: `registry_ai_analysis`(등기부 AI 권리분석, 성공 40P), `registry_realestate_ai`(등기 열람 + AI 분석), `iros_monitor_register`·`iros_monitor_status`·`iros_monitor_changed`·`iros_monitor_list`(등기 변동 모니터링 등록·조회).
+  - 경매·점검: `court_auction_ai`·`court_auction_bid_calc`·`court_auction_batch`·`court_auction_brief`·`court_auction_recommend`·`court_auction_compare`·`court_auction_investment`·`court_auction_market_report`, `lease_safety_check`, `counterparty_compliance_report`, `vehicle_vin`, `vehicle_maintenance_kit`.
+  - 공동인증서 파일·비밀번호는 Tool 입력으로 받지 않습니다. 상태 변경 Tool 은 298개, 읽기 전용은 270개입니다.
+- Documented 225 tools already live on the server (568 on `all`, 389 on `business`): operator-issued building/land/vehicle registers, simple-auth certificate lookups, registry AI analysis and change monitoring, and auction/lease/counterparty checks.
+
 ## 5.24.0 (2026-12-15)
 
 - 구매자가 바로 쓰는 예/아니오 판정 Tool 7개와 묶음 Tool 2개를 추가했습니다. 전체 Tool 이 343개(`all`), Business 가 164개가 됐습니다. 모두 읽기 전용이며 판정을 하지 못하면 과금되지 않습니다.

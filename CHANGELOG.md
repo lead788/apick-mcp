@@ -1,3 +1,9 @@
+## 5.29.0 (2026-12-16)
+
+- Tool 2개를 더했습니다(전체 580개, Business 401개). `court_auction_appraisal`(법원 경매 감정평가서, 120P)은 원본 PDF 와 감정가 내역(토지·건물·제시외 금액, 매각물건명세서 감정평가액 대조, 비율, 가격시점, 감정평가 요점)을 주며, `registry_ai_input` 은 `registry_ai_analysis` 의 `appraisal` 입력에 그대로 넣을 수 있습니다. `court_auction_appraisal_status` 로 작업 상태를 확인합니다. `court_auction_docs` 의 `doc_type` 에도 `appraisal` 을 받습니다.
+- `court_auction` 에 `detail`·`item_no` 입력을 더했습니다. 물건 하나의 상세(회차별 최저가 이력·매각결정기일·목적물별 감정가·층별 구조·제시외 건물·감정평가 요점)가 `items[].detail` 로 옵니다(요금 같음).
+- Added `court_auction_appraisal`/`court_auction_appraisal_status` (580 tools total) and the `detail`/`item_no` inputs of `court_auction`.
+
 ## 5.28.0 (2026-12-16)
 
 - Tool 4개를 더했습니다(전체 578개, Business 399개). `vehicle_part_fit`(차량 부품 적용성 확인)은 부품 품번이 지정한 차종에 맞는지 확인합니다. `pkg_sale_registry_check`(매매 계약 전 등기부 점검 묶음, 80P)는 이미 발급한 등기부 하나로 소유자 일치·근저당·압류·신탁·공유 소유를 한 번에 판정합니다. `req_driving_license_valid`·`get_driving_license_valid`(운전면허 유효 확인, 접수 20P·결과 60P)는 본인 간편인증으로 면허의 취소·정지·갱신기간 경과 여부를 예/아니오로 답합니다.

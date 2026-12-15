@@ -7834,10 +7834,10 @@ Register a Korean real estate or corporate registry for daily change monitoring.
 | Parameter | Type | Required | Description 설명 |
 | --- | --- | --- | --- |
 | `target_type` | `string` (realestate / corporation) | **필수 / required** | 대상 종류. realestate(부동산) 또는 corporation(법인) |
-| `lot_no` | `string` | 선택 / optional | 부동산고유번호 14자리 (realestate 필수) |
+| `lot_no` | `string` | 선택 / optional | 등기 부동산 고유번호 19자리(하이픈 허용, realestate 필수) |
 | `owner_name` | `string` | 선택 / optional | 등기상 소유자(또는 신청인) 이름 (realestate 필수) |
 | `name_type` | `string` (owner / applicant) | 선택 / optional | owner_name 이 소유자(owner, 기본)인지 신청인(applicant)인지 |
-| `corp_reg_no` | `string` | 선택 / optional | 법인등록번호 13자리 (corporation, corp_biz_no 와 둘 중 하나) |
+| `corp_reg_no` | `string` | 선택 / optional | 법인등록번호 13자리(예: 110111-1234567, corporation, corp_biz_no 와 둘 중 하나) |
 | `corp_biz_no` | `string` | 선택 / optional | 사업자등록번호 10자리 (corporation, corp_reg_no 와 둘 중 하나) |
 | `duration_days` | `integer` | 선택 / optional | 모니터링 기간(일, 2~1000, 생략 시 30). 기간 이용료를 한 번에 차감 |
 | `notify_channel` | `string` (Y / N / S / B) | 선택 / optional | 변동 알림 채널. Y 메일(기본)·S 문자·B 메일과 문자·N 받지 않음. 휴대폰 미인증 회원은 메일로 바뀜 |

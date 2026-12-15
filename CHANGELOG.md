@@ -1,3 +1,8 @@
+## 5.26.1 (2026-12-15)
+
+- `iros_monitor_register` 입력 설명을 서버 규칙에 맞췄습니다. 부동산 대상 `lot_no` 는 등기 부동산 고유번호 **19자리**(하이픈 허용)이고, `corp_reg_no` 는 `110111-1234567` 형식의 13자리입니다. 이전 문서의 '14자리' 안내는 틀렸습니다.
+- Fixed the `iros_monitor_register` input notes: `lot_no` is the 19-digit registry property number (hyphens allowed); `corp_reg_no` is 13 digits like `110111-1234567`.
+
 ## 5.26.0 (2026-12-15)
 
 - 구매자용 예/아니오 판정 Tool 5개와 묶음 Tool 1개를 추가했습니다. 전체 Tool 이 574개(`all`), Business 가 395개가 됐습니다. 모두 읽기 전용이며 판정을 하지 못하면 과금되지 않습니다.

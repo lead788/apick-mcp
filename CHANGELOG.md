@@ -1,3 +1,12 @@
+## 5.26.0 (2026-12-15)
+
+- 구매자용 예/아니오 판정 Tool 5개와 묶음 Tool 1개를 추가했습니다. 전체 Tool 이 574개(`all`), Business 가 395개가 됐습니다. 모두 읽기 전용이며 판정을 하지 못하면 과금되지 않습니다.
+  - 등기부 판정(이미 발급받은 부동산 등기부 `job_id` 를 다시 씀): `registry_trust_check`(신탁 등기 여부), `registry_shared_ownership`(공유·지분 소유 여부와 공유자 수).
+  - `building_age_check`: 건축물대장 사용승인일로 기준 연수(기본 30년) 경과 여부.
+  - `biz_active_check`(휴업·폐업이 아닌 계속사업자인지), `biz_ceo_match`(대표자 이름 일치, 이름은 응답에 싣지 않음).
+  - `pkg_partner_onboarding`: 정상 영업·대표자 일치·부정당 제재를 한 번에(판정된 항목만 과금).
+- Added 5 yes/no judgment tools and 1 bundle tool: trust registration, co-ownership, building age, business active status, representative name match, and a partner onboarding bundle (574 on `all`, 395 on `business`).
+
 ## 5.25.1 (2026-12-15)
 
 - README 의 전체 상품 표를 421개 기준으로 갱신했습니다(기능별 패키지 116종 링크).

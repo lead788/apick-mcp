@@ -7773,9 +7773,9 @@ Analyze a Korean real estate registry certificate text for risk. 등기부등본
 
 ### `registry_ai_analysis` — 등기부등본 AI 권리분석
 
-REST: `POST /rest/registry_ai_analysis` · 요금: 분석 성공 시 40P (입력 오류·판독 실패·분석 실패는 0P)
+REST: `POST /rest/registry_ai_analysis` · 요금: 분석 성공 시 40P, 경매 진행 정보 결합(auction_lookup) 성공 시 80P (입력 오류·판독 실패·분석 실패는 0P)
 
-Analyze a Korean real estate registry certificate for auction rights. 등기부등본 원문(text)·PDF(base64)·등기 열람 작업 ID(job_id) 중 하나를 주면 말소기준권리, 인수·소멸 권리, 대항력 있는 임차인, 배당 예상을 정리합니다. 여러 등기부(최대 4)와 매각물건명세서(1)는 documents 로 함께 보내 종합 분석합니다. 분석이 성공했을 때만 40P 가 차감됩니다.
+Analyze a Korean real estate registry certificate for auction rights. 등기부등본 원문(text)·PDF(base64)·등기 열람 작업 ID(job_id) 중 하나를 주면 말소기준권리, 인수·소멸 권리, 대항력 있는 임차인, 배당 예상을 정리합니다. 여러 등기부(최대 4)와 매각물건명세서(1)는 documents 로 함께 보내 종합 분석합니다. auction_lookup 을 켜면 법원 경매 진행 정보를 결합하고, 결과가 갈릴 수 있는 가정(보증기관 승계분 최우선변제, 신청채권자 청구액 기준)은 반대 가정의 배당표를 alternatives 로 함께 돌려줍니다. 분석이 성공했을 때만 40P(결합 성공 시 80P)가 차감됩니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7789,7 +7789,13 @@ Analyze a Korean real estate registry certificate for auction rights. 등기부�
 | `auction_cost` | `number` | 선택 / optional | 경매 집행비용(원, 선택) |
 | `price_round` | `integer` | 선택 / optional | 매각물건명세서의 몇 회차 최저가를 기준으로 할지(1~20, 선택) |
 | `tenants` | `array` | 선택 / optional | 알고 있는 임차인 정보 배열(최대 20건, 선택). 각 항목은 unit(호실)·deposit(보증금)·move_in(전입일)·fixed_date(확정일자) 등을 담는다 |
-| `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식과 무관하게 40P |
+| `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식은 요금에 영향 없음 |
+| `auction_lookup` | `boolean` | 선택 / optional | true 면 법원 경매 진행 정보(회차별 유찰·다음 매각기일·청구금액)를 결합한다. 조회 성공 80P, 조회 실패 시 40P(선택) |
+| `case_no` | `string` | 선택 / optional | 결합할 경매 사건번호(예: 2024타경50731). 생략하면 매각물건명세서의 사건번호(선택) |
+| `court` | `string` | 선택 / optional | 관할 법원 이름(예: 수원지방법원). 생략하면 매각물건명세서의 법원(선택) |
+| `item_no` | `integer` | 선택 / optional | 경매 물건번호(1~999, 선택) |
+| `subrogee_small_tenant` | `string` (deny / allow) | 선택 / optional | 보증기관이 승계한 보증금에 소액임차인 최우선변제를 인정할지. deny(기본)·allow. 반대 가정 결과는 응답 alternatives 에 함께 담긴다(선택) |
+| `claim_basis` | `string` (max / claim) | 선택 / optional | 경매 신청채권자 근저당권 청구액 기준. max(기본, 채권최고액)·claim(경매 청구금액, auction_lookup 으로 확인된 경우). 반대 기준 결과는 alternatives 에 담긴다(선택) |
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_ai_analysis","arguments":{}}}
@@ -7815,7 +7821,13 @@ View a Korean real estate registry and analyze its rights in two steps. 1단계:
 | `auction_cost` | `number` | 선택 / optional | 경매 집행비용(원, 선택) |
 | `price_round` | `integer` | 선택 / optional | 매각물건명세서의 몇 회차 최저가를 기준으로 할지(1~20, 선택) |
 | `tenants` | `array` | 선택 / optional | 알고 있는 임차인 정보 배열(최대 20건, 선택). 각 항목은 unit(호실)·deposit(보증금)·move_in(전입일)·fixed_date(확정일자) 등을 담는다 |
-| `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식과 무관하게 40P |
+| `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식은 요금에 영향 없음 |
+| `auction_lookup` | `boolean` | 선택 / optional | true 면 법원 경매 진행 정보(회차별 유찰·다음 매각기일·청구금액)를 결합한다. 조회 성공 80P, 조회 실패 시 40P(선택) |
+| `case_no` | `string` | 선택 / optional | 결합할 경매 사건번호(예: 2024타경50731). 생략하면 매각물건명세서의 사건번호(선택) |
+| `court` | `string` | 선택 / optional | 관할 법원 이름(예: 수원지방법원). 생략하면 매각물건명세서의 법원(선택) |
+| `item_no` | `integer` | 선택 / optional | 경매 물건번호(1~999, 선택) |
+| `subrogee_small_tenant` | `string` (deny / allow) | 선택 / optional | 보증기관이 승계한 보증금에 소액임차인 최우선변제를 인정할지. deny(기본)·allow. 반대 가정 결과는 응답 alternatives 에 함께 담긴다(선택) |
+| `claim_basis` | `string` (max / claim) | 선택 / optional | 경매 신청채권자 근저당권 청구액 기준. max(기본, 채권최고액)·claim(경매 청구금액, auction_lookup 으로 확인된 경우). 반대 기준 결과는 alternatives 에 담긴다(선택) |
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_realestate_ai","arguments":{}}}

@@ -1,3 +1,8 @@
+## 5.27.0 (2026-12-16)
+
+- `registry_ai_analysis`·`registry_realestate_ai` 에 입력을 더했습니다. `auction_lookup`(법원 경매 진행 정보 결합, 성공 시 80P)·`case_no`·`court`·`item_no`, 그리고 결과가 갈릴 수 있는 가정을 고르는 `subrogee_small_tenant`(보증기관 승계분 최우선변제 `deny`|`allow`)·`claim_basis`(신청채권자 청구액 `max`|`claim`)입니다. 반대 가정으로 다시 계산한 배당표는 응답 `alternatives` 에 함께 담깁니다.
+- Added `auction_lookup`, `case_no`, `court`, `item_no`, `subrogee_small_tenant` and `claim_basis` inputs to the registry AI analysis tools; alternative distribution tables come back in `alternatives`.
+
 ## 5.26.1 (2026-12-15)
 
 - `iros_monitor_register` 입력 설명을 서버 규칙에 맞췄습니다. 부동산 대상 `lot_no` 는 등기 부동산 고유번호 **19자리**(하이픈 허용)이고, `corp_reg_no` 는 `110111-1234567` 형식의 13자리입니다. 이전 문서의 '14자리' 안내는 틀렸습니다.

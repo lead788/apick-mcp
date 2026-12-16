@@ -1,3 +1,8 @@
+## 5.30.0 (2026-12-16)
+
+- 유료 Tool은 apick.app에서 충전한 포인트로만 실행됩니다. 무료 `info` Tool으로 잔여 포인트를 확인하고, 부족하면 https://apick.app/charge 에서 충전하세요. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다. README와 `info` Tool 설명에 반영했습니다. Tool·요금·응답 형식 변경은 없습니다.
+- Paid tools run only on points topped up on apick.app. Check the balance with the free `info` tool and top up at https://apick.app/charge when it is low. With a registered card APICK tops up automatically when the balance drops below your threshold; cancel any time on the same page. Documented in the README and the `info` tool description. Tools, prices and response shapes are unchanged.
+
 ## 5.29.0 (2026-12-16)
 
 - Tool 2개를 더했습니다(전체 580개, Business 401개). `court_auction_appraisal`(법원 경매 감정평가서, 120P)은 원본 PDF 와 감정가 내역(토지·건물·제시외 금액, 매각물건명세서 감정평가액 대조, 비율, 가격시점, 감정평가 요점)을 주며, `registry_ai_input` 은 `registry_ai_analysis` 의 `appraisal` 입력에 그대로 넣을 수 있습니다. `court_auction_appraisal_status` 로 작업 상태를 확인합니다. `court_auction_docs` 의 `doc_type` 에도 `appraisal` 을 받습니다.

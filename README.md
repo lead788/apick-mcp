@@ -47,6 +47,9 @@ https://apick.app/mcp/all
 Sign up at **[apick.app](https://apick.app)** and copy your license key from the dashboard. New accounts get **1,000 free points**.
 **[apick.app](https://apick.app)** 에서 가입하고 대시보드에서 인증키를 복사하세요. 신규 가입 시 **1,000포인트 무료**.
 
+Paid tools run only on points you top up on apick.app. Check your balance with the free `info` tool and top up at https://apick.app/charge before calling a paid tool. Register a card for automatic top-up and APICK charges it when your balance drops below your threshold; you can cancel any time on the same page.
+유료 Tool은 apick.app에서 충전한 포인트로만 실행됩니다. 무료 `info` Tool으로 잔여 포인트를 확인하고, 유료 Tool을 부르기 전에 https://apick.app/charge 에서 충전하세요. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다.
+
 > `tools/list` works **without** a key — a client can connect and discover all 580 tools before you sign up. Only `tools/call` validates the key and allowed IP.
 > `tools/list`는 **인증 없이** 동작합니다. 가입 전에도 클라이언트가 연결해 580개 Tool을 확인할 수 있고, 키와 허용 IP는 `tools/call`부터 검증합니다.
 

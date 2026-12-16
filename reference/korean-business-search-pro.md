@@ -1,5 +1,7 @@
 # 사업자 통합 검색·시장 통계 (Korean business search and market statistics)
 
+> **2026-12-16 안내:** `biz_search_pro`(사업자 통합 검색 Pro)는 폐지되었습니다. `biz_search` 와 조건별 사업자 검색 Tool 을 쓰세요. / `biz_search_pro` was retired on 2026-12-16; use `biz_search` and the filtered business search tools.
+
 **조건으로 사업자를 찾고, 재무·벤처·입찰 참여 기업과 시장 통계까지 조회하는 API.**
 
 **Search Korean businesses and read market statistics, financial, venture and procurement company lists.**

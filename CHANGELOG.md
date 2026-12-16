@@ -1,3 +1,12 @@
+## 5.31.0 (2026-12-16)
+
+- Tool 7개를 더하고 1개를 뺐습니다(전체 586개, Business 407개).
+  - 법원 경매 권리분석 묶음: `court_auction_rights_ai_request`·`court_auction_rights_ai_result`(이미 받은 등기부를 넣어 경매 물건 권리분석, 성공 시 190~360P)와 `court_auction_total_ai_request`·`court_auction_total_ai_result`(사건번호만으로 목적물 등기 열람 1300P·발급 1700P/장 + 분석 190~360P). 매각물건명세서·사건 진행 정보·감정가 안분을 자동으로 붙이고 실제로 들어간 구성만 과금합니다. 요청은 `job_id` 를 돌려주고 결과 Tool 로 받습니다. REST 에는 내부에서 요청·결과를 이어 부르고 최대 9분 기다리는 동기 경로(`/rest/court_auction_rights_ai`·`/rest/court_auction_total_ai`)도 있습니다.
+  - 기업 공시: `dart_financial_trend`(여러 해 재무 추이), `dart_ownership`(최대주주·임원·자기주식), `dart_company_report`(기업 종합 보고서).
+  - `biz_search_pro` 를 폐지했습니다. `biz_search` 와 조건별 사업자 검색 Tool 을 쓰세요.
+- `registry_ai_analysis`·`registry_realestate_ai` 요금 표기를 현재 단가로 고쳤습니다(분석 성공 시 150P, 경매 진행 정보 결합 시 190P).
+- Added the court auction rights analysis tools (`court_auction_rights_ai_*`, `court_auction_total_ai_*`) and three company disclosure tools (`dart_financial_trend`, `dart_ownership`, `dart_company_report`); removed `biz_search_pro`; corrected registry AI prices.
+
 ## 5.30.0 (2026-12-16)
 
 - 유료 Tool은 apick.app에서 충전한 포인트로만 실행됩니다. 무료 `info` Tool으로 잔여 포인트를 확인하고, 부족하면 https://apick.app/charge 에서 충전하세요. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다. README와 `info` Tool 설명에 반영했습니다. Tool·요금·응답 형식 변경은 없습니다.

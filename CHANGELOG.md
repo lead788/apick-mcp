@@ -1,3 +1,9 @@
+## 5.32.0 (2026-12-20)
+
+- Tool 목록을 최신 운영 기준(전체 641개, 분야 서버 640개 + `find_tools`)으로 다시 생성했습니다. Business 461개·AI 20개·Web Data 28개로 늘어난 도구 수와 읽기 전용 321개·상태 변경 320개 메타데이터를 README·TOOLS·시험에 반영했습니다.
+- 12월 19~20일 공개된 도구(등기신청사건 처리현황 `registry_case_status`, 제재명단 조회 `sanctions_screening`, 자동차 제원·부품, 건축물 면적·층수, 세금계산서 발행 가능 확인, 예금주 일치 등)를 전체 목록과 기능별 MCP 패키지(`apick-mcp-servers`)에 포함했습니다.
+- Regenerated the public tool inventory from the current catalog: 641 tools (640 domain tools plus `find_tools`), 321 read-only and 320 state-changing, including the newest registry status, sanctions screening, vehicle, building and tax tools.
+
 ## 5.31.0 (2026-12-16)
 
 - Tool 7개를 더하고 1개를 뺐습니다(전체 586개, Business 407개).

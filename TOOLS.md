@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**586 tools** in the combined `all` server: 586 tools across **9 domain servers** (a tool can appear in more than one) plus `find_tools`.
-통합 서버 `all` 에 **Tool 586개**: 분야별 서버 9개의 Tool 586개(한 Tool 이 여러 서버에 들 수 있음)와 `find_tools`.
+**641 tools** in the combined `all` server: 640 domain tools across **9 domain servers** plus `find_tools`.
+통합 서버 `all` 에 **Tool 641개**: 분야별 서버 9개의 Tool 640개와 `find_tools`.
 
-5.31.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-586)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.32.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-641)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,7 +18,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 407 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 461 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
@@ -26,30 +26,28 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 63 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
-| [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 19 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **586** | 아래 전부 + [`find_tools`](#find-tools) |
+| [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 20 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
+| **All 통합** | `/mcp/all` | **641** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 586 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 641 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `pkg_jeonse_registry_check` · `pkg_sale_registry_check` · `debarred_check` · `vehicle_flood_check` · `vehicle_recall_check` · `pkg_used_car_check` · `bid_notice` · `bid_award` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `rtms_trade` · `rtms_rent` · `land_rt_price` · `land_info` · `bldrgst` · `req_building_register` · `get_building_register` · `court_auction` · `court_auction_search` · `court_auction_changes` · `registry_doc_verify` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `app_reviews` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_driving_license_valid` · `get_driving_license_valid` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `corp_finance` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `email_risk_batch` · `debarred_company` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `vehicle_parts` · `vehicle_part` · `vehicle_part_fit` · `public_price` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `geocode` · `kras_report_jobs_create` · `kras_report_jobs_status` · `kras_report_jobs_pdf` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_docs_status` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_jobs_status` · `vehicle_vin` · `vehicle_maintenance_kit` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `lease_safety_check` · `counterparty_compliance_report` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `registry_risk` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list`
+Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready`
 
-`identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
+Identity`identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
-`ocr` · `business_doc_ocr` · `ocr_identi1` · `ocr_identi2` · `ocr_identi3` · `ocr_identi4` · `ocr_identi5` · `payment_card_ocr`
+OCR`ocr` · `business_doc_ocr` · `payment_card_ocr` · `ocr_identi1` · `ocr_identi2` · `ocr_identi3` · `ocr_identi4` · `ocr_identi5`
 
-`transfer_1won` · `account_realname` · `bank_code` · `crypto_market` · `exchange_rate` · `loan_interest_rate` · `intl_interest_rate`
+Finance`transfer_1won` · `account_realname` · `bank_code` · `crypto_market` · `exchange_rate` · `loan_interest_rate` · `intl_interest_rate`
 
-`nslookup` · `reverse_ip` · `location` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `ip_intel` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news`
+Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news`
 
-`stt` · `tts_jobs_create` · `tts_gemini_create` · `tts_gemini_voices` · `tts_openai_create` · `tts_openai_voices` · `tts_options` · `tts_quote` · `tts_jobs_status` · `tts_jobs_cancel` · `tts_jobs_result` · `tts_jobs_subtitles` · `voice_change` · `face_blur` · `pdf_to_docx` · `pdf_to_image` · `pdf_merge` · `html_to_pdf` · `docx_to_pdf` · `json_to_excel` · `form_document` · `form_list` · `form_fields` · `form_preview` · `form_bundle` · `form_ai_fill` · `base64_to_image` · `set_watermark` · `get_watermark` · `draw_watermark_pdf` · `draw_watermark_image`
+Convert`stt` · `tts_jobs_create` · `tts_gemini_create` · `tts_gemini_voices` · `tts_openai_create` · `tts_openai_voices` · `tts_options` · `tts_quote` · `tts_jobs_status` · `tts_jobs_cancel` · `tts_jobs_result` · `tts_jobs_subtitles` · `voice_change` · `face_blur` · `pdf_to_docx` · `pdf_to_image` · `pdf_merge` · `html_to_pdf` · `docx_to_pdf` · `json_to_excel` · `base64_to_image` · `set_watermark` · `get_watermark` · `draw_watermark_pdf` · `draw_watermark_image` · `form_document` · `form_list` · `form_fields` · `form_preview` · `form_bundle` · `form_ai_fill` · `document_create` · `document_list` · `document_get` · `document_update` · `document_delete` · `document_ai_write` · `document_quote` · `document_download` · `document_quota` · `document_template` · `document_templates` · `document_assist` · `document_review` · `document_attachment_list` · `document_attachment_add` · `document_attachment_remove` · `document_download_bundle` · `document_download_pdf` · `document_workflow_quote` · `document_workflow_start` · `document_workflow_get` · `document_workflow_answer` · `document_workflow_apply` · `document_workflow_cancel` · `document_verify` · `document_finalize`
 
-`nsfw_detection` · `image_similarity` · `video_to_mp3` · `extract_video_thumbnail` · `word_cloud` · `face_detection` · `face_similarity` · `kyc_verify`
+Vision`nsfw_detection` · `image_similarity` · `video_to_mp3` · `extract_video_thumbnail` · `word_cloud` · `face_detection` · `face_similarity` · `kyc_verify`
 
-`llm_models` · `llm_chat` · `text_summary` · `text_polish` · `image_generate` · `image_edit` · `image_batch_create` · `image_batch_status` · `image_batch_result` · `seedance_jobs_create` · `seedance_jobs_status` · `veo_jobs_create` · `veo_jobs_status` · `kling_jobs_create` · `kling_jobs_status` · `gemini_jobs_create` · `gemini_jobs_status` · `llm_sessions` · `text_pronunciation`
+AI`llm_models` · `llm_chat` · `text_summary` · `text_polish` · `image_generate` · `image_edit` · `image_batch_create` · `image_batch_status` · `image_batch_result` · `seedance_jobs_create` · `seedance_jobs_status` · `veo_jobs_create` · `veo_jobs_status` · `kling_jobs_create` · `kling_jobs_status` · `gemini_jobs_create` · `gemini_jobs_status` · `llm_sessions` · `text_pronunciation` · `doc_struct`
 
-`find_tools`
-
-`document_create` · `document_list` · `document_get` · `document_update` · `document_delete` · `document_ai_write` · `document_quote` · `document_download` · `document_quota` · `document_template` · `document_templates` · `document_assist` · `document_review` · `document_attachment_list` · `document_attachment_add` · `document_attachment_remove` · `document_download_bundle` · `document_download_pdf` · `document_workflow_quote` · `document_workflow_start` · `document_workflow_get` · `document_workflow_answer` · `document_workflow_apply` · `document_workflow_cancel` · `document_verify` · `document_finalize`
+All only 통합 서버 전용`find_tools`
 
 </details>
 
@@ -199,7 +197,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 407 tools
+`https://apick.app/mcp/business` — 461 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -10151,7 +10149,7 @@ Verify identity with an ID photo and a short selfie video or photo: ID screen-ca
 
 ## AI & LLM · AI · LLM
 
-`https://apick.app/mcp/ai` — 19 tools
+`https://apick.app/mcp/ai` — 20 tools
 
 LLM chat across multiple models, text summarization and polishing, and asynchronous AI video generation.
 
@@ -10888,29 +10886,31 @@ Finalize only if verification for the current version contains no blocking issue
 | `version` | `integer` | 필수 / Yes | 마지막으로 읽은 문서 버전 / Last read document version |
 | `verification_hash` | `string` | 필수 / Yes | 직전 검증 응답의 검증 해시 / Verification hash returned for this document version |
 
-<!-- inventory:start (generated from live tools/list, 2026-12-15) -->
+<!-- inventory:start (generated from live tools/list, 2026-12-20) -->
 
-## Complete inventory / 전체 Tool 목록 (586)
+## Complete inventory / 전체 Tool 목록 (641)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 407)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 461)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
 | `biz_detail` | 사업자 정보 조회 | Look up general status information of a Korean business by its 10-digit business registration number. | `biz_no` |
 | `venture_biz_info` | 벤처기업 정보조회 | Look up venture company information of a Korean business, including financial statements and investment data. | `biz_no` |
-| `ecommerce_registration` | 통신판매업 신고 조회 | Look up every e-commerce (mail-order) business registration filed by a Korean business: registration number, trade name, representative, operating status, filing date, filing offic | `biz_no` |
+| `ecommerce_registration` | 통신판매업 신고 조회 | Look up every e-commerce (mail-order) business registration filed by a Korean business: registration number, trade name, representative, operating status, filing date, filing office and address. Active registrations come first. | `biz_no` |
 | `land_rt_price` | 부동산 실거래가 조회 | Look up real estate transaction price records in Korea by region, property type, and year. | `addr1`, `addr2`, `type`, `year` |
 | `req_pccc` | 개인통관고유부호 인증 요청 | Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean Personal Customs Clearance Code (PCCC). | `name`, `birthday`, `phone`, `provider` |
-| `get_pccc` | 개인통관고유부호 조회 | Retrieve a Korean Personal Customs Clearance Code (PCCC) by transaction ID. | `tx_id` |
+| `get_pccc` | 개인통관고유부호 조회 | Retrieve a Korean Personal Customs Clearance Code (PCCC) by transaction ID. req_pccc 로 받은 tx_id 를 입력하면 처리 상태를 확인합니다. | `tx_id` |
 | `get_car_flooding` | 차량 침수차 여부 조회 | Check whether a Korean vehicle has a flood damage record, by VIN or license plate number. | `type`, `value` |
 | `get_car_scrap` | 차량 폐차사고처리 여부 조회 | Check whether a Korean vehicle has a scrap/total-loss accident record, by VIN or license plate number. | `type`, `value` |
 | `vehicle_model_info` | 차종별 차량정보 조회 | Look up specifications of a Korean-market vehicle model (passenger cars and motorcycles/scooters) by brand, model name, model year and trim. | — |
 | `vehicle_catalog` | 차량목록 조회 | List Korean-market vehicles as flat rows of brand, model, model year and trim, with tire sizes when known. | — |
 | `vehicle_parts` | 차량 적용부품 조회 | Look up vehicle parts that fit a Korean-market vehicle by brand, model name and model year. | `model` |
-| `vehicle_part` | 부품 품번 조회 | Look up a vehicle part and the vehicles it fits by OEM part number. | `partNo` |
+| `vehicle_part` | 부품 품번 조회 | Look up a vehicle part and the vehicles it fits by OEM part number. OEM 품번으로 부품정보(분류·부품명·제조사·참고가·판매처)와 그 부품이 맞는 적용 차량 목록(최대 200건), 구조화된 적용성(연식 범위·엔진·바디·트림)을 조회합니다. | `partNo` |
+| `vehicle_vin` | 차대번호(VIN) 해석 | Decode a 17-character VIN into manufacturer, country, model year and candidate Korean-market vehicles. 17자리 차대번호(VIN)의 제조사·제조국·연식과 제원의 후보 차량을 로컬 규칙으로 해석합니다. | `vin` |
+| `vehicle_maintenance_kit` | 정비 소모품 키트 조회 | Look up a maintenance consumable parts kit for a Korean-market vehicle in one call. | `model` |
 | `vehicle_part_fit` | 차량 부품 적용성 확인 | Check whether an OEM part number fits a specific vehicle using structured fitment data. | `partNo`, `model` |
 | `vehicle_emission` | 배출가스 인증정보 조회 | Look up Korean vehicle emission certification details by emission certification number. | `cert_no` |
 | `vehicle_recall` | 자동차 리콜 대상 조회 | Check whether a Korean vehicle is subject to recalls or free repair campaigns by plate number or VIN. | — |
@@ -10928,36 +10928,18 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `bid_notice` | 입찰 기회 분석 | Analyze Korean public-sector bid notices: budget bands, agencies, industries, closing urgency and largest opportunities. | — |
 | `bid_award` | 낙찰 경쟁 분석 | Analyze Korean public-sector award results: success-rate distribution and averages, winner concentration, low-rate notices. | — |
 | `debarred_company` | 부정당제재 업체 조회 | Check whether a Korean business registration number currently has active debarment sanctions in public procurement, with sanction details. | `bizno` |
-| `building_use_check` | 건물 용도 확인(주거용·근생 여부) | Check from the Korean building register whether a building or unit is residential (house/apartment) or a neighborhood facility/officetel. | — |
-| `registry_owner_match` | 등기부 현재 소유자 일치 확인 | Check whether a given name is a current owner on an already-issued Korean real-estate registry document. | `job_id`, `owner_name` |
-| `registry_secured_rights` | 근저당·전세권 잔존 확인(금액 합계) | Check an already-issued Korean real-estate registry for un-cancelled mortgages, jeonse or lease rights and sum their registered amounts. | `job_id` |
-| `registry_restrictions` | 압류·가압류·경매 잔존 확인 | Check an already-issued Korean real-estate registry for un-cancelled seizures, provisional seizures, injunctions, auction orders or provisional registrations. | `job_id` |
-| `pkg_jeonse_registry_check` | 전세 계약 전 등기부 점검 묶음 | One-call pre-lease check on an already-issued Korean real-estate registry: owner match, mortgages/jeonse, seizures/auction. | `job_id`, `owner_name` |
-| `pkg_sale_registry_check` | 매매 계약 전 등기부 점검 묶음 | One-call pre-purchase check on an already-issued Korean real-estate registry: owner match, mortgages, seizures, trust registration and co-ownership. | `job_id`, `owner_name` |
-| `debarred_check` | 부정당 제재 여부 확인(예/아니오) | Check whether a Korean business (by registration number) is under a public-procurement debarment sanction (yes/no). | `bizno` |
-| `registry_trust_check` | 신탁 등기 여부 확인 | Check an already-issued Korean real-estate registry for an un-cancelled trust registration (yes/no). | `job_id` |
-| `registry_shared_ownership` | 공유(지분) 소유 여부 확인 | Check from an already-issued Korean real-estate registry whether the property is co-owned in shares, and how many holders there are. | `job_id` |
-| `building_age_check` | 건물 노후 여부 확인(사용승인 경과 연수) | Check from the Korean building register whether a building is older than a given number of years since use approval (default 30). | — |
-| `biz_active_check` | 사업자 정상 영업 확인(예/아니오) | Check whether a Korean business (by registration number) is currently active rather than suspended or closed (yes/no). | `bizno` |
-| `biz_ceo_match` | 사업자 대표자 일치 확인(예/아니오) | Check whether a given name matches the registered representative of a Korean business (yes/no); the name on file is not returned. | `bizno`, `ceo_name` |
-| `pkg_partner_onboarding` | 거래처 온보딩 점검 묶음(영업·대표자·제재) | One-call Korean business partner onboarding check: active status, representative name match and public-procurement debarment. | `bizno`, `ceo_name` |
-| `vehicle_flood_check` | 침수 이력 확인(예/아니오) | Check whether a Korean vehicle has an insured flood-damage record (yes/no). | — |
-| `vehicle_recall_check` | 리콜·무상점검 대상 확인(예/아니오) | Check whether a Korean vehicle is subject to any recall or free-inspection notice (yes/no with counts). | — |
-| `pkg_used_car_check` | 중고차 매입 점검 묶음(침수·리콜) | One-call used-car check for a Korean vehicle: insured flood-damage record and recall/free-inspection notices. | — |
 | `dart_disclosure` | 공시 이벤트 분석 | Analyze Korean corporate disclosures into event types, per-company density and high-risk timelines. | — |
-| `dart_company` | 기업 스냅샷 | Build a Korean company snapshot: profile with listing status and age, recent 90-day disclosure events and risk flags. | `corpCode` |
-| `dart_financials` | 재무 건전성 분석 | Compute Korean company financial health: margins, debt and current ratios, ROE/ROA, year-over-year growth and distress flags. | `corpCode`, `bsnsYear` |
+| `dart_company` | 기업 스냅샷 | Build a Korean company snapshot: profile with listing status and age, recent 90-day disclosure events and risk flags. | — |
+| `dart_financials` | 재무 건전성 분석 | Compute Korean company financial health: margins, debt and current ratios, ROE/ROA, year-over-year growth and distress flags. | `bsnsYear` |
 | `dart_financial_trend` | 재무 추이 분석 | Analyze multi-year Korean company financial trends: yearly revenue, profit, assets, debt and equity, ratios, revenue CAGR and consecutive loss signals. | — |
 | `dart_ownership` | 주주·임원·자사주 현황 | Summarize Korean company ownership and governance: largest shareholder and related-party stakes, executive composition, share totals and treasury stock movements. | — |
-| `dart_company_report` | 기업 종합 리포트 | Build a Korean company due-diligence report: profile, recent 90-day disclosures, multi-year financial trend, ownership and governance, risk signals, checklist and sources. | — |
+| `dart_company_report` | 기업 종합 리포트 | Build a Korean company due-diligence report: profile, recent 90-day disclosures, multi-year financial trend, ownership and governance, risk signals, checklist and supporting references. | — |
 | `corp_finance` | 기업 재무정보 | Get a company financial package by corporate registration number and year. | `crno` |
 | `rtms_trade` | 매매 시장 분석 | Analyze Korean apartment sale transactions into per-complex and per-area price statistics, direct-deal and cancellation shares, and price outliers. | `lawdCd`, `dealYmd` |
 | `rtms_rent` | 전월세 시장 분석 | Analyze Korean rent transactions into jeonse share, deposit and monthly-rent bands, annual-rent-to-deposit ratio, renewal share, and jeonse ratio against same-complex sale prices. | `lawdCd`, `dealYmd` |
-| `public_price` | 공시가격 추이 분석 | Analyze Korean official property price history: yearly change rates, CAGR, trend and range. | `pnu`, `stdrYear` |
+| `public_price` | 공시가격 추이 분석 | Analyze Korean official property price history: yearly change rates, CAGR, trend and range. PNU의 공시가격을 여러 연도로 모아 연도별 변동률·연평균 변동률(CAGR)·추세·최고/최저를 분석합니다. | `pnu`, `stdrYear` |
 | `land_info` | 토지 종합 분석 | Analyze a Korean parcel: characteristics, land-use plan, official land price history with change rates and CAGR, regulation conflicts. | — |
 | `bldrgst` | 건축물대장 조회 | Look up a Korean building register by parcel number or lot address. | — |
-| `req_building_register` | 건축물대장 등본 발급 접수 | Request a certified copy of a Korean building register by address, without end-user authentication. | `address`, `ledgerSe` |
-| `get_building_register` | 건축물대장 등본 발급 결과 | Get the issued building register copy (document number, owner details, PDF) by transaction ID. | `transactionId` |
 | `court_auction` | 법원 경매 사건 조회 | Look up a Korean court auction case by case number and court. | `case_no`, `court` |
 | `court_auction_search` | 법원 경매 목록 검색 | Search upcoming Korean court auction items by court, property kind, region, sale date and minimum bid price. | — |
 | `court_auction_changes` | 법원 경매 신규·변경 피드 | Get Korean court auction items that are new or changed since a given time, in change order. | — |
@@ -10967,6 +10949,14 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `court_auction_market` | 법원 경매 시세 비교 | Compare a court auction appraisal and minimum price with recent real transaction medians in the same district and property type. | — |
 | `court_auction_rights` | 법원 경매 권리관계 요약 | Summarize Korean court auction distribution claims, interested persons, related cases and risk signals. | `court`, `case_no` |
 | `court_auction_report` | 법원 경매 종합 보고서 | One court auction report combining estimated winning bid, regional stats, market comparison and rights summary. | — |
+| `court_auction_ai` | 법원 경매 AI 분석 | AI analysis of one court auction item: summary, points to note, risk factors and things to check, built from the item data and rights summary. | — |
+| `court_auction_bid_calc` | 법원 경매 입찰가 계산 | Calculate break-even bid price and expected gain for a Korean court auction item from your cost assumptions. | `acquisition_price` |
+| `court_auction_batch` | 법원 경매 대량 일괄 분석 | Batch-analyze up to 100 Korean court auction items by address or case numbers. | `items` |
+| `court_auction_brief` | 법원 경매 고객 브리핑 | Build a one-page client brief from a Korean court auction report in JSON, text or HTML. | — |
+| `court_auction_recommend` | 법원 경매 조건 맞춤 추천 | Score Korean court auction items by strategy and refine the top five with expected price and bid calculation. | — |
+| `court_auction_compare` | 법원 경매 물건 비교 분석 | Compare two to five Korean court auction items side by side with estimates, market references, bid calculations and optional rights. | `items` |
+| `court_auction_investment` | 법원 경매 수익형 투자·대출 분석 | Calculate LTV, loan amortization, NOI, cap rate, DSCR, IRR, break-even and sensitivity for a Korean court auction investment. | `acquisition_price` |
+| `court_auction_market_report` | 법원 경매 시장 리포트 | Build a Korean court auction market report by region, property kind and period with period-over-period change, monthly trend and highlights. | — |
 | `registry_doc_verify` | 등기·증명서 발급확인 | Verify an issued Korean registration certificate by the verification number printed on it. | `issue_no` |
 | `geocode` | 주소·필지 입지 분석 | Resolve a Korean address into a parcel and analyze its location: PNU breakdown, administrative codes, official land price per square meter and coordinate. | — |
 | `tax_cert_verify` | 국세 증명서 원본 확인 | Verify a Korean tax certificate by the issuance number printed on it. | `cert_no`, `txpr_no` |
@@ -10981,70 +10971,307 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `geo_admin_code` | 행정구역 코드 조회 | Extract administrative names and codes (sido, sigungu, eupmyeondong, admin dong, lawd code) from an address or coordinates. | — |
 | `geo_compare_address` | 주소 동일성 판정 | Decide whether two Korean addresses refer to the same parcel or building, with distance and text similarity. | `addressA`, `addressB` |
 | `geo_measure` | 좌표 거리·면적 측량 | Measure segment distances, bearings, total length, polygon area, perimeter, centroid and bounding box from a coordinate list. | `coordinates` |
-| `geo_geojson_analyze` | GeoJSON 면적·포함 분석 | Compute area, perimeter, centroid and bounding box of GeoJSON, check whether a point is inside, and return a simplified boundary. | `geojson` |
+| `geo_geojson_analyze` | GeoJSON 면적·포함 분석 | Compute area, perimeter, centroid and bounding box of GeoJSON, check whether a point is inside, and return a simplified boundary. GeoJSON 의 면적·둘레·중심점·경계 상자를 계산하고, 지정점 포함 여부와 단순화 경계를 돌려줍니다. | `geojson` |
 | `geo_address_quality` | 주소 품질 진단 | Score a list of Korean addresses for validity and completeness, grade them, and suggest alternatives for addresses that fail. | `addresses` |
 | `geo_address_autocomplete` | 주소 자동완성 | Return ranked Korean address candidates for a partial input, merging road-name and jibun results. | `query` |
 | `geo_district_boundary` | 행정구역 경계·면적 분석 | Look up an administrative district boundary and compute its area, perimeter, centroid and bounding box with an optional simplified GeoJSON. | `query` |
 | `geo_neighborhood` | 주변 생활시설 분석 | Analyze daily-life facilities around an address or coordinate by category, with nearest lists and average distance within a radius. | — |
-| `geo_site_score` | 입지 종합 점수 | Score an address or coordinate for site selection by combining daily-infrastructure accessibility, category diversity and address confidence into a 0-100 score with components and  | — |
+| `geo_site_score` | 입지 종합 점수 | Score an address or coordinate for site selection by combining daily-infrastructure accessibility, category diversity and address confidence into a 0-100 score with components and grade. | — |
 | `geo_address_cleanup` | 주소록 중복·권역 정비 | Group an address list into real sites and report duplicate rate, district distribution and unmatched addresses with alternatives. | `addresses` |
+| `lease_safety_check` | 전세·임대차 안전 점검 | Check lease safety in Korea by combining registry risk with official price, market trades and building register. | — |
+| `counterparty_compliance_report` | 거래처 컴플라이언스 리포트 | Build a counterparty compliance report for a Korean company. | — |
 | `req_cash_receipt_deduction` | 현금영수증 소득공제 내역 인증 요청 | 현금영수증 소득공제 내역을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_cash_receipt_deduction` | 현금영수증 소득공제 내역 결과 | req_cash_receipt_deduction의 transactionId로 승인 상태와 현금영수증 소득공제 내역 결과를 조회합니다. | `transactionId` |
+| `get_cash_receipt_deduction` | 현금영수증 소득공제 내역 결과 | req_cash_receipt_deduction의 transactionId로 승인 상태와 현금영수증 소득공제 내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_tax_return_history` | 국세 신고내역 조회 인증 요청 | 국세 신고내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_tax_return_history` | 국세 신고내역 조회 결과 | req_tax_return_history의 transactionId로 승인 상태와 국세 신고내역 조회 결과를 조회합니다. | `transactionId` |
+| `get_tax_return_history` | 국세 신고내역 조회 결과 | req_tax_return_history의 transactionId로 승인 상태와 국세 신고내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_employment` | 재직·보험료 확인 인증 요청 | 재직·보험료 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_employment` | 재직·보험료 확인 결과 | req_employment의 transactionId로 승인 상태와 재직·보험료 확인 결과를 조회합니다. | `transactionId` |
+| `get_employment` | 재직·보험료 확인 결과 | req_employment의 transactionId로 승인 상태와 재직·보험료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_personal_income` | 금융소득(이자·배당) 조회 인증 요청 | 금융소득(이자·배당) 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_personal_income` | 금융소득(이자·배당) 조회 결과 | req_personal_income의 transactionId로 승인 상태와 금융소득(이자·배당) 조회 결과를 조회합니다. | `transactionId` |
+| `get_personal_income` | 금융소득(이자·배당) 조회 결과 | req_personal_income의 transactionId로 승인 상태와 금융소득(이자·배당) 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_join_history` | 국민연금 가입내역 조회 인증 요청 | 국민연금 가입내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_join_history` | 국민연금 가입내역 조회 결과 | req_nps_join_history의 transactionId로 승인 상태와 국민연금 가입내역 조회 결과를 조회합니다. | `transactionId` |
+| `get_nps_join_history` | 국민연금 가입내역 조회 결과 | req_nps_join_history의 transactionId로 승인 상태와 국민연금 가입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_deduction_cert` | 국민연금 소득공제용 납부확인서 인증 요청 | 국민연금 소득공제용 납부확인서를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_deduction_cert` | 국민연금 소득공제용 납부확인서 결과 | req_nps_deduction_cert의 transactionId로 승인 상태와 국민연금 소득공제용 납부확인서 결과를 조회합니다. | `transactionId` |
+| `get_nps_deduction_cert` | 국민연금 소득공제용 납부확인서 결과 | req_nps_deduction_cert의 transactionId로 승인 상태와 국민연금 소득공제용 납부확인서 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_career_history` | 국민연금 경력 이력 조회 인증 요청 | 국민연금 경력 이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_career_history` | 국민연금 경력 이력 조회 결과 | req_nps_career_history의 transactionId로 승인 상태와 국민연금 경력 이력 조회 결과를 조회합니다. | `transactionId` |
+| `get_nps_career_history` | 국민연금 경력 이력 조회 결과 | req_nps_career_history의 transactionId로 승인 상태와 국민연금 경력 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_join_cert` | 국민연금 가입자 가입증명 발급 인증 요청 | 국민연금 가입자 가입증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_join_cert` | 국민연금 가입자 가입증명 발급 결과 | req_nps_join_cert의 transactionId로 승인 상태와 국민연금 가입자 가입증명 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_join_cert` | 국민연금 가입자 가입증명 발급 결과 | req_nps_join_cert의 transactionId로 승인 상태와 국민연금 가입자 가입증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_career_cert` | 국민연금 연금산정용 가입내역 확인서 발급 인증 요청 | 국민연금 연금산정용 가입내역 확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_career_cert` | 국민연금 연금산정용 가입내역 확인서 발급 결과 | req_nps_career_cert의 transactionId로 승인 상태와 국민연금 연금산정용 가입내역 확인서 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_career_cert` | 국민연금 연금산정용 가입내역 확인서 발급 결과 | req_nps_career_cert의 transactionId로 승인 상태와 국민연금 연금산정용 가입내역 확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_lump_sum_cert` | 국민연금 일시금 지급내역 발급 인증 요청 | 국민연금 일시금 지급내역 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_lump_sum_cert` | 국민연금 일시금 지급내역 발급 결과 | req_nps_lump_sum_cert의 transactionId로 승인 상태와 국민연금 일시금 지급내역 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_lump_sum_cert` | 국민연금 일시금 지급내역 발급 결과 | req_nps_lump_sum_cert의 transactionId로 승인 상태와 국민연금 일시금 지급내역 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_rehabilitation_cert` | 국민연금 개인회생 신청용 확인서 발급 인증 요청 | 국민연금 개인회생 신청용 확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_rehabilitation_cert` | 국민연금 개인회생 신청용 확인서 발급 결과 | req_nps_rehabilitation_cert의 transactionId로 승인 상태와 국민연금 개인회생 신청용 확인서 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_rehabilitation_cert` | 국민연금 개인회생 신청용 확인서 발급 결과 | req_nps_rehabilitation_cert의 transactionId로 승인 상태와 국민연금 개인회생 신청용 확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_pension_tax_cert` | 국민연금 연금소득 원천징수영수증 발급 인증 요청 | 국민연금 연금소득 원천징수영수증 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_pension_tax_cert` | 국민연금 연금소득 원천징수영수증 발급 결과 | req_nps_pension_tax_cert의 transactionId로 승인 상태와 국민연금 연금소득 원천징수영수증 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_pension_tax_cert` | 국민연금 연금소득 원천징수영수증 발급 결과 | req_nps_pension_tax_cert의 transactionId로 승인 상태와 국민연금 연금소득 원천징수영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_pension_payment_cert` | 국민연금 수급증명서 재발급 인증 요청 | 국민연금 수급증명서 재발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_pension_payment_cert` | 국민연금 수급증명서 재발급 결과 | req_nps_pension_payment_cert의 transactionId로 승인 상태와 국민연금 수급증명서 재발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_pension_payment_cert` | 국민연금 수급증명서 재발급 결과 | req_nps_pension_payment_cert의 transactionId로 승인 상태와 국민연금 수급증명서 재발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_member_cert` | 국민연금 가입자증명서 발급 인증 요청 | 국민연금 가입자증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_member_cert` | 국민연금 가입자증명서 발급 결과 | req_nps_member_cert의 transactionId로 승인 상태와 국민연금 가입자증명서 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_member_cert` | 국민연금 가입자증명서 발급 결과 | req_nps_member_cert의 transactionId로 승인 상태와 국민연금 가입자증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_paid_cert` | 국민연금보험료 납부확인서 발급 인증 요청 | 국민연금보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_paid_cert` | 국민연금보험료 납부확인서 발급 결과 | req_nps_paid_cert의 transactionId로 승인 상태와 국민연금보험료 납부확인서 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_paid_cert` | 국민연금보험료 납부확인서 발급 결과 | req_nps_paid_cert의 transactionId로 승인 상태와 국민연금보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_contribution_unpaid_cert` | 국민연금보험료 미납증명 발급 인증 요청 | 국민연금보험료 미납증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_contribution_unpaid_cert` | 국민연금보험료 미납증명 발급 결과 | req_nps_contribution_unpaid_cert의 transactionId로 승인 상태와 국민연금보험료 미납증명 발급 결과를 조회합니다. | `transactionId` |
+| `get_nps_contribution_unpaid_cert` | 국민연금보험료 미납증명 발급 결과 | req_nps_contribution_unpaid_cert의 transactionId로 승인 상태와 국민연금보험료 미납증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_driving_license` | 운전면허 조회 인증 요청 | 운전면허 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_driving_license` | 운전면허 조회 결과 | req_driving_license의 transactionId로 승인 상태와 운전면허 조회 결과를 조회합니다. | `transactionId` |
-| `req_driving_license_valid` | 운전면허 유효 확인 인증 요청 | 운전면허 유효 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_driving_license_valid` | 운전면허 유효 확인 결과 | req_driving_license_valid의 transactionId로 승인 상태와 운전면허 유효 확인 결과를 조회합니다. | `transactionId` |
+| `get_driving_license` | 운전면허 조회 결과 | req_driving_license의 transactionId로 승인 상태와 운전면허 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_health_checkup` | 국가 건강검진 결과 조회 인증 요청 | 국가 건강검진 결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_health_checkup` | 국가 건강검진 결과 조회 결과 | req_health_checkup의 transactionId로 승인 상태와 국가 건강검진 결과 조회 결과를 조회합니다. | `transactionId` |
+| `get_health_checkup` | 국가 건강검진 결과 조회 결과 | req_health_checkup의 transactionId로 승인 상태와 국가 건강검진 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_income_cert_bundle` | 소득 증빙서류 통합발급 인증 요청 | 소득 증빙서류 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `use_purpose`, `submit_to`, `delivery` |
-| `get_income_cert_bundle` | 소득 증빙서류 통합발급 결과 | req_income_cert_bundle의 transactionId로 승인 상태와 소득 증빙서류 통합발급 결과를 조회합니다. | `transactionId` |
+| `get_income_cert_bundle` | 소득 증빙서류 통합발급 결과 | req_income_cert_bundle의 transactionId로 승인 상태와 소득 증빙서류 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_business_cert_bundle` | 사업자 증빙서류 통합발급 인증 요청 | 사업자 증빙서류 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `use_purpose`, `submit_to`, `delivery` |
-| `get_business_cert_bundle` | 사업자 증빙서류 통합발급 결과 | req_business_cert_bundle의 transactionId로 승인 상태와 사업자 증빙서류 통합발급 결과를 조회합니다. | `transactionId` |
+| `get_business_cert_bundle` | 사업자 증빙서류 통합발급 결과 | req_business_cert_bundle의 transactionId로 승인 상태와 사업자 증빙서류 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
 | `req_nps_bundle` | 국민연금 통합조회 인증 요청 | 국민연금 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_bundle` | 국민연금 통합조회 결과 | req_nps_bundle의 transactionId로 승인 상태와 국민연금 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_hometax_bundle` | 개인 국세 통합조회 인증 요청 | 개인 국세 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `products` |
-| `get_hometax_bundle` | 개인 국세 통합조회 결과 | req_hometax_bundle의 transactionId로 승인 상태와 개인 국세 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_hometax_biz_bundle` | 사업자 국세 통합조회 인증 요청 | 사업자 국세 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `products`, `business_no` |
-| `get_hometax_biz_bundle` | 사업자 국세 통합조회 결과 | req_hometax_biz_bundle의 transactionId로 승인 상태와 사업자 국세 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_bundle` | 교통민원 통합조회 인증 요청 | 교통민원 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `products`, `rrn` |
-| `get_efine_bundle` | 교통민원 통합조회 결과 | req_efine_bundle의 transactionId로 승인 상태와 교통민원 통합조회 결과를 조회합니다. | `transactionId` |
+| `get_nps_bundle` | 국민연금 통합조회 결과 | req_nps_bundle의 transactionId로 승인 상태와 국민연금 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
+| `req_hometax_bundle` | 개인 국세 통합조회 인증 요청 | 개인 국세 통합조회를 위한 본인 간편인증을 요청합니다. products 로 조회할 상품을 고르면 고른 상품만 승인 한 번으로 실행하고, 단가는 고른 상품 단가의 합입니다. | `name`, `birthDate`, `phone`, `authProvider`, `products` |
+| `get_hometax_bundle` | 개인 국세 통합조회 결과 | req_hometax_bundle의 transactionId로 승인 상태와 개인 국세 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
+| `req_hometax_biz_bundle` | 사업자 국세 통합조회 인증 요청 | 사업자 국세 통합조회를 위한 본인 간편인증을 요청합니다. products 로 조회할 상품을 고르면 고른 상품만 승인 한 번으로 실행하고, 단가는 고른 상품 단가의 합입니다. | `name`, `birthDate`, `phone`, `authProvider`, `products`, `business_no` |
+| `get_hometax_biz_bundle` | 사업자 국세 통합조회 결과 | req_hometax_biz_bundle의 transactionId로 승인 상태와 사업자 국세 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
+| `req_efine_bundle` | 교통민원 통합조회 인증 요청 | 교통민원 통합조회를 위한 본인 간편인증을 요청합니다. products 로 조회할 상품을 고르면 고른 상품만 승인 한 번으로 실행하고, 단가는 고른 상품 단가의 합입니다. | `name`, `birthDate`, `phone`, `authProvider`, `products`, `rrn` |
+| `get_efine_bundle` | 교통민원 통합조회 결과 | req_efine_bundle의 transactionId로 승인 상태와 교통민원 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. | `transactionId` |
+| `req_building_register` | 건축물대장 등본 발급 접수 | 건축물대장 등본 발급을 접수합니다. | `address`, `ledgerSe` |
+| `get_building_register` | 건축물대장 등본 발급 결과 | req_building_register의 transactionId 로 건축물대장 등본 발급 결과를 조회합니다. COLLECTING 이면 문서를 준비 중이니 잠시 뒤 같은 ID 로 다시 조회하세요(5초→10초→20초→30초 간격). | `transactionId` |
+| `req_efine_penalty_points` | 운전면허 벌점 조회 인증 요청 | 운전면허 벌점 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_penalty_points` | 운전면허 벌점 조회 결과 | req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_muin_list` | 무인단속내역 조회 인증 요청 | 무인단속내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_muin_list` | 무인단속내역 조회 결과 | req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_basic` | 기본증명서 발급 인증 요청 | 기본증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_basic` | 기본증명서 발급 결과 | req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_family` | 가족관계증명서 발급 인증 요청 | 가족관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_family` | 가족관계증명서 발급 결과 | req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_marriage` | 혼인관계증명서 발급 인증 요청 | 혼인관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_marriage` | 혼인관계증명서 발급 결과 | req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_basic_detail` | 기본증명서 상세 발급 인증 요청 | 기본증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_basic_detail` | 기본증명서 상세 발급 결과 | req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_family_detail` | 가족관계증명서 상세 발급 인증 요청 | 가족관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_family_detail` | 가족관계증명서 상세 발급 결과 | req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_marriage_detail` | 혼인관계증명서 상세 발급 인증 요청 | 혼인관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_marriage_detail` | 혼인관계증명서 상세 발급 결과 | req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_adoption` | 입양관계증명서 발급 인증 요청 | 입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_adoption` | 입양관계증명서 발급 결과 | req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_adoption_detail` | 입양관계증명서 상세 발급 인증 요청 | 입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_adoption_detail` | 입양관계증명서 상세 발급 결과 | req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_full_adoption` | 친양자입양관계증명서 발급 인증 요청 | 친양자입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_full_adoption` | 친양자입양관계증명서 발급 결과 | req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_full_adoption_detail` | 친양자입양관계증명서 상세 발급 인증 요청 | 친양자입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_full_adoption_detail` | 친양자입양관계증명서 상세 발급 결과 | req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_nhis_payment_certificate` | 건강보험료 납부확인서 발급 인증 요청 | 건강보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_payment_certificate` | 건강보험료 납부확인서 발급 결과 | req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_license_info` | 운전면허 보유·상태 조회 인증 요청 | 운전면허 보유·상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_license_info` | 운전면허 보유·상태 조회 결과 | req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_license_suspension` | 운전면허 정지기간 조회 인증 요청 | 운전면허 정지기간 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_license_suspension` | 운전면허 정지기간 조회 결과 | req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_license_incapacity` | 운전면허 결격기간 조회 인증 요청 | 운전면허 결격기간 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_license_incapacity` | 운전면허 결격기간 조회 결과 | req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_international_license` | 국제운전면허 발급 조회 인증 요청 | 국제운전면허 발급 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_international_license` | 국제운전면허 발급 조회 결과 | req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_fine_unpaid` | 교통 미납과태료 조회 인증 요청 | 교통 미납과태료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_fine_unpaid` | 교통 미납과태료 조회 결과 | req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_fine_paid` | 교통 기납과태료 조회 인증 요청 | 교통 기납과태료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_fine_paid` | 교통 기납과태료 조회 결과 | req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_penalty_unpaid` | 교통 미납범칙금 조회 인증 요청 | 교통 미납범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_penalty_unpaid` | 교통 미납범칙금 조회 결과 | req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_penalty_paid` | 교통 기납범칙금 조회 인증 요청 | 교통 기납범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_penalty_paid` | 교통 기납범칙금 조회 결과 | req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_violation_check` | 교통법규 위반 사실확인 요청 조회 인증 요청 | 교통법규 위반 사실확인 요청 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_violation_check` | 교통법규 위반 사실확인 요청 조회 결과 | req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_efine_accident_confirm` | 교통사고 사실확인원 대상 조회 인증 요청 | 교통사고 사실확인원 대상 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_efine_accident_confirm` | 교통사고 사실확인원 대상 조회 결과 | req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_cash_receipt_issue` | 현금영수증 발급 인증 요청 | 현금영수증 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `receipt_no`, `amount`, `idempotency_key` |
+| `get_cash_receipt_issue` | 현금영수증 발급 결과 | req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_cash_receipt_cancel` | 현금영수증 취소 인증 요청 | 현금영수증 취소를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no` |
+| `get_cash_receipt_cancel` | 현금영수증 취소 결과 | req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_cash_receipt_amend` | 현금영수증 정정 인증 요청 | 현금영수증 정정을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no`, `amount` |
+| `get_cash_receipt_amend` | 현금영수증 정정 결과 | req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_cash_receipt_list` | 현금영수증 발급내역 조회 인증 요청 | 현금영수증 발급내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_cash_receipt_list` | 현금영수증 발급내역 조회 결과 | req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_income_by_payer` | 일용·간이·용역 소득내역 인증 요청 | 일용·간이·용역 소득내역을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_income_by_payer` | 일용·간이·용역 소득내역 결과 | req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_income_data_check` | 소득자료 확인 인증 요청 | 소득자료 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_income_data_check` | 소득자료 확인 결과 | req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_withholding_submit_history` | 지급명세서 제출내역조회 인증 요청 | 지급명세서 제출내역조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_withholding_submit_history` | 지급명세서 제출내역조회 결과 | req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_wage_income_statement` | 근로소득지급명세서 조회 인증 요청 | 근로소득지급명세서 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_wage_income_statement` | 근로소득지급명세서 조회 결과 | req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_tax_payment_history` | 국세 납부·환급·체납조회 인증 요청 | 국세 납부·환급·체납조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_tax_payment_history` | 국세 납부·환급·체납조회 결과 | req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_local_tax_payment` | 지방세 납부·환급조회 인증 요청 | 지방세 납부·환급조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_local_tax_payment` | 지방세 납부·환급조회 결과 | req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_police_penalty` | 기납 과태료·범칙금 조회 인증 요청 | 기납 과태료·범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_police_penalty` | 기납 과태료·범칙금 조회 결과 | req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_mortgage_loan` | 주택담보대출 조회 인증 요청 | 주택담보대출 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_mortgage_loan` | 주택담보대출 조회 결과 | req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회 인증 요청 | 주택자금대출 보증료 미환급금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회 결과 | req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_housing_pension_balance` | 주택연금 보증잔액 조회 인증 요청 | 주택연금 보증잔액 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_pension_balance` | 주택연금 보증잔액 조회 결과 | req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_housing_loan_stage` | 주택금융 대출진행단계 조회 인증 요청 | 주택금융 대출진행단계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_loan_stage` | 주택금융 대출진행단계 조회 결과 | req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_mortgage_application` | 모기지론 신청결과 조회 인증 요청 | 모기지론 신청결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_mortgage_application` | 모기지론 신청결과 조회 결과 | req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_parking_fine_target` | 주정차 과태료 납부 대상 확인 인증 요청 | 주정차 과태료 납부 대상 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_parking_fine_target` | 주정차 과태료 납부 대상 확인 결과 | req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_confirm_verify` | 자격 확인서 진위확인 인증 요청 | 자격 확인서 진위확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `docNo` |
+| `get_confirm_verify` | 자격 확인서 진위확인 결과 | req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_power_bill` | 전기요금 납부내역 조회 인증 요청 | 전기요금 납부내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `customerNo` |
+| `get_power_bill` | 전기요금 납부내역 조회 결과 | req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회 인증 요청 | 고용·산재보험 사업장 부과내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizRegNo` |
+| `get_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회 결과 | req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_gwangju_water_bill` | 광주 상수도요금 전자고지 신청 결과 조회 인증 요청 | 광주 상수도요금 전자고지 신청 결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `receiptNo` |
+| `get_gwangju_water_bill` | 광주 상수도요금 전자고지 신청 결과 조회 결과 | req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_tech_cert_verify` | 국가기술자격증 진위확인 인증 요청 | 국가기술자격증 진위확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `certNo` |
+| `get_tech_cert_verify` | 국가기술자격증 진위확인 결과 | req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_social_insurance_workplace` | 사업장 4대 사회보험료 조회 인증 요청 | 사업장 4대 사회보험료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `unifiedNo` |
+| `get_social_insurance_workplace` | 사업장 4대 사회보험료 조회 결과 | req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_nhis_premium_status` | 건강·연금보험료 납부 현황 조회 인증 요청 | 건강·연금보험료 납부 현황 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_premium_status` | 건강·연금보험료 납부 현황 조회 결과 | req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_nhis_premium_arrears_check` | 건강·연금보험료 체납 확인 인증 요청 | 건강·연금보험료 체납 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_premium_arrears_check` | 건강·연금보험료 체납 확인 결과 | req_nhis_premium_arrears_check의 transactionId로 승인 상태와 건강·연금보험료 체납 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_accident_free_7y` | 7년 무사고 조회 인증 요청 | 7년 무사고 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_accident_free_7y` | 7년 무사고 조회 결과 | req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_franchise_sales_total` | 가맹점 매출내역 누계 조회 인증 요청 | 가맹점 매출내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
+| `get_franchise_sales_total` | 가맹점 매출내역 누계 조회 결과 | req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_biz_purchase_total` | 사업자 매입내역 누계 조회 인증 요청 | 사업자 매입내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
+| `get_biz_purchase_total` | 사업자 매입내역 누계 조회 결과 | req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_consumer_usage_total` | 소비자 사용내역 누계 조회 인증 요청 | 소비자 사용내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_consumer_usage_total` | 소비자 사용내역 누계 조회 결과 | req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_standard_pay_history` | 중소기업사업주 기준보수이력 조회 인증 요청 | 중소기업사업주 기준보수이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `workplaceName`, `ownerName`, `ownerRrno` |
+| `get_standard_pay_history` | 중소기업사업주 기준보수이력 조회 결과 | req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_passport_status` | 여권 발급 상태 조회 인증 요청 | 여권 발급 상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `unityRcptNo` |
+| `get_passport_status` | 여권 발급 상태 조회 결과 | req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_passport_history` | 여권 발급 이력 조회 인증 요청 | 여권 발급 이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_passport_history` | 여권 발급 이력 조회 결과 | req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_military_service_cert` | 병적증명서 발급 인증 요청 | 병적증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| `get_military_service_cert` | 병적증명서 발급 결과 | req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_register_doc` | 자동차등록원부 조회 접수 | 자동차등록원부 조회를 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_register_doc` | 자동차등록원부 조회 결과 | req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_owner_verify` | 차량 소유자 확인 접수 | 차량 소유자 확인을 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_owner_verify` | 차량 소유자 확인 결과 | req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_driving_license_valid` | 운전면허 유효 확인 인증 요청 | 운전면허 유효 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_driving_license_valid` | 운전면허 유효 확인 결과 | req_driving_license_valid의 transactionId로 승인 상태와 운전면허 유효 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_status_check` | 차량 말소·검사유효 여부 확인 접수 | 차량 말소·검사유효 여부 확인을 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_status_check` | 차량 말소·검사유효 여부 확인 결과 | req_vehicle_status_check의 transactionId로 차량 말소·검사유효 여부 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_commercial_check` | 차량 영업용 여부 확인 접수 | 차량 영업용 여부 확인을 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_commercial_check` | 차량 영업용 여부 확인 결과 | req_vehicle_commercial_check의 transactionId로 차량 영업용 여부 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_vin_match` | 차량 차대번호 일치 확인 접수 | 차량 차대번호 일치 확인을 접수합니다. | `carNumber`, `ownerName`, `vin` |
+| `get_vehicle_vin_match` | 차량 차대번호 일치 확인 결과 | req_vehicle_vin_match의 transactionId로 차량 차대번호 일치 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_inspection_due` | 차량 정기검사 만료 확인 접수 | 차량 정기검사 만료 확인을 접수합니다. | `carNumber`, `ownerName` |
+| `get_vehicle_inspection_due` | 차량 정기검사 만료 확인 결과 | req_vehicle_inspection_due의 transactionId로 차량 정기검사 만료 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_local_tax_arrears_check` | 지방세 체납 확인 접수 | 지방세 체납 확인을 접수합니다. | `address` |
+| `get_local_tax_arrears_check` | 지방세 체납 확인 결과 | req_local_tax_arrears_check의 transactionId로 지방세 체납 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_building_owner_match` | 건축물 소유자 일치 확인 접수 | 건축물 소유자 일치 확인을 접수합니다. | `address`, `ledgerSe`, `owner_name` |
+| `get_building_owner_match` | 건축물 소유자 일치 확인 결과 | req_building_owner_match의 transactionId로 건축물 소유자 일치 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_driver_career_cert` | 운전경력증명서 발급 인증 요청 | 운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `licenseNo` |
+| `get_driver_career_cert` | 운전경력증명서 발급 결과 | req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_local_tax_clearance_cert` | 지방세 납세증명서 발급 인증 요청 | 지방세 납세증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `address` |
+| `get_local_tax_clearance_cert` | 지방세 납세증명서 발급 결과 | req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_immigration_fact_cert` | 출입국에 관한 사실증명 발급 인증 요청 | 출입국에 관한 사실증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `period_start`, `period_end` |
+| `get_immigration_fact_cert` | 출입국에 관한 사실증명 발급 결과 | req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_building_register_cho` | 건축물대장 초본 발급 접수 | 건축물대장 초본 발급을 접수합니다. | `address`, `ledgerSe` |
+| `get_building_register_cho` | 건축물대장 초본 발급 결과 | req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_land_register` | 토지(임야)대장 등본 발급 접수 | 토지(임야)대장 등본 발급을 접수합니다. | `address` |
+| `get_land_register` | 토지(임야)대장 등본 발급 결과 | req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_tax_return_pdf` | 국세 신고서 원본 PDF 인증 요청 | 국세 신고서 원본 PDF를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `docs` |
+| `get_tax_return_pdf` | 국세 신고서 원본 PDF 결과 | req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_income_amount_cert` | 소득금액증명 발급 인증 요청 | 소득금액증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_income_amount_cert` | 소득금액증명 발급 결과 | req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pension_credit_cert` | 연금보험료등 소득세액 공제확인서 발급 인증 요청 | 연금보험료등 소득세액 공제확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_pension_credit_cert` | 연금보험료등 소득세액 공제확인서 발급 결과 | req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_business_registration_cert` | 사업자등록증명 발급 인증 요청 | 사업자등록증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
+| `get_business_registration_cert` | 사업자등록증명 발급 결과 | req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vat_tax_base_cert` | 부가가치세 과세표준증명 발급 인증 요청 | 부가가치세 과세표준증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| `get_vat_tax_base_cert` | 부가가치세 과세표준증명 발급 결과 | req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_financial_statement_cert` | 표준재무제표증명 발급 인증 요청 | 표준재무제표증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| `get_financial_statement_cert` | 표준재무제표증명 발급 결과 | req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_fact_cert` | 납부내역증명(납세사실증명) 발급 인증 요청 | 납부내역증명(납세사실증명) 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_fact_cert` | 납부내역증명(납세사실증명) 발급 결과 | req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_tax_clearance_cert` | 납세증명서 발급 인증 요청 | 납세증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
+| `get_tax_clearance_cert` | 납세증명서 발급 결과 | req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_closure_cert` | 폐업사실증명 발급 인증 요청 | 폐업사실증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
+| `get_closure_cert` | 폐업사실증명 발급 결과 | req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_resident_registration` | 주민등록표등본 발급 인증 요청 | 주민등록표등본 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| `get_resident_registration` | 주민등록표등본 발급 결과 | req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_resident_registration_cho` | 주민등록표초본 발급 인증 요청 | 주민등록표초본 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
+| `get_resident_registration_cho` | 주민등록표초본 발급 결과 | req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_business_sales` | 사업자 매출조회 인증 요청 | 사업자 매출조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_business_sales` | 사업자 매출조회 결과 | req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_business_purchase` | 사업자 매입조회 인증 요청 | 사업자 매입조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_business_purchase` | 사업자 매입조회 결과 | req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_sales_list` | 전자세금계산서 매출내역 조회 인증 요청 | 전자세금계산서 매출내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_sales_list` | 전자세금계산서 매출내역 조회 결과 | req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_purchase_list` | 전자세금계산서 매입내역 조회 인증 요청 | 전자세금계산서 매입내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_purchase_list` | 전자세금계산서 매입내역 조회 결과 | req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_sales_summary` | 전자세금계산서 매출 합계표 조회 인증 요청 | 전자세금계산서 매출 합계표 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_sales_summary` | 전자세금계산서 매출 합계표 조회 결과 | req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회 인증 요청 | 전자세금계산서 매입 합계표 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회 결과 | req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_stats` | 전자세금계산서 매입·매출 통계 조회 인증 요청 | 전자세금계산서 매입·매출 통계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_stats` | 전자세금계산서 매입·매출 통계 조회 결과 | req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_client_list` | 전자세금계산서 거래처 목록 조회 인증 요청 | 전자세금계산서 거래처 목록 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_client_list` | 전자세금계산서 거래처 목록 조회 결과 | req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_item_list` | 전자세금계산서 내품목 목록 조회 인증 요청 | 전자세금계산서 내품목 목록 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
+| `get_etax_item_list` | 전자세금계산서 내품목 목록 조회 결과 | req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_issue` | 전자세금계산서 발급 인증 요청 | 전자세금계산서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `buyerNo`, `buyerName`, `items` |
+| `get_etax_issue` | 전자세금계산서 발급 결과 | req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_amend` | 수정세금계산서 발급 인증 요청 | 수정세금계산서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `originApprovalNo`, `amendCode`, `buyerNo`, `buyerName`, `items` |
+| `get_etax_amend` | 수정세금계산서 발급 결과 | req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_etax_status` | 전자세금계산서 전송 상태 조회 인증 요청 | 전자세금계산서 전송 상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `approval_nos` |
+| `get_etax_status` | 전자세금계산서 전송 상태 조회 결과 | req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_history` | 차량 통합이력조회 인증 요청 | 차량 통합이력조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_vehicle_history` | 차량 통합이력조회 결과 | req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_income_bundle` | 소득 통합조회 인증 요청 | 소득 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_income_bundle` | 소득 통합조회 결과 | req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_tax_bundle` | 국세 신고·납부 통합조회 인증 요청 | 국세 신고·납부 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_tax_bundle` | 국세 신고·납부 통합조회 결과 | req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_housing_bundle` | 주택금융 통합조회 인증 요청 | 주택금융 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_housing_bundle` | 주택금융 통합조회 결과 | req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_license_bundle` | 운전·차량 행정 통합조회 인증 요청 | 운전·차량 행정 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_license_bundle` | 운전·차량 행정 통합조회 결과 | req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_nhis_bundle` | 건강보험 통합조회·발급 인증 요청 | 건강보험 통합조회·발급을 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_bundle` | 건강보험 통합조회·발급 결과 | req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_family_cert_bundle` | 가족관계 증명서 통합발급 인증 요청 | 가족관계 증명서 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
+| `get_family_cert_bundle` | 가족관계 증명서 통합발급 결과 | req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_nps_cert_bundle` | 국민연금 증명서 통합발급 인증 요청 | 국민연금 증명서 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_cert_bundle` | 국민연금 증명서 통합발급 결과 | req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_nps_insolvency_bundle` | 개인회생 국민연금 증빙 통합발급 인증 요청 | 개인회생 국민연금 증빙 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nps_insolvency_bundle` | 개인회생 국민연금 증빙 통합발급 결과 | req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_gov24_bundle` | 민원서류 통합조회 인증 요청 | 민원서류 통합조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_gov24_bundle` | 민원서류 통합조회 결과 | req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_driver_hiring_check` | 운전직 채용 패키지 인증 요청 | 운전직 채용 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `licenseNo` |
+| `get_pkg_driver_hiring_check` | 운전직 채용 패키지 결과 | req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_career_verification` | 경력 검증 패키지 인증 요청 | 경력 검증 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
+| `get_pkg_career_verification` | 경력 검증 패키지 결과 | req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_year_end_tax_check` | 연말정산·종소세 패키지 인증 요청 | 연말정산·종소세 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `sido`, `sigungu` |
+| `get_pkg_year_end_tax_check` | 연말정산·종소세 패키지 결과 | req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지 인증 요청 | 개인회생·파산 신청 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `business_no`, `address`, `sido`, `sigungu`, `carNumber`, `ownerName`, `rrn`, `add_info` |
+| `get_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지 결과 | req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_business_loan_check` | 사업자 대출·정책자금 패키지 인증 요청 | 사업자 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `address`, `unifiedNo`, `businessNo` |
+| `get_pkg_business_loan_check` | 사업자 대출·정책자금 패키지 결과 | req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_business_closure_check` | 폐업 정리 패키지 인증 요청 | 폐업 정리 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `unifiedNo`, `businessNo` |
+| `get_pkg_business_closure_check` | 폐업 정리 패키지 결과 | req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_rental_eligibility_check` | 대여 자격 확인 패키지 인증 요청 | 대여 자격 확인 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
+| `get_pkg_rental_eligibility_check` | 대여 자격 확인 패키지 결과 | req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_pkg_traffic_accident_check` | 교통사고 처리 패키지 인증 요청 | 교통사고 처리 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `carNumber`, `ownerName`, `licenseNo` |
+| `get_pkg_traffic_accident_check` | 교통사고 처리 패키지 결과 | req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
 | `registry_realestate_search` | 부동산 등기 검색 | Find real estate registry targets in Korea by road/lot address or 14-digit property number. | `query` |
 | `registry_corporate_search` | 법인 등기 검색 | Find corporate registry targets in Korea by 13-digit corporate registration number or 10-digit business number. | — |
 | `registry_realestate_jobs_create` | 부동산 등기 열람·발급 | View and issue a real estate registry certificate in one call. | — |
 | `registry_corporate_jobs_create` | 법인 등기 열람·발급 | View and issue a corporate registry certificate in one call. | — |
 | `kras_report_jobs_create` | 부동산종합보고서 접수 | Submit a real estate comprehensive report (부동산종합보고서) request for a land/building lot by legal district code (bjd_code) and lot number. | `bjd_code`, `bonbun` |
 | `kras_report_jobs_status` | 부동산종합보고서 결과 조회 | Get the result of a real estate comprehensive report (부동산종합보고서) job. | `job_id` |
+| `registry_risk` | 등기부등본 위험 분석 | Analyze a Korean real estate registry certificate text for risk. | — |
 | `kras_report_jobs_pdf` | 부동산종합보고서 PDF 다운로드 | Download the PDF of a completed real estate comprehensive report (부동산종합보고서) job. | `job_id` |
+| `registry_case_status` | 등기신청사건 처리현황 | Check the processing status of a real estate or corporate registration application in Korea once, without a receipt number. | `target_type` |
+| `sanctions_screening` | 제재명단 조회(AML 스크리닝) | Screen a name against public sanctions lists for AML / counterparty due diligence. | `name` |
+| `registry_ai_analysis` | 등기부등본 AI 권리분석 | Analyze a Korean real estate registry certificate for auction rights. | — |
+| `registry_realestate_ai` | 부동산 등기 열람 + AI 권리분석 | View a Korean real estate registry and analyze its rights in two steps. 1단계: pin(부동산고유번호) 또는 query(주소)로 호출하면 등기 열람을 접수하고 job_id 를 돌려줍니다(열람 1300P). 2단계: 같은 Tool 에 job_id 를 넣어 다시 호출하면 열람이 끝난 등기부를 AI 로 분석합니다(성공 40P). | — |
+| `court_auction_rights_ai_request` | 경매 물건 권리분석 요청(등기 직접 입력) | Start an AI rights analysis of a Korean court auction item using registries the user already has. | `court`, `case_no`, `item_no` |
+| `court_auction_rights_ai_result` | 경매 물건 권리분석 결과(등기 직접 입력) | Get the result of court_auction_rights_ai_request. | `job_id` |
+| `court_auction_total_ai_request` | 경매 물건 토탈 권리분석 요청(등기 발급 포함) | Start a full AI rights analysis of a Korean court auction item, including registry retrieval. | `court`, `case_no`, `item_no` |
+| `court_auction_total_ai_result` | 경매 물건 토탈 권리분석 결과(등기 발급 포함) | Get the result of court_auction_total_ai_request. | `job_id` |
+| `iros_monitor_register` | 등기 변동 모니터링 등록 | Register a Korean real estate or corporate registry for daily change monitoring. | `target_type` |
+| `iros_monitor_status` | 등기 변동 모니터링 상태 | Get the status and detected changes of one Korean registry monitoring target. iros_monitor_register 가 돌려준 target_id 로 대상 1건의 상태·기간·최근 확인 결과와 감지된 변동을 조회합니다. | `target_id` |
+| `iros_monitor_changed` | 등기 변동 감지 대상 목록 | List Korean registry monitoring targets with detected changes. | — |
+| `iros_monitor_list` | 등기 변동 모니터링 목록 | List all of my Korean registry monitoring targets. | — |
 | `biz_search` | 사업자 통합 검색 | Search Korean businesses by name, CEO, address, industry, phone, email, status, founding date, size and contact type. | — |
 | `biz_search_marketing` | 마케팅 채널 사업자 검색 | Search Korean businesses that have at least one marketing contact channel (mobile, email, landline or website). | — |
 | `biz_search_mobile` | 휴대폰 번호 보유 사업자 검색 | Search Korean businesses whose owner or contact person has a mobile (010) number. | — |
@@ -11073,273 +11300,98 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `biz_package_region` | 상권·지역 분석 패키지 | Commercial area package: store counts by industry, new openings and closures, average business age and representative stores for a region or radius. | — |
 | `court_auction_photos` | 법원 경매 물건 사진 | Get all original-resolution photos of a Korean court auction item. | `court`, `case_no` |
 | `court_auction_docs` | 법원 경매 문서 | Get Korean court auction documents: the sale item specification (page images, image PDF and structured JSON) and the site survey report (structured JSON). | `court`, `case_no` |
-| `court_auction_docs_status` | 법원 경매 문서 작업 상태 | Check a Korean court auction documents job. | `job_id` |
-| `court_auction_appraisal` | 법원 경매 감정평가서 | Get the original appraisal report PDF of a Korean court auction item with its appraisal breakdown (land, building and unlisted-building amounts checked against the sale specification total, ratios, valuation date, key points). The `registry_ai_input` field can be passed as `appraisal` to `registry_ai_analysis`. 120P, published two weeks before the sale date. | `court`, `case_no` |
-| `court_auction_appraisal_status` | 법원 경매 감정평가서 작업 상태 | Check a Korean court auction appraisal report job. | `job_id` |
-| `court_auction_jobs_status` | 법원 경매 사진 작업 상태 | Check a Korean court auction photo job. | `job_id` |
-| `vehicle_vin` | 차대번호(VIN) 해석 | Decode a 17-character VIN into manufacturer, country, model year and candidate Korean-market vehicles. | `vin` |
-| `vehicle_maintenance_kit` | 정비 소모품 키트 조회 | Look up a maintenance consumable parts kit for a Korean-market vehicle in one call. | `model` |
-| `court_auction_ai` | 법원 경매 AI 분석 | AI analysis of one court auction item: summary, points to note, risk factors and things to check, built from the item data and rights summary. | — |
-| `court_auction_bid_calc` | 법원 경매 입찰가 계산 | Calculate break-even bid price and expected gain for a Korean court auction item from your cost assumptions. | `acquisition_price` |
-| `court_auction_batch` | 법원 경매 대량 일괄 분석 | Batch-analyze up to 100 Korean court auction items by address or case numbers. | `items` |
-| `court_auction_brief` | 법원 경매 고객 브리핑 | Build a one-page client brief from a Korean court auction report in JSON, text or HTML. | — |
-| `court_auction_recommend` | 법원 경매 조건 맞춤 추천 | Score Korean court auction items by strategy and refine the top five with expected price and bid calculation. | — |
-| `court_auction_compare` | 법원 경매 물건 비교 분석 | Compare two to five Korean court auction items side by side with estimates, market references, bid calculations and optional rights. | `items` |
-| `court_auction_investment` | 법원 경매 수익형 투자·대출 분석 | Calculate LTV, loan amortization, NOI, cap rate, DSCR, IRR, break-even and sensitivity for a Korean court auction investment. | `acquisition_price` |
-| `court_auction_market_report` | 법원 경매 시장 리포트 | Build a Korean court auction market report by region, property kind and period with period-over-period change, monthly trend and highlights. | — |
-| `lease_safety_check` | 전세·임대차 안전 점검 | Check lease safety in Korea by combining registry risk with official price, market trades and building register. | — |
-| `counterparty_compliance_report` | 거래처 컴플라이언스 리포트 | Build a counterparty compliance report for a Korean company. | — |
-| `req_efine_penalty_points` | 운전면허 벌점 조회 인증 요청 | 운전면허 벌점 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_penalty_points` | 운전면허 벌점 조회 결과 | req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_muin_list` | 무인단속내역 조회 인증 요청 | 무인단속내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_muin_list` | 무인단속내역 조회 결과 | req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_basic` | 기본증명서 발급 인증 요청 | 기본증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_basic` | 기본증명서 발급 결과 | req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_family` | 가족관계증명서 발급 인증 요청 | 가족관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_family` | 가족관계증명서 발급 결과 | req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_marriage` | 혼인관계증명서 발급 인증 요청 | 혼인관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_marriage` | 혼인관계증명서 발급 결과 | req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_basic_detail` | 기본증명서 상세 발급 인증 요청 | 기본증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_basic_detail` | 기본증명서 상세 발급 결과 | req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_family_detail` | 가족관계증명서 상세 발급 인증 요청 | 가족관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_family_detail` | 가족관계증명서 상세 발급 결과 | req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_marriage_detail` | 혼인관계증명서 상세 발급 인증 요청 | 혼인관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_marriage_detail` | 혼인관계증명서 상세 발급 결과 | req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_adoption` | 입양관계증명서 발급 인증 요청 | 입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_adoption` | 입양관계증명서 발급 결과 | req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_adoption_detail` | 입양관계증명서 상세 발급 인증 요청 | 입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_adoption_detail` | 입양관계증명서 상세 발급 결과 | req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_full_adoption` | 친양자입양관계증명서 발급 인증 요청 | 친양자입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_full_adoption` | 친양자입양관계증명서 발급 결과 | req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_full_adoption_detail` | 친양자입양관계증명서 상세 발급 인증 요청 | 친양자입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_full_adoption_detail` | 친양자입양관계증명서 상세 발급 결과 | req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. | `transactionId` |
-| `req_nhis_payment_certificate` | 건강보험료 납부확인서 발급 인증 요청 | 건강보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nhis_payment_certificate` | 건강보험료 납부확인서 발급 결과 | req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. | `transactionId` |
-| `req_efine_license_info` | 운전면허 보유·상태 조회 인증 요청 | 운전면허 보유·상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_license_info` | 운전면허 보유·상태 조회 결과 | req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_license_suspension` | 운전면허 정지기간 조회 인증 요청 | 운전면허 정지기간 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_license_suspension` | 운전면허 정지기간 조회 결과 | req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_license_incapacity` | 운전면허 결격기간 조회 인증 요청 | 운전면허 결격기간 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_license_incapacity` | 운전면허 결격기간 조회 결과 | req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_international_license` | 국제운전면허 발급 조회 인증 요청 | 국제운전면허 발급 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_international_license` | 국제운전면허 발급 조회 결과 | req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_fine_unpaid` | 교통 미납과태료 조회 인증 요청 | 교통 미납과태료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_fine_unpaid` | 교통 미납과태료 조회 결과 | req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_fine_paid` | 교통 기납과태료 조회 인증 요청 | 교통 기납과태료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_fine_paid` | 교통 기납과태료 조회 결과 | req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_penalty_unpaid` | 교통 미납범칙금 조회 인증 요청 | 교통 미납범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_penalty_unpaid` | 교통 미납범칙금 조회 결과 | req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_penalty_paid` | 교통 기납범칙금 조회 인증 요청 | 교통 기납범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_penalty_paid` | 교통 기납범칙금 조회 결과 | req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_violation_check` | 교통법규 위반 사실확인 요청 조회 인증 요청 | 교통법규 위반 사실확인 요청 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_violation_check` | 교통법규 위반 사실확인 요청 조회 결과 | req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. | `transactionId` |
-| `req_efine_accident_confirm` | 교통사고 사실확인원 대상 조회 인증 요청 | 교통사고 사실확인원 대상 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_efine_accident_confirm` | 교통사고 사실확인원 대상 조회 결과 | req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. | `transactionId` |
-| `req_cash_receipt_issue` | 현금영수증 발급 인증 요청 | 현금영수증 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `receipt_no`, `amount`, `idempotency_key` |
-| `get_cash_receipt_issue` | 현금영수증 발급 결과 | req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. | `transactionId` |
-| `req_cash_receipt_cancel` | 현금영수증 취소 인증 요청 | 현금영수증 취소를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no` |
-| `get_cash_receipt_cancel` | 현금영수증 취소 결과 | req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. | `transactionId` |
-| `req_cash_receipt_amend` | 현금영수증 정정 인증 요청 | 현금영수증 정정을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `approval_no`, `receipt_no`, `amount` |
-| `get_cash_receipt_amend` | 현금영수증 정정 결과 | req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. | `transactionId` |
-| `req_cash_receipt_list` | 현금영수증 발급내역 조회 인증 요청 | 현금영수증 발급내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_cash_receipt_list` | 현금영수증 발급내역 조회 결과 | req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. | `transactionId` |
-| `req_income_by_payer` | 일용·간이·용역 소득내역 인증 요청 | 일용·간이·용역 소득내역을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_income_by_payer` | 일용·간이·용역 소득내역 결과 | req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. | `transactionId` |
-| `req_income_data_check` | 소득자료 확인 인증 요청 | 소득자료 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_income_data_check` | 소득자료 확인 결과 | req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. | `transactionId` |
-| `req_withholding_submit_history` | 지급명세서 제출내역조회 인증 요청 | 지급명세서 제출내역조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_withholding_submit_history` | 지급명세서 제출내역조회 결과 | req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. | `transactionId` |
-| `req_wage_income_statement` | 근로소득지급명세서 조회 인증 요청 | 근로소득지급명세서 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_wage_income_statement` | 근로소득지급명세서 조회 결과 | req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. | `transactionId` |
-| `req_tax_payment_history` | 국세 납부·환급·체납조회 인증 요청 | 국세 납부·환급·체납조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_tax_payment_history` | 국세 납부·환급·체납조회 결과 | req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. | `transactionId` |
-| `req_local_tax_payment` | 지방세 납부·환급조회 인증 요청 | 지방세 납부·환급조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_local_tax_payment` | 지방세 납부·환급조회 결과 | req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. | `transactionId` |
-| `req_police_penalty` | 기납 과태료·범칙금 조회 인증 요청 | 기납 과태료·범칙금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_police_penalty` | 기납 과태료·범칙금 조회 결과 | req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. | `transactionId` |
-| `req_mortgage_loan` | 주택담보대출 조회 인증 요청 | 주택담보대출 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_mortgage_loan` | 주택담보대출 조회 결과 | req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. | `transactionId` |
-| `req_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회 인증 요청 | 주택자금대출 보증료 미환급금 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회 결과 | req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. | `transactionId` |
-| `req_housing_pension_balance` | 주택연금 보증잔액 조회 인증 요청 | 주택연금 보증잔액 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_housing_pension_balance` | 주택연금 보증잔액 조회 결과 | req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. | `transactionId` |
-| `req_housing_loan_stage` | 주택금융 대출진행단계 조회 인증 요청 | 주택금융 대출진행단계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_housing_loan_stage` | 주택금융 대출진행단계 조회 결과 | req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. | `transactionId` |
-| `req_mortgage_application` | 모기지론 신청결과 조회 인증 요청 | 모기지론 신청결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_mortgage_application` | 모기지론 신청결과 조회 결과 | req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. | `transactionId` |
-| `req_parking_fine_target` | 주정차 과태료 납부 대상 확인 인증 요청 | 주정차 과태료 납부 대상 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_parking_fine_target` | 주정차 과태료 납부 대상 확인 결과 | req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. | `transactionId` |
-| `req_confirm_verify` | 자격 확인서 진위확인 인증 요청 | 자격 확인서 진위확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `docNo` |
-| `get_confirm_verify` | 자격 확인서 진위확인 결과 | req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. | `transactionId` |
-| `req_power_bill` | 전기요금 납부내역 조회 인증 요청 | 전기요금 납부내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `customerNo` |
-| `get_power_bill` | 전기요금 납부내역 조회 결과 | req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. | `transactionId` |
-| `req_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회 인증 요청 | 고용·산재보험 사업장 부과내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizRegNo` |
-| `get_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회 결과 | req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. | `transactionId` |
-| `req_gwangju_water_bill` | 광주 상수도요금 전자고지 신청 결과 조회 인증 요청 | 광주 상수도요금 전자고지 신청 결과 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `receiptNo` |
-| `get_gwangju_water_bill` | 광주 상수도요금 전자고지 신청 결과 조회 결과 | req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. | `transactionId` |
-| `req_tech_cert_verify` | 국가기술자격증 진위확인 인증 요청 | 국가기술자격증 진위확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `certNo` |
-| `get_tech_cert_verify` | 국가기술자격증 진위확인 결과 | req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. | `transactionId` |
-| `req_social_insurance_workplace` | 사업장 4대 사회보험료 조회 인증 요청 | 사업장 4대 사회보험료 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `unifiedNo` |
-| `get_social_insurance_workplace` | 사업장 4대 사회보험료 조회 결과 | req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. | `transactionId` |
-| `req_nhis_premium_status` | 건강·연금보험료 납부 현황 조회 인증 요청 | 건강·연금보험료 납부 현황 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nhis_premium_status` | 건강·연금보험료 납부 현황 조회 결과 | req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. | `transactionId` |
-| `req_accident_free_7y` | 7년 무사고 조회 인증 요청 | 7년 무사고 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_accident_free_7y` | 7년 무사고 조회 결과 | req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. | `transactionId` |
-| `req_franchise_sales_total` | 가맹점 매출내역 누계 조회 인증 요청 | 가맹점 매출내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
-| `get_franchise_sales_total` | 가맹점 매출내역 누계 조회 결과 | req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. | `transactionId` |
-| `req_biz_purchase_total` | 사업자 매입내역 누계 조회 인증 요청 | 사업자 매입내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `bizNo` |
-| `get_biz_purchase_total` | 사업자 매입내역 누계 조회 결과 | req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. | `transactionId` |
-| `req_consumer_usage_total` | 소비자 사용내역 누계 조회 인증 요청 | 소비자 사용내역 누계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_consumer_usage_total` | 소비자 사용내역 누계 조회 결과 | req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. | `transactionId` |
-| `req_standard_pay_history` | 중소기업사업주 기준보수이력 조회 인증 요청 | 중소기업사업주 기준보수이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `workplaceName`, `ownerName`, `ownerRrno` |
-| `get_standard_pay_history` | 중소기업사업주 기준보수이력 조회 결과 | req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. | `transactionId` |
-| `req_passport_status` | 여권 발급 상태 조회 인증 요청 | 여권 발급 상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `unityRcptNo` |
-| `get_passport_status` | 여권 발급 상태 조회 결과 | req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. | `transactionId` |
-| `req_passport_history` | 여권 발급 이력 조회 인증 요청 | 여권 발급 이력 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_passport_history` | 여권 발급 이력 조회 결과 | req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. | `transactionId` |
-| `req_military_service_cert` | 병적증명서 발급 인증 요청 | 병적증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
-| `get_military_service_cert` | 병적증명서 발급 결과 | req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_vehicle_register_doc` | 자동차등록원부 조회 접수 | 자동차등록원부 조회를 접수합니다. | `carNumber`, `ownerName` |
-| `get_vehicle_register_doc` | 자동차등록원부 조회 결과 | req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. | `transactionId` |
-| `req_vehicle_owner_verify` | 차량 소유자 확인 접수 | 차량 소유자 확인을 접수합니다. | `carNumber`, `ownerName` |
-| `get_vehicle_owner_verify` | 차량 소유자 확인 결과 | req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. | `transactionId` |
-| `req_driver_career_cert` | 운전경력증명서 발급 인증 요청 | 운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `licenseNo` |
-| `get_driver_career_cert` | 운전경력증명서 발급 결과 | req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_local_tax_clearance_cert` | 지방세 납세증명서 발급 인증 요청 | 지방세 납세증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `address` |
-| `get_local_tax_clearance_cert` | 지방세 납세증명서 발급 결과 | req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_immigration_fact_cert` | 출입국에 관한 사실증명 발급 인증 요청 | 출입국에 관한 사실증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `period_start`, `period_end` |
-| `get_immigration_fact_cert` | 출입국에 관한 사실증명 발급 결과 | req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. | `transactionId` |
-| `req_building_register_cho` | 건축물대장 초본 발급 접수 | 건축물대장 초본 발급을 접수합니다. | `address`, `ledgerSe` |
-| `get_building_register_cho` | 건축물대장 초본 발급 결과 | req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. | `transactionId` |
-| `req_land_register` | 토지(임야)대장 등본 발급 접수 | 토지(임야)대장 등본 발급을 접수합니다. | `address` |
-| `get_land_register` | 토지(임야)대장 등본 발급 결과 | req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. | `transactionId` |
-| `req_tax_return_pdf` | 국세 신고서 원본 PDF 인증 요청 | 국세 신고서 원본 PDF를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `docs` |
-| `get_tax_return_pdf` | 국세 신고서 원본 PDF 결과 | req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. | `transactionId` |
-| `req_income_amount_cert` | 소득금액증명 발급 인증 요청 | 소득금액증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
-| `get_income_amount_cert` | 소득금액증명 발급 결과 | req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. | `transactionId` |
-| `req_pension_credit_cert` | 연금보험료등 소득세액 공제확인서 발급 인증 요청 | 연금보험료등 소득세액 공제확인서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
-| `get_pension_credit_cert` | 연금보험료등 소득세액 공제확인서 발급 결과 | req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. | `transactionId` |
-| `req_business_registration_cert` | 사업자등록증명 발급 인증 요청 | 사업자등록증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
-| `get_business_registration_cert` | 사업자등록증명 발급 결과 | req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. | `transactionId` |
-| `req_vat_tax_base_cert` | 부가가치세 과세표준증명 발급 인증 요청 | 부가가치세 과세표준증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
-| `get_vat_tax_base_cert` | 부가가치세 과세표준증명 발급 결과 | req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. | `transactionId` |
-| `req_financial_statement_cert` | 표준재무제표증명 발급 인증 요청 | 표준재무제표증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
-| `get_financial_statement_cert` | 표준재무제표증명 발급 결과 | req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. | `transactionId` |
-| `req_fact_cert` | 납부내역증명(납세사실증명) 발급 인증 요청 | 납부내역증명(납세사실증명) 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
-| `get_fact_cert` | 납부내역증명(납세사실증명) 발급 결과 | req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. | `transactionId` |
-| `req_tax_clearance_cert` | 납세증명서 발급 인증 요청 | 납세증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
-| `get_tax_clearance_cert` | 납세증명서 발급 결과 | req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. | `transactionId` |
-| `req_closure_cert` | 폐업사실증명 발급 인증 요청 | 폐업사실증명 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no` |
-| `get_closure_cert` | 폐업사실증명 발급 결과 | req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. | `transactionId` |
-| `req_resident_registration` | 주민등록표등본 발급 인증 요청 | 주민등록표등본 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
-| `get_resident_registration` | 주민등록표등본 발급 결과 | req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. | `transactionId` |
-| `req_resident_registration_cho` | 주민등록표초본 발급 인증 요청 | 주민등록표초본 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` |
-| `get_resident_registration_cho` | 주민등록표초본 발급 결과 | req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. | `transactionId` |
-| `req_business_sales` | 사업자 매출조회 인증 요청 | 사업자 매출조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_business_sales` | 사업자 매출조회 결과 | req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. | `transactionId` |
-| `req_business_purchase` | 사업자 매입조회 인증 요청 | 사업자 매입조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_business_purchase` | 사업자 매입조회 결과 | req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_sales_list` | 전자세금계산서 매출내역 조회 인증 요청 | 전자세금계산서 매출내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_sales_list` | 전자세금계산서 매출내역 조회 결과 | req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_purchase_list` | 전자세금계산서 매입내역 조회 인증 요청 | 전자세금계산서 매입내역 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_purchase_list` | 전자세금계산서 매입내역 조회 결과 | req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_sales_summary` | 전자세금계산서 매출 합계표 조회 인증 요청 | 전자세금계산서 매출 합계표 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_sales_summary` | 전자세금계산서 매출 합계표 조회 결과 | req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회 인증 요청 | 전자세금계산서 매입 합계표 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회 결과 | req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_stats` | 전자세금계산서 매입·매출 통계 조회 인증 요청 | 전자세금계산서 매입·매출 통계 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_stats` | 전자세금계산서 매입·매출 통계 조회 결과 | req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_client_list` | 전자세금계산서 거래처 목록 조회 인증 요청 | 전자세금계산서 거래처 목록 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_client_list` | 전자세금계산서 거래처 목록 조회 결과 | req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_item_list` | 전자세금계산서 내품목 목록 조회 인증 요청 | 전자세금계산서 내품목 목록 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo` |
-| `get_etax_item_list` | 전자세금계산서 내품목 목록 조회 결과 | req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. | `transactionId` |
-| `req_etax_issue` | 전자세금계산서 발급 인증 요청 | 전자세금계산서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `buyerNo`, `buyerName`, `items` |
-| `get_etax_issue` | 전자세금계산서 발급 결과 | req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. | `transactionId` |
-| `req_etax_amend` | 수정세금계산서 발급 인증 요청 | 수정세금계산서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `idempotency_key`, `originApprovalNo`, `amendCode`, `buyerNo`, `buyerName`, `items` |
-| `get_etax_amend` | 수정세금계산서 발급 결과 | req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. | `transactionId` |
-| `req_etax_status` | 전자세금계산서 전송 상태 조회 인증 요청 | 전자세금계산서 전송 상태 조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `businessNo`, `approval_nos` |
-| `get_etax_status` | 전자세금계산서 전송 상태 조회 결과 | req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. | `transactionId` |
-| `req_vehicle_history` | 차량 통합이력조회 인증 요청 | 차량 통합이력조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_vehicle_history` | 차량 통합이력조회 결과 | req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. | `transactionId` |
-| `req_income_bundle` | 소득 통합조회 인증 요청 | 소득 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_income_bundle` | 소득 통합조회 결과 | req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_tax_bundle` | 국세 신고·납부 통합조회 인증 요청 | 국세 신고·납부 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_tax_bundle` | 국세 신고·납부 통합조회 결과 | req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_housing_bundle` | 주택금융 통합조회 인증 요청 | 주택금융 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_housing_bundle` | 주택금융 통합조회 결과 | req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_license_bundle` | 운전·차량 행정 통합조회 인증 요청 | 운전·차량 행정 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_license_bundle` | 운전·차량 행정 통합조회 결과 | req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_nhis_bundle` | 건강보험 통합조회·발급 인증 요청 | 건강보험 통합조회·발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nhis_bundle` | 건강보험 통합조회·발급 결과 | req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. | `transactionId` |
-| `req_family_cert_bundle` | 가족관계 증명서 통합발급 인증 요청 | 가족관계 증명서 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `add_info` |
-| `get_family_cert_bundle` | 가족관계 증명서 통합발급 결과 | req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. | `transactionId` |
-| `req_nps_cert_bundle` | 국민연금 증명서 통합발급 인증 요청 | 국민연금 증명서 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_cert_bundle` | 국민연금 증명서 통합발급 결과 | req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. | `transactionId` |
-| `req_nps_insolvency_bundle` | 개인회생 국민연금 증빙 통합발급 인증 요청 | 개인회생 국민연금 증빙 통합발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_nps_insolvency_bundle` | 개인회생 국민연금 증빙 통합발급 결과 | req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. | `transactionId` |
-| `req_gov24_bundle` | 민원서류 통합조회 인증 요청 | 민원서류 통합조회를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider` |
-| `get_gov24_bundle` | 민원서류 통합조회 결과 | req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. | `transactionId` |
-| `req_pkg_driver_hiring_check` | 운전직 채용 패키지 인증 요청 | 운전직 채용 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `licenseNo` |
-| `get_pkg_driver_hiring_check` | 운전직 채용 패키지 결과 | req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_career_verification` | 경력 검증 패키지 인증 요청 | 경력 검증 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year` |
-| `get_pkg_career_verification` | 경력 검증 패키지 결과 | req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_year_end_tax_check` | 연말정산·종소세 패키지 인증 요청 | 연말정산·종소세 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `sido`, `sigungu` |
-| `get_pkg_year_end_tax_check` | 연말정산·종소세 패키지 결과 | req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지 인증 요청 | 개인회생·파산 신청 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `year`, `address`, `sido`, `sigungu`, `carNumber`, `ownerName`, `rrn`, `add_info` |
-| `get_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지 결과 | req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_business_loan_check` | 사업자 대출·정책자금 패키지 인증 요청 | 사업자 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `address`, `unifiedNo`, `businessNo` |
-| `get_pkg_business_loan_check` | 사업자 대출·정책자금 패키지 결과 | req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_business_closure_check` | 폐업 정리 패키지 인증 요청 | 폐업 정리 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year`, `unifiedNo`, `businessNo` |
-| `get_pkg_business_closure_check` | 폐업 정리 패키지 결과 | req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_rental_eligibility_check` | 대여 자격 확인 패키지 인증 요청 | 대여 자격 확인 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn` |
-| `get_pkg_rental_eligibility_check` | 대여 자격 확인 패키지 결과 | req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. | `transactionId` |
-| `req_pkg_traffic_accident_check` | 교통사고 처리 패키지 인증 요청 | 교통사고 처리 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `rrn`, `carNumber`, `ownerName`, `licenseNo` |
-| `get_pkg_traffic_accident_check` | 교통사고 처리 패키지 결과 | req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. | `transactionId` |
-| `registry_risk` | 등기부등본 위험 분석 | Analyze a Korean real estate registry certificate text for risk. | — |
-| `registry_ai_analysis` | 등기부등본 AI 권리분석 | Analyze a Korean real estate registry certificate for auction rights. | — |
-| `registry_realestate_ai` | 부동산 등기 열람 + AI 권리분석 | View a Korean real estate registry and analyze its rights in two steps. | — |
-| `court_auction_rights_ai_request` | 경매 물건 권리분석 요청(등기 직접 입력) | Start an AI rights analysis of a Korean court auction item using registries the user already has. | `court`, `case_no`, `item_no` |
-| `court_auction_rights_ai_result` | 경매 물건 권리분석 결과(등기 직접 입력) | Get the result of court_auction_rights_ai_request. | `job_id` |
-| `court_auction_total_ai_request` | 경매 물건 토탈 권리분석 요청(등기 발급 포함) | Start a full AI rights analysis of a Korean court auction item, including registry retrieval. | `court`, `case_no`, `item_no` |
-| `court_auction_total_ai_result` | 경매 물건 토탈 권리분석 결과(등기 발급 포함) | Get the result of court_auction_total_ai_request. | `job_id` |
-| `iros_monitor_register` | 등기 변동 모니터링 등록 | Register a Korean real estate or corporate registry for daily change monitoring. | `target_type` |
-| `iros_monitor_status` | 등기 변동 모니터링 상태 | Get the status and detected changes of one Korean registry monitoring target. | `target_id` |
-| `iros_monitor_changed` | 등기 변동 감지 대상 목록 | List Korean registry monitoring targets with detected changes. | — |
-| `iros_monitor_list` | 등기 변동 모니터링 목록 | List all of my Korean registry monitoring targets. | — |
+| `court_auction_appraisal` | 법원 경매 감정평가서 | Get the Korean court auction appraisal report (original PDF) and the appraisal breakdown (land, building and extra-building amounts, ratios, price date, appraisal points). | `court`, `case_no` |
+| `court_auction_appraisal_status` | 법원 경매 감정평가서 작업 상태 | Check a Korean court auction appraisal job. court_auction_appraisal 접수 응답의 job_id 로 상태를 조회합니다. | `job_id` |
+| `court_auction_docs_status` | 법원 경매 문서 작업 상태 | Check a Korean court auction documents job. court_auction_docs 접수 응답의 job_id 로 상태를 조회합니다. | `job_id` |
+| `court_auction_jobs_status` | 법원 경매 사진 작업 상태 | Check a Korean court auction photo job. court_auction_photos 접수 응답의 job_id 로 상태를 조회합니다. | `job_id` |
+| `geo_intel_population` | 행정동 인구 통계 | Fetch Korean administrative dong population statistics: total population, households, average age, aging index, businesses and workers. | `admCd` |
+| `geo_intel_household` | 행정동 가구 통계 | Fetch Korean administrative dong household statistics: household count, household population and average household size. | `admCd` |
+| `geo_intel_company` | 행정동 사업체 통계 | Fetch Korean administrative dong business statistics: business count and worker count, optionally by industry theme code. | `admCd` |
+| `geo_intel_boundary` | 행정동 경계 GeoJSON | Fetch the administrative dong boundary as GeoJSON for a given year and dong code. | `admCd` |
+| `geo_intel_transcoord` | 좌표계 변환 (WGS84·UTM-K) | Convert coordinates between WGS84 (EPSG:4326) and UTM-K (EPSG:5179). | `src`, `dst`, `x`, `y` |
+| `geo_intel_reverse` | 좌표 → 행정동·도로명 주소 | Reverse geocode a WGS84 coordinate to the nearest Korean administrative dong code and road address. | — |
+| `geo_intel_living_pop` | 서울 생활인구 (행정동) | Fetch Seoul living population by administrative dong and hour: total, male/female and age composition. | `admCd` |
+| `geo_intel_living_pop_district` | 서울 생활인구 (자치구 일별) | Fetch Seoul living population daily summary by autonomous district (gu). | — |
+| `geo_intel_est_sales` | 서울 골목상권 추정매출 | Fetch Seoul commercial district estimated sales rows for a quarter. | `quarter` |
+| `geo_intel_subway_flow` | 지하철역 승하차 유동 | Fetch daily subway boarding/alighting counts for a station and up to one month. | `lineNum`, `station`, `startDate`, `endDate` |
+| `biz_density` | 상권 사업체 밀도 | Count businesses within a radius of an address or coordinate using Korea licensing data, with active/closed counts and top industries. | — |
+| `biz_industry_mix` | 상권 업종 구성비 | Return business counts and percentage mix by industry within a radius of an address or coordinate. | — |
+| `biz_open_close` | 상권 개폐업 추이 | Summarize cumulative business openings and closures within a radius over recent years. | — |
+| `biz_competitors` | 상권 경쟁 사업체 목록 | List competitor businesses of a given industry near an address or coordinate sorted by distance. | — |
+| `biz_vacancy_scan` | 상권 빈 점포·폐업 스캔 | Scan recently closed businesses within a radius and return closure rate and industry mix as vacancy candidates. | — |
+| `biz_status_lookup` | 사업체 영업상태 조회 | Look up business status, opening and closing dates around an address or coordinate, optionally filtered by name and industry. | — |
+| `biz_survival_stats` | 업종 생존 통계 | Estimate business survival indicators (active rate, openings and closures) for an industry near an address or coordinate. | — |
+| `biz_compare` | 두 상권 비교 | Compare two locations side by side: business density, industry mix and recent closures within a radius. | `a`, `b` |
+| `biz_heat_grid` | 상권 밀도 격자 | Return a 9-cell density grid (lat, lon, count) around an address or coordinate for heatmap visualization. | — |
+| `biz_new_stores` | 최근 신규 점포 스캔 | List recently opened businesses within a radius of an address or coordinate. | — |
+| `auction_location_brief` | 경매 입지 브리핑 | Build a location brief for a court auction property: administrative dong population, Seoul living population (Seoul only), nearby business density and recent closures. | — |
+| `building_use_check` | 건물 용도 확인(주거용·근생 여부) | Check from the Korean building register whether a building or unit is residential (house/apartment) or a neighborhood facility/officetel. | — |
+| `registry_owner_match` | 등기부 현재 소유자 일치 확인 | Check whether a given name is a current owner on an already-issued Korean real-estate registry document. | `job_id`, `owner_name` |
+| `registry_secured_rights` | 근저당·전세권 잔존 확인(금액 합계) | Check an already-issued Korean real-estate registry for un-cancelled mortgages, jeonse or lease rights and sum their registered amounts. | `job_id` |
+| `registry_restrictions` | 압류·가압류·경매 잔존 확인 | Check an already-issued Korean real-estate registry for un-cancelled seizures, provisional seizures, injunctions, auction orders or provisional registrations. | `job_id` |
+| `vehicle_flood_check` | 침수 이력 확인(예/아니오) | Check whether a Korean vehicle has an insured flood-damage record (yes/no). | — |
+| `vehicle_recall_check` | 리콜·무상점검 대상 확인(예/아니오) | Check whether a Korean vehicle is subject to any recall or free-inspection notice (yes/no with counts). | — |
+| `debarred_check` | 부정당 제재 여부 확인(예/아니오) | Check whether a Korean business (by registration number) is under a public-procurement debarment sanction (yes/no). | `bizno` |
+| `pkg_used_car_check` | 중고차 매입 점검 묶음(침수·리콜) | One-call used-car check for a Korean vehicle: insured flood-damage record and recall/free-inspection notices. | — |
+| `pkg_jeonse_registry_check` | 전세 계약 전 등기부 점검 묶음 | One-call pre-lease check on an already-issued Korean real-estate registry: owner match, mortgages/jeonse, seizures/auction. | `job_id`, `owner_name` |
+| `registry_trust_check` | 신탁 등기 여부 확인 | Check an already-issued Korean real-estate registry for an un-cancelled trust registration (yes/no). | `job_id` |
+| `registry_shared_ownership` | 공유(지분) 소유 여부 확인 | Check from an already-issued Korean real-estate registry whether the property is co-owned in shares, and how many holders there are. | `job_id` |
+| `building_age_check` | 건물 노후 여부 확인(사용승인 경과 연수) | Check from the Korean building register whether a building is older than a given number of years since use approval (default 30). | — |
+| `biz_active_check` | 사업자 정상 영업 확인(예/아니오) | Check whether a Korean business (by registration number) is currently active rather than suspended or closed (yes/no). | `bizno` |
+| `biz_ceo_match` | 사업자 대표자 일치 확인(예/아니오) | Check whether a given name matches the registered representative of a Korean business (yes/no); the name on file is not returned. | `bizno`, `ceo_name` |
+| `pkg_partner_onboarding` | 거래처 온보딩 점검 묶음(영업·대표자·제재) | One-call Korean business partner onboarding check: active status, representative name match and public-procurement debarment. | `bizno`, `ceo_name` |
+| `pkg_sale_registry_check` | 매매 계약 전 등기부 점검 묶음 | One-call pre-purchase check on an already-issued Korean real-estate registry: owner match, mortgages, seizures, trust registration and co-ownership. | `job_id`, `owner_name` |
+| `building_area_check` | 건물 전유면적 확인(기준 면적 이상 여부) | Check from the Korean building register whether a building or unit's exclusive area meets a threshold (default 60 square meters). | — |
+| `land_zoning_check` | 지역지구 지정 확인(용도지역·지구·구역) | Check from the Korean building register whether a land parcel has any designated zoning district or zone. | — |
+| `building_seismic_check` | 건물 내진설계 적용 확인 | Check from the Korean building register whether a building is recorded as having seismic design applied. | — |
+| `building_parking_elevator_check` | 건물 주차·승강기 확인 | Check from the Korean building register whether a building has both parking and elevators. | — |
+| `account_holder_match` | 계좌 예금주 일치 확인 | Check whether a given name matches the account holder name returned by Korean bank real-name verification. | `account_num`, `holder_name` |
+| `building_profile_autofill` | 매물 정보 자동완성 | Auto-fill Korean building listing fields (floors, households, parking, elevators, structure, approval date) from the building register in one call. PNU 하나로 건축물대장 표제부와 기본개요를 조회해 매물 등록에 필요한 층수·세대·가구수·주차·승강기·구조·사용승인일을 한 묶음으로 채워 줍니다. | — |
+| `biz_invoice_ready` | 세금계산서 발행 가능 판정 | Check whether a Korean business (by registration number) can receive a tax invoice based on its tax type (yes/no). | `bizno` |
+| `biz_registry_summary` | 법인등기 요약 | Summarize an already-issued Korean corporate registry document (name, head office, capital, officer count) without re-issuing it. | `job_id` |
+| `biz_monthly_sales_estimate` | 상권 월매출 추정 | Estimate average monthly sales for a Seoul alley commercial district from quarterly estimated sales data. | `quarter` |
+| `web_page_diff_check` | 웹 페이지 변경 확인 | Check whether a web page changed compared with a previously seen text snapshot. | `previous_text` |
+| `jeonse_ratio_check` | 전세가율 확인 | Calculate jeonse-to-sale price ratios for an area from rent and trade transactions. | `lawdCd`, `dealYmd` |
+| `biz_density_check` | 상권 밀도 확인 | Check business density near an address or coordinate within a radius. | — |
+| `vin_decode_check` | 차대번호 해독 확인 | Decode a 17-character VIN into maker, country and model-year code. 17자리 차대번호를 해독해 제조사·국가·연식 코드를 예/아니오 봉투로 돌려줍니다. | `vin` |
+| `tire_size_match` | 타이어 규격 일치 확인 | Check whether a tire size matches the vehicle specification for a model. | `model`, `tire_size` |
+| `webhook_signature_verify` | 웹훅 서명 확인 | Verify a webhook HMAC-SHA256 signature against a secret, timestamp and body. | `secret`, `timestamp`, `body`, `signature` |
+| `business_doc_valid` | 사업자 서류 유효 확인 | Check a business document OCR text parses and passes registration-number checks. | `text` |
+| `doc_struct_ready` | 문서 구조화 준비 확인 | Check whether a document text can be structured into a JSON schema. | `text` |
 
 ### Identity · 신분증 (`/mcp/identity`, 16)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
 | `identi_card1` | [Text] 주민등록증 진위 확인 | Verify the authenticity of a Korean resident registration card (jumin-deungnokjeung) using text input. | `name`, `rrn1`, `rrn2`, `date` |
-| `identi_card2` | [Text] 운전면허증 진위 확인 | Check Korean driver license number and personal details. | `birth_y`, `birth_m`, `birth_d`, `name`, `licen_no0`, `licen_no1`, `licen_no2`, `licen_no3` |
+| `identi_card2` | [Text] 운전면허증 진위 확인 | Check Korean driver license number and personal details. ghost_num is optional: when sent (6 letters/digits), the match decision also covers the printed ghost(serial) number. | `birth_y`, `birth_m`, `birth_d`, `name`, `licen_no0`, `licen_no1`, `licen_no2`, `licen_no3` |
 | `identi_card3` | [Text] 여권 진위 확인 | Verify the authenticity of a Korean passport using text input. | `name`, `pass_num`, `made_date`, `exp_date`, `birth_date` |
 | `identi_card4` | [Text] 주민등록등본 진위 확인 | Verify the authenticity of a Korean resident registration certificate (jumin-deungnok-deungbon) using text input. | `doc_num1`, `doc_num2`, `doc_num3`, `doc_num4`, `type` |
 | `identi_card5` | [Text] 외국인등록증 진위 확인 | Verify the authenticity of a Korean alien registration card (residence card) using text input. | `rrn`, `made_date` |
-| `identi_card_image1` | [Image/PDF] 주민등록증 진위 확인 | Verify the authenticity of a Korean resident registration card from an image or PDF file. | `image_url` |
-| `identi_card_image2` | [Image/PDF] 운전면허증 진위 확인 | Verify the authenticity of a Korean driver license from an image or PDF file. | `image_url` |
-| `identi_card_image3` | [Image/PDF] 여권 진위 확인 | Verify the authenticity of a Korean passport from an image or PDF file. | `image_url` |
-| `identi_card_image4` | [Image/PDF] 주민등록등본 진위 확인 | Verify the authenticity of a Korean resident registration certificate from an image or PDF file. | `image_url` |
-| `identi_card_image5` | [Image/PDF] 외국인등록증 진위 확인 | Verify the authenticity of a Korean alien registration card (residence card) from an image or PDF file. | `image_url` |
+| `identi_card_image1` | [Image/PDF] 주민등록증 진위 확인 | Verify the authenticity of a Korean resident registration card from an image or PDF file. | — |
+| `identi_card_image2` | [Image/PDF] 운전면허증 진위 확인 | Verify the authenticity of a Korean driver license from an image or PDF file. The ghost(serial) number read from the card is also checked against the official record. | — |
+| `identi_card_image3` | [Image/PDF] 여권 진위 확인 | Verify the authenticity of a Korean passport from an image or PDF file. | — |
+| `identi_card_image4` | [Image/PDF] 주민등록등본 진위 확인 | Verify the authenticity of a Korean resident registration certificate from an image or PDF file. | — |
+| `identi_card_image5` | [Image/PDF] 외국인등록증 진위 확인 | Verify the authenticity of a Korean alien registration card (residence card) from an image or PDF file. | — |
 | `name_rrn_auth` | 성명/주민등록번호 실명확인 | Verify that a Korean name and resident registration number (RRN) match a real registered person. | `name`, `rrn1`, `rrn2` |
-| `hide_rrn` | 개인정보 마스킹(주민등록번호) | Mask resident registration numbers found in an image and return the masked image. | `type`, `image_url` |
-| `identity_document_residence_card` | 외국인등록증 개인정보 마스킹 | Extract key fields from a Korean residence card, permanent resident card, or overseas Korean resident card image and mask the last 6 digits of the registration or domestic residenc | `image_url` |
-| `identity_document_passport` | 여권 개인정보 마스킹 | Extract key fields from a passport image and mask the passport number and MRZ area. | `image_url` |
-| `identity_document_id_card` | 주민등록증 개인정보 마스킹 | Extract key fields from a Korean resident registration card image and mask the last 6 digits of the RRN. | `image_url` |
-| `identity_document_driver_license` | 운전면허증 개인정보 마스킹 | Extract key fields from a Korean driver license image and mask the last 6 digits of the RRN. | `image_url` |
+| `hide_rrn` | 개인정보 마스킹(주민등록번호) | Mask resident registration numbers found in an image and return the masked image. | `type` |
+| `identity_document_residence_card` | 외국인등록증 개인정보 마스킹 | Extract key fields from a Korean residence card, permanent resident card, or overseas Korean resident card image and mask the last 6 digits of the registration or domestic residence report number. | — |
+| `identity_document_passport` | 여권 개인정보 마스킹 | Extract key fields from a passport image and mask the passport number and MRZ area. | — |
+| `identity_document_id_card` | 주민등록증 개인정보 마스킹 | Extract key fields from a Korean resident registration card image and mask the last 6 digits of the RRN. | — |
+| `identity_document_driver_license` | 운전면허증 개인정보 마스킹 | Extract key fields from a Korean driver license image and mask the last 6 digits of the RRN. | — |
 
 ### OCR · 문자인식 (`/mcp/ocr`, 8)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
-| `ocr` | 이미지 텍스트 추출(OCR) | Extract text from an image file (OCR). | `image_url` |
-| `business_doc_ocr` | 사업자 서류 판독(OCR) | Read a Korean business registration certificate, e-commerce (mail-order) business registration certificate, corporate registry certificate or seal certificate image and return each | `image_url` |
-| `payment_card_ocr` | 결제카드 판독(OCR) | Read a credit or debit card photo and return the masked card number (first 6 and last 4 digits only), expiry and cardholder name. | `image_url` |
-| `ocr_identi1` | 주민등록증 텍스트 추출(OCR) | Extract key fields from a Korean resident registration card (jumin card) image via OCR. | `image_url` |
-| `ocr_identi2` | 운전면허증 텍스트 추출(OCR) | Extract key fields from a Korean driver license image via OCR. | `image_url` |
-| `ocr_identi3` | 여권 텍스트 추출(OCR) | Extract key fields from a passport image via OCR. | `image_url` |
-| `ocr_identi4` | 주민등록등본 텍스트 추출(OCR) | Extract key fields from a Korean certified copy of resident registration (deungbon) image via OCR. | `image_url` |
-| `ocr_identi5` | 외국인등록증 텍스트 추출(OCR) | Extract key fields from a Korean alien registration card (residence card) image via OCR. | `image_url` |
+| `ocr` | 이미지 텍스트 추출(OCR) | Extract text from an image file (OCR). | — |
+| `business_doc_ocr` | 사업자 서류 판독(OCR) | Read a Korean business registration certificate, e-commerce (mail-order) business registration certificate, corporate registry certificate or seal certificate image and return each field (registration number, business name, representative, address, issue date, officers). Resident registration numbers are masked. Optionally checks the current business status. | — |
+| `payment_card_ocr` | 결제카드 판독(OCR) | Read a credit or debit card photo and return the masked card number (first 6 and last 4 digits only), expiry and cardholder name. The full card number is never returned or stored. | — |
+| `ocr_identi1` | 주민등록증 텍스트 추출(OCR) | Extract key fields from a Korean resident registration card (jumin card) image via OCR. | — |
+| `ocr_identi2` | 운전면허증 텍스트 추출(OCR) | Extract key fields from a Korean driver license image via OCR. | — |
+| `ocr_identi3` | 여권 텍스트 추출(OCR) | Extract key fields from a passport image via OCR. | — |
+| `ocr_identi4` | 주민등록등본 텍스트 추출(OCR) | Extract key fields from a Korean certified copy of resident registration (deungbon) image via OCR. | — |
+| `ocr_identi5` | 외국인등록증 텍스트 추출(OCR) | Extract key fields from a Korean alien registration card (residence card) image via OCR. | — |
 
 ### Finance · 금융 (`/mcp/finance`, 7)
 
@@ -11351,7 +11403,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `crypto_market` | 암호화폐 통합 시세·김치프리미엄 | Compare Korean-won crypto prices with global USDT prices and return the Korea premium (kimchi premium) per coin. | — |
 | `exchange_rate` | 환율 조회(월평균·연평균·일별) | Monthly and yearly average exchange rates, plus daily base rates, against the Korean won (KRW) for about 50 major currencies. | — |
 | `loan_interest_rate` | 대출금리 조회 | Daily fixed base rates and yields by loan term for the requested business day. | — |
-| `intl_interest_rate` | 국제금리 조회 | Daily international interest rates (overnight RFRs such as SOFR and ESTR, term rates and CIRR) by currency and term. | — |
+| `intl_interest_rate` | 국제금리 조회 | Daily international interest rates (overnight RFRs such as SOFR and ESTR, term rates and CIRR) by currency and term. SOFR·ESTR·TONA 등 국제금리와 통화별 중장기 고시 금리를 일자별로 조회합니다. date(YYYYMMDD)를 생략하면 오늘이고, 영업일 기준이며 비영업일이면 직전 영업일 고시를 돌려주고 as_of_date 로 실제 고시일을 알립니다. | — |
 
 ### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 63)
 
@@ -11372,9 +11424,9 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `google_shopping_search` | 구글 쇼핑 검색 | Google Shopping search: return product results (title, price, shop, rating, link) for a keyword. | `keyword` |
 | `google_maps_search` | 구글 지도 장소 검색 | Google Maps place search: return up to 20 places (name, address, phone, rating, reviews, hours, coordinates) for a keyword. | `keyword` |
 | `google_rank_check` | 구글 검색 순위 확인 | Google rank check: find where a domain ranks (1-100) in Google results for a keyword. | `keyword`, `domain` |
-| `google_lens_search` | 구글 렌즈 검색(이미지로 검색) | Reverse image search: upload an image and get visually matching web pages and labels. | `image_url` |
+| `google_lens_search` | 구글 렌즈 검색(이미지로 검색) | Reverse image search: upload an image and get visually matching web pages and labels. | — |
 | `crawl_youtube` | 유튜브 계정 정보 조회 | Look up a YouTube channel profile and its latest uploaded videos. | `user_id` |
-| `youtube_search` | 유튜브 검색 | Search YouTube by keyword and list videos, shorts, channels or playlists with title, channel, duration, views and thumbnail. | `query` |
+| `youtube_search` | 유튜브 검색 | Search YouTube by keyword and list videos, shorts, channels or playlists with title, channel, duration, views and thumbnail. Supports sort (relevance, date, views, rating) and filters (upload date, type, duration). | `query` |
 | `youtube_playlist` | 유튜브 재생목록 조회 | Look up a public YouTube playlist: title, channel, video count and the list of videos in it. | `url` |
 | `youtube_channel` | 유튜브 채널 조회 | Look up a YouTube channel (name, handle, subscribers, description) and list items of its videos, shorts, live or playlists tab. | `channel` |
 | `youtube_hashtag` | 유튜브 해시태그 영상 조회 | List videos on a YouTube hashtag page. | `hashtag` |
@@ -11388,20 +11440,20 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `amazon_product` | 아마존 상품 정보 조회 | Amazon product by URL or ASIN: title, price, rating, reviews count, availability, seller, features, images. | — |
 | `x_profile` | X 프로필 조회 | X (Twitter) public profile: followers, following, posts count, bio, verification and recent posts with engagement. | — |
 | `x_post` | X 게시물 조회 | X (Twitter) post by URL: text, time, likes, reposts, replies, views, hashtags and media URLs. | `url` |
-| `coupang_product` | 쿠팡 상품 조회 | Coupang product by URL or product id: title, prices, discount, rating, reviews, stock, seller, options, categories and images. | — |
+| `coupang_product` | 쿠팡 상품 조회 | Coupang product by URL or product id: title, prices, discount, rating, reviews, stock, seller, options, categories, images, option pinning by item_id/vendor_item_id, observation time and cache flag. Sold-out items are returned and billed (is_in_stock false, price may be empty). | — |
 | `linkedin_company` | 링크드인 회사 조회 | LinkedIn company page by URL: name, about, industries, company size, headquarters, followers, employees and updates. | `url` |
 | `linkedin_job` | 링크드인 채용공고 조회 | LinkedIn job posting by URL: title, company, location, employment type, seniority, industries, description, posted date and applicants. | `url` |
 | `url_to_markdown` | URL을 Markdown·JSON으로 변환 | Return the main content of a web page as clean Markdown and structured JSON (headings, links, images, plain text). | `url` |
 | `web_capture_extract` | 웹페이지 캡처+텍스트 좌표 | Capture a full-page screenshot and return the on-screen text blocks with their x/y/width/height coordinates. | `url` |
-| `web_scrape` | 웹페이지 본문 추출(Markdown·JSON) | 한 URL의 본문을 메뉴·광고를 걷어 내고 Markdown·텍스트·링크·메타데이터로 돌려줍니다. | `url` |
-| `web_reader` | URL 리더(Jina 호환) | URL 하나를 본문 Markdown으로 바꿔 돌려줍니다. | `url` |
+| `web_scrape` | 웹페이지 본문 추출(Markdown·JSON) | 한 URL의 화면에 보이는 내용 전체를 Markdown·텍스트·링크·메타데이터·표·폼·섹션으로 돌려줍니다. | `url` |
+| `web_reader` | URL 리더(Jina 호환) | URL 하나의 화면에 보이는 내용을 Markdown으로 바꿔 돌려줍니다. | `url` |
 | `web_map` | 사이트 URL 지도 | robots.txt·sitemap을 따라 사이트의 URL 목록을 모읍니다. | `url` |
-| `web_links` | 페이지 링크 추출 | 한 페이지의 링크를 절대 주소·표시 글자와 함께 돌려줍니다. | `url` |
-| `web_metadata` | 페이지 메타데이터 | 제목·설명·OG·Twitter·canonical·JSON-LD·언어·응답 상태를 한 번에 돌려줍니다. | `url` |
+| `web_links` | 페이지 링크 추출 | 한 페이지의 링크를 절대 주소·표시 글자·rel·내부/외부·다음 페이지 여부와 함께 돌려줍니다. | `url` |
+| `web_metadata` | 페이지 메타데이터 | 제목·설명·OG·Twitter·canonical·hreflang·RSS/Atom 피드·JSON-LD 요약·언어·응답 상태를 한 번에 돌려줍니다. | `url` |
 | `web_sitemap` | 사이트맵 URL 목록 | robots.txt 의 Sitemap 지시와 sitemap index 를 따라 URL 만 빠르게 모읍니다. | `url` |
-| `web_parse_pdf` | PDF 텍스트 추출 | PDF URL의 글자를 뽑아 텍스트·Markdown으로 돌려줍니다. | `url` |
-| `web_diff` | 페이지 변경 감지 | 이전 스냅샷 텍스트와 현재 URL(또는 현재 텍스트)을 비교해 바뀐 줄을 돌려줍니다. | `url` |
-| `web_extract` | 구조화 데이터 추출 | 선택자(schema) 또는 프롬프트·스키마 설명으로 페이지에서 원하는 값만 뽑습니다. | `url` |
+| `web_parse_pdf` | PDF 텍스트 추출 | PDF URL의 글자를 페이지별로 뽑아 텍스트·Markdown과 표 후보를 돌려줍니다. | `url` |
+| `web_diff` | 페이지 변경 감지 | 이전 스냅샷과 현재 페이지를 비교해 바뀐 줄·섹션·이미지·링크를 돌려줍니다. | `url` |
+| `web_extract` | 구조화 데이터 추출 | 선택자(schema) 또는 프롬프트·스키마 설명으로 페이지에서 원하는 값만 뽑습니다. URLs 여러 개와 웹검색 기반 추출도 요청 안에서 처리합니다. | `url` |
 | `web_site_search` | 사이트 내 검색 | 사이트맵·링크에서 검색어가 들어간 URL을 찾아 상위 몇 건의 본문을 가져옵니다. | `url`, `search` |
 | `web_search` | 한국형 웹 검색 | 네이버·다음·구글에서 검색해 제목·링크·스니펫을 요청 안에서 바로 돌려줍니다. | `query` |
 | `web_crawl` | 사이트 전체 페이지 탐색 | 한 사이트를 깊이·페이지 수 조건으로 따라가며 본문을 요청 안에서 모읍니다. | `url` |
@@ -11412,11 +11464,11 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `naver_rank` | 네이버 검색 순위 | 네이버 검색 결과 상위 노출(제목·링크·요약)을 돌려줍니다. | `keyword` |
 | `job_postings` | 채용공고 검색 | 국내 채용공고를 검색해 기업·직무·지역·마감일을 돌려줍니다. | `keyword` |
 | `hiring_signal` | 채용 증가 신호 | 기업별 채용공고 수와 직무 분포로 성장 신호를 계산합니다. | `keyword` |
-| `subsidy_program` | 정부 지원사업 공고 | 기업마당 공개 피드에서 지원사업 공고를 검색해 제목·기관·기간·링크를 돌려줍니다. | `keyword` |
+| `subsidy_program` | 정부 지원사업 공고 | 키워드로 정부·지자체 지원사업 공고를 찾아 제목·기관·기간·링크를 돌려줍니다. | `keyword` |
 | `company_news` | 기업 뉴스 조회 | 기업명으로 최근 뉴스를 모아 제목·날짜·언론사·링크를 돌려줍니다. | `keyword` |
-| `used_car_price` | 중고차 시세 | 차종·연식 기준 중고차 매물 가격 분포와 평균 시세를 돌려줍니다. | `keyword` |
-| `car_market_trend` | 차종별 시세 추이 | 차종별 매물 가격을 연식 구간으로 나눠 추이를 계산합니다. | `keyword` |
-| `apt_school` | 학교 기본정보·위치 조회 | 학교명(최대 10개)으로 NEIS 기본정보(주소·전화·홈페이지·설립 구분)를 돌려줍니다. | `keyword` |
+| `used_car_price` | 중고차 시세 | 차종(모델명) 검색어로 최근 중고차 매물의 가격·연식·주행거리와 평균을 돌려줍니다. | `keyword` |
+| `car_market_trend` | 차종별 시세 추이 | 차종별 매물 가격을 가격대 구간으로 나눠 분포와 최저·최고·평균을 계산합니다. | `keyword` |
+| `apt_school` | 학교 기본정보·위치 조회 | 학교명(최대 10개)으로 학교 기본정보(주소·전화·홈페이지·설립 구분)를 돌려줍니다. | `keyword` |
 | `commercial_zone` | 상권 업종 분석 | 반경 내 점포 수와 업종 밀집도, 단위 면적당 점포 밀도를 공개 상가업소 목록으로 계산합니다. | `keyword` |
 | `auction_insight` | 경매 수익성 분석 | 경매 물건의 감정가·최저입찰가·유찰 횟수에 같은 지역 낙찰가율을 적용해 예상 낙찰가와 최저가 대비 격차를 계산합니다. | `keyword` |
 | `realestate_news` | 지역 부동산 뉴스 | 지역·정책 키워드로 최근 부동산 뉴스를 모읍니다. | `keyword` |
@@ -11425,7 +11477,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
-| `stt` | 오디오 텍스트 변환(STT) | Convert a speech audio file to text (STT). | `audio_url` |
+| `stt` | 오디오 텍스트 변환(STT) | Convert a speech audio file to text (STT). | — |
 | `tts_jobs_create` | TTS 작업 접수 | 한국어 TTS를 접수합니다. | — |
 | `tts_gemini_create` | Gemini TTS 작업 접수 | Gemini 음성에 목소리·낭독 스타일·본문 또는 화자별 발화를 전달합니다. | — |
 | `tts_gemini_voices` | Gemini TTS 목소리 목록 | 공개 기본·확장 목소리, 성별·공식 음색, 검증 시각을 조회합니다. | — |
@@ -11437,20 +11489,20 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `tts_jobs_cancel` | TTS 작업 취소 | waiting 또는 processing TTS 작업에 취소를 요청합니다. | `job_id` |
 | `tts_jobs_result` | TTS MP3 결과 다운로드 | Download the completed MP3 result once as base64. | `job_id` |
 | `tts_jobs_subtitles` | TTS ASS 자막 다운로드 | Download the completed ASS subtitles once as base64. | `job_id` |
-| `voice_change` | 음성 변조 | Modulate the voice in a video or audio file to a lower or higher pitch. | `type`, `media_url` |
-| `face_blur` | 얼굴 모자이크 처리 | Detect faces in an image and blur (mosaic) them. | `image_url` |
-| `pdf_to_docx` | PDF 파일 DOCX 변환 | Convert a PDF file to a DOCX (Word) file. | `pdf_url` |
-| `pdf_to_image` | PDF 파일 이미지 변환 | Convert each page of a PDF file to PNG images, returned as a ZIP archive. | `pdf_url` |
-| `pdf_merge` | PDF 파일 합치기 | Merge two PDF files into one. | `pdf_url_1`, `pdf_url_2` |
+| `voice_change` | 음성 변조 | Modulate the voice in a video or audio file to a lower or higher pitch. | `type` |
+| `face_blur` | 얼굴 모자이크 처리 | Detect faces in an image and blur (mosaic) them. | — |
+| `pdf_to_docx` | PDF 파일 DOCX 변환 | Convert a PDF file to a DOCX (Word) file. | — |
+| `pdf_to_image` | PDF 파일 이미지 변환 | Convert each page of a PDF file to PNG images, returned as a ZIP archive. | — |
+| `pdf_merge` | PDF 파일 합치기 | Merge two PDF files into one. | — |
 | `html_to_pdf` | HTML PDF 변환 | Render HTML code into a PDF file. | `html` |
-| `docx_to_pdf` | DOCX 파일을 PDF 파일로 변환 | Convert a DOCX (Word) file to a PDF file. | `docx_url` |
+| `docx_to_pdf` | DOCX 파일을 PDF 파일로 변환 | Convert a DOCX (Word) file to a PDF file. | — |
 | `json_to_excel` | JSON 데이터 EXCEL 파일 변환 | Convert JSON data into an Excel (XLSX) file. | `data_list` |
 | `base64_to_image` | base64 이미지 변환 | Decode a base64-encoded image string back into an image file. | `base64` |
-| `set_watermark` | 비가시성 워터마크 삽입 | Embed an invisible watermark code into an image. | `code`, `image_url` |
-| `get_watermark` | 비가시성 워터마크 조회 | Read the invisible watermark code embedded in an image. | `image_url` |
-| `draw_watermark_pdf` | PDF 워터마크 삽입 | Draw a visible text watermark across every page of a PDF file. | `wm`, `pdf_url` |
-| `draw_watermark_image` | Image 워터마크 삽입 | Draw a visible text watermark across an image. | `wm`, `image_url` |
-| `form_document` | 서식 자동작성 | Generate a Korean business form (contract, certificate, application) from free-form text or explicit fields and return it as PDF, DOCX, HWPX, RTF, HTML, Markdown, TXT, JSON, or XLS | `form` |
+| `set_watermark` | 비가시성 워터마크 삽입 | Embed an invisible watermark code into an image. | `code` |
+| `get_watermark` | 비가시성 워터마크 조회 | Read the invisible watermark code embedded in an image. | — |
+| `draw_watermark_pdf` | PDF 워터마크 삽입 | Draw a visible text watermark across every page of a PDF file. PDF 파일 전체 페이지에 텍스트 워터마크를 삽입한 PDF 를 반환합니다. | `wm` |
+| `draw_watermark_image` | Image 워터마크 삽입 | Draw a visible text watermark across an image. | `wm` |
+| `form_document` | 서식 자동작성 | Generate a Korean business form (contract, certificate, application) from free-form text or explicit fields and return it as PDF, DOCX, HWPX, RTF, HTML, Markdown, TXT, JSON, or XLSX. | `form` |
 | `form_list` | 서식 목록 | List the Korean form documents that form_document can generate, with category, purpose, field counts, and availability status (free, no charge). | — |
 | `form_fields` | 서식 필드 정의 | Show the input fields of one Korean form document: key, label, type, required, example (free, no charge). | `form` |
 | `form_preview` | 서식 인식 미리보기 | Preview how a Korean form would be filled from free-form text or explicit fields without generating a file (free, no charge). | `form` |
@@ -11487,16 +11539,16 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
-| `nsfw_detection` | 선정적인 컨텐츠(NSFW) 탐지 | Detect whether an image contains NSFW (violent or sexually explicit) content and return an nsfw_score. | `image_url` |
-| `image_similarity` | 이미지 유사도 비교 | Compare a base image with another image and return a similarity score. | `image_url`, `compare_image_url` |
-| `video_to_mp3` | 동영상 MP3 추출 | Extract the audio track of a video file as an MP3 file. | `video_url` |
-| `extract_video_thumbnail` | 동영상 미리보기 이미지 추출 | Extract preview thumbnail images from a video at regular intervals and return them as a ZIP file. | `video_url` |
+| `nsfw_detection` | 선정적인 컨텐츠(NSFW) 탐지 | Detect whether an image contains NSFW (violent or sexually explicit) content and return an nsfw_score. | — |
+| `image_similarity` | 이미지 유사도 비교 | Compare a base image with another image and return a similarity score. | — |
+| `video_to_mp3` | 동영상 MP3 추출 | Extract the audio track of a video file as an MP3 file. | — |
+| `extract_video_thumbnail` | 동영상 미리보기 이미지 추출 | Extract preview thumbnail images from a video at regular intervals and return them as a ZIP file. | — |
 | `word_cloud` | 워드클라우드 생성 | Generate a word cloud image (JPEG) from input text, sizing each word by frequency. | `text` |
-| `face_detection` | 이미지 얼굴 인식 | Detect faces in an image and return their coordinates. | `image_url` |
-| `face_similarity` | 얼굴 유사도 비교 | Compare the main face in a reference image with the face in another image and return a 0-1 similarity score, a match decision and a level (high/medium/low). | `image_url`, `compare_image_url` |
-| `kyc_verify` | eKYC 본인확인 | Verify identity with an ID photo and a short selfie video or photo: ID screen-capture/editor detection, real-person liveness (turning the head left and right), and face match again | `session`, `document_image_url`, `face_video_url`, `face_image_url` |
+| `face_detection` | 이미지 얼굴 인식 | Detect faces in an image and return their coordinates. | — |
+| `face_similarity` | 얼굴 유사도 비교 | Compare the main face in a reference image with the face in another image and return a 0-1 similarity score, a match decision and a level (high/medium/low). Use it to check an ID card photo against a selfie. | — |
+| `kyc_verify` | eKYC 본인확인 | Verify identity with an ID photo and a short selfie video or photo: ID screen-capture/editor detection, real-person liveness (turning the head left and right), and face match against the ID. Requires a single-use capture session from /rest/kyc_session. | `session` |
 
-### AI & LLM (`/mcp/ai`, 19)
+### AI & LLM (`/mcp/ai`, 20)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -11505,25 +11557,26 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `text_summary` | 텍스트 요약 AI | Summarize a long text (up to 100,000 characters) into a concise Korean summary. | `text` |
 | `text_polish` | 텍스트 다듬기 AI | Polish a text (up to 100,000 characters) by fixing grammar, spelling, and awkward phrasing. | `text` |
 | `image_generate` | 이미지 한 장 생성 | 텍스트만 사용하거나 참고 이미지와 텍스트를 함께 사용해 이미지 한 장을 생성합니다. | `prompt` |
-| `image_edit` | 이미지 한 장 편집 | 원본 이미지와 편집 지시로 이미지 한 장을 편집합니다. | `prompt`, `image_url` |
+| `image_edit` | 이미지 한 장 편집 | 원본 이미지와 편집 지시로 이미지 한 장을 편집합니다. | `prompt` |
 | `image_batch_create` | 이미지 대량 작업 생성 | 이미지 1~50장의 비동기 생성 또는 편집 작업을 접수합니다. | `mode`, `prompt`, `image_count` |
 | `image_batch_status` | 이미지 대량 작업 상태 | 대량 이미지 작업의 진행 상태, 선차감·환급·현재 차감 포인트를 조회합니다. | `job_id` |
 | `image_batch_result` | 이미지 대량 작업 결과 | 완료된 대량 작업 결과 중 지정한 한 장을 이미지 콘텐츠로 반환합니다. | `job_id`, `index` |
-| `seedance_jobs_create` | Seedance 영상 작업 접수 | Submit an asynchronous Seedance video generation job. | `prompt` |
-| `seedance_jobs_status` | Seedance 영상 작업 상태 | Check the status of a Seedance video generation job submitted via seedance_jobs_create. | `job_id` |
-| `veo_jobs_create` | Veo 영상 작업 접수 | Submit an asynchronous Veo video generation job. | `prompt` |
-| `veo_jobs_status` | Veo 영상 작업 상태 | Check the status of a Veo video generation job submitted via veo_jobs_create. | `job_id` |
-| `kling_jobs_create` | Kling 영상 작업 접수 | Submit an asynchronous Kling video generation job. | `prompt` |
-| `kling_jobs_status` | Kling 영상 작업 상태 | Check the status of a Kling video generation job submitted via kling_jobs_create. | `job_id` |
-| `gemini_jobs_create` | Gemini 영상 작업 접수 | Submit an asynchronous Gemini video generation job. | `prompt` |
-| `gemini_jobs_status` | Gemini 영상 작업 상태 | Check the status of a Gemini video generation job submitted via gemini_jobs_create. | `job_id` |
+| `seedance_jobs_create` | Seedance 영상 작업 접수 | Submit an asynchronous Seedance video generation job. Select version and tier; supported modes, durations and prices depend on the selected version. Seedance 영상 생성 작업을 비동기로 접수합니다. text/image/reference 세 가지 mode를 지원하며, seedance_jobs_status Tool로 상태를 조회하고 완료되면 응답의 result_url(REST 다운로드 주소, 7일 이내 유효)로 다운로드합니다. | `prompt` |
+| `seedance_jobs_status` | Seedance 영상 작업 상태 | Check the status of a Seedance video generation job submitted via seedance_jobs_create. Seedance 영상 작업의 진행 상태를 조회합니다. | `job_id` |
+| `veo_jobs_create` | Veo 영상 작업 접수 | Submit an asynchronous Veo video generation job. Select version and tier; supported modes, durations and prices depend on the selected version. Veo 영상 생성 작업을 비동기로 접수합니다. text/image/reference 세 가지 mode를 지원하며, veo_jobs_status Tool로 상태를 조회하고 완료되면 응답의 result_url(REST 다운로드 주소, 7일 이내 유효)로 다운로드합니다. | `prompt` |
+| `veo_jobs_status` | Veo 영상 작업 상태 | Check the status of a Veo video generation job submitted via veo_jobs_create. Veo 영상 작업의 진행 상태를 조회합니다. | `job_id` |
+| `kling_jobs_create` | Kling 영상 작업 접수 | Submit an asynchronous Kling video generation job. Select version and tier; supported modes, durations and prices depend on the selected version. Kling 영상 생성 작업을 비동기로 접수합니다. text/image/reference 세 가지 mode를 지원하며, kling_jobs_status Tool로 상태를 조회하고 완료되면 응답의 result_url(REST 다운로드 주소, 7일 이내 유효)로 다운로드합니다. | `prompt` |
+| `kling_jobs_status` | Kling 영상 작업 상태 | Check the status of a Kling video generation job submitted via kling_jobs_create. Kling 영상 작업의 진행 상태를 조회합니다. | `job_id` |
+| `gemini_jobs_create` | Gemini 영상 작업 접수 | Submit an asynchronous Gemini video generation job. Select version and tier; supported modes, durations and prices depend on the selected version. Gemini 영상 생성 작업을 비동기로 접수합니다. text/image/reference 세 가지 mode를 지원하며, gemini_jobs_status Tool로 상태를 조회하고 완료되면 응답의 result_url(REST 다운로드 주소, 7일 이내 유효)로 다운로드합니다. | `prompt` |
+| `gemini_jobs_status` | Gemini 영상 작업 상태 | Check the status of a Gemini video generation job submitted via gemini_jobs_create. Gemini 영상 작업의 진행 상태를 조회합니다. | `job_id` |
 | `llm_sessions` | LLM 대화 세션 관리 | Manage server-side LLM conversation sessions (create, list, get, reset, delete) so llm_chat can continue a conversation with only session_id and the new question. | `action` |
-| `text_pronunciation` | 한글 표기 정규화 | Rewrite Korean text that mixes digits, units, symbols and English into plain Hangul a speech synthesizer reads correctly (e.g. | `text` |
+| `text_pronunciation` | 한글 표기 정규화 | Rewrite Korean text that mixes digits, units, symbols and English into plain Hangul a speech synthesizer reads correctly (e.g. 5마리 → 다섯 마리, 400km → 사백 킬로미터). | `text` |
+| `doc_struct` | 문서 정형화 추출 | Turn an unstructured document into structured data. | — |
 
 ### All server only · 통합 서버 전용 (`/mcp/all`, 1)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
-| `find_tools` | APICK 도구 찾기 | Recommend the best-matching APICK tools for a task described in Korean or English (free, no key). | `task` |
+| `find_tools` | APICK 도구 찾기 | Recommend the best-matching APICK tools for a task described in Korean or English. | `task` |
 
 <!-- inventory:end -->

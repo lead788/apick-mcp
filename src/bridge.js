@@ -135,9 +135,15 @@ export function createBridge(options = {}) {
 		let answered = false;
 		for (const out of messages) {
 			if (!out || typeof out !== 'object' || out.jsonrpc !== '2.0') continue;
-			if ('result' in out || 'error' in out) answered = true;
-			remember(out);
-			write(JSON.stringify(out));
+			let reply = out;
+			if (isRequest(message) && ('result' in out || 'error' in out)) {
+				// A gateway failure comes back with id null; the waiting request only matches its own id.
+				if (out.id === null && out.error) reply = { ...out, id: message.id };
+				if (answered && reply.id === message.id) continue;
+				answered = true;
+			}
+			remember(reply);
+			write(JSON.stringify(reply));
 		}
 		if (!answered && isRequest(message)) {
 			return fail(message, -32002, 'No JSON-RPC reply (HTTP ' + res.status + ') from ' + endpoint);

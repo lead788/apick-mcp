@@ -148,3 +148,12 @@ test('every request gets exactly one JSON-RPC reply even when the server misbeha
 		assert.ok(lines[0].error.code);
 	}
 });
+
+test('a gateway error with a null id still answers the waiting request once', async () => {
+	for (const body of ['{"jsonrpc":"2.0","id":null,"error":{"code":-32603,"message":"x"}}']) {
+		const lines = [];
+		const bridge = createBridge({ fetch: async () => new Response(body, { headers: { 'content-type': 'application/json' } }), write: (line) => lines.push(JSON.parse(line)), warn: () => {} });
+		await bridge.handleLine('{"jsonrpc":"2.0","id":5,"method":"tools/list"}');
+		assert.equal(lines.filter((line) => line.id === 5).length, 1);
+	}
+});

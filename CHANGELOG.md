@@ -1,3 +1,10 @@
+## 5.34.0 (2026-12-22)
+
+- 한 번에 조회하는 패키지 6종의 Tool 10개를 추가했습니다: 자동차 종합(`pkg_vehicle_total_check`), 부동산 통합(`pkg_realestate_total_check`), 헬스케어·부가가치세·가맹점 매출·거래처 검증 서류(`req_/get_pkg_*_check`).
+- 위협 이력 조회 Tool 3개를 추가했습니다: IP(`threat_ip_check`), 가상자산 지갑(`threat_wallet_check`), 해외 발신번호(`threat_phone_check`).
+- Tool 목록을 전체 724개(분야 서버 723개 + `find_tools`), 조회 377개·상태 변경 347개 기준으로 갱신했습니다. 브리지 동작은 바뀌지 않았습니다.
+- Added 10 tools for six one-call packages (vehicle, property, healthcare, VAT filing, franchise sales, counterparty documents) and 3 threat-history tools. The inventory now lists 724 tools. No bridge changes.
+
 ## 5.33.3 (2026-12-22)
 
 - 요금 안내를 새 요금으로 갱신했습니다: 접수할 때 전액을 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 20P입니다.

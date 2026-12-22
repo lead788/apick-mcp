@@ -1,3 +1,8 @@
+## 5.33.1 (2026-12-22)
+
+- README 의 전체 상품 표를 최신 상품 목록(539개)으로 갱신했습니다.
+- Refreshed the full product table in the README.
+
 ## 5.33.0 (2026-12-22)
 
 - Tool 목록을 최신 운영 기준(전체 711개, 분야 서버 710개 + `find_tools`)으로 다시 생성했습니다. Business 497개·Web 82개·AI 35개·Web Data 28개.

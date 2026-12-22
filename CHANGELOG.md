@@ -1,3 +1,9 @@
+## 5.33.0 (2026-12-22)
+
+- Tool 목록을 최신 운영 기준(전체 711개, 분야 서버 710개 + `find_tools`)으로 다시 생성했습니다. Business 497개·Web 82개·AI 35개·Web Data 28개.
+- 새로 실은 Tool 70개: 차량 판정(압류·저당, 자동차세 체납, 의무보험, 튜닝 이력, 전손 처리 이력)과 임대인 체납 확인, 사업자등록증·법인 개요·조달 계약 조회, 상권·인구 분석 판정, 통행료·충전소·유가, IP 분석, 문서 스키마·계약 조항 추출, 번역·임베딩, 그림 견적, 비동기 영상 생성 모델.
+- Regenerated the public tool inventory from the live catalog: 711 tools (710 domain tools plus `find_tools`), 372 read-only and 339 state-changing, adding vehicle verdicts, business and procurement lookups, area analytics, IP intelligence, document extraction, translation, embeddings and new async video models.
+
 ## 5.32.0 (2026-12-20)
 
 - Tool 목록을 최신 운영 기준(전체 641개, 분야 서버 640개 + `find_tools`)으로 다시 생성했습니다. Business 461개·AI 20개·Web Data 28개로 늘어난 도구 수와 읽기 전용 321개·상태 변경 320개 메타데이터를 README·TOOLS·시험에 반영했습니다.

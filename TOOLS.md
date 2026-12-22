@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**641 tools** in the combined `all` server: 640 domain tools across **9 domain servers** plus `find_tools`.
-통합 서버 `all` 에 **Tool 641개**: 분야별 서버 9개의 Tool 640개와 `find_tools`.
+**711 tools** in the combined `all` server: 710 domain tools across **9 domain servers** plus `find_tools`.
+통합 서버 `all` 에 **Tool 711개**: 분야별 서버 9개의 Tool 710개와 `find_tools`.
 
-5.32.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-641)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.33.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-711)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,20 +18,20 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 461 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 497 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
 | [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 27 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집. |
-| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 63 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
+| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 82 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 57 | PDF·DOCX·엑셀 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
-| [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 20 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **641** | 아래 전부 + [`find_tools`](#find-tools) |
+| [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 35 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
+| **All 통합** | `/mcp/all` | **711** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 641 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 711 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready`
+Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup`
 
 Identity`identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -39,13 +39,13 @@ OCR`ocr` · `business_doc_ocr` · `payment_card_ocr` · `ocr_identi1` · `ocr_id
 
 Finance`transfer_1won` · `account_realname` · `bank_code` · `crypto_market` · `exchange_rate` · `loan_interest_rate` · `intl_interest_rate`
 
-Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news`
+Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news` · `ip_geo_basic` · `ip_geo_detail` · `ip_asn` · `ip_isp` · `ip_domain` · `ip_connection_type` · `ip_network` · `ip_geo_confidence` · `ip_eu_check` · `ip_company` · `ip_vpn_check` · `ip_proxy_check` · `ip_hosting_check` · `ip_tor_check` · `ip_anonymous` · `ip_risk_score` · `ip_region_policy` · `ip_bot_likelihood` · `ip_geo_batch`
 
 Convert`stt` · `tts_jobs_create` · `tts_gemini_create` · `tts_gemini_voices` · `tts_openai_create` · `tts_openai_voices` · `tts_options` · `tts_quote` · `tts_jobs_status` · `tts_jobs_cancel` · `tts_jobs_result` · `tts_jobs_subtitles` · `voice_change` · `face_blur` · `pdf_to_docx` · `pdf_to_image` · `pdf_merge` · `html_to_pdf` · `docx_to_pdf` · `json_to_excel` · `base64_to_image` · `set_watermark` · `get_watermark` · `draw_watermark_pdf` · `draw_watermark_image` · `form_document` · `form_list` · `form_fields` · `form_preview` · `form_bundle` · `form_ai_fill` · `document_create` · `document_list` · `document_get` · `document_update` · `document_delete` · `document_ai_write` · `document_quote` · `document_download` · `document_quota` · `document_template` · `document_templates` · `document_assist` · `document_review` · `document_attachment_list` · `document_attachment_add` · `document_attachment_remove` · `document_download_bundle` · `document_download_pdf` · `document_workflow_quote` · `document_workflow_start` · `document_workflow_get` · `document_workflow_answer` · `document_workflow_apply` · `document_workflow_cancel` · `document_verify` · `document_finalize`
 
 Vision`nsfw_detection` · `image_similarity` · `video_to_mp3` · `extract_video_thumbnail` · `word_cloud` · `face_detection` · `face_similarity` · `kyc_verify`
 
-AI`llm_models` · `llm_chat` · `text_summary` · `text_polish` · `image_generate` · `image_edit` · `image_batch_create` · `image_batch_status` · `image_batch_result` · `seedance_jobs_create` · `seedance_jobs_status` · `veo_jobs_create` · `veo_jobs_status` · `kling_jobs_create` · `kling_jobs_status` · `gemini_jobs_create` · `gemini_jobs_status` · `llm_sessions` · `text_pronunciation` · `doc_struct`
+AI`llm_models` · `llm_chat` · `text_summary` · `text_polish` · `image_generate` · `image_edit` · `image_quote` · `image_batch_create` · `image_batch_status` · `image_batch_result` · `seedance_jobs_create` · `seedance_jobs_status` · `veo_jobs_create` · `veo_jobs_status` · `kling_jobs_create` · `kling_jobs_status` · `gemini_jobs_create` · `gemini_jobs_status` · `wan_jobs_create` · `wan_jobs_status` · `minimax_jobs_create` · `minimax_jobs_status` · `grok_jobs_create` · `grok_jobs_status` · `vidu_jobs_create` · `vidu_jobs_status` · `magi_jobs_create` · `magi_jobs_status` · `happywan_jobs_create` · `happywan_jobs_status` · `happyhorse_jobs_create` · `happyhorse_jobs_status` · `llm_sessions` · `text_pronunciation` · `doc_struct`
 
 All only 통합 서버 전용`find_tools`
 
@@ -197,7 +197,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 461 tools
+`https://apick.app/mcp/business` — 497 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -559,6 +559,149 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`iros_monitor_status`](#iros-monitor-status) | 등기 변동 모니터링 상태 | `target_id` |
 | [`iros_monitor_changed`](#iros-monitor-changed) | 등기 변동 감지 대상 목록 | — |
 | [`iros_monitor_list`](#iros-monitor-list) | 등기 변동 모니터링 목록 | — |
+| `vehicle_parts` | 차량 적용부품 조회 | `model` |
+| `vehicle_part` | 부품 품번 조회 | `partNo` |
+| `vehicle_part_fit` | 차량 부품 적용성 확인 | `partNo`, `model` |
+| `dart_financial_trend` | 재무 추이 분석 | — |
+| `dart_ownership` | 주주·임원·자사주 현황 | — |
+| `dart_company_report` | 기업 종합 리포트 | — |
+| `public_price` | 공시가격 추이 분석 | `pnu`, `stdrYear` |
+| `court_auction_address` | 법원 경매 주소 역조회 | `address` |
+| `court_auction_estimate` | 법원 경매 예상 낙찰가 | — |
+| `court_auction_stats` | 법원 경매 지역·용도 통계 | — |
+| `court_auction_market` | 법원 경매 시세 비교 | — |
+| `court_auction_rights` | 법원 경매 권리관계 요약 | `court`, `case_no` |
+| `court_auction_report` | 법원 경매 종합 보고서 | — |
+| `geocode` | 주소·필지 입지 분석 | — |
+| `req_nhis_premium_arrears_check` | 건강·연금보험료 체납 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider` |
+| `get_nhis_premium_arrears_check` | 건강·연금보험료 체납 확인 결과 | `transactionId` |
+| `req_vehicle_status_check` | 차량 말소·검사유효 여부 확인 접수 | `carNumber`, `ownerName` |
+| `get_vehicle_status_check` | 차량 말소·검사유효 여부 확인 결과 | `transactionId` |
+| `req_vehicle_commercial_check` | 차량 영업용 여부 확인 접수 | `carNumber`, `ownerName` |
+| `get_vehicle_commercial_check` | 차량 영업용 여부 확인 결과 | `transactionId` |
+| `req_vehicle_vin_match` | 차량 차대번호 일치 확인 접수 | `carNumber`, `ownerName`, `vin` |
+| `get_vehicle_vin_match` | 차량 차대번호 일치 확인 결과 | `transactionId` |
+| `req_vehicle_inspection_due` | 차량 정기검사 만료 확인 접수 | `carNumber`, `ownerName` |
+| `get_vehicle_inspection_due` | 차량 정기검사 만료 확인 결과 | `transactionId` |
+| `req_vehicle_lien_check` | 차량 압류·저당 여부 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_lien_check` | 차량 압류·저당 여부 확인 결과 | `transactionId` |
+| `req_vehicle_tax_check` | 자동차세 체납 여부 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_tax_check` | 자동차세 체납 여부 확인 결과 | `transactionId` |
+| `req_vehicle_insurance_check` | 의무보험 가입 여부 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_insurance_check` | 의무보험 가입 여부 확인 결과 | `transactionId` |
+| `req_vehicle_tuning_check` | 튜닝 이력 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_tuning_check` | 튜닝 이력 확인 결과 | `transactionId` |
+| `req_vehicle_total_loss_check` | 전손 처리 이력 확인 인증 요청 | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_total_loss_check` | 전손 처리 이력 확인 결과 | `transactionId` |
+| `req_local_tax_arrears_check` | 지방세 체납 확인 접수 | `address` |
+| `get_local_tax_arrears_check` | 지방세 체납 확인 결과 | `transactionId` |
+| `req_landlord_tax_arrears_check` | 임대인 국세 체납 확인 접수 | `business_no`, `year` |
+| `get_landlord_tax_arrears_check` | 임대인 국세 체납 확인 결과 | `transactionId` |
+| `req_building_owner_match` | 건축물 소유자 일치 확인 접수 | `address`, `ledgerSe`, `owner_name` |
+| `get_building_owner_match` | 건축물 소유자 일치 확인 결과 | `transactionId` |
+| `kras_report_jobs_create` | 부동산종합보고서 접수 | `bjd_code`, `bonbun` |
+| `kras_report_jobs_status` | 부동산종합보고서 결과 조회 | `job_id` |
+| `kras_report_jobs_pdf` | 부동산종합보고서 PDF 다운로드 | `job_id` |
+| `registry_case_status` | 등기신청사건 처리현황 | `target_type` |
+| `sanctions_screening` | 제재명단 조회(AML 스크리닝) | `name` |
+| `court_auction_rights_ai_request` | 경매 물건 권리분석 요청(등기 직접 입력) | `court`, `case_no`, `item_no` |
+| `court_auction_rights_ai_result` | 경매 물건 권리분석 결과(등기 직접 입력) | `job_id` |
+| `court_auction_total_ai_request` | 경매 물건 토탈 권리분석 요청(등기 발급 포함) | `court`, `case_no`, `item_no` |
+| `court_auction_total_ai_result` | 경매 물건 토탈 권리분석 결과(등기 발급 포함) | `job_id` |
+| `biz_search` | 사업자 통합 검색 | — |
+| `biz_search_marketing` | 마케팅 채널 사업자 검색 | — |
+| `biz_search_mobile` | 휴대폰 번호 보유 사업자 검색 | — |
+| `biz_search_email` | 이메일 보유 사업자 검색 | — |
+| `biz_search_seller` | 온라인 셀러·쇼핑몰 사업자 검색 | — |
+| `biz_search_fresh` | 신설 사업자·법인 검색 | — |
+| `biz_search_closed` | 휴·폐업 변동 사업자 검색 | — |
+| `biz_search_food` | 외식·요식업 사업자 검색 | — |
+| `biz_search_cafe` | 카페·디저트 사업자 검색 | — |
+| `biz_search_medical` | 병원·약국·의료기관 검색 | — |
+| `biz_search_beauty` | 뷰티·미용·헬스 사업자 검색 | — |
+| `biz_search_academy` | 교육·학원·교습소 검색 | — |
+| `biz_search_factory` | 전국 등록공장·제조업 검색 | — |
+| `biz_search_it` | IT·소프트웨어·스타트업 검색 | — |
+| `biz_search_construction` | 건설·건축·인테리어 사업자 검색 | — |
+| `biz_search_realty` | 부동산·공인중개사 검색 | — |
+| `biz_search_region` | 지역별 사업자 검색 | — |
+| `biz_search_nearby` | 위치 반경 기반 사업자 검색 | — |
+| `biz_search_scale` | 근로자수·기업 규모별 검색 | — |
+| `biz_search_finance` | 기업 재무·상장사 검색 | — |
+| `biz_search_venture` | 벤처기업·투자유치 기업 검색 | — |
+| `biz_search_procurement` | 공공 입찰 참여 기업 검색 | — |
+| `biz_search_stats` | 사업자 통계·시장 분석 | — |
+| `biz_package_lead` | B2B 영업 리드 패키지 | — |
+| `biz_package_company` | 기업 종합 분석 패키지 | — |
+| `biz_package_region` | 상권·지역 분석 패키지 | — |
+| `court_auction_photos` | 법원 경매 물건 사진 | `court`, `case_no` |
+| `court_auction_docs` | 법원 경매 문서 | `court`, `case_no` |
+| `court_auction_appraisal` | 법원 경매 감정평가서 | `court`, `case_no` |
+| `court_auction_appraisal_status` | 법원 경매 감정평가서 작업 상태 | `job_id` |
+| `court_auction_docs_status` | 법원 경매 문서 작업 상태 | `job_id` |
+| `court_auction_jobs_status` | 법원 경매 사진 작업 상태 | `job_id` |
+| `geo_intel_population` | 행정동 인구 통계 | `admCd` |
+| `geo_intel_household` | 행정동 가구 통계 | `admCd` |
+| `geo_intel_company` | 행정동 사업체 통계 | `admCd` |
+| `geo_intel_boundary` | 행정동 경계 GeoJSON | `admCd` |
+| `geo_intel_transcoord` | 좌표계 변환 (WGS84·UTM-K) | `src`, `dst`, `x`, `y` |
+| `geo_intel_reverse` | 좌표 → 행정동·도로명 주소 | — |
+| `geo_intel_living_pop` | 서울 생활인구 (행정동) | `admCd` |
+| `geo_intel_living_pop_district` | 서울 생활인구 (자치구 일별) | — |
+| `geo_intel_est_sales` | 서울 골목상권 추정매출 | `quarter` |
+| `geo_intel_subway_flow` | 지하철역 승하차 유동 | `lineNum`, `station`, `startDate`, `endDate` |
+| `biz_density` | 상권 사업체 밀도 | — |
+| `biz_industry_mix` | 상권 업종 구성비 | — |
+| `biz_open_close` | 상권 개폐업 추이 | — |
+| `biz_competitors` | 상권 경쟁 사업체 목록 | — |
+| `biz_vacancy_scan` | 상권 빈 점포·폐업 스캔 | — |
+| `biz_status_lookup` | 사업체 영업상태 조회 | — |
+| `biz_survival_stats` | 업종 생존 통계 | — |
+| `biz_compare` | 두 상권 비교 | `a`, `b` |
+| `biz_heat_grid` | 상권 밀도 격자 | — |
+| `biz_new_stores` | 최근 신규 점포 스캔 | — |
+| `auction_location_brief` | 경매 입지 브리핑 | — |
+| `building_area_check` | 건물 전유면적 확인(기준 면적 이상 여부) | — |
+| `land_zoning_check` | 지역지구 지정 확인(용도지역·지구·구역) | — |
+| `building_seismic_check` | 건물 내진설계 적용 확인 | — |
+| `building_parking_elevator_check` | 건물 주차·승강기 확인 | — |
+| `account_holder_match` | 계좌 예금주 일치 확인 | `account_num`, `holder_name` |
+| `building_profile_autofill` | 매물 정보 자동완성 | — |
+| `biz_invoice_ready` | 세금계산서 발행 가능 판정 | `bizno` |
+| `biz_registry_summary` | 법인등기 요약 | `job_id` |
+| `biz_monthly_sales_estimate` | 상권 월매출 추정 | `quarter` |
+| `web_page_diff_check` | 웹 페이지 변경 확인 | `previous_text` |
+| `jeonse_ratio_check` | 전세가율 확인 | `lawdCd`, `dealYmd` |
+| `biz_density_check` | 상권 밀도 확인 | — |
+| `vin_decode_check` | 차대번호 해독 확인 | `vin` |
+| `tire_size_match` | 타이어 규격 일치 확인 | `model`, `tire_size` |
+| `webhook_signature_verify` | 웹훅 서명 확인 | `secret`, `timestamp`, `body`, `signature` |
+| `business_doc_valid` | 사업자 서류 유효 확인 | `text` |
+| `doc_struct_ready` | 문서 구조화 준비 확인 | `text` |
+| `doc_schema_extract` | 문서 스키마 값 추출 | `text`, `fields` |
+| `contract_clause_extract` | 계약 핵심 조항 추출 | `text` |
+| `text_translate` | 텍스트 번역 | `text` |
+| `text_embedding` | 텍스트 임베딩 벡터 | `texts` |
+| `apt_price_trend` | 아파트 시세 추이 | `lawdCd`, `dealYmd` |
+| `seoul_poptime_report` | 골목상권 피크타임 리포트 | `admCd` |
+| `seoul_pop_compare` | 입지 A/B 비교 | `admCdA`, `admCdB` |
+| `seoul_pop_trend` | 유동인구 시계열 | `admCd` |
+| `geo_age_structure` | 연령구조·고령화 | `admCd` |
+| `geo_extinction_index` | 소멸위험 진단 | `admCd` |
+| `seoul_subway_crowd_check` | 지하철역 혼잡도 확인 | `lineNum`, `station`, `startDate`, `endDate` |
+| `seoul_pop_evening_check` | 저녁 유동인구 확인 | `admCd` |
+| `biz_open_close_check` | 개폐업 추이 확인 | — |
+| `biz_survival_check` | 업종 생존율 확인 | `industry` |
+| `biz_vacancy_check` | 공실 위험 확인 | — |
+| `biz_status_check` | 가게 영업상태 확인 | `name` |
+| `biz_area_compare` | 상권 A/B 비교 | `addressA`, `addressB` |
+| `biz_new_stores_check` | 신규 개업 확인 | — |
+| `toll_fare` | 고속도로 통행료 조회 | `from`, `to` |
+| `charging_station` | 전기차 충전소 조회 | — |
+| `fuel_price` | 유가 조회 | — |
+| `corp_outline_lookup` | 기업 개황 조회 | — |
+| `biz_license_lookup` | 사업자 인허가 조회 | `name` |
+| `bid_contract_lookup` | 조달청 계약 현황 조회 | `institution`, `item`, `date_from`, `date_to` |
 
 <a id="biz-detail"></a>
 
@@ -8342,6 +8485,7 @@ Text extraction from images, structured field extraction from Korean ID document
 | [`ocr_identi3`](#ocr-identi3) | 여권 텍스트 추출(OCR) | `image_url` |
 | [`ocr_identi4`](#ocr-identi4) | 주민등록등본 텍스트 추출(OCR) | `image_url` |
 | [`ocr_identi5`](#ocr-identi5) | 외국인등록증 텍스트 추출(OCR) | `image_url` |
+| `payment_card_ocr` | 결제카드 판독(OCR) | `image_url` |
 
 <a id="ocr"></a>
 
@@ -8661,7 +8805,7 @@ Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 읽습�
 
 ## Web & Search · 웹 · 검색
 
-`https://apick.app/mcp/web` — 63 tools
+`https://apick.app/mcp/web` — 82 tools
 
 Domain and IP intelligence, WHOIS, page capture, Google search (web, images, news, shopping, maps, rank check), YouTube (search, channels, playlists, comments, subtitles), Instagram and X (profiles, posts), and Amazon (products).
 
@@ -8704,6 +8848,53 @@ Domain and IP intelligence, WHOIS, page capture, Google search (web, images, new
 | [`x_post`](#x-post) | X 게시물 조회 | `url` |
 | [`linkedin_company`](#linkedin-company) | 링크드인 회사 조회 | `url` |
 | [`linkedin_job`](#linkedin-job) | 링크드인 채용공고 조회 | `url` |
+| `ip_intel` | IP 평판 조회 | `ip` |
+| `web_scrape` | 웹페이지 본문 추출(Markdown·JSON) | `url` |
+| `web_reader` | URL 리더(Jina 호환) | `url` |
+| `web_map` | 사이트 URL 지도 | `url` |
+| `web_links` | 페이지 링크 추출 | `url` |
+| `web_metadata` | 페이지 메타데이터 | `url` |
+| `web_sitemap` | 사이트맵 URL 목록 | `url` |
+| `web_parse_pdf` | PDF 텍스트 추출 | `url` |
+| `web_diff` | 페이지 변경 감지 | `url` |
+| `web_extract` | 구조화 데이터 추출 | `url` |
+| `web_site_search` | 사이트 내 검색 | `url`, `search` |
+| `web_search` | 한국형 웹 검색 | `query` |
+| `web_crawl` | 사이트 전체 페이지 탐색 | `url` |
+| `web_batch_scrape` | 여러 URL 한 번에 | `urls` |
+| `web_llmstxt` | llms.txt 생성 | `url` |
+| `web_research` | 딥 리서치(근거 링크 포함 종합 답변) | `query` |
+| `price_watch` | 가격 변동 감지 | `url` |
+| `naver_rank` | 네이버 검색 순위 | `keyword` |
+| `job_postings` | 채용공고 검색 | `keyword` |
+| `hiring_signal` | 채용 증가 신호 | `keyword` |
+| `subsidy_program` | 정부 지원사업 공고 | `keyword` |
+| `company_news` | 기업 뉴스 조회 | `keyword` |
+| `used_car_price` | 중고차 시세 | `keyword` |
+| `car_market_trend` | 차종별 시세 추이 | `keyword` |
+| `apt_school` | 학교 기본정보·위치 조회 | `keyword` |
+| `commercial_zone` | 상권 업종 분석 | `keyword` |
+| `auction_insight` | 경매 수익성 분석 | `keyword` |
+| `realestate_news` | 지역 부동산 뉴스 | `keyword` |
+| `ip_geo_basic` | IP 위치 기본 조회 | `ip` |
+| `ip_geo_detail` | IP 위치·네트워크 상세 조회 | `ip` |
+| `ip_asn` | IP ASN 조회 | `ip` |
+| `ip_isp` | IP ISP 조회 | `ip` |
+| `ip_domain` | IP 도메인 조회 | `ip` |
+| `ip_connection_type` | IP 연결 유형 조회 | `ip` |
+| `ip_network` | IP 네트워크 대역 조회 | `ip` |
+| `ip_geo_confidence` | IP 위치 정확도 조회 | `ip` |
+| `ip_eu_check` | IP EU 국가 여부 조회 | `ip` |
+| `ip_company` | IP 기업·조직 정보 조회 | `ip` |
+| `ip_vpn_check` | IP VPN 여부 판정 | `ip` |
+| `ip_proxy_check` | IP 프록시 여부 판정 | `ip` |
+| `ip_hosting_check` | IP 호스팅 여부 판정 | `ip` |
+| `ip_tor_check` | IP Tor 출구 여부 판정 | `ip` |
+| `ip_anonymous` | IP 익명 네트워크 종합 판정 | `ip` |
+| `ip_risk_score` | IP 위험도 점수 | `ip` |
+| `ip_region_policy` | IP 지역 정책 판정 | `ip` |
+| `ip_bot_likelihood` | IP 봇 가능성 점수 | `ip` |
+| `ip_geo_batch` | IP 위치·위험 일괄 조회 | `ips` |
 
 <a id="nslookup"></a>
 
@@ -9421,6 +9612,38 @@ PDF·DOCX·엑셀 변환, 음성인식(STT), 비동기 TTS, 워터마크.
 | [`get_watermark`](#get-watermark) | 비가시성 워터마크 조회 | `image_url` |
 | [`draw_watermark_pdf`](#draw-watermark-pdf) | PDF 워터마크 삽입 | `wm`, `pdf_url` |
 | [`draw_watermark_image`](#draw-watermark-image) | Image 워터마크 삽입 | `wm`, `image_url` |
+| `tts_gemini_create` | Gemini TTS 작업 접수 | — |
+| `tts_gemini_voices` | Gemini TTS 목소리 목록 | — |
+| `tts_openai_create` | ChatGPT TTS 작업 접수 | — |
+| `tts_openai_voices` | ChatGPT TTS 목소리 목록 | — |
+| `tts_options` | TTS 표현·화자 옵션 | — |
+| `tts_quote` | TTS 예상 요금 | — |
+| `document_create` | 문서 만들기 | `request_id` |
+| `document_list` | 내 문서 목록 | — |
+| `document_get` | 내 문서 열기 | `document_id` |
+| `document_update` | 문서 수정 | `document_id`, `version`, `request_id` |
+| `document_delete` | 문서 삭제 | `document_id` |
+| `document_ai_write` | AI 문서 작성 | `text`, `request_id` |
+| `document_quote` | 문서 다운로드 견적 | `document_id`, `version` |
+| `document_download` | 문서 DOCX 다운로드 | `document_id`, `version`, `content_hash`, `request_id` |
+| `document_quota` | 문서 AI 이용 기준 | — |
+| `document_template` | 서식·판본 불러오기 | `form` |
+| `document_templates` | 핵심 문서 작성 기준 | — |
+| `document_assist` | 문서 작성 보조 | `text`, `request_id` |
+| `document_review` | 문서 검토 | `document`, `request_id` |
+| `document_attachment_list` | 문서 첨부 목록 | `document_id` |
+| `document_attachment_add` | 문서 첨부 추가 | `document_id`, `name`, `base64`, `request_id` |
+| `document_attachment_remove` | 문서 첨부 삭제 | `document_id`, `attachment_id` |
+| `document_download_bundle` | 문서·첨부 ZIP 다운로드 | `document_id`, `version`, `content_hash`, `request_id` |
+| `document_download_pdf` | 문서 PDF 다운로드 | `document_id`, `version`, `content_hash`, `request_id` |
+| `document_workflow_quote` | 문서 작성 단계 견적 | — |
+| `document_workflow_start` | 대화 문서 작성 시작 | `max_points`, `request_id` |
+| `document_workflow_get` | 문서 작성 상태 | `job_id` |
+| `document_workflow_answer` | 문서 작성 추가 답변 | `job_id`, `text`, `max_points`, `request_id` |
+| `document_workflow_apply` | 문서 초안 저장 | `job_id`, `request_id` |
+| `document_workflow_cancel` | 문서 작성 취소 | `job_id` |
+| `document_verify` | 문서 자료·규칙 검증 | `document_id`, `version` |
+| `document_finalize` | 문서 완성본 확정 | `document_id`, `version`, `verification_hash` |
 
 <a id="stt"></a>
 
@@ -10149,7 +10372,7 @@ Verify identity with an ID photo and a short selfie video or photo: ID screen-ca
 
 ## AI & LLM · AI · LLM
 
-`https://apick.app/mcp/ai` — 20 tools
+`https://apick.app/mcp/ai` — 35 tools
 
 LLM chat across multiple models, text summarization and polishing, and asynchronous AI video generation.
 
@@ -10172,6 +10395,26 @@ LLM 챗(다중 모델), 텍스트 요약·교정, 비동기 AI 영상 생성.
 | [`veo_jobs_status`](#veo-jobs-status) | Veo 영상 작업 상태 | `job_id` |
 | [`kling_jobs_create`](#kling-jobs-create) | Kling 영상 작업 접수 | `prompt` |
 | [`kling_jobs_status`](#kling-jobs-status) | Kling 영상 작업 상태 | `job_id` |
+| `image_quote` | 이미지 견적 조회 | `model` |
+| `gemini_jobs_create` | Gemini 영상 작업 접수 | `prompt` |
+| `gemini_jobs_status` | Gemini 영상 작업 상태 | `job_id` |
+| `wan_jobs_create` | Wan 3.0 영상 작업 접수 | `prompt` |
+| `wan_jobs_status` | Wan 3.0 영상 작업 상태 | `job_id` |
+| `minimax_jobs_create` | MiniMax H3 영상 작업 접수 | `prompt` |
+| `minimax_jobs_status` | MiniMax H3 영상 작업 상태 | `job_id` |
+| `grok_jobs_create` | Grok Imagine Video 영상 작업 접수 | `prompt` |
+| `grok_jobs_status` | Grok Imagine Video 영상 작업 상태 | `job_id` |
+| `vidu_jobs_create` | Vidu Q4 Preview 영상 작업 접수 | `prompt` |
+| `vidu_jobs_status` | Vidu Q4 Preview 영상 작업 상태 | `job_id` |
+| `magi_jobs_create` | Magi 2 영상 작업 접수 | `prompt` |
+| `magi_jobs_status` | Magi 2 영상 작업 상태 | `job_id` |
+| `happywan_jobs_create` | HappyWan 영상 작업 접수 | `prompt` |
+| `happywan_jobs_status` | HappyWan 영상 작업 상태 | `job_id` |
+| `happyhorse_jobs_create` | HappyHorse 영상 작업 접수 | `prompt` |
+| `happyhorse_jobs_status` | HappyHorse 영상 작업 상태 | `job_id` |
+| `llm_sessions` | LLM 대화 세션 관리 | `action` |
+| `text_pronunciation` | 한글 표기 정규화 | `text` |
+| `doc_struct` | 문서 정형화 추출 | — |
 
 이미지 생성·편집 요금은 `quality`별 장당 고정가입니다. `basic`(기본) 40P, `advanced`(고급) 350P, `premium`(최고급) 1,400P이며 크기와 관계없이 같습니다. 접수 시 장수만큼 먼저 차감하고 실패한 장은 환급합니다. 같은 요청을 다시 보내도 결과를 재사용하지 않고 매번 새로 생성·과금합니다. 접수된 작업은 취소할 수 없습니다. `image_generate`에 `reference_image_url`을 더하면 참고 이미지의 구도·색감·제품 형태와 프롬프트를 함께 반영할 수 있습니다. 편집은 원본 이미지 한 장과 프롬프트만 받으며 마스크 파일은 지원하지 않습니다. 동기 Tool은 응답 크기를 위해 한 장만 반환하며, 대량 작업은 `image_count`에 1~50을 지정한 뒤 `image_batch_result`로 한 장씩 가져옵니다. 크기는 `1024x1024`, `1536x1024`, `1024x1536`, `1152x864`, `864x1152` 중에서 고릅니다. PNG·JPEG·WebP와 PNG/WebP 투명 배경 미리보기를 지원합니다. 프롬프트는 최대 28,000자이고 완료 결과는 24시간 동안 반복 조회할 수 있습니다.
 
@@ -10886,14 +11129,14 @@ Finalize only if verification for the current version contains no blocking issue
 | `version` | `integer` | 필수 / Yes | 마지막으로 읽은 문서 버전 / Last read document version |
 | `verification_hash` | `string` | 필수 / Yes | 직전 검증 응답의 검증 해시 / Verification hash returned for this document version |
 
-<!-- inventory:start (generated from live tools/list, 2026-12-20) -->
+<!-- inventory:start (generated from live tools/list, 2026-12-22) -->
 
-## Complete inventory / 전체 Tool 목록 (641)
+## Complete inventory / 전체 Tool 목록 (711)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 461)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 497)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -11156,8 +11399,20 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `get_vehicle_vin_match` | 차량 차대번호 일치 확인 결과 | req_vehicle_vin_match의 transactionId로 차량 차대번호 일치 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
 | `req_vehicle_inspection_due` | 차량 정기검사 만료 확인 접수 | 차량 정기검사 만료 확인을 접수합니다. | `carNumber`, `ownerName` |
 | `get_vehicle_inspection_due` | 차량 정기검사 만료 확인 결과 | req_vehicle_inspection_due의 transactionId로 차량 정기검사 만료 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_vehicle_lien_check` | 차량 압류·저당 여부 확인 인증 요청 | 차량 압류·저당 여부 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_lien_check` | 차량 압류·저당 여부 확인 결과 | req_vehicle_lien_check의 transactionId로 승인 상태와 차량 압류·저당 여부 확인 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_tax_check` | 자동차세 체납 여부 확인 인증 요청 | 자동차세 체납 여부 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_tax_check` | 자동차세 체납 여부 확인 결과 | req_vehicle_tax_check의 transactionId로 승인 상태와 자동차세 체납 여부 확인 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_insurance_check` | 의무보험 가입 여부 확인 인증 요청 | 의무보험 가입 여부 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_insurance_check` | 의무보험 가입 여부 확인 결과 | req_vehicle_insurance_check의 transactionId로 승인 상태와 의무보험 가입 여부 확인 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_tuning_check` | 튜닝 이력 확인 인증 요청 | 튜닝 이력 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_tuning_check` | 튜닝 이력 확인 결과 | req_vehicle_tuning_check의 transactionId로 승인 상태와 튜닝 이력 확인 결과를 조회합니다. | `transactionId` |
+| `req_vehicle_total_loss_check` | 전손 처리 이력 확인 인증 요청 | 전손 처리 이력 확인을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `carNumber`, `rrn` |
+| `get_vehicle_total_loss_check` | 전손 처리 이력 확인 결과 | req_vehicle_total_loss_check의 transactionId로 승인 상태와 전손 처리 이력 확인 결과를 조회합니다. | `transactionId` |
 | `req_local_tax_arrears_check` | 지방세 체납 확인 접수 | 지방세 체납 확인을 접수합니다. | `address` |
 | `get_local_tax_arrears_check` | 지방세 체납 확인 결과 | req_local_tax_arrears_check의 transactionId로 지방세 체납 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
+| `req_landlord_tax_arrears_check` | 임대인 국세 체납 확인 접수 | 임대인 국세 체납 확인을 접수합니다. | `business_no`, `year` |
+| `get_landlord_tax_arrears_check` | 임대인 국세 체납 확인 결과 | req_landlord_tax_arrears_check의 transactionId로 임대인 국세 체납 확인 결과를 조회합니다. | `transactionId` |
 | `req_building_owner_match` | 건축물 소유자 일치 확인 접수 | 건축물 소유자 일치 확인을 접수합니다. | `address`, `ledgerSe`, `owner_name` |
 | `get_building_owner_match` | 건축물 소유자 일치 확인 결과 | req_building_owner_match의 transactionId로 건축물 소유자 일치 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. | `transactionId` |
 | `req_driver_career_cert` | 운전경력증명서 발급 인증 요청 | 운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `licenseNo` |
@@ -11358,6 +11613,30 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `webhook_signature_verify` | 웹훅 서명 확인 | Verify a webhook HMAC-SHA256 signature against a secret, timestamp and body. | `secret`, `timestamp`, `body`, `signature` |
 | `business_doc_valid` | 사업자 서류 유효 확인 | Check a business document OCR text parses and passes registration-number checks. | `text` |
 | `doc_struct_ready` | 문서 구조화 준비 확인 | Check whether a document text can be structured into a JSON schema. | `text` |
+| `doc_schema_extract` | 문서 스키마 값 추출 | Extract specified fields from document text as JSON. | `text`, `fields` |
+| `contract_clause_extract` | 계약 핵심 조항 추출 | Extract key contract clauses with quotes and summaries from contract text. | `text` |
+| `text_translate` | 텍스트 번역 | Translate text between Korean, English, Japanese, Chinese, and Vietnamese. | `text` |
+| `text_embedding` | 텍스트 임베딩 벡터 | Create embedding vectors for up to 32 texts for search and similarity. | `texts` |
+| `apt_price_trend` | 아파트 시세 추이 | Summarize apartment sale price trend over recent months by area or complex. | `lawdCd`, `dealYmd` |
+| `seoul_poptime_report` | 골목상권 피크타임 리포트 | Report peak-hour living population for a Seoul administrative district. | `admCd` |
+| `seoul_pop_compare` | 입지 A/B 비교 | Compare living population between two Seoul administrative districts. | `admCdA`, `admCdB` |
+| `seoul_pop_trend` | 유동인구 시계열 | Summarize a short daily living-population trend for a Seoul administrative district. | `admCd` |
+| `geo_age_structure` | 연령구조·고령화 | Assess aging structure of a district from public population statistics. | `admCd` |
+| `geo_extinction_index` | 소멸위험 진단 | Estimate a local extinction-risk proxy grade from public population statistics. | `admCd` |
+| `seoul_subway_crowd_check` | 지하철역 혼잡도 확인 | Check whether a Seoul subway station averages at least 50,000 daily boardings and alightings in a period. | `lineNum`, `station`, `startDate`, `endDate` |
+| `seoul_pop_evening_check` | 저녁 유동인구 확인 | Determine whether an administrative district has higher evening (18-22h) than daytime (9-17h) living population from Seoul public data. | `admCd` |
+| `biz_open_close_check` | 개폐업 추이 확인 | Judge whether closures outnumber openings in a radius over the past years from business registration data. | — |
+| `biz_survival_check` | 업종 생존율 확인 | Judge whether at least half of businesses in an industry around a location are still active. | `industry` |
+| `biz_vacancy_check` | 공실 위험 확인 | Judge whether recent business closures around a location exceed 10% of registered businesses. | — |
+| `biz_status_check` | 가게 영업상태 확인 | Look up whether a named business near an address or point is still marked active. | `name` |
+| `biz_area_compare` | 상권 A/B 비교 | Compare registered business counts of two areas at the same radius and judge whether A has more than B. | `addressA`, `addressB` |
+| `biz_new_stores_check` | 신규 개업 확인 | Judge whether any business opened recently within a radius from business registration data. | — |
+| `toll_fare` | 고속도로 통행료 조회 | Look up Korea Expressway Corporation toll fares between two toll gates for vehicle class 1-5. | `from`, `to` |
+| `charging_station` | 전기차 충전소 조회 | Find nearby electric vehicle charging stations by address or coordinates with radius, speed filter, charger counts and status. | — |
+| `fuel_price` | 유가 조회 | Look up Opinet average fuel prices in Korea by fuel type, nationwide or by region. | — |
+| `corp_outline_lookup` | 기업 개황 조회 | Look up Korean corporation outline information by name, business number, or corporation number. | — |
+| `biz_license_lookup` | 사업자 인허가 조회 | Look up Korean local government licenses (general restaurants or e-commerce registrations) by business name and region. | `name` |
+| `bid_contract_lookup` | 조달청 계약 현황 조회 | Look up Korean public procurement contracts (goods, services, construction, foreign) by agency name or item and a date range of up to 7 days. | `institution`, `item`, `date_from`, `date_to` |
 
 ### Identity · 신분증 (`/mcp/identity`, 16)
 
@@ -11405,7 +11684,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `loan_interest_rate` | 대출금리 조회 | Daily fixed base rates and yields by loan term for the requested business day. | — |
 | `intl_interest_rate` | 국제금리 조회 | Daily international interest rates (overnight RFRs such as SOFR and ESTR, term rates and CIRR) by currency and term. SOFR·ESTR·TONA 등 국제금리와 통화별 중장기 고시 금리를 일자별로 조회합니다. date(YYYYMMDD)를 생략하면 오늘이고, 영업일 기준이며 비영업일이면 직전 영업일 고시를 돌려주고 as_of_date 로 실제 고시일을 알립니다. | — |
 
-### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 63)
+### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 82)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -11472,6 +11751,25 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `commercial_zone` | 상권 업종 분석 | 반경 내 점포 수와 업종 밀집도, 단위 면적당 점포 밀도를 공개 상가업소 목록으로 계산합니다. | `keyword` |
 | `auction_insight` | 경매 수익성 분석 | 경매 물건의 감정가·최저입찰가·유찰 횟수에 같은 지역 낙찰가율을 적용해 예상 낙찰가와 최저가 대비 격차를 계산합니다. | `keyword` |
 | `realestate_news` | 지역 부동산 뉴스 | 지역·정책 키워드로 최근 부동산 뉴스를 모읍니다. | `keyword` |
+| `ip_geo_basic` | IP 위치 기본 조회 | Basic IP geolocation (country, region, city, coordinates, timezone). | `ip` |
+| `ip_geo_detail` | IP 위치·네트워크 상세 조회 | Detailed IP geolocation and network intelligence (ASN, ISP, organization, privacy flags). | `ip` |
+| `ip_asn` | IP ASN 조회 | Look up the autonomous system number (ASN) and network of an IP address. | `ip` |
+| `ip_isp` | IP ISP 조회 | Look up the ISP, organization and connection type of an IP address. | `ip` |
+| `ip_domain` | IP 도메인 조회 | Look up the domain, organization and ASN associated with an IP address. | `ip` |
+| `ip_connection_type` | IP 연결 유형 조회 | Look up the connection type, user type and mobile network of an IP address. | `ip` |
+| `ip_network` | IP 네트워크 대역 조회 | Look up the CIDR network range, ASN and ISP of an IP address. | `ip` |
+| `ip_geo_confidence` | IP 위치 정확도 조회 | Look up IP geolocation accuracy radius and confidence grades. | `ip` |
+| `ip_eu_check` | IP EU 국가 여부 조회 | Check whether an IP address is located in a European Union member country. | `ip` |
+| `ip_company` | IP 기업·조직 정보 조회 | Look up the company, organization, domain and ASN behind an IP address. | `ip` |
+| `ip_vpn_check` | IP VPN 여부 판정 | Check whether an IP address is an anonymous VPN, with confidence and evidence. | `ip` |
+| `ip_proxy_check` | IP 프록시 여부 판정 | Check whether an IP address is a public or residential proxy, with confidence and evidence. | `ip` |
+| `ip_hosting_check` | IP 호스팅 여부 판정 | Check whether an IP address belongs to a hosting or data center network. | `ip` |
+| `ip_tor_check` | IP Tor 출구 여부 판정 | Check whether an IP address is a Tor exit node using the official exit list and traits. | `ip` |
+| `ip_anonymous` | IP 익명 네트워크 종합 판정 | Comprehensive check for VPN, proxy, Tor, hosting and anonymous relay signals. | `ip` |
+| `ip_risk_score` | IP 위험도 점수 | Compute an IP risk score (0-100) with level, factors and recommended action. | `ip` |
+| `ip_region_policy` | IP 지역 정책 판정 | Evaluate whether an IP address satisfies a country/subdivision allow-list policy. | `ip` |
+| `ip_bot_likelihood` | IP 봇 가능성 점수 | Score how likely an IP address is automated or bot traffic, with factors. | `ip` |
+| `ip_geo_batch` | IP 위치·위험 일괄 조회 | Bulk IP geolocation and risk summary for up to 1,000 IP addresses. | `ips` |
 
 ### File Conversion · 파일 변환 (`/mcp/convert`, 57)
 
@@ -11548,7 +11846,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `face_similarity` | 얼굴 유사도 비교 | Compare the main face in a reference image with the face in another image and return a 0-1 similarity score, a match decision and a level (high/medium/low). Use it to check an ID card photo against a selfie. | — |
 | `kyc_verify` | eKYC 본인확인 | Verify identity with an ID photo and a short selfie video or photo: ID screen-capture/editor detection, real-person liveness (turning the head left and right), and face match against the ID. Requires a single-use capture session from /rest/kyc_session. | `session` |
 
-### AI & LLM (`/mcp/ai`, 20)
+### AI & LLM (`/mcp/ai`, 35)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -11558,6 +11856,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `text_polish` | 텍스트 다듬기 AI | Polish a text (up to 100,000 characters) by fixing grammar, spelling, and awkward phrasing. | `text` |
 | `image_generate` | 이미지 한 장 생성 | 텍스트만 사용하거나 참고 이미지와 텍스트를 함께 사용해 이미지 한 장을 생성합니다. | `prompt` |
 | `image_edit` | 이미지 한 장 편집 | 원본 이미지와 편집 지시로 이미지 한 장을 편집합니다. | `prompt` |
+| `image_quote` | 이미지 견적 조회 | 모델·방식·크기·품질 기준 이미지 장당 포인트를 미리 조회합니다. | `model` |
 | `image_batch_create` | 이미지 대량 작업 생성 | 이미지 1~50장의 비동기 생성 또는 편집 작업을 접수합니다. | `mode`, `prompt`, `image_count` |
 | `image_batch_status` | 이미지 대량 작업 상태 | 대량 이미지 작업의 진행 상태, 선차감·환급·현재 차감 포인트를 조회합니다. | `job_id` |
 | `image_batch_result` | 이미지 대량 작업 결과 | 완료된 대량 작업 결과 중 지정한 한 장을 이미지 콘텐츠로 반환합니다. | `job_id`, `index` |
@@ -11569,6 +11868,20 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `kling_jobs_status` | Kling 영상 작업 상태 | Check the status of a Kling video generation job submitted via kling_jobs_create. Kling 영상 작업의 진행 상태를 조회합니다. | `job_id` |
 | `gemini_jobs_create` | Gemini 영상 작업 접수 | Submit an asynchronous Gemini video generation job. Select version and tier; supported modes, durations and prices depend on the selected version. Gemini 영상 생성 작업을 비동기로 접수합니다. text/image/reference 세 가지 mode를 지원하며, gemini_jobs_status Tool로 상태를 조회하고 완료되면 응답의 result_url(REST 다운로드 주소, 7일 이내 유효)로 다운로드합니다. | `prompt` |
 | `gemini_jobs_status` | Gemini 영상 작업 상태 | Check the status of a Gemini video generation job submitted via gemini_jobs_create. Gemini 영상 작업의 진행 상태를 조회합니다. | `job_id` |
+| `wan_jobs_create` | Wan 3.0 영상 작업 접수 | Submit an asynchronous Wan 3.0 video generation job. | `prompt` |
+| `wan_jobs_status` | Wan 3.0 영상 작업 상태 | Check the status of a Wan 3.0 video generation job submitted via wan_jobs_create. | `job_id` |
+| `minimax_jobs_create` | MiniMax H3 영상 작업 접수 | Submit an asynchronous MiniMax H3 video generation job. | `prompt` |
+| `minimax_jobs_status` | MiniMax H3 영상 작업 상태 | Check the status of a MiniMax H3 video generation job submitted via minimax_jobs_create. | `job_id` |
+| `grok_jobs_create` | Grok Imagine Video 영상 작업 접수 | Submit an asynchronous Grok Imagine Video video generation job. | `prompt` |
+| `grok_jobs_status` | Grok Imagine Video 영상 작업 상태 | Check the status of a Grok Imagine Video video generation job submitted via grok_jobs_create. | `job_id` |
+| `vidu_jobs_create` | Vidu Q4 Preview 영상 작업 접수 | Submit an asynchronous Vidu Q4 Preview video generation job. | `prompt` |
+| `vidu_jobs_status` | Vidu Q4 Preview 영상 작업 상태 | Check the status of a Vidu Q4 Preview video generation job submitted via vidu_jobs_create. | `job_id` |
+| `magi_jobs_create` | Magi 2 영상 작업 접수 | Submit an asynchronous Magi 2 video generation job. | `prompt` |
+| `magi_jobs_status` | Magi 2 영상 작업 상태 | Check the status of a Magi 2 video generation job submitted via magi_jobs_create. | `job_id` |
+| `happywan_jobs_create` | HappyWan 영상 작업 접수 | Submit an asynchronous HappyWan video generation job. | `prompt` |
+| `happywan_jobs_status` | HappyWan 영상 작업 상태 | Check the status of a HappyWan video generation job submitted via happywan_jobs_create. | `job_id` |
+| `happyhorse_jobs_create` | HappyHorse 영상 작업 접수 | Submit an asynchronous HappyHorse video generation job. | `prompt` |
+| `happyhorse_jobs_status` | HappyHorse 영상 작업 상태 | Check the status of a HappyHorse video generation job submitted via happyhorse_jobs_create. | `job_id` |
 | `llm_sessions` | LLM 대화 세션 관리 | Manage server-side LLM conversation sessions (create, list, get, reset, delete) so llm_chat can continue a conversation with only session_id and the new question. | `action` |
 | `text_pronunciation` | 한글 표기 정규화 | Rewrite Korean text that mixes digits, units, symbols and English into plain Hangul a speech synthesizer reads correctly (e.g. 5마리 → 다섯 마리, 400km → 사백 킬로미터). | `text` |
 | `doc_struct` | 문서 정형화 추출 | Turn an unstructured document into structured data. | — |

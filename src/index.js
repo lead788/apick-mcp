@@ -90,6 +90,12 @@ async function main() {
 		);
 	}
 
+	// The client may close the pipe first; that is a normal end, not a crash.
+	process.stdout.on('error', (err) => {
+		if (err.code !== 'EPIPE') process.stderr.write('apick-mcp: ' + err.message + '\n');
+		process.exit(err.code === 'EPIPE' ? 0 : 1);
+	});
+
 	await bridge.attach(process.stdin);
 }
 

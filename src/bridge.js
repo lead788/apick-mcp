@@ -106,11 +106,16 @@ export function createBridge(options = {}) {
 		const incomingSession = res.headers.get && res.headers.get('mcp-session-id');
 		if (incomingSession) sessionId = incomingSession;
 
-		const body = await res.text();
+		let body;
+		try {
+			body = await res.text();
+		} catch (err) {
+			return fail(message, -32001, 'Connection to ' + endpoint + ' dropped: ' + redact(err.message, apiKey));
+		}
 		if (!body) {
-			// 202 for notifications and responses - nothing to forward.
-			if (res.ok) return;
-			return fail(message, -32002, 'HTTP ' + res.status + ' from ' + endpoint);
+			// 202 for notifications and responses - nothing to forward. A request still needs a reply.
+			if (res.ok && !isRequest(message)) return;
+			return fail(message, -32002, 'Empty response (HTTP ' + res.status + ') from ' + endpoint);
 		}
 
 		const contentType = (res.headers.get && res.headers.get('content-type')) || '';
@@ -126,10 +131,21 @@ export function createBridge(options = {}) {
 			}
 		}
 
+		// stdout carries JSON-RPC only; a gateway error body is turned into a JSON-RPC error below.
+		let answered = false;
 		for (const out of messages) {
+			if (!out || typeof out !== 'object' || out.jsonrpc !== '2.0') continue;
+			if ('result' in out || 'error' in out) answered = true;
 			remember(out);
 			write(JSON.stringify(out));
 		}
+		if (!answered && isRequest(message)) {
+			return fail(message, -32002, 'No JSON-RPC reply (HTTP ' + res.status + ') from ' + endpoint);
+		}
+	}
+
+	function isRequest(message) {
+		return Boolean(message && typeof message.method === 'string' && message.id !== undefined && message.id !== null);
 	}
 
 	// Only a request (one carrying an id) can be answered with an error; a failed

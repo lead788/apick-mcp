@@ -26,7 +26,7 @@ test('공개 메타데이터는 대상 711개·Convert 57개·AI 35개와 이미
 	const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 	const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 	const tools = readFileSync(new URL('../TOOLS.md', import.meta.url), 'utf8');
-	assert.equal(pkg.version, '5.33.1');
+	assert.equal(pkg.version, '5.33.2');
 	assert.match(pkg.description, /710 Korean data, AI, image & video tools/);
 	assert.match(readme, /\| \[AI · LLM\]\(TOOLS\.md#ai\) \| `https:\/\/apick\.app\/mcp\/ai` \| 35 \|/);
 	assert.match(tools, /\| \*\*All 통합\*\* \| `\/mcp\/all` \| \*\*711\*\* \|/);
@@ -128,4 +128,23 @@ test('서버 이름은 형식만 검사한다(기능·상품·서비스별 서�
 	for (const name of SERVERS) assert.equal(isServerName(name), true, name);
 	for (const name of ['web-llmstxt', 'web-research', 'biz-detail', 'tool-ocr']) assert.equal(isServerName(name), true, name);
 	for (const name of ['', '../all', 'Web', 'a/b', 'x'.repeat(65), '-all']) assert.equal(isServerName(name), false, name);
+});
+
+test('every request gets exactly one JSON-RPC reply even when the server misbehaves', async () => {
+	const json = (body, status = 200) => new Response(body, { status, headers: { 'content-type': 'application/json' } });
+	const broken = [
+		() => new Response(new ReadableStream({ start(c) { c.error(new Error('reset')); } })),
+		() => json('{"data":{"error":"too many"}}', 429),
+		() => json(''),
+		() => json('null'),
+		() => new Response('data: {bad\n\n', { headers: { 'content-type': 'text/event-stream' } })
+	];
+	for (const respond of broken) {
+		const lines = [];
+		const bridge = createBridge({ fetch: async () => respond(), write: (line) => lines.push(JSON.parse(line)), warn: () => {} });
+		await bridge.handleLine('{"jsonrpc":"2.0","id":7,"method":"tools/list"}');
+		assert.equal(lines.length, 1);
+		assert.equal(lines[0].id, 7);
+		assert.ok(lines[0].error.code);
+	}
 });

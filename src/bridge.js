@@ -174,23 +174,28 @@ export function createBridge(options = {}) {
 	}
 
 	function attach(input) {
-		let buffer = '';
+		// Only the new chunk is scanned for newlines; a large line arrives in many chunks.
+		let parts = [];
 		const pending = new Set();
 		input.setEncoding('utf8');
 		input.on('data', (chunk) => {
-			buffer += chunk;
+			let start = 0;
 			let index;
-			while ((index = buffer.indexOf('\n')) !== -1) {
-				const line = buffer.slice(0, index);
-				buffer = buffer.slice(index + 1);
+			while ((index = chunk.indexOf('\n', start)) !== -1) {
+				parts.push(chunk.slice(start, index));
+				const line = parts.join('');
+				parts = [];
+				start = index + 1;
 				const task = handleLine(line).catch((err) => warn('apick-mcp: ' + redact(err.message, apiKey)));
 				pending.add(task);
 				task.finally(() => pending.delete(task));
 			}
+			if (start < chunk.length) parts.push(chunk.slice(start));
 		});
 		return new Promise((resolve) => {
 			input.on('end', async () => {
-				if (buffer.trim()) await handleLine(buffer).catch(() => {});
+				const rest = parts.join('');
+				if (rest.trim()) await handleLine(rest).catch(() => {});
 				await Promise.allSettled([...pending]);
 				resolve();
 			});

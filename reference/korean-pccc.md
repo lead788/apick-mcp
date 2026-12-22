@@ -23,7 +23,7 @@
 
 ### 개인통관고유부호 조회 요청 / Personal customs ID lookup request
 
-- **하는 일 / Purpose**: 개인통관고유부호 조회 요청 / Personal customs ID lookup request. REST `POST /rest/req_pccc`, 30P / 30 P.
+- **하는 일 / Purpose**: 개인통관고유부호 조회 요청 / Personal customs ID lookup request. REST `POST /rest/req_pccc`, 60P / 60 P.
 - **필수 입력 / Required input**: `name`, `birthday`, `phone`, `provider` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -61,7 +61,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 30,
+    "cost": 60,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -102,7 +102,7 @@ _다른 경우 / Another case_
 
 ### 개인통관고유부호 결과 조회 / Personal customs ID lookup result
 
-- **하는 일 / Purpose**: 개인통관고유부호 결과 조회 / Personal customs ID lookup result. REST `POST /rest/get_pccc`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 개인통관고유부호 결과 조회 / Personal customs ID lookup result. REST `POST /rest/get_pccc`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `tx_id`.
 
 **입력값 / Parameters**

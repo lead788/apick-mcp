@@ -23,7 +23,7 @@
 
 ### 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request
 
-- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request. REST `POST /rest/req_building_register_cho`, 20P / 20 P.
+- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 요청 / Building register abstract issue job request. REST `POST /rest/req_building_register_cho`, 100P / 100 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `address`, `ledgerSe` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -77,7 +77,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 100,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -118,7 +118,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 80,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -137,8 +137,8 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (예: "발급을 준비하고 있습니다.") | Status message (e.g. "발급을 준비하고 있습니다.") |
 | `data.approvals` | integer | 이용자 승인 횟수. 이용자 인증이 없으므로 0 입니다. | Number of user approvals. 0, since there is no user authentication. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 접수 응답은 항상 false 입니다. | Whether result data is included. Always false in the submission response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 접수에 성공하면 true 입니다. | Whether a charge occurred for this call. true if submission succeeds. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 접수·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if submission and prepayment succeeded. |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -149,14 +149,14 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 | `data.progress` | object | 진행률(COLLECTING 일 때). total(전체 항목), completed(완료 항목) | Progress (when COLLECTING). total (all items), completed (completed items) |
 
 ### 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result
 
-- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result. REST `POST /rest/get_building_register_cho`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 건축물대장 초본 발급 접수 결과 조회 / Building register abstract issue job result. REST `POST /rest/get_building_register_cho`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

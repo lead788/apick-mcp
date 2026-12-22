@@ -37,7 +37,7 @@
 
 ### 병적증명서 조회 요청 / Military service record certificate lookup request
 
-- **하는 일 / Purpose**: 병적증명서 조회 요청 / Military service record certificate lookup request. REST `POST /rest/req_military_service_cert`, 20P / 20 P.
+- **하는 일 / Purpose**: 병적증명서 조회 요청 / Military service record certificate lookup request. REST `POST /rest/req_military_service_cert`, 100P / 100 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `sido`, `sigungu` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -85,7 +85,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 100,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -126,7 +126,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 80,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -145,9 +145,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -158,13 +158,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 병적증명서 결과 조회 / Military service record certificate lookup result
 
-- **하는 일 / Purpose**: 병적증명서 결과 조회 / Military service record certificate lookup result. REST `POST /rest/get_military_service_cert`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 병적증명서 결과 조회 / Military service record certificate lookup result. REST `POST /rest/get_military_service_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -186,7 +186,7 @@ curl -X POST https://apick.app/rest/req_passport_history \
 
 ### 여권 발급 이력 조회 요청 / Passport issuance history lookup request
 
-- **하는 일 / Purpose**: 여권 발급 이력 조회 요청 / Passport issuance history lookup request. REST `POST /rest/req_passport_history`, 20P / 20 P.
+- **하는 일 / Purpose**: 여권 발급 이력 조회 요청 / Passport issuance history lookup request. REST `POST /rest/req_passport_history`, 80P / 80 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -229,7 +229,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -266,7 +266,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 60,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -285,9 +285,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -298,13 +298,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 여권 발급 이력 결과 조회 / Passport issuance history lookup result
 
-- **하는 일 / Purpose**: 여권 발급 이력 결과 조회 / Passport issuance history lookup result. REST `POST /rest/get_passport_history`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 여권 발급 이력 결과 조회 / Passport issuance history lookup result. REST `POST /rest/get_passport_history`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -326,7 +326,7 @@ curl -X POST https://apick.app/rest/req_passport_status \
 
 ### 여권 발급 상태 조회 요청 / Passport issuance status lookup request
 
-- **하는 일 / Purpose**: 여권 발급 상태 조회 요청 / Passport issuance status lookup request. REST `POST /rest/req_passport_status`, 20P / 20 P.
+- **하는 일 / Purpose**: 여권 발급 상태 조회 요청 / Passport issuance status lookup request. REST `POST /rest/req_passport_status`, 80P / 80 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `unityRcptNo` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -370,7 +370,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -407,7 +407,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 60,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -426,9 +426,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -439,13 +439,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 여권 발급 상태 결과 조회 / Passport issuance status lookup result
 
-- **하는 일 / Purpose**: 여권 발급 상태 결과 조회 / Passport issuance status lookup result. REST `POST /rest/get_passport_status`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 여권 발급 상태 결과 조회 / Passport issuance status lookup result. REST `POST /rest/get_passport_status`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -467,7 +467,7 @@ curl -X POST https://apick.app/rest/req_immigration_fact_cert \
 
 ### 출입국에 관한 사실증명 조회 요청 / Immigration record certificate lookup request
 
-- **하는 일 / Purpose**: 출입국에 관한 사실증명 조회 요청 / Immigration record certificate lookup request. REST `POST /rest/req_immigration_fact_cert`, 20P / 20 P.
+- **하는 일 / Purpose**: 출입국에 관한 사실증명 조회 요청 / Immigration record certificate lookup request. REST `POST /rest/req_immigration_fact_cert`, 100P / 100 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `period_start`, `period_end` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -517,7 +517,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 100,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -558,7 +558,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 80,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -577,9 +577,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -590,13 +590,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 출입국에 관한 사실증명 결과 조회 / Immigration record certificate lookup result
 
-- **하는 일 / Purpose**: 출입국에 관한 사실증명 결과 조회 / Immigration record certificate lookup result. REST `POST /rest/get_immigration_fact_cert`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 출입국에 관한 사실증명 결과 조회 / Immigration record certificate lookup result. REST `POST /rest/get_immigration_fact_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -618,7 +618,7 @@ curl -X POST https://apick.app/rest/req_local_tax_payment \
 
 ### 지방세 납부·환급 조회 요청 / Local tax payment and refund lookup request
 
-- **하는 일 / Purpose**: 지방세 납부·환급 조회 요청 / Local tax payment and refund lookup request. REST `POST /rest/req_local_tax_payment`, 20P / 20 P.
+- **하는 일 / Purpose**: 지방세 납부·환급 조회 요청 / Local tax payment and refund lookup request. REST `POST /rest/req_local_tax_payment`, 260P / 260 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -661,7 +661,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 260,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -760,7 +760,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 240,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -779,9 +779,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -792,13 +792,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 지방세 납부·환급 결과 조회 / Local tax payment and refund lookup result
 
-- **하는 일 / Purpose**: 지방세 납부·환급 결과 조회 / Local tax payment and refund lookup result. REST `POST /rest/get_local_tax_payment`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 지방세 납부·환급 결과 조회 / Local tax payment and refund lookup result. REST `POST /rest/get_local_tax_payment`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -820,7 +820,7 @@ curl -X POST https://apick.app/rest/req_power_bill \
 
 ### 전기요금 납부내역 조회 요청 / Electricity bill payment history lookup request
 
-- **하는 일 / Purpose**: 전기요금 납부내역 조회 요청 / Electricity bill payment history lookup request. REST `POST /rest/req_power_bill`, 20P / 20 P.
+- **하는 일 / Purpose**: 전기요금 납부내역 조회 요청 / Electricity bill payment history lookup request. REST `POST /rest/req_power_bill`, 80P / 80 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `customerNo` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -865,7 +865,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -910,7 +910,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 60,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -929,9 +929,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -942,13 +942,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 전기요금 납부내역 결과 조회 / Electricity bill payment history lookup result
 
-- **하는 일 / Purpose**: 전기요금 납부내역 결과 조회 / Electricity bill payment history lookup result. REST `POST /rest/get_power_bill`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 전기요금 납부내역 결과 조회 / Electricity bill payment history lookup result. REST `POST /rest/get_power_bill`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -970,7 +970,7 @@ curl -X POST https://apick.app/rest/req_parking_fine_target \
 
 ### 주정차 과태료 납부 대상 확인 조회 요청 / Parking fine payment target check lookup request
 
-- **하는 일 / Purpose**: 주정차 과태료 납부 대상 확인 조회 요청 / Parking fine payment target check lookup request. REST `POST /rest/req_parking_fine_target`, 20P / 20 P.
+- **하는 일 / Purpose**: 주정차 과태료 납부 대상 확인 조회 요청 / Parking fine payment target check lookup request. REST `POST /rest/req_parking_fine_target`, 80P / 80 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -1013,7 +1013,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -1061,7 +1061,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 60,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -1080,9 +1080,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -1093,13 +1093,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 주정차 과태료 납부 대상 확인 결과 조회 / Parking fine payment target check lookup result
 
-- **하는 일 / Purpose**: 주정차 과태료 납부 대상 확인 결과 조회 / Parking fine payment target check lookup result. REST `POST /rest/get_parking_fine_target`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 주정차 과태료 납부 대상 확인 결과 조회 / Parking fine payment target check lookup result. REST `POST /rest/get_parking_fine_target`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -1121,7 +1121,7 @@ curl -X POST https://apick.app/rest/req_tech_cert_verify \
 
 ### 국가기술자격증 진위확인 조회 요청 / National technical qualification verification lookup request
 
-- **하는 일 / Purpose**: 국가기술자격증 진위확인 조회 요청 / National technical qualification verification lookup request. REST `POST /rest/req_tech_cert_verify`, 20P / 20 P.
+- **하는 일 / Purpose**: 국가기술자격증 진위확인 조회 요청 / National technical qualification verification lookup request. REST `POST /rest/req_tech_cert_verify`, 80P / 80 P.
 - **필수 입력 / Required input**: `name`, `birthDate`, `phone`, `authProvider`, `certNo` (조건부 입력 있음 / has conditional inputs).
 
 **REST 호출 예 / REST example**
@@ -1166,7 +1166,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -1203,7 +1203,7 @@ _결과 도착 / When the result is ready_
   },
   "api": {
     "success": true,
-    "cost": 60,
+    "cost": 0,
     "ms": 318,
     "pl_id": 4903
   }
@@ -1222,9 +1222,9 @@ _결과 도착 / When the result is ready_
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery actually succeeded. |
+| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 실제 발송·선결제에 성공하면 true 입니다. | Whether a charge occurred for this call. true if delivery and prepayment succeeded. |
 | `data.expiresAt` | string | 인증 유효 기한(ISO 8601). 이 시각까지 승인하지 못하면 인증 실패 처리됩니다. | Authentication expiry (ISO 8601). If not approved by this time, authentication fails. |
-| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 발송 성공(과금) | Charge status0: Failure or reuse (not charged)1: Delivery succeeded (charged) |
+| `data.success` | integer | 과금 여부0: 실패 또는 재사용(무과금)1: 접수·선결제 완료(과금) | Charge status0: Failure or reuse (not charged)1: Submission and prepayment completed (charged) |
 | `api` | object | API 호출 공통 데이터 | Common API call data |
 | `api.success` | boolean | API 서버 정상 응답 여부 | Whether the API server responded normally |
 | `api.cost` | integer | API 호출 요금 | API call charge |
@@ -1235,13 +1235,13 @@ _결과 도착 / When the result is ready_
 | `data.transactionId` | string | 트랜잭션 ID | Transaction ID |
 | `data.product` | string | 조회 항목 코드. 인증요청 응답과 같은 값입니다. | Lookup item code. Same value as in the authentication request response. |
 | `data.status` | string | 처리 상태 (위 표 참고) | Processing status (see the table above) |
-| `data.resultAvailable` | boolean | 실제 결과 포함 여부. 과금 여부도 이 값으로 결정됩니다. | Whether the actual result is included. Whether a charge occurs is also determined by this value. |
-| `data.charged` | boolean | 이번 호출의 과금 발생 여부. 최초 결과 반환에서만 true 입니다. | Whether a charge occurred for this call. true only on the first return of the result. |
+| `data.resultAvailable` | boolean | 실제 결과 포함 여부. | Whether the actual result is included. |
+| `data.charged` | boolean | 이번 호출의 차감 여부. 결과 첫 수신은 false(무료), 2회부터 true입니다. | Whether this call was charged. false (free) for the first result delivery, true from the second. |
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 
 ### 국가기술자격증 진위확인 결과 조회 / National technical qualification verification lookup result
 
-- **하는 일 / Purpose**: 국가기술자격증 진위확인 결과 조회 / National technical qualification verification lookup result. REST `POST /rest/get_tech_cert_verify`, 개발가이드 참고 / See guide.
+- **하는 일 / Purpose**: 국가기술자격증 진위확인 결과 조회 / National technical qualification verification lookup result. REST `POST /rest/get_tech_cert_verify`, 1회 무료, 2회부터 20P / first free, then 20 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

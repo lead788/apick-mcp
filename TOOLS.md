@@ -839,7 +839,7 @@ Look up a Korean building register by parcel number or lot address, across ten r
 
 Request issuance of a certified copy of a Korean building register by address, without end-user authentication.
 
-건축물대장 등본 발급을 접수합니다. 건물 소유자·면적·용도·사용승인일과 위반건축물 표기 여부를 등본 원문으로 확인할 때 씁니다. 이용자 본인인증 없이 발급 대상 주소로만 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. REST `POST /rest/req_building_register` 와 같습니다. 응답의 `transactionId` 를 저장하고 문서가 준비되는 1~2분 뒤 `get_building_register` 에 넣으세요. 같은 건물을 반복 접수하지 마세요. 접수 성공 시 20P 입니다.
+건축물대장 등본 발급을 접수합니다. 건물 소유자·면적·용도·사용승인일과 위반건축물 표기 여부를 등본 원문으로 확인할 때 씁니다. 이용자 본인인증 없이 발급 대상 주소로만 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. REST `POST /rest/req_building_register` 와 같습니다. 응답의 `transactionId` 를 저장하고 문서가 준비되는 1~2분 뒤 `get_building_register` 에 넣으세요. 같은 건물을 반복 접수하지 마세요. 접수 성공 시 결과까지 포함한 100P가 결제됩니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -865,7 +865,7 @@ Request issuance of a certified copy of a Korean building register by address, w
 
 Get the issued Korean building register copy (document number, issue date, owner details and the PDF) by transaction ID.
 
-`req_building_register` 의 `transactionId` 로 발급 결과를 조회합니다. REST `POST /rest/get_building_register` 와 같습니다. `COLLECTING` 이면 문서를 준비 중이니 5초→10초→20초→30초 간격으로 같은 ID 로 다시 조회하세요. 결과는 `result.buildingRegisterDoc` 에 있으며 문서확인번호·발급일자·소유자정보와 발급문서(PDF base64)가 담깁니다. 최초 결과 반환 시 80P 가 과금되고, 준비 중 조회와 유효기간 안의 재조회는 무료입니다. `resultExpiresAt` 이 지나면 `RESULT_EXPIRED` 가 반환되어 새로 접수해야 합니다.
+`req_building_register` 의 `transactionId` 로 발급 결과를 조회합니다. REST `POST /rest/get_building_register` 와 같습니다. `COLLECTING` 이면 문서를 준비 중이니 5초→10초→20초→30초 간격으로 같은 ID 로 다시 조회하세요. 결과는 `result.buildingRegisterDoc` 에 있으며 문서확인번호·발급일자·소유자정보와 발급문서(PDF base64)가 담깁니다. 요금은 접수 때 결제되었고 준비 중 조회는 무료입니다. 결과는 1회 무료, 2회부터 회당 20P이므로 받은 결과를 저장하세요. `resultExpiresAt` 이 지나면 `RESULT_EXPIRED` 가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -972,7 +972,7 @@ Verify an issued Korean registration certificate by the verification number prin
 
 Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean Personal Customs Clearance Code (PCCC).
 
-이름, 생년월일, 휴대전화번호, 간편인증 방식을 입력하면 해당 휴대폰으로 간편인증 요청을 보내고 결과 조회에 사용할 tx_id 를 즉시 반환합니다. 사용자가 휴대폰에서 직접 승인해야 하며, 승인 결과는 `get_pccc` 에 tx_id 를 넣어 확인합니다.
+이름, 생년월일, 휴대전화번호, 간편인증 방식을 입력하면 해당 휴대폰으로 간편인증 요청을 보내고 결과 조회에 사용할 tx_id 를 즉시 반환합니다. 사용자가 휴대폰에서 직접 승인해야 하며, 승인 결과는 `get_pccc` 에 tx_id 를 넣어 확인합니다. 인증 요청이 실제 발송되면 결과까지 포함한 60P가 결제됩니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -995,7 +995,7 @@ Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean
 
 Retrieve a Korean Personal Customs Clearance Code (PCCC) by transaction ID.
 
-req_pccc Tool 호출로 받은 tx_id 를 입력해 처리 상태를 확인합니다. 아직 승인 전이면 status 는 `pending`, message 는 "인증 대기중입니다." 이며 과금되지 않습니다. 승인이 끝나면 서버가 최종 정보를 조회해 개인통관고유부호와 주소, 조회 시각 `checked_at` 을 반환하며 이때 과금됩니다. 발급된 부호가 없으면 message 는 "조회된 개인통관고유부호가 없습니다." 이고 과금되지 않습니다. 결과는 24시간 동안 재조회할 수 있고 재조회할 때마다 과금됩니다.
+req_pccc Tool 호출로 받은 tx_id 를 입력해 처리 상태를 확인합니다. 아직 승인 전이면 status 는 `pending`, message 는 "인증 대기중입니다." 이며 과금되지 않습니다. 승인이 끝나면 서버가 최종 정보를 조회해 개인통관고유부호와 주소, 조회 시각 `checked_at` 을 반환합니다. 요금은 `req_pccc` 때 결제되었습니다. 발급된 부호가 없으면 message 는 "조회된 개인통관고유부호가 없습니다." 이고 정상 조회로 처리되어 환급되지 않습니다. 결과는 24시간 동안 다시 받을 수 있고 2회부터 회당 20P가 차감됩니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -1023,9 +1023,9 @@ Use request → user approval on the phone → result lookup. Confirm the reques
 | `authProvider` | `kakao`, `naver`, `toss`, `pass`, `samsung`, `kb`, `shinhan`, `hana`, `woori`, `ibk`, `nh`, `kakaobank`, `banksalad` | 필수 |
 | `telco` | 통신사 코드 `S`(SKT), `K`(KT), `L`(LGU+), `SA`(알뜰폰 SKT), `KA`(알뜰폰 KT), `LA`(알뜰폰 LGU+) | 조건부: `authProvider=pass`일 때만 필수, 다른 인증수단은 보내지 않음 |
 
-결과 Tool은 **같은 상품**의 접수 응답에서 받은 `transactionId`(소문자 16진수 32자리)만 받습니다. 접수·결과 Tool 모두 `readOnlyHint: false`입니다. 접수는 `idempotentHint: false`, 결과 조회는 동일 거래 재조회 시 중복 과금하지 않아 `idempotentHint: true`입니다.
+결과 Tool은 **같은 상품**의 접수 응답에서 받은 `transactionId`(소문자 16진수 32자리)만 받습니다. 접수·결과 Tool 모두 `readOnlyHint: false`입니다. 접수와 결과 조회 모두 `idempotentHint: false`입니다. 결과를 2회 이상 받으면 회당 20P가 차감되므로 첫 결과를 저장하세요.
 
-Result tools require the `transactionId` from the same product. Both stages are non-read-only because they may trigger notifications, collection or billing. Repeated result reads do not charge again.
+Result tools require the `transactionId` from the same product. Both stages are non-read-only because they may trigger notifications, collection or billing. The first result delivery is free; each delivery from the second costs 20P, so store the first result.
 
 | 상품 | 선택 입력 | 성공 결과 위치 |
 | --- | --- | --- |
@@ -1054,9 +1054,9 @@ Result tools require the `transactionId` from the same product. Both stages are 
 
 `errorCode`는 `RESULT_EXPIRED`, `AUTH_EXPIRED`, `AUTH_REJECTED`, `COLLECT_FAILED`를 포함합니다. 만료된 결과는 다시 조회할 수 없으며 새로운 인증 접수가 필요합니다. 업무 상태 오류는 `isError: false`인 정상 MCP 응답에도 담길 수 있으므로 `status`와 `errorCode`를 함께 검사하세요.
 
-접수 시 정액 과금, 결과 최초 반환 시 조회 범위별 과금입니다. 현금영수증 소득공제 내역과 국세 신고내역은 인증 발송 성공 시 20P, 최초 결과 60P × (1 + 0.5 × (연수 - 1))입니다. 승인 대기·조회 중 확인 및 `resultExpiresAt` 전 재조회는 무료입니다. **PCCC는 별도 계약**으로 `birthday`·`provider`·`tx_id`를 사용하고 결과 재조회도 과금됩니다.
+요금은 접수할 때 한 번에 모두 결제됩니다(접수 20P + 조회 범위별 결과 단가). 현금영수증 소득공제 내역과 국세 신고내역의 결과 단가는 60P × (1 + 0.5 × (연수 - 1))입니다. 승인 대기·조회 중 확인은 무료이고, 결과는 1회 무료, `resultExpiresAt` 전 2회부터 회당 20P입니다. **PCCC는 별도 계약**으로 입력 이름이 `birthday`·`provider`·`tx_id`이며, 요금 방식은 같습니다(접수 때 60P 결제).
 
-Acceptance is billed separately; first result delivery is billed by scope. Waiting/collecting polls and repeat reads before `resultExpiresAt` are free. PCCC keeps its existing `birthday`/`provider`/`tx_id` contract and charges repeated result reads.
+The full price (20P acceptance plus the result price for the requested scope) is paid once at submission. Waiting/collecting polls are free; the first result delivery is free and each delivery from the second, before `resultExpiresAt`, costs 20P. PCCC follows the same billing (60P at submission) but keeps its `birthday`/`provider`/`tx_id` input names.
 
 ```json
 {
@@ -1182,7 +1182,7 @@ REST: `POST /rest/req_nps_deduction_cert` · SDK: `requestNpsDeductionCert()`
 
 REST: `POST /rest/get_nps_deduction_cert` · SDK: `getNpsDeductionCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsDeductionCert` (`조회기간`, `신청인`, `생년월일`, `연도별내역[]`). 최초 결과 60P × (1 + 0.5 × (years - 1)), 기본 60P.
+필수: `transactionId`. 성공 결과: `result.npsDeductionCert` (`조회기간`, `신청인`, `생년월일`, `연도별내역[]`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1218,7 +1218,7 @@ REST: `POST /rest/get_nps_career_history` · SDK: `getNpsCareerHistory()`
 
 REST: `POST /rest/req_nps_join_cert` · SDK: `requestNpsJoinCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1230,7 +1230,7 @@ REST: `POST /rest/req_nps_join_cert` · SDK: `requestNpsJoinCert()`
 
 REST: `POST /rest/get_nps_join_cert` · SDK: `getNpsJoinCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsJoinCert`. PDF를 요청했으면 `result.npsJoinCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsJoinCert`. PDF를 요청했으면 `result.npsJoinCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1242,7 +1242,7 @@ REST: `POST /rest/get_nps_join_cert` · SDK: `getNpsJoinCert()`
 
 REST: `POST /rest/req_nps_career_cert` · SDK: `requestNpsCareerCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1254,7 +1254,7 @@ REST: `POST /rest/req_nps_career_cert` · SDK: `requestNpsCareerCert()`
 
 REST: `POST /rest/get_nps_career_cert` · SDK: `getNpsCareerCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsCareerCert`. PDF를 요청했으면 `result.npsCareerCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsCareerCert`. PDF를 요청했으면 `result.npsCareerCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1266,7 +1266,7 @@ REST: `POST /rest/get_nps_career_cert` · SDK: `getNpsCareerCert()`
 
 REST: `POST /rest/req_nps_lump_sum_cert` · SDK: `requestNpsLumpSumCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1278,7 +1278,7 @@ REST: `POST /rest/req_nps_lump_sum_cert` · SDK: `requestNpsLumpSumCert()`
 
 REST: `POST /rest/get_nps_lump_sum_cert` · SDK: `getNpsLumpSumCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsLumpSumCert`. PDF를 요청했으면 `result.npsLumpSumCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsLumpSumCert`. PDF를 요청했으면 `result.npsLumpSumCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1290,7 +1290,7 @@ REST: `POST /rest/get_nps_lump_sum_cert` · SDK: `getNpsLumpSumCert()`
 
 REST: `POST /rest/req_nps_rehabilitation_cert` · SDK: `requestNpsRehabilitationCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1302,7 +1302,7 @@ REST: `POST /rest/req_nps_rehabilitation_cert` · SDK: `requestNpsRehabilitation
 
 REST: `POST /rest/get_nps_rehabilitation_cert` · SDK: `getNpsRehabilitationCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsRehabilitationCert`. PDF를 요청했으면 `result.npsRehabilitationCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsRehabilitationCert`. PDF를 요청했으면 `result.npsRehabilitationCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1314,7 +1314,7 @@ REST: `POST /rest/get_nps_rehabilitation_cert` · SDK: `getNpsRehabilitationCert
 
 REST: `POST /rest/req_nps_pension_tax_cert` · SDK: `requestNpsPensionTaxCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `year`(귀속연도 YYYY, 기본 작년). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `year`(귀속연도 YYYY, 기본 작년). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1326,7 +1326,7 @@ REST: `POST /rest/req_nps_pension_tax_cert` · SDK: `requestNpsPensionTaxCert()`
 
 REST: `POST /rest/get_nps_pension_tax_cert` · SDK: `getNpsPensionTaxCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsPensionTaxCert`. PDF를 요청했으면 `result.npsPensionTaxCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsPensionTaxCert`. PDF를 요청했으면 `result.npsPensionTaxCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1338,7 +1338,7 @@ REST: `POST /rest/get_nps_pension_tax_cert` · SDK: `getNpsPensionTaxCert()`
 
 REST: `POST /rest/req_nps_pension_payment_cert` · SDK: `requestNpsPensionPaymentCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `lang`(K 국문·E 영문, 기본 K). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1350,7 +1350,7 @@ REST: `POST /rest/req_nps_pension_payment_cert` · SDK: `requestNpsPensionPaymen
 
 REST: `POST /rest/get_nps_pension_payment_cert` · SDK: `getNpsPensionPaymentCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsPensionPaymentCert`. PDF를 요청했으면 `result.npsPensionPaymentCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsPensionPaymentCert`. PDF를 요청했으면 `result.npsPensionPaymentCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1362,7 +1362,7 @@ REST: `POST /rest/get_nps_pension_payment_cert` · SDK: `getNpsPensionPaymentCer
 
 REST: `POST /rest/req_nps_member_cert` · SDK: `requestNpsMemberCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `maskRrn`(boolean, 주민등록번호 뒤 6자리 가림, 기본 true). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `maskRrn`(boolean, 주민등록번호 뒤 6자리 가림, 기본 true). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1374,7 +1374,7 @@ REST: `POST /rest/req_nps_member_cert` · SDK: `requestNpsMemberCert()`
 
 REST: `POST /rest/get_nps_member_cert` · SDK: `getNpsMemberCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsMemberCert`. PDF를 요청했으면 `result.npsMemberCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsMemberCert`. PDF를 요청했으면 `result.npsMemberCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1386,7 +1386,7 @@ REST: `POST /rest/get_nps_member_cert` · SDK: `getNpsMemberCert()`
 
 REST: `POST /rest/req_nps_paid_cert` · SDK: `requestNpsPaidCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `workplaceNo`(사업장관리번호, 기본 가장 최근 사업장)·`fromYear`·`toYear`(YYYY, 기본 1988~올해). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json), `workplaceNo`(사업장관리번호, 기본 가장 최근 사업장)·`fromYear`·`toYear`(YYYY, 기본 1988~올해). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1398,7 +1398,7 @@ REST: `POST /rest/req_nps_paid_cert` · SDK: `requestNpsPaidCert()`
 
 REST: `POST /rest/get_nps_paid_cert` · SDK: `getNpsPaidCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsPaidCert`. PDF를 요청했으면 `result.npsPaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsPaidCert`. PDF를 요청했으면 `result.npsPaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1410,7 +1410,7 @@ REST: `POST /rest/get_nps_paid_cert` · SDK: `getNpsPaidCert()`
 
 REST: `POST /rest/req_nps_contribution_unpaid_cert` · SDK: `requestNpsContributionUnpaidCert()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 접수 20P.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `purpose`(01 개인 확인용·02 공공기관 제출용·03 금융기관 제출용·04 기타, 기본 01), `pdf`(boolean), `format`(json·pdf·both, 기본 json). 기본은 조회값만 받고, `pdf: true` 또는 `format`이 pdf·both면 증명서 PDF를 발급합니다. 요금 80P는 접수할 때 한 번에 결제됩니다(PDF 발급 포함 같은 금액).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1422,7 +1422,7 @@ REST: `POST /rest/req_nps_contribution_unpaid_cert` · SDK: `requestNpsContribut
 
 REST: `POST /rest/get_nps_contribution_unpaid_cert` · SDK: `getNpsContributionUnpaidCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsContributionUnpaidCert`. PDF를 요청했으면 `result.npsContributionUnpaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 최초 결과 60P(PDF 발급 포함 같은 금액), 재조회 무료.
+필수: `transactionId`. 성공 결과: `result.npsContributionUnpaidCert`. PDF를 요청했으면 `result.npsContributionUnpaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1455,7 +1455,7 @@ REST: `POST /rest/get_driving_license` · SDK: `getDrivingLicense()`
 
 ### `req_driving_license_valid` — 운전면허 유효 확인 인증 요청
 
-REST: `POST /rest/req_driving_license_valid` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_driving_license_valid` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 운전면허 유효 확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_driving_license_valid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -1479,9 +1479,9 @@ REST: `POST /rest/req_driving_license_valid` · 요금: 인증 발송 성공 시
 
 ### `get_driving_license_valid` — 운전면허 유효 확인 결과
 
-REST: `POST /rest/get_driving_license_valid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_driving_license_valid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_driving_license_valid의 transactionId로 승인 상태와 운전면허 유효 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_driving_license_valid의 transactionId로 승인 상태와 운전면허 유효 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -1523,7 +1523,7 @@ REST: `POST /rest/get_health_checkup` · SDK: `getHealthCheckup()`
 
 REST: `POST /rest/req_cash_receipt_deduction` · SDK: `requestCashReceiptDeduction()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: incomeYears: 정수 1~3 (선택, 기본 1). 인증 발송 성공 시 20P이며 조회 범위와 무관합니다.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: incomeYears: 정수 1~3 (선택, 기본 1). 인증 발송 성공 시 20P + 결과 단가 60P × (1 + 0.5 × (연수 - 1))를 한 번에 결제합니다(1년 기준 80P).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1535,7 +1535,7 @@ REST: `POST /rest/req_cash_receipt_deduction` · SDK: `requestCashReceiptDeducti
 
 REST: `POST /rest/get_cash_receipt_deduction` · SDK: `getCashReceiptDeduction()`
 
-필수: `transactionId`. 성공 결과: `result.cashReceiptDeduction` (`조회연도`, `전체합계`, `연도별[].사용내역`). 최초 결과 60P × (1 + 0.5 × (incomeYears - 1)), 기본 60P.
+필수: `transactionId`. 성공 결과: `result.cashReceiptDeduction` (`조회연도`, `전체합계`, `연도별[].사용내역`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1547,7 +1547,7 @@ REST: `POST /rest/get_cash_receipt_deduction` · SDK: `getCashReceiptDeduction()
 
 REST: `POST /rest/req_tax_return_history` · SDK: `requestTaxReturnHistory()`
 
-필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: years: 정수 1~10 (선택, 기본 1). 인증 발송 성공 시 20P이며 조회 범위와 무관합니다.
+필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: years: 정수 1~10 (선택, 기본 1). 인증 발송 성공 시 20P + 결과 단가 60P × (1 + 0.5 × (연수 - 1))를 한 번에 결제합니다(1년 기준 80P).
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1559,7 +1559,7 @@ REST: `POST /rest/req_tax_return_history` · SDK: `requestTaxReturnHistory()`
 
 REST: `POST /rest/get_tax_return_history` · SDK: `getTaxReturnHistory()`
 
-필수: `transactionId`. 성공 결과: `result.taxReturnHistory` (`조회기간`, `합계`, `신고내역`). 최초 결과 60P × (1 + 0.5 × (years - 1)), 기본 60P.
+필수: `transactionId`. 성공 결과: `result.taxReturnHistory` (`조회기간`, `합계`, `신고내역`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1597,7 +1597,7 @@ Each certificate has its own result section. With `PARTIAL_SUCCESS` some certifi
 
 REST: `POST /rest/req_income_cert_bundle` · SDK: `requestIncomeCertBundle()`
 
-소득금액증명과 연금보험료등 소득세액 공제확인서를 승인 한 번으로 함께 발급합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`와 [발급 입력](#cert-bundle-inputs). 선택: `amount_open_yn`, `income_source_open_yn`, `withholding_all_print_yn`, `address_open_yn`, `resno_open_yn` (각 `Y`/`N`). 인증 발송 성공 시 20P.
+소득금액증명과 연금보험료등 소득세액 공제확인서를 승인 한 번으로 함께 발급합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`와 [발급 입력](#cert-bundle-inputs). 선택: `amount_open_yn`, `income_source_open_yn`, `withholding_all_print_yn`, `address_open_yn`, `resno_open_yn` (각 `Y`/`N`). 인증 발송 성공 시 104P(결과 포함 전액)가 결제됩니다.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_income_cert_bundle","arguments":{"name":"홍길동","birthDate":"19900101","phone":"01012345678","authProvider":"kakao","year":"2025","use_purpose":"99","submit_to":"99","delivery":"06","format":"json"}}}
@@ -1613,7 +1613,7 @@ REST: `POST /rest/req_income_cert_bundle` · SDK: `requestIncomeCertBundle()`
 
 REST: `POST /rest/get_income_cert_bundle` · SDK: `getIncomeCertBundle()`
 
-필수: `transactionId`. 성공 결과: `result.incomeAmountCert` (`문서확인번호`, `귀속연도`, `소득금액` …), `result.pensionCreditCert` (`문서확인번호`, `귀속연도` …). 최초 결과 84P (개별 발급 합계 120P에서 30% 할인).
+필수: `transactionId`. 성공 결과: `result.incomeAmountCert` (`문서확인번호`, `귀속연도`, `소득금액` …), `result.pensionCreditCert` (`문서확인번호`, `귀속연도` …). 요금은 접수 때 결제되었고(결과 단가 84P, 개별 발급 합계 120P에서 30% 할인) 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1625,7 +1625,7 @@ REST: `POST /rest/get_income_cert_bundle` · SDK: `getIncomeCertBundle()`
 
 REST: `POST /rest/req_business_cert_bundle` · SDK: `requestBusinessCertBundle()`
 
-사업자등록증명·부가가치세 과세표준증명·표준재무제표증명을 승인 한 번으로 함께 발급합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`, `business_no`(숫자 10자리)와 [발급 입력](#cert-bundle-inputs). 선택: `period`(`1` 1기 · `2` 2기 · `all` 연간, 과세표준증명 기간), `engl_yn`(`Y`/`N`, 기본 `N`). 인증 발송 성공 시 20P.
+사업자등록증명·부가가치세 과세표준증명·표준재무제표증명을 승인 한 번으로 함께 발급합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`, `business_no`(숫자 10자리)와 [발급 입력](#cert-bundle-inputs). 선택: `period`(`1` 1기 · `2` 2기 · `all` 연간, 과세표준증명 기간), `engl_yn`(`Y`/`N`, 기본 `N`). 인증 발송 성공 시 146P(결과 포함 전액)가 결제됩니다.
 
 **대표자 확인:** `bind_id`가 없으면 `agreed: true`가 있어야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 `bind_id`를 90일 동안 같은 계정·같은 사업자등록번호 조회에 `agreed` 없이 다시 쓸 수 있습니다.
 
@@ -1643,7 +1643,7 @@ REST: `POST /rest/req_business_cert_bundle` · SDK: `requestBusinessCertBundle()
 
 REST: `POST /rest/get_business_cert_bundle` · SDK: `getBusinessCertBundle()`
 
-필수: `transactionId`. 성공 결과: `result.businessRegistrationCert` (`문서확인번호`, `상호`, `사업자등록번호`, `개업일자`, `업태`, `종목` …), `result.vatTaxBaseCert` (`문서확인번호`, `귀속연도`, `과세기간`, `과세표준`, `매출세액` …), `result.financialStatementCert` (`문서확인번호`, `귀속연도`, `자산총계`, `부채총계`, `자본총계`, `매출액`, `영업이익`, `당기순이익` …). 최초 결과 126P (개별 발급 합계 180P에서 30% 할인). 성공 응답에 `bind_id`가 함께 올 수 있습니다.
+필수: `transactionId`. 성공 결과: `result.businessRegistrationCert` (`문서확인번호`, `상호`, `사업자등록번호`, `개업일자`, `업태`, `종목` …), `result.vatTaxBaseCert` (`문서확인번호`, `귀속연도`, `과세기간`, `과세표준`, `매출세액` …), `result.financialStatementCert` (`문서확인번호`, `귀속연도`, `자산총계`, `부채총계`, `자본총계`, `매출액`, `영업이익`, `당기순이익` …). 요금은 접수 때 결제되었고(결과 단가 126P, 개별 발급 합계 180P에서 30% 할인) 결과는 1회 무료, 2회부터 회당 20P입니다. 성공 응답에 `bind_id`가 함께 올 수 있습니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1655,7 +1655,7 @@ REST: `POST /rest/get_business_cert_bundle` · SDK: `getBusinessCertBundle()`
 
 REST: `POST /rest/req_nps_bundle` · SDK: `requestNpsBundle()`
 
-국민연금 가입내역·소득공제용 납부확인서·경력이력을 승인 한 번으로 함께 조회합니다. 세 조회가 같은 인증 단위라 승인은 한 번이고, 담긴 조회를 고르는 `products` 입력은 없습니다. 필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `from`·`to`(`YYYY-MM`, 가입내역·경력 구간), `years`(1~5, 납부확인서 연수). 인증 발송 성공 시 20P.
+국민연금 가입내역·소득공제용 납부확인서·경력이력을 승인 한 번으로 함께 조회합니다. 세 조회가 같은 인증 단위라 승인은 한 번이고, 담긴 조회를 고르는 `products` 입력은 없습니다. 필수: `name`, `birthDate`, `phone`, `authProvider`. 선택: `from`·`to`(`YYYY-MM`, 가입내역·경력 구간), `years`(1~5, 납부확인서 연수). 인증 발송 성공 시 146P(결과 포함 전액)가 결제됩니다.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nps_bundle","arguments":{"name":"홍길동","birthDate":"19900101","phone":"01012345678","authProvider":"kakao","years":5}}}
@@ -1671,7 +1671,7 @@ REST: `POST /rest/req_nps_bundle` · SDK: `requestNpsBundle()`
 
 REST: `POST /rest/get_nps_bundle` · SDK: `getNpsBundle()`
 
-필수: `transactionId`. 성공 결과는 `result.npsJoinHistory`(`조회기간`, `합계`, `가입내역`), `result.npsDeductionCert`(`조회기간`, `연도별내역`), `result.npsCareerHistory`(`조회기간`, `합계`, `경력`, `사업장외가입`)에 나뉘어 옵니다. 최초 결과 126P(3종 묶음).
+필수: `transactionId`. 성공 결과는 `result.npsJoinHistory`(`조회기간`, `합계`, `가입내역`), `result.npsDeductionCert`(`조회기간`, `연도별내역`), `result.npsCareerHistory`(`조회기간`, `합계`, `경력`, `사업장외가입`)에 나뉘어 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1683,7 +1683,7 @@ REST: `POST /rest/get_nps_bundle` · SDK: `getNpsBundle()`
 
 REST: `POST /rest/req_hometax_bundle` · SDK: `requestHometaxBundle()`
 
-개인 국세 9종 중 `products` 로 고른 조회만 홈택스 간편인증 한 번으로 실행합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`, `products`. 고를 수 있는 키: `personal_income`, `cash_receipt_deduction`, `income_by_payer`, `income_data_check`, `tax_return_history`, `tax_payment_history`, `income_amount_cert`, `pension_credit_cert`, `fact_cert`. 선택: `incomeYears`(1~5), `years`(1~10), 증명 발급 조건(`year`·`use_purpose`·`submit_to`·`delivery`·`format` 등). 과금은 고른 상품 단가의 합이고, 담지 않은 조회는 인증도 수집도 하지 않습니다. 인증 발송 성공 시 20P.
+개인 국세 9종 중 `products` 로 고른 조회만 홈택스 간편인증 한 번으로 실행합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`, `products`. 고를 수 있는 키: `personal_income`, `cash_receipt_deduction`, `income_by_payer`, `income_data_check`, `tax_return_history`, `tax_payment_history`, `income_amount_cert`, `pension_credit_cert`, `fact_cert`. 선택: `incomeYears`(1~5), `years`(1~10), 증명 발급 조건(`year`·`use_purpose`·`submit_to`·`delivery`·`format` 등). 과금은 고른 상품 단가의 합이고, 담지 않은 조회는 인증도 수집도 하지 않습니다. 인증 발송 성공 시 20P와 고른 상품 단가의 합을 한 번에 결제합니다.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hometax_bundle","arguments":{"name":"홍길동","birthDate":"19900101","phone":"01012345678","authProvider":"kakao","products":["personal_income","tax_return_history"]}}}
@@ -1699,7 +1699,7 @@ REST: `POST /rest/req_hometax_bundle` · SDK: `requestHometaxBundle()`
 
 REST: `POST /rest/get_hometax_bundle` · SDK: `getHometaxBundle()`
 
-필수: `transactionId`. 결과는 `result.personalIncome`·`result.cashReceiptDeduction`·`result.incomeByPayer`·`result.incomeDataCheck`·`result.taxReturnHistory`·`result.taxPaymentHistory`·`result.incomeAmountCert`·`result.pensionCreditCert`·`result.taxPaymentHistoryCert` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 최초 결과는 고른 상품 단가의 합입니다.
+필수: `transactionId`. 결과는 `result.personalIncome`·`result.cashReceiptDeduction`·`result.incomeByPayer`·`result.incomeDataCheck`·`result.taxReturnHistory`·`result.taxPaymentHistory`·`result.incomeAmountCert`·`result.pensionCreditCert`·`result.taxPaymentHistoryCert` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1711,7 +1711,7 @@ REST: `POST /rest/get_hometax_bundle` · SDK: `getHometaxBundle()`
 
 REST: `POST /rest/req_hometax_biz_bundle` · SDK: `requestHometaxBizBundle()`
 
-사업자 국세 15종 중 `products` 로 고른 조회만 홈택스 간편인증 한 번으로 실행합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`, `products`, `business_no`(숫자 10자리). 고를 수 있는 키: `business_sales`, `business_purchase`, `business_registration_cert`, `vat_tax_base_cert`, `financial_statement_cert`, `closure_cert`, `tax_clearance_cert`, `etax_sales_list`, `etax_purchase_list`, `etax_sales_summary`, `etax_purchase_summary`, `etax_stats`, `etax_client_list`, `etax_item_list`, `etax_status`. 증명 발급 조건(`year`·`period`·`cert_type`·`use_purpose`·`submit_to`·`delivery`·`format` 등)과 전자세금계산서 조회 기간(`from`·`to`·`keyword`)을 함께 받습니다. 과금은 고른 상품 단가의 합입니다. 인증 발송 성공 시 20P.
+사업자 국세 15종 중 `products` 로 고른 조회만 홈택스 간편인증 한 번으로 실행합니다. 필수: `name`, `birthDate`, `phone`, `authProvider`, `products`, `business_no`(숫자 10자리). 고를 수 있는 키: `business_sales`, `business_purchase`, `business_registration_cert`, `vat_tax_base_cert`, `financial_statement_cert`, `closure_cert`, `tax_clearance_cert`, `etax_sales_list`, `etax_purchase_list`, `etax_sales_summary`, `etax_purchase_summary`, `etax_stats`, `etax_client_list`, `etax_item_list`, `etax_status`. 증명 발급 조건(`year`·`period`·`cert_type`·`use_purpose`·`submit_to`·`delivery`·`format` 등)과 전자세금계산서 조회 기간(`from`·`to`·`keyword`)을 함께 받습니다. 과금은 고른 상품 단가의 합입니다. 인증 발송 성공 시 20P와 고른 상품 단가의 합을 한 번에 결제합니다.
 
 **대표자 확인:** 사업자 조회라 `bind_id` 가 없으면 `agreed: true` 가 있어야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다.
 
@@ -1729,7 +1729,7 @@ REST: `POST /rest/req_hometax_biz_bundle` · SDK: `requestHometaxBizBundle()`
 
 REST: `POST /rest/get_hometax_biz_bundle` · SDK: `getHometaxBizBundle()`
 
-필수: `transactionId`. 결과는 `result.businessSales`·`result.businessPurchase`·`result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`·`result.closureCert`·`result.taxClearanceCert`·`result.etaxSalesList`·`result.etaxPurchaseList`·`result.etaxSalesSummary`·`result.etaxPurchaseSummary`·`result.etaxStats`·`result.etaxClientList`·`result.etaxItemList`·`result.etaxStatus` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 최초 결과는 고른 상품 단가의 합이며, 성공 응답에 다음 조회에 쓸 `bind_id` 가 함께 올 수 있습니다.
+필수: `transactionId`. 결과는 `result.businessSales`·`result.businessPurchase`·`result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`·`result.closureCert`·`result.taxClearanceCert`·`result.etaxSalesList`·`result.etaxPurchaseList`·`result.etaxSalesSummary`·`result.etaxPurchaseSummary`·`result.etaxStats`·`result.etaxClientList`·`result.etaxItemList`·`result.etaxStatus` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다. 성공 응답에 다음 조회에 쓸 `bind_id` 가 함께 올 수 있습니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -3362,7 +3362,7 @@ Build a counterparty compliance report for a Korean company. 사업자등록번�
 
 ### `req_efine_penalty_points` — 운전면허 벌점 조회 인증 요청
 
-REST: `POST /rest/req_efine_penalty_points` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_penalty_points` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 운전면허 벌점 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_penalty_points에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3382,9 +3382,9 @@ REST: `POST /rest/req_efine_penalty_points` · 요금: 인증 발송 성공 시 
 
 ### `get_efine_penalty_points` — 운전면허 벌점 조회 결과
 
-REST: `POST /rest/get_efine_penalty_points` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_penalty_points` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3400,7 +3400,7 @@ req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌�
 
 ### `req_efine_muin_list` — 무인단속내역 조회 인증 요청
 
-REST: `POST /rest/req_efine_muin_list` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_muin_list` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 무인단속내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_muin_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3420,9 +3420,9 @@ REST: `POST /rest/req_efine_muin_list` · 요금: 인증 발송 성공 시 20P
 
 ### `get_efine_muin_list` — 무인단속내역 조회 결과
 
-REST: `POST /rest/get_efine_muin_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_muin_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3438,7 +3438,7 @@ req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조�
 
 ### `req_family_cert_basic` — 기본증명서 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_basic` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_basic` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 기본증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_basic에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3464,9 +3464,9 @@ REST: `POST /rest/req_family_cert_basic` · 요금: 인증 발송 성공 시 20P
 
 ### `get_family_cert_basic` — 기본증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_basic` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_basic` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3482,7 +3482,7 @@ req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발�
 
 ### `req_family_cert_family` — 가족관계증명서 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_family` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_family` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 가족관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_family에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3508,9 +3508,9 @@ REST: `POST /rest/req_family_cert_family` · 요금: 인증 발송 성공 시 20
 
 ### `get_family_cert_family` — 가족관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_family` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_family` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3526,7 +3526,7 @@ req_family_cert_family의 transactionId로 승인 상태와 가족관계증명�
 
 ### `req_family_cert_marriage` — 혼인관계증명서 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_marriage` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_marriage` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 혼인관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_marriage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3552,9 +3552,9 @@ REST: `POST /rest/req_family_cert_marriage` · 요금: 인증 발송 성공 시 
 
 ### `get_family_cert_marriage` — 혼인관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_marriage` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_marriage` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3570,7 +3570,7 @@ req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명
 
 ### `req_family_cert_basic_detail` — 기본증명서 상세 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_basic_detail` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_basic_detail` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 기본증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_basic_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3596,9 +3596,9 @@ REST: `POST /rest/req_family_cert_basic_detail` · 요금: 인증 발송 성공 
 
 ### `get_family_cert_basic_detail` — 기본증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_basic_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_basic_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3614,7 +3614,7 @@ req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명�
 
 ### `req_family_cert_family_detail` — 가족관계증명서 상세 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_family_detail` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_family_detail` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 가족관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_family_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3640,9 +3640,9 @@ REST: `POST /rest/req_family_cert_family_detail` · 요금: 인증 발송 성공
 
 ### `get_family_cert_family_detail` — 가족관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_family_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_family_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3658,7 +3658,7 @@ req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계�
 
 ### `req_family_cert_marriage_detail` — 혼인관계증명서 상세 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_marriage_detail` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_marriage_detail` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 혼인관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_marriage_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3684,9 +3684,9 @@ REST: `POST /rest/req_family_cert_marriage_detail` · 요금: 인증 발송 성�
 
 ### `get_family_cert_marriage_detail` — 혼인관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_marriage_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_marriage_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3702,7 +3702,7 @@ req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관�
 
 ### `req_family_cert_adoption` — 입양관계증명서 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_adoption` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_adoption` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_adoption에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3728,9 +3728,9 @@ REST: `POST /rest/req_family_cert_adoption` · 요금: 인증 발송 성공 시 
 
 ### `get_family_cert_adoption` — 입양관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_adoption` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_adoption` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3746,7 +3746,7 @@ req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명
 
 ### `req_family_cert_adoption_detail` — 입양관계증명서 상세 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_adoption_detail` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_adoption_detail` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_adoption_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3772,9 +3772,9 @@ REST: `POST /rest/req_family_cert_adoption_detail` · 요금: 인증 발송 성�
 
 ### `get_family_cert_adoption_detail` — 입양관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_adoption_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_adoption_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3790,7 +3790,7 @@ req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관�
 
 ### `req_family_cert_full_adoption` — 친양자입양관계증명서 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_full_adoption` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_full_adoption` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 친양자입양관계증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_full_adoption에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3816,9 +3816,9 @@ REST: `POST /rest/req_family_cert_full_adoption` · 요금: 인증 발송 성공
 
 ### `get_family_cert_full_adoption` — 친양자입양관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_full_adoption` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_full_adoption` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3834,7 +3834,7 @@ req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입�
 
 ### `req_family_cert_full_adoption_detail` — 친양자입양관계증명서 상세 발급 인증 요청
 
-REST: `POST /rest/req_family_cert_full_adoption_detail` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_full_adoption_detail` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 친양자입양관계증명서 상세 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_full_adoption_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3860,9 +3860,9 @@ REST: `POST /rest/req_family_cert_full_adoption_detail` · 요금: 인증 발송
 
 ### `get_family_cert_full_adoption_detail` — 친양자입양관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_full_adoption_detail` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_full_adoption_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3878,7 +3878,7 @@ req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양
 
 ### `req_nhis_payment_certificate` — 건강보험료 납부확인서 발급 인증 요청
 
-REST: `POST /rest/req_nhis_payment_certificate` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_nhis_payment_certificate` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 건강보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_payment_certificate에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3911,9 +3911,9 @@ REST: `POST /rest/req_nhis_payment_certificate` · 요금: 인증 발송 성공 
 
 ### `get_nhis_payment_certificate` — 건강보험료 납부확인서 발급 결과
 
-REST: `POST /rest/get_nhis_payment_certificate` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_nhis_payment_certificate` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3929,7 +3929,7 @@ req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험�
 
 ### `req_efine_license_info` — 운전면허 보유·상태 조회 인증 요청
 
-REST: `POST /rest/req_efine_license_info` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_license_info` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 운전면허 보유·상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_license_info에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3949,9 +3949,9 @@ REST: `POST /rest/req_efine_license_info` · 요금: 인증 발송 성공 시 20
 
 ### `get_efine_license_info` — 운전면허 보유·상태 조회 결과
 
-REST: `POST /rest/get_efine_license_info` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_license_info` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3967,7 +3967,7 @@ req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유�
 
 ### `req_efine_license_suspension` — 운전면허 정지기간 조회 인증 요청
 
-REST: `POST /rest/req_efine_license_suspension` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_license_suspension` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 운전면허 정지기간 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_license_suspension에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -3987,9 +3987,9 @@ REST: `POST /rest/req_efine_license_suspension` · 요금: 인증 발송 성공 
 
 ### `get_efine_license_suspension` — 운전면허 정지기간 조회 결과
 
-REST: `POST /rest/get_efine_license_suspension` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_license_suspension` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4005,7 +4005,7 @@ req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 �
 
 ### `req_efine_license_incapacity` — 운전면허 결격기간 조회 인증 요청
 
-REST: `POST /rest/req_efine_license_incapacity` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_license_incapacity` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 운전면허 결격기간 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_license_incapacity에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4025,9 +4025,9 @@ REST: `POST /rest/req_efine_license_incapacity` · 요금: 인증 발송 성공 
 
 ### `get_efine_license_incapacity` — 운전면허 결격기간 조회 결과
 
-REST: `POST /rest/get_efine_license_incapacity` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_license_incapacity` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4043,7 +4043,7 @@ req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 �
 
 ### `req_efine_international_license` — 국제운전면허 발급 조회 인증 요청
 
-REST: `POST /rest/req_efine_international_license` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_international_license` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 국제운전면허 발급 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_international_license에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4063,9 +4063,9 @@ REST: `POST /rest/req_efine_international_license` · 요금: 인증 발송 성�
 
 ### `get_efine_international_license` — 국제운전면허 발급 조회 결과
 
-REST: `POST /rest/get_efine_international_license` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_international_license` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4081,7 +4081,7 @@ req_efine_international_license의 transactionId로 승인 상태와 국제운�
 
 ### `req_efine_fine_unpaid` — 교통 미납과태료 조회 인증 요청
 
-REST: `POST /rest/req_efine_fine_unpaid` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_fine_unpaid` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 교통 미납과태료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_fine_unpaid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4101,9 +4101,9 @@ REST: `POST /rest/req_efine_fine_unpaid` · 요금: 인증 발송 성공 시 20P
 
 ### `get_efine_fine_unpaid` — 교통 미납과태료 조회 결과
 
-REST: `POST /rest/get_efine_fine_unpaid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_fine_unpaid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4119,7 +4119,7 @@ req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태�
 
 ### `req_efine_fine_paid` — 교통 기납과태료 조회 인증 요청
 
-REST: `POST /rest/req_efine_fine_paid` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_fine_paid` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 교통 기납과태료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_fine_paid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4139,9 +4139,9 @@ REST: `POST /rest/req_efine_fine_paid` · 요금: 인증 발송 성공 시 20P
 
 ### `get_efine_fine_paid` — 교통 기납과태료 조회 결과
 
-REST: `POST /rest/get_efine_fine_paid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_fine_paid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4157,7 +4157,7 @@ req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 
 
 ### `req_efine_penalty_unpaid` — 교통 미납범칙금 조회 인증 요청
 
-REST: `POST /rest/req_efine_penalty_unpaid` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_penalty_unpaid` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 교통 미납범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_penalty_unpaid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4177,9 +4177,9 @@ REST: `POST /rest/req_efine_penalty_unpaid` · 요금: 인증 발송 성공 시 
 
 ### `get_efine_penalty_unpaid` — 교통 미납범칙금 조회 결과
 
-REST: `POST /rest/get_efine_penalty_unpaid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_penalty_unpaid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4195,7 +4195,7 @@ req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범�
 
 ### `req_efine_penalty_paid` — 교통 기납범칙금 조회 인증 요청
 
-REST: `POST /rest/req_efine_penalty_paid` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_penalty_paid` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 교통 기납범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_penalty_paid에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4215,9 +4215,9 @@ REST: `POST /rest/req_efine_penalty_paid` · 요금: 인증 발송 성공 시 20
 
 ### `get_efine_penalty_paid` — 교통 기납범칙금 조회 결과
 
-REST: `POST /rest/get_efine_penalty_paid` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_penalty_paid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4233,7 +4233,7 @@ req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙�
 
 ### `req_efine_violation_check` — 교통법규 위반 사실확인 요청 조회 인증 요청
 
-REST: `POST /rest/req_efine_violation_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_violation_check` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 교통법규 위반 사실확인 요청 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_violation_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4253,9 +4253,9 @@ REST: `POST /rest/req_efine_violation_check` · 요금: 인증 발송 성공 시
 
 ### `get_efine_violation_check` — 교통법규 위반 사실확인 요청 조회 결과
 
-REST: `POST /rest/get_efine_violation_check` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_violation_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4271,7 +4271,7 @@ req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위�
 
 ### `req_efine_accident_confirm` — 교통사고 사실확인원 대상 조회 인증 요청
 
-REST: `POST /rest/req_efine_accident_confirm` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_efine_accident_confirm` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 교통사고 사실확인원 대상 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_efine_accident_confirm에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4291,9 +4291,9 @@ REST: `POST /rest/req_efine_accident_confirm` · 요금: 인증 발송 성공 �
 
 ### `get_efine_accident_confirm` — 교통사고 사실확인원 대상 조회 결과
 
-REST: `POST /rest/get_efine_accident_confirm` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_efine_accident_confirm` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4309,7 +4309,7 @@ req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사
 
 ### `req_cash_receipt_issue` — 현금영수증 발급 인증 요청
 
-REST: `POST /rest/req_cash_receipt_issue` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_cash_receipt_issue` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 현금영수증 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_issue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4339,9 +4339,9 @@ REST: `POST /rest/req_cash_receipt_issue` · 요금: 인증 발송 성공 시 20
 
 ### `get_cash_receipt_issue` — 현금영수증 발급 결과
 
-REST: `POST /rest/get_cash_receipt_issue` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_cash_receipt_issue` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4357,7 +4357,7 @@ req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발�
 
 ### `req_cash_receipt_cancel` — 현금영수증 취소 인증 요청
 
-REST: `POST /rest/req_cash_receipt_cancel` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_cash_receipt_cancel` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 현금영수증 취소를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_cancel에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4388,9 +4388,9 @@ REST: `POST /rest/req_cash_receipt_cancel` · 요금: 인증 발송 성공 시 2
 
 ### `get_cash_receipt_cancel` — 현금영수증 취소 결과
 
-REST: `POST /rest/get_cash_receipt_cancel` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_cash_receipt_cancel` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4406,7 +4406,7 @@ req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취
 
 ### `req_cash_receipt_amend` — 현금영수증 정정 인증 요청
 
-REST: `POST /rest/req_cash_receipt_amend` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_cash_receipt_amend` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 현금영수증 정정을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_amend에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4434,9 +4434,9 @@ REST: `POST /rest/req_cash_receipt_amend` · 요금: 인증 발송 성공 시 20
 
 ### `get_cash_receipt_amend` — 현금영수증 정정 결과
 
-REST: `POST /rest/get_cash_receipt_amend` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_cash_receipt_amend` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4452,7 +4452,7 @@ req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정�
 
 ### `req_cash_receipt_list` — 현금영수증 발급내역 조회 인증 요청
 
-REST: `POST /rest/req_cash_receipt_list` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_cash_receipt_list` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 현금영수증 발급내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_cash_receipt_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4481,9 +4481,9 @@ REST: `POST /rest/req_cash_receipt_list` · 요금: 인증 발송 성공 시 20P
 
 ### `get_cash_receipt_list` — 현금영수증 발급내역 조회 결과
 
-REST: `POST /rest/get_cash_receipt_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_cash_receipt_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4499,7 +4499,7 @@ req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발�
 
 ### `req_income_by_payer` — 일용·간이·용역 소득내역 인증 요청
 
-REST: `POST /rest/req_income_by_payer` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_income_by_payer` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 일용·간이·용역 소득내역을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_by_payer에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4522,9 +4522,9 @@ REST: `POST /rest/req_income_by_payer` · 요금: 인증 발송 성공 시 20P
 
 ### `get_income_by_payer` — 일용·간이·용역 소득내역 결과
 
-REST: `POST /rest/get_income_by_payer` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_income_by_payer` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4540,7 +4540,7 @@ req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 
 
 ### `req_income_data_check` — 소득자료 확인 인증 요청
 
-REST: `POST /rest/req_income_data_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_income_data_check` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 소득자료 확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_data_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4563,9 +4563,9 @@ REST: `POST /rest/req_income_data_check` · 요금: 인증 발송 성공 시 20P
 
 ### `get_income_data_check` — 소득자료 확인 결과
 
-REST: `POST /rest/get_income_data_check` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_income_data_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4581,7 +4581,7 @@ req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 �
 
 ### `req_withholding_submit_history` — 지급명세서 제출내역조회 인증 요청
 
-REST: `POST /rest/req_withholding_submit_history` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_withholding_submit_history` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 지급명세서 제출내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_withholding_submit_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4605,9 +4605,9 @@ REST: `POST /rest/req_withholding_submit_history` · 요금: 인증 발송 성�
 
 ### `get_withholding_submit_history` — 지급명세서 제출내역조회 결과
 
-REST: `POST /rest/get_withholding_submit_history` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_withholding_submit_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4623,7 +4623,7 @@ req_withholding_submit_history의 transactionId로 승인 상태와 지급명세
 
 ### `req_wage_income_statement` — 근로소득지급명세서 조회 인증 요청
 
-REST: `POST /rest/req_wage_income_statement` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_wage_income_statement` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 근로소득지급명세서 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wage_income_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4647,9 +4647,9 @@ REST: `POST /rest/req_wage_income_statement` · 요금: 인증 발송 성공 시
 
 ### `get_wage_income_statement` — 근로소득지급명세서 조회 결과
 
-REST: `POST /rest/get_wage_income_statement` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_wage_income_statement` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4665,7 +4665,7 @@ req_wage_income_statement의 transactionId로 승인 상태와 근로소득지�
 
 ### `req_tax_payment_history` — 국세 납부·환급·체납조회 인증 요청
 
-REST: `POST /rest/req_tax_payment_history` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_tax_payment_history` · 요금: 인증 발송 성공 시 260P(결과 포함 전액)
 
 국세 납부·환급·체납조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_payment_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4688,9 +4688,9 @@ REST: `POST /rest/req_tax_payment_history` · 요금: 인증 발송 성공 시 2
 
 ### `get_tax_payment_history` — 국세 납부·환급·체납조회 결과
 
-REST: `POST /rest/get_tax_payment_history` · 요금: 최초 결과 240P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_tax_payment_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4706,7 +4706,7 @@ req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환�
 
 ### `req_local_tax_payment` — 지방세 납부·환급조회 인증 요청
 
-REST: `POST /rest/req_local_tax_payment` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_local_tax_payment` · 요금: 인증 발송 성공 시 260P(결과 포함 전액)
 
 지방세 납부·환급조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_local_tax_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4726,9 +4726,9 @@ REST: `POST /rest/req_local_tax_payment` · 요금: 인증 발송 성공 시 20P
 
 ### `get_local_tax_payment` — 지방세 납부·환급조회 결과
 
-REST: `POST /rest/get_local_tax_payment` · 요금: 최초 결과 240P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_local_tax_payment` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4744,7 +4744,7 @@ req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환
 
 ### `req_police_penalty` — 기납 과태료·범칙금 조회 인증 요청
 
-REST: `POST /rest/req_police_penalty` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_police_penalty` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 기납 과태료·범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_police_penalty에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4765,9 +4765,9 @@ REST: `POST /rest/req_police_penalty` · 요금: 인증 발송 성공 시 20P
 
 ### `get_police_penalty` — 기납 과태료·범칙금 조회 결과
 
-REST: `POST /rest/get_police_penalty` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_police_penalty` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4783,7 +4783,7 @@ req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙
 
 ### `req_mortgage_loan` — 주택담보대출 조회 인증 요청
 
-REST: `POST /rest/req_mortgage_loan` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_mortgage_loan` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 주택담보대출 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_mortgage_loan에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4804,9 +4804,9 @@ REST: `POST /rest/req_mortgage_loan` · 요금: 인증 발송 성공 시 20P
 
 ### `get_mortgage_loan` — 주택담보대출 조회 결과
 
-REST: `POST /rest/get_mortgage_loan` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_mortgage_loan` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4822,7 +4822,7 @@ req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회
 
 ### `req_housing_refund_balance` — 주택자금대출 보증료 미환급금 조회 인증 요청
 
-REST: `POST /rest/req_housing_refund_balance` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_housing_refund_balance` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 주택자금대출 보증료 미환급금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_refund_balance에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4843,9 +4843,9 @@ REST: `POST /rest/req_housing_refund_balance` · 요금: 인증 발송 성공 �
 
 ### `get_housing_refund_balance` — 주택자금대출 보증료 미환급금 조회 결과
 
-REST: `POST /rest/get_housing_refund_balance` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_housing_refund_balance` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4861,7 +4861,7 @@ req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대�
 
 ### `req_housing_pension_balance` — 주택연금 보증잔액 조회 인증 요청
 
-REST: `POST /rest/req_housing_pension_balance` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_housing_pension_balance` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 주택연금 보증잔액 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_pension_balance에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4882,9 +4882,9 @@ REST: `POST /rest/req_housing_pension_balance` · 요금: 인증 발송 성공 �
 
 ### `get_housing_pension_balance` — 주택연금 보증잔액 조회 결과
 
-REST: `POST /rest/get_housing_pension_balance` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_housing_pension_balance` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4900,7 +4900,7 @@ req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 �
 
 ### `req_housing_loan_stage` — 주택금융 대출진행단계 조회 인증 요청
 
-REST: `POST /rest/req_housing_loan_stage` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_housing_loan_stage` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 주택금융 대출진행단계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_loan_stage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4921,9 +4921,9 @@ REST: `POST /rest/req_housing_loan_stage` · 요금: 인증 발송 성공 시 20
 
 ### `get_housing_loan_stage` — 주택금융 대출진행단계 조회 결과
 
-REST: `POST /rest/get_housing_loan_stage` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_housing_loan_stage` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4939,7 +4939,7 @@ req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출�
 
 ### `req_mortgage_application` — 모기지론 신청결과 조회 인증 요청
 
-REST: `POST /rest/req_mortgage_application` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_mortgage_application` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 모기지론 신청결과 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_mortgage_application에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4960,9 +4960,9 @@ REST: `POST /rest/req_mortgage_application` · 요금: 인증 발송 성공 시 
 
 ### `get_mortgage_application` — 모기지론 신청결과 조회 결과
 
-REST: `POST /rest/get_mortgage_application` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_mortgage_application` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4978,7 +4978,7 @@ req_mortgage_application의 transactionId로 승인 상태와 모기지론 신�
 
 ### `req_parking_fine_target` — 주정차 과태료 납부 대상 확인 인증 요청
 
-REST: `POST /rest/req_parking_fine_target` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_parking_fine_target` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 주정차 과태료 납부 대상 확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_parking_fine_target에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -4999,9 +4999,9 @@ REST: `POST /rest/req_parking_fine_target` · 요금: 인증 발송 성공 시 2
 
 ### `get_parking_fine_target` — 주정차 과태료 납부 대상 확인 결과
 
-REST: `POST /rest/get_parking_fine_target` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_parking_fine_target` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5017,7 +5017,7 @@ req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료
 
 ### `req_confirm_verify` — 자격 확인서 진위확인 인증 요청
 
-REST: `POST /rest/req_confirm_verify` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_confirm_verify` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 자격 확인서 진위확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_confirm_verify에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5039,9 +5039,9 @@ REST: `POST /rest/req_confirm_verify` · 요금: 인증 발송 성공 시 20P
 
 ### `get_confirm_verify` — 자격 확인서 진위확인 결과
 
-REST: `POST /rest/get_confirm_verify` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_confirm_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5057,7 +5057,7 @@ req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위�
 
 ### `req_power_bill` — 전기요금 납부내역 조회 인증 요청
 
-REST: `POST /rest/req_power_bill` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_power_bill` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전기요금 납부내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_power_bill에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5080,9 +5080,9 @@ REST: `POST /rest/req_power_bill` · 요금: 인증 발송 성공 시 20P
 
 ### `get_power_bill` — 전기요금 납부내역 조회 결과
 
-REST: `POST /rest/get_power_bill` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_power_bill` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5098,7 +5098,7 @@ req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 �
 
 ### `req_employment_insurance_burden` — 고용·산재보험 사업장 부과내역 조회 인증 요청
 
-REST: `POST /rest/req_employment_insurance_burden` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_employment_insurance_burden` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 고용·산재보험 사업장 부과내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_employment_insurance_burden에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5123,9 +5123,9 @@ REST: `POST /rest/req_employment_insurance_burden` · 요금: 인증 발송 성�
 
 ### `get_employment_insurance_burden` — 고용·산재보험 사업장 부과내역 조회 결과
 
-REST: `POST /rest/get_employment_insurance_burden` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_employment_insurance_burden` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5141,7 +5141,7 @@ req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산
 
 ### `req_gwangju_water_bill` — 광주 상수도요금 전자고지 신청 결과 조회 인증 요청
 
-REST: `POST /rest/req_gwangju_water_bill` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_gwangju_water_bill` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 광주 상수도요금 전자고지 신청 결과 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_gwangju_water_bill에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5163,9 +5163,9 @@ REST: `POST /rest/req_gwangju_water_bill` · 요금: 인증 발송 성공 시 20
 
 ### `get_gwangju_water_bill` — 광주 상수도요금 전자고지 신청 결과 조회 결과
 
-REST: `POST /rest/get_gwangju_water_bill` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_gwangju_water_bill` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5181,7 +5181,7 @@ req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요�
 
 ### `req_tech_cert_verify` — 국가기술자격증 진위확인 인증 요청
 
-REST: `POST /rest/req_tech_cert_verify` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_tech_cert_verify` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 국가기술자격증 진위확인을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tech_cert_verify에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5204,9 +5204,9 @@ REST: `POST /rest/req_tech_cert_verify` · 요금: 인증 발송 성공 시 20P
 
 ### `get_tech_cert_verify` — 국가기술자격증 진위확인 결과
 
-REST: `POST /rest/get_tech_cert_verify` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_tech_cert_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5222,7 +5222,7 @@ req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 
 
 ### `req_social_insurance_workplace` — 사업장 4대 사회보험료 조회 인증 요청
 
-REST: `POST /rest/req_social_insurance_workplace` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_social_insurance_workplace` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 사업장 4대 사회보험료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_social_insurance_workplace에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5244,9 +5244,9 @@ REST: `POST /rest/req_social_insurance_workplace` · 요금: 인증 발송 성�
 
 ### `get_social_insurance_workplace` — 사업장 4대 사회보험료 조회 결과
 
-REST: `POST /rest/get_social_insurance_workplace` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_social_insurance_workplace` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5262,7 +5262,7 @@ req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4�
 
 ### `req_nhis_premium_status` — 건강·연금보험료 납부 현황 조회 인증 요청
 
-REST: `POST /rest/req_nhis_premium_status` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_nhis_premium_status` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 건강·연금보험료 납부 현황 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_premium_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5286,9 +5286,9 @@ REST: `POST /rest/req_nhis_premium_status` · 요금: 인증 발송 성공 시 2
 
 ### `get_nhis_premium_status` — 건강·연금보험료 납부 현황 조회 결과
 
-REST: `POST /rest/get_nhis_premium_status` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_nhis_premium_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5304,7 +5304,7 @@ req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보�
 
 ### `req_accident_free_7y` — 7년 무사고 조회 인증 요청
 
-REST: `POST /rest/req_accident_free_7y` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_accident_free_7y` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 7년 무사고 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_accident_free_7y에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5325,9 +5325,9 @@ REST: `POST /rest/req_accident_free_7y` · 요금: 인증 발송 성공 시 20P
 
 ### `get_accident_free_7y` — 7년 무사고 조회 결과
 
-REST: `POST /rest/get_accident_free_7y` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_accident_free_7y` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5343,7 +5343,7 @@ req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 
 
 ### `req_franchise_sales_total` — 가맹점 매출내역 누계 조회 인증 요청
 
-REST: `POST /rest/req_franchise_sales_total` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_franchise_sales_total` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 가맹점 매출내역 누계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_franchise_sales_total에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5366,9 +5366,9 @@ REST: `POST /rest/req_franchise_sales_total` · 요금: 인증 발송 성공 시
 
 ### `get_franchise_sales_total` — 가맹점 매출내역 누계 조회 결과
 
-REST: `POST /rest/get_franchise_sales_total` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_franchise_sales_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5384,7 +5384,7 @@ req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출�
 
 ### `req_biz_purchase_total` — 사업자 매입내역 누계 조회 인증 요청
 
-REST: `POST /rest/req_biz_purchase_total` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_biz_purchase_total` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 사업자 매입내역 누계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_biz_purchase_total에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5407,9 +5407,9 @@ REST: `POST /rest/req_biz_purchase_total` · 요금: 인증 발송 성공 시 20
 
 ### `get_biz_purchase_total` — 사업자 매입내역 누계 조회 결과
 
-REST: `POST /rest/get_biz_purchase_total` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_biz_purchase_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5425,7 +5425,7 @@ req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내�
 
 ### `req_consumer_usage_total` — 소비자 사용내역 누계 조회 인증 요청
 
-REST: `POST /rest/req_consumer_usage_total` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_consumer_usage_total` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 소비자 사용내역 누계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_consumer_usage_total에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5447,9 +5447,9 @@ REST: `POST /rest/req_consumer_usage_total` · 요금: 인증 발송 성공 시 
 
 ### `get_consumer_usage_total` — 소비자 사용내역 누계 조회 결과
 
-REST: `POST /rest/get_consumer_usage_total` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_consumer_usage_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5465,7 +5465,7 @@ req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용�
 
 ### `req_standard_pay_history` — 중소기업사업주 기준보수이력 조회 인증 요청
 
-REST: `POST /rest/req_standard_pay_history` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_standard_pay_history` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 중소기업사업주 기준보수이력 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_standard_pay_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5491,9 +5491,9 @@ REST: `POST /rest/req_standard_pay_history` · 요금: 인증 발송 성공 시 
 
 ### `get_standard_pay_history` — 중소기업사업주 기준보수이력 조회 결과
 
-REST: `POST /rest/get_standard_pay_history` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_standard_pay_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5509,7 +5509,7 @@ req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업
 
 ### `req_passport_status` — 여권 발급 상태 조회 인증 요청
 
-REST: `POST /rest/req_passport_status` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_passport_status` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 여권 발급 상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_passport_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5531,9 +5531,9 @@ REST: `POST /rest/req_passport_status` · 요금: 인증 발송 성공 시 20P
 
 ### `get_passport_status` — 여권 발급 상태 조회 결과
 
-REST: `POST /rest/get_passport_status` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_passport_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5549,7 +5549,7 @@ req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 �
 
 ### `req_passport_history` — 여권 발급 이력 조회 인증 요청
 
-REST: `POST /rest/req_passport_history` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_passport_history` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 여권 발급 이력 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_passport_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5570,9 +5570,9 @@ REST: `POST /rest/req_passport_history` · 요금: 인증 발송 성공 시 20P
 
 ### `get_passport_history` — 여권 발급 이력 조회 결과
 
-REST: `POST /rest/get_passport_history` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_passport_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5588,7 +5588,7 @@ req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 �
 
 ### `req_military_service_cert` — 병적증명서 발급 인증 요청
 
-REST: `POST /rest/req_military_service_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_military_service_cert` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 병적증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_military_service_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5615,9 +5615,9 @@ REST: `POST /rest/req_military_service_cert` · 요금: 인증 발송 성공 시
 
 ### `get_military_service_cert` — 병적증명서 발급 결과
 
-REST: `POST /rest/get_military_service_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_military_service_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5633,7 +5633,7 @@ req_military_service_cert의 transactionId로 승인 상태와 병적증명서 �
 
 ### `req_vehicle_register_doc` — 자동차등록원부 조회 접수
 
-REST: `POST /rest/req_vehicle_register_doc` · 요금: 접수 성공 시 20P
+REST: `POST /rest/req_vehicle_register_doc` · 요금: 접수 성공 시 80P(결과 포함 전액)
 
 자동차등록원부 조회를 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_vehicle_register_doc에 전달하세요. 같은 대상을 반복 접수하지 마세요.
 
@@ -5656,9 +5656,9 @@ REST: `POST /rest/req_vehicle_register_doc` · 요금: 접수 성공 시 20P
 
 ### `get_vehicle_register_doc` — 자동차등록원부 조회 결과
 
-REST: `POST /rest/get_vehicle_register_doc` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_vehicle_register_doc` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5674,7 +5674,7 @@ req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과
 
 ### `req_vehicle_owner_verify` — 차량 소유자 확인 접수
 
-REST: `POST /rest/req_vehicle_owner_verify` · 요금: 접수 성공 시 20P
+REST: `POST /rest/req_vehicle_owner_verify` · 요금: 접수 성공 시 80P(결과 포함 전액)
 
 차량 소유자 확인을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_vehicle_owner_verify에 전달하세요. 같은 대상을 반복 접수하지 마세요.
 
@@ -5693,9 +5693,9 @@ REST: `POST /rest/req_vehicle_owner_verify` · 요금: 접수 성공 시 20P
 
 ### `get_vehicle_owner_verify` — 차량 소유자 확인 결과
 
-REST: `POST /rest/get_vehicle_owner_verify` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_vehicle_owner_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5711,7 +5711,7 @@ req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 �
 
 ### `req_driver_career_cert` — 운전경력증명서 발급 인증 요청
 
-REST: `POST /rest/req_driver_career_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_driver_career_cert` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_driver_career_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5734,9 +5734,9 @@ REST: `POST /rest/req_driver_career_cert` · 요금: 인증 발송 성공 시 20
 
 ### `get_driver_career_cert` — 운전경력증명서 발급 결과
 
-REST: `POST /rest/get_driver_career_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_driver_career_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5752,7 +5752,7 @@ req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명�
 
 ### `req_local_tax_clearance_cert` — 지방세 납세증명서 발급 인증 요청
 
-REST: `POST /rest/req_local_tax_clearance_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_local_tax_clearance_cert` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 지방세 납세증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_local_tax_clearance_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5779,9 +5779,9 @@ REST: `POST /rest/req_local_tax_clearance_cert` · 요금: 인증 발송 성공 
 
 ### `get_local_tax_clearance_cert` — 지방세 납세증명서 발급 결과
 
-REST: `POST /rest/get_local_tax_clearance_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_local_tax_clearance_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5797,7 +5797,7 @@ req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납�
 
 ### `req_immigration_fact_cert` — 출입국에 관한 사실증명 발급 인증 요청
 
-REST: `POST /rest/req_immigration_fact_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_immigration_fact_cert` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 출입국에 관한 사실증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_immigration_fact_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5825,9 +5825,9 @@ REST: `POST /rest/req_immigration_fact_cert` · 요금: 인증 발송 성공 시
 
 ### `get_immigration_fact_cert` — 출입국에 관한 사실증명 발급 결과
 
-REST: `POST /rest/get_immigration_fact_cert` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_immigration_fact_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5843,7 +5843,7 @@ req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관�
 
 ### `req_building_register_cho` — 건축물대장 초본 발급 접수
 
-REST: `POST /rest/req_building_register_cho` · 요금: 접수 성공 시 20P
+REST: `POST /rest/req_building_register_cho` · 요금: 접수 성공 시 100P(결과 포함 전액)
 
 건축물대장 초본 발급을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_building_register_cho에 전달하세요. 같은 대상을 반복 접수하지 마세요.
 
@@ -5871,9 +5871,9 @@ REST: `POST /rest/req_building_register_cho` · 요금: 접수 성공 시 20P
 
 ### `get_building_register_cho` — 건축물대장 초본 발급 결과
 
-REST: `POST /rest/get_building_register_cho` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_building_register_cho` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5889,7 +5889,7 @@ req_building_register_cho의 transactionId로 건축물대장 초본 발급 결�
 
 ### `req_land_register` — 토지(임야)대장 등본 발급 접수
 
-REST: `POST /rest/req_land_register` · 요금: 접수 성공 시 20P
+REST: `POST /rest/req_land_register` · 요금: 접수 성공 시 100P(결과 포함 전액)
 
 토지(임야)대장 등본 발급을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_land_register에 전달하세요. 같은 대상을 반복 접수하지 마세요.
 
@@ -5913,9 +5913,9 @@ REST: `POST /rest/req_land_register` · 요금: 접수 성공 시 20P
 
 ### `get_land_register` — 토지(임야)대장 등본 발급 결과
 
-REST: `POST /rest/get_land_register` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_land_register` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5931,7 +5931,7 @@ req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과�
 
 ### `req_tax_return_pdf` — 국세 신고서 원본 PDF 인증 요청
 
-REST: `POST /rest/req_tax_return_pdf` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_tax_return_pdf` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 국세 신고서 원본 PDF를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_return_pdf에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -5954,9 +5954,9 @@ REST: `POST /rest/req_tax_return_pdf` · 요금: 인증 발송 성공 시 20P
 
 ### `get_tax_return_pdf` — 국세 신고서 원본 PDF 결과
 
-REST: `POST /rest/get_tax_return_pdf` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_tax_return_pdf` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5972,7 +5972,7 @@ req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 
 
 ### `req_income_amount_cert` — 소득금액증명 발급 인증 요청
 
-REST: `POST /rest/req_income_amount_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_income_amount_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 소득금액증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_amount_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6008,9 +6008,9 @@ REST: `POST /rest/req_income_amount_cert` · 요금: 인증 발송 성공 시 20
 
 ### `get_income_amount_cert` — 소득금액증명 발급 결과
 
-REST: `POST /rest/get_income_amount_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_income_amount_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6026,7 +6026,7 @@ req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 �
 
 ### `req_pension_credit_cert` — 연금보험료등 소득세액 공제확인서 발급 인증 요청
 
-REST: `POST /rest/req_pension_credit_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pension_credit_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 연금보험료등 소득세액 공제확인서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pension_credit_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6059,9 +6059,9 @@ REST: `POST /rest/req_pension_credit_cert` · 요금: 인증 발송 성공 시 2
 
 ### `get_pension_credit_cert` — 연금보험료등 소득세액 공제확인서 발급 결과
 
-REST: `POST /rest/get_pension_credit_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pension_credit_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6077,7 +6077,7 @@ req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 
 
 ### `req_business_registration_cert` — 사업자등록증명 발급 인증 요청
 
-REST: `POST /rest/req_business_registration_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_business_registration_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 사업자등록증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_business_registration_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6111,9 +6111,9 @@ REST: `POST /rest/req_business_registration_cert` · 요금: 인증 발송 성�
 
 ### `get_business_registration_cert` — 사업자등록증명 발급 결과
 
-REST: `POST /rest/get_business_registration_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_business_registration_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6129,7 +6129,7 @@ req_business_registration_cert의 transactionId로 승인 상태와 사업자등
 
 ### `req_vat_tax_base_cert` — 부가가치세 과세표준증명 발급 인증 요청
 
-REST: `POST /rest/req_vat_tax_base_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_vat_tax_base_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 부가가치세 과세표준증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_vat_tax_base_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6165,9 +6165,9 @@ REST: `POST /rest/req_vat_tax_base_cert` · 요금: 인증 발송 성공 시 20P
 
 ### `get_vat_tax_base_cert` — 부가가치세 과세표준증명 발급 결과
 
-REST: `POST /rest/get_vat_tax_base_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_vat_tax_base_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6183,7 +6183,7 @@ req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과�
 
 ### `req_financial_statement_cert` — 표준재무제표증명 발급 인증 요청
 
-REST: `POST /rest/req_financial_statement_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_financial_statement_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 표준재무제표증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_financial_statement_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6218,9 +6218,9 @@ REST: `POST /rest/req_financial_statement_cert` · 요금: 인증 발송 성공 
 
 ### `get_financial_statement_cert` — 표준재무제표증명 발급 결과
 
-REST: `POST /rest/get_financial_statement_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_financial_statement_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6236,7 +6236,7 @@ req_financial_statement_cert의 transactionId로 승인 상태와 표준재무�
 
 ### `req_fact_cert` — 납부내역증명(납세사실증명) 발급 인증 요청
 
-REST: `POST /rest/req_fact_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_fact_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 납부내역증명(납세사실증명) 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_fact_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6271,9 +6271,9 @@ REST: `POST /rest/req_fact_cert` · 요금: 인증 발송 성공 시 20P
 
 ### `get_fact_cert` — 납부내역증명(납세사실증명) 발급 결과
 
-REST: `POST /rest/get_fact_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_fact_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6289,7 +6289,7 @@ req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사�
 
 ### `req_tax_clearance_cert` — 납세증명서 발급 인증 요청
 
-REST: `POST /rest/req_tax_clearance_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_tax_clearance_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 납세증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_clearance_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6326,9 +6326,9 @@ REST: `POST /rest/req_tax_clearance_cert` · 요금: 인증 발송 성공 시 20
 
 ### `get_tax_clearance_cert` — 납세증명서 발급 결과
 
-REST: `POST /rest/get_tax_clearance_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_tax_clearance_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6344,7 +6344,7 @@ req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발�
 
 ### `req_closure_cert` — 폐업사실증명 발급 인증 요청
 
-REST: `POST /rest/req_closure_cert` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_closure_cert` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 폐업사실증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_closure_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6378,9 +6378,9 @@ REST: `POST /rest/req_closure_cert` · 요금: 인증 발송 성공 시 20P
 
 ### `get_closure_cert` — 폐업사실증명 발급 결과
 
-REST: `POST /rest/get_closure_cert` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_closure_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6396,7 +6396,7 @@ req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 
 
 ### `req_resident_registration` — 주민등록표등본 발급 인증 요청
 
-REST: `POST /rest/req_resident_registration` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_resident_registration` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 주민등록표등본 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_resident_registration에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6423,9 +6423,9 @@ REST: `POST /rest/req_resident_registration` · 요금: 인증 발송 성공 시
 
 ### `get_resident_registration` — 주민등록표등본 발급 결과
 
-REST: `POST /rest/get_resident_registration` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_resident_registration` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6441,7 +6441,7 @@ req_resident_registration의 transactionId로 승인 상태와 주민등록표�
 
 ### `req_resident_registration_cho` — 주민등록표초본 발급 인증 요청
 
-REST: `POST /rest/req_resident_registration_cho` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_resident_registration_cho` · 요금: 인증 발송 성공 시 100P(결과 포함 전액)
 
 주민등록표초본 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_resident_registration_cho에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6468,9 +6468,9 @@ REST: `POST /rest/req_resident_registration_cho` · 요금: 인증 발송 성공
 
 ### `get_resident_registration_cho` — 주민등록표초본 발급 결과
 
-REST: `POST /rest/get_resident_registration_cho` · 요금: 최초 결과 80P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_resident_registration_cho` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6486,7 +6486,7 @@ req_resident_registration_cho의 transactionId로 승인 상태와 주민등록�
 
 ### `req_business_sales` — 사업자 매출조회 인증 요청
 
-REST: `POST /rest/req_business_sales` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_business_sales` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 사업자 매출조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_business_sales에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6513,9 +6513,9 @@ REST: `POST /rest/req_business_sales` · 요금: 인증 발송 성공 시 20P
 
 ### `get_business_sales` — 사업자 매출조회 결과
 
-REST: `POST /rest/get_business_sales` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_business_sales` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6531,7 +6531,7 @@ req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 �
 
 ### `req_business_purchase` — 사업자 매입조회 인증 요청
 
-REST: `POST /rest/req_business_purchase` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_business_purchase` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 사업자 매입조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_business_purchase에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6558,9 +6558,9 @@ REST: `POST /rest/req_business_purchase` · 요금: 인증 발송 성공 시 20P
 
 ### `get_business_purchase` — 사업자 매입조회 결과
 
-REST: `POST /rest/get_business_purchase` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_business_purchase` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6576,7 +6576,7 @@ req_business_purchase의 transactionId로 승인 상태와 사업자 매입조�
 
 ### `req_etax_sales_list` — 전자세금계산서 매출내역 조회 인증 요청
 
-REST: `POST /rest/req_etax_sales_list` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_sales_list` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 매출내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_sales_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6603,9 +6603,9 @@ REST: `POST /rest/req_etax_sales_list` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_sales_list` — 전자세금계산서 매출내역 조회 결과
 
-REST: `POST /rest/get_etax_sales_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_sales_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6621,7 +6621,7 @@ req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 �
 
 ### `req_etax_purchase_list` — 전자세금계산서 매입내역 조회 인증 요청
 
-REST: `POST /rest/req_etax_purchase_list` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_purchase_list` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 매입내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_purchase_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6648,9 +6648,9 @@ REST: `POST /rest/req_etax_purchase_list` · 요금: 인증 발송 성공 시 20
 
 ### `get_etax_purchase_list` — 전자세금계산서 매입내역 조회 결과
 
-REST: `POST /rest/get_etax_purchase_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_purchase_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6666,7 +6666,7 @@ req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산�
 
 ### `req_etax_sales_summary` — 전자세금계산서 매출 합계표 조회 인증 요청
 
-REST: `POST /rest/req_etax_sales_summary` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_sales_summary` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 매출 합계표 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_sales_summary에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6693,9 +6693,9 @@ REST: `POST /rest/req_etax_sales_summary` · 요금: 인증 발송 성공 시 20
 
 ### `get_etax_sales_summary` — 전자세금계산서 매출 합계표 조회 결과
 
-REST: `POST /rest/get_etax_sales_summary` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_sales_summary` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6711,7 +6711,7 @@ req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산�
 
 ### `req_etax_purchase_summary` — 전자세금계산서 매입 합계표 조회 인증 요청
 
-REST: `POST /rest/req_etax_purchase_summary` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_purchase_summary` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 매입 합계표 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_purchase_summary에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6738,9 +6738,9 @@ REST: `POST /rest/req_etax_purchase_summary` · 요금: 인증 발송 성공 시
 
 ### `get_etax_purchase_summary` — 전자세금계산서 매입 합계표 조회 결과
 
-REST: `POST /rest/get_etax_purchase_summary` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_purchase_summary` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6756,7 +6756,7 @@ req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계�
 
 ### `req_etax_stats` — 전자세금계산서 매입·매출 통계 조회 인증 요청
 
-REST: `POST /rest/req_etax_stats` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_stats` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 매입·매출 통계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_stats에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6783,9 +6783,9 @@ REST: `POST /rest/req_etax_stats` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_stats` — 전자세금계산서 매입·매출 통계 조회 결과
 
-REST: `POST /rest/get_etax_stats` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_stats` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6801,7 +6801,7 @@ req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입
 
 ### `req_etax_client_list` — 전자세금계산서 거래처 목록 조회 인증 요청
 
-REST: `POST /rest/req_etax_client_list` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_client_list` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 거래처 목록 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_client_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6827,9 +6827,9 @@ REST: `POST /rest/req_etax_client_list` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_client_list` — 전자세금계산서 거래처 목록 조회 결과
 
-REST: `POST /rest/get_etax_client_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_client_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6845,7 +6845,7 @@ req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 
 
 ### `req_etax_item_list` — 전자세금계산서 내품목 목록 조회 인증 요청
 
-REST: `POST /rest/req_etax_item_list` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_item_list` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 내품목 목록 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_item_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6871,9 +6871,9 @@ REST: `POST /rest/req_etax_item_list` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_item_list` — 전자세금계산서 내품목 목록 조회 결과
 
-REST: `POST /rest/get_etax_item_list` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_item_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6889,7 +6889,7 @@ req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 �
 
 ### `req_etax_issue` — 전자세금계산서 발급 인증 요청
 
-REST: `POST /rest/req_etax_issue` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_issue` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_issue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6921,9 +6921,9 @@ REST: `POST /rest/req_etax_issue` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_issue` — 전자세금계산서 발급 결과
 
-REST: `POST /rest/get_etax_issue` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_issue` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6939,7 +6939,7 @@ req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급
 
 ### `req_etax_amend` — 수정세금계산서 발급 인증 요청
 
-REST: `POST /rest/req_etax_amend` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_amend` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 수정세금계산서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_amend에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -6972,9 +6972,9 @@ REST: `POST /rest/req_etax_amend` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_amend` — 수정세금계산서 발급 결과
 
-REST: `POST /rest/get_etax_amend` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_amend` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6990,7 +6990,7 @@ req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급
 
 ### `req_etax_status` — 전자세금계산서 전송 상태 조회 인증 요청
 
-REST: `POST /rest/req_etax_status` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_etax_status` · 요금: 인증 발송 성공 시 80P(결과 포함 전액)
 
 전자세금계산서 전송 상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7016,9 +7016,9 @@ REST: `POST /rest/req_etax_status` · 요금: 인증 발송 성공 시 20P
 
 ### `get_etax_status` — 전자세금계산서 전송 상태 조회 결과
 
-REST: `POST /rest/get_etax_status` · 요금: 최초 결과 60P; 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_etax_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7034,7 +7034,7 @@ req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전�
 
 ### `req_vehicle_history` — 차량 통합이력조회 인증 요청
 
-REST: `POST /rest/req_vehicle_history` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_vehicle_history` · 요금: 인증 발송 성공 시 488P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 차량 통합이력조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_vehicle_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7061,9 +7061,9 @@ REST: `POST /rest/req_vehicle_history` · 요금: 인증 발송 성공 시 20P
 
 ### `get_vehicle_history` — 차량 통합이력조회 결과
 
-REST: `POST /rest/get_vehicle_history` · 요금: 최초 결과 468P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_vehicle_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7079,7 +7079,7 @@ req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조�
 
 ### `req_income_bundle` — 소득 통합조회 인증 요청
 
-REST: `POST /rest/req_income_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_income_bundle` · 요금: 인증 발송 성공 시 188P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 소득 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_income_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7102,9 +7102,9 @@ REST: `POST /rest/req_income_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_income_bundle` — 소득 통합조회 결과
 
-REST: `POST /rest/get_income_bundle` · 요금: 최초 결과 168P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_income_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7120,7 +7120,7 @@ req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결�
 
 ### `req_tax_bundle` — 국세 신고·납부 통합조회 인증 요청
 
-REST: `POST /rest/req_tax_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_tax_bundle` · 요금: 인증 발송 성공 시 230P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 국세 신고·납부 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_tax_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7143,9 +7143,9 @@ REST: `POST /rest/req_tax_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_tax_bundle` — 국세 신고·납부 통합조회 결과
 
-REST: `POST /rest/get_tax_bundle` · 요금: 최초 결과 210P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_tax_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7161,7 +7161,7 @@ req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합
 
 ### `req_housing_bundle` — 주택금융 통합조회 인증 요청
 
-REST: `POST /rest/req_housing_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_housing_bundle` · 요금: 인증 발송 성공 시 230P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 주택금융 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7182,9 +7182,9 @@ REST: `POST /rest/req_housing_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_housing_bundle` — 주택금융 통합조회 결과
 
-REST: `POST /rest/get_housing_bundle` · 요금: 최초 결과 210P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_housing_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7200,7 +7200,7 @@ req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조�
 
 ### `req_license_bundle` — 운전·차량 행정 통합조회 인증 요청
 
-REST: `POST /rest/req_license_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_license_bundle` · 요금: 인증 발송 성공 시 146P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 운전·차량 행정 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_license_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7221,9 +7221,9 @@ REST: `POST /rest/req_license_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_license_bundle` — 운전·차량 행정 통합조회 결과
 
-REST: `POST /rest/get_license_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_license_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7239,7 +7239,7 @@ req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 �
 
 ### `req_nhis_bundle` — 건강보험 통합조회·발급 인증 요청
 
-REST: `POST /rest/req_nhis_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_nhis_bundle` · 요금: 인증 발송 성공 시 200P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 건강보험 통합조회·발급을 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7274,9 +7274,9 @@ REST: `POST /rest/req_nhis_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_nhis_bundle` — 건강보험 통합조회·발급 결과
 
-REST: `POST /rest/get_nhis_bundle` · 요금: 최초 결과 180P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_nhis_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7292,7 +7292,7 @@ req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·
 
 ### `req_family_cert_bundle` — 가족관계 증명서 통합발급 인증 요청
 
-REST: `POST /rest/req_family_cert_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_family_cert_bundle` · 요금: 인증 발송 성공 시 146P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 가족관계 증명서 통합발급을 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_family_cert_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7318,9 +7318,9 @@ REST: `POST /rest/req_family_cert_bundle` · 요금: 인증 발송 성공 시 20
 
 ### `get_family_cert_bundle` — 가족관계 증명서 통합발급 결과
 
-REST: `POST /rest/get_family_cert_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_family_cert_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7336,7 +7336,7 @@ req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명�
 
 ### `req_nps_cert_bundle` — 국민연금 증명서 통합발급 인증 요청
 
-REST: `POST /rest/req_nps_cert_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_nps_cert_bundle` · 요금: 인증 발송 성공 시 146P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 국민연금 증명서 통합발급을 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_cert_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7363,9 +7363,9 @@ REST: `POST /rest/req_nps_cert_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_nps_cert_bundle` — 국민연금 증명서 통합발급 결과
 
-REST: `POST /rest/get_nps_cert_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_nps_cert_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7381,7 +7381,7 @@ req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 
 
 ### `req_nps_insolvency_bundle` — 개인회생 국민연금 증빙 통합발급 인증 요청
 
-REST: `POST /rest/req_nps_insolvency_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_nps_insolvency_bundle` · 요금: 인증 발송 성공 시 146P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 개인회생 국민연금 증빙 통합발급을 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_insolvency_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7405,9 +7405,9 @@ REST: `POST /rest/req_nps_insolvency_bundle` · 요금: 인증 발송 성공 시
 
 ### `get_nps_insolvency_bundle` — 개인회생 국민연금 증빙 통합발급 결과
 
-REST: `POST /rest/get_nps_insolvency_bundle` · 요금: 최초 결과 126P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_nps_insolvency_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7423,7 +7423,7 @@ req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국�
 
 ### `req_gov24_bundle` — 민원서류 통합조회 인증 요청
 
-REST: `POST /rest/req_gov24_bundle` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_gov24_bundle` · 요금: 인증 발송 성공 시 1140P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 민원서류 통합조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_gov24_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7472,9 +7472,9 @@ REST: `POST /rest/req_gov24_bundle` · 요금: 인증 발송 성공 시 20P
 
 ### `get_gov24_bundle` — 민원서류 통합조회 결과
 
-REST: `POST /rest/get_gov24_bundle` · 요금: 최초 결과 1120P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_gov24_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7490,7 +7490,7 @@ req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 
 
 ### `req_pkg_driver_hiring_check` — 운전직 채용 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_driver_hiring_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_driver_hiring_check` · 요금: 인증 발송 성공 시 454P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 운전직 채용 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_driver_hiring_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7514,9 +7514,9 @@ REST: `POST /rest/req_pkg_driver_hiring_check` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_driver_hiring_check` — 운전직 채용 패키지 결과
 
-REST: `POST /rest/get_pkg_driver_hiring_check` · 요금: 최초 결과 434P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_driver_hiring_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7532,7 +7532,7 @@ req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채�
 
 ### `req_pkg_career_verification` — 경력 검증 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_career_verification` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_career_verification` · 요금: 인증 발송 성공 시 230P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 경력 검증 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_career_verification에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7574,9 +7574,9 @@ REST: `POST /rest/req_pkg_career_verification` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_career_verification` — 경력 검증 패키지 결과
 
-REST: `POST /rest/get_pkg_career_verification` · 요금: 최초 결과 210P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_career_verification` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7592,7 +7592,7 @@ req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 �
 
 ### `req_pkg_year_end_tax_check` — 연말정산·종소세 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_year_end_tax_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_year_end_tax_check` · 요금: 인증 발송 성공 시 328P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 연말정산·종소세 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_year_end_tax_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7633,9 +7633,9 @@ REST: `POST /rest/req_pkg_year_end_tax_check` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_year_end_tax_check` — 연말정산·종소세 패키지 결과
 
-REST: `POST /rest/get_pkg_year_end_tax_check` · 요금: 최초 결과 308P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_year_end_tax_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7651,7 +7651,7 @@ req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·�
 
 ### `req_pkg_personal_rehabilitation_check` — 개인회생·파산 신청 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_personal_rehabilitation_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_personal_rehabilitation_check` · 요금: 인증 발송 성공 시 650P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 개인회생·파산 신청 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_personal_rehabilitation_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7718,9 +7718,9 @@ REST: `POST /rest/req_pkg_personal_rehabilitation_check` · 요금: 인증 발�
 
 ### `get_pkg_personal_rehabilitation_check` — 개인회생·파산 신청 패키지 결과
 
-REST: `POST /rest/get_pkg_personal_rehabilitation_check` · 요금: 최초 결과 630P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_personal_rehabilitation_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7736,7 +7736,7 @@ req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개�
 
 ### `req_pkg_business_loan_check` — 사업자 대출·정책자금 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_business_loan_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_business_loan_check` · 요금: 인증 발송 성공 시 454P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 사업자 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_business_loan_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7788,9 +7788,9 @@ REST: `POST /rest/req_pkg_business_loan_check` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_business_loan_check` — 사업자 대출·정책자금 패키지 결과
 
-REST: `POST /rest/get_pkg_business_loan_check` · 요금: 최초 결과 434P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_business_loan_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7806,7 +7806,7 @@ req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대�
 
 ### `req_pkg_business_closure_check` — 폐업 정리 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_business_closure_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_business_closure_check` · 요금: 인증 발송 성공 시 314P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 폐업 정리 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_business_closure_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7852,9 +7852,9 @@ REST: `POST /rest/req_pkg_business_closure_check` · 요금: 인증 발송 성�
 
 ### `get_pkg_business_closure_check` — 폐업 정리 패키지 결과
 
-REST: `POST /rest/get_pkg_business_closure_check` · 요금: 최초 결과 294P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_business_closure_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7870,7 +7870,7 @@ req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정�
 
 ### `req_pkg_rental_eligibility_check` — 대여 자격 확인 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_rental_eligibility_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_rental_eligibility_check` · 요금: 인증 발송 성공 시 188P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 대여 자격 확인 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_rental_eligibility_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7890,9 +7890,9 @@ REST: `POST /rest/req_pkg_rental_eligibility_check` · 요금: 인증 발송 성
 
 ### `get_pkg_rental_eligibility_check` — 대여 자격 확인 패키지 결과
 
-REST: `POST /rest/get_pkg_rental_eligibility_check` · 요금: 최초 결과 168P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_rental_eligibility_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7908,7 +7908,7 @@ req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자
 
 ### `req_pkg_traffic_accident_check` — 교통사고 처리 패키지 인증 요청
 
-REST: `POST /rest/req_pkg_traffic_accident_check` · 요금: 인증 발송 성공 시 20P
+REST: `POST /rest/req_pkg_traffic_accident_check` · 요금: 인증 발송 성공 시 244P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
 
 교통사고 처리 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_traffic_accident_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
 
@@ -7938,9 +7938,9 @@ REST: `POST /rest/req_pkg_traffic_accident_check` · 요금: 인증 발송 성�
 
 ### `get_pkg_traffic_accident_check` — 교통사고 처리 패키지 결과
 
-REST: `POST /rest/get_pkg_traffic_accident_check` · 요금: 최초 결과 224P(고른 항목·조회 범위에 따라 달라짐); 대기·유효기간 내 재조회 무료
+REST: `POST /rest/get_pkg_traffic_accident_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
 
-req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7978,7 +7978,7 @@ Analyze a Korean real estate registry certificate text for risk. 등기부등본
 
 REST: `POST /rest/registry_ai_analysis` · 요금: 분석 성공 시 150P, 경매 진행 정보 결합(auction_lookup) 성공 시 190P (입력 오류·판독 실패·분석 실패는 0P)
 
-Analyze a Korean real estate registry certificate for auction rights. 등기부등본 원문(text)·PDF(base64)·등기 열람 작업 ID(job_id) 중 하나를 주면 말소기준권리, 인수·소멸 권리, 대항력 있는 임차인, 배당 예상을 정리합니다. 여러 등기부(최대 4)와 매각물건명세서(1)는 documents 로 함께 보내 종합 분석합니다. auction_lookup 을 켜면 법원 경매 진행 정보를 결합하고, 결과가 갈릴 수 있는 가정(보증기관 승계분 최우선변제, 신청채권자 청구액 기준)은 반대 가정의 배당표를 alternatives 로 함께 돌려줍니다. 분석이 성공했을 때만 40P(결합 성공 시 80P)가 차감됩니다.
+Analyze a Korean real estate registry certificate for auction rights. 등기부등본 원문(text)·PDF(base64)·등기 열람 작업 ID(job_id) 중 하나를 주면 말소기준권리, 인수·소멸 권리, 대항력 있는 임차인, 배당 예상을 정리합니다. 여러 등기부(최대 4)와 매각물건명세서(1)는 documents 로 함께 보내 종합 분석합니다. auction_lookup 을 켜면 법원 경매 진행 정보를 결합하고, 결과가 갈릴 수 있는 가정(보증기관 승계분 최우선변제, 신청채권자 청구액 기준)은 반대 가정의 배당표를 alternatives 로 함께 돌려줍니다. 분석이 성공했을 때만 150P(결합 성공 시 190P)가 차감됩니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7993,7 +7993,7 @@ Analyze a Korean real estate registry certificate for auction rights. 등기부�
 | `price_round` | `integer` | 선택 / optional | 매각물건명세서의 몇 회차 최저가를 기준으로 할지(1~20, 선택) |
 | `tenants` | `array` | 선택 / optional | 알고 있는 임차인 정보 배열(최대 20건, 선택). 각 항목은 unit(호실)·deposit(보증금)·move_in(전입일)·fixed_date(확정일자) 등을 담는다 |
 | `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식은 요금에 영향 없음 |
-| `auction_lookup` | `boolean` | 선택 / optional | true 면 법원 경매 진행 정보(회차별 유찰·다음 매각기일·청구금액)를 결합한다. 조회 성공 80P, 조회 실패 시 40P(선택) |
+| `auction_lookup` | `boolean` | 선택 / optional | true 면 법원 경매 진행 정보(회차별 유찰·다음 매각기일·청구금액)를 결합한다. 조회에 성공하면 40P가 더해진다(선택) |
 | `case_no` | `string` | 선택 / optional | 결합할 경매 사건번호(예: 2024타경50731). 생략하면 매각물건명세서의 사건번호(선택) |
 | `court` | `string` | 선택 / optional | 관할 법원 이름(예: 수원지방법원). 생략하면 매각물건명세서의 법원(선택) |
 | `item_no` | `integer` | 선택 / optional | 경매 물건번호(1~999, 선택) |
@@ -8008,9 +8008,9 @@ Analyze a Korean real estate registry certificate for auction rights. 등기부�
 
 ### `registry_realestate_ai` — 부동산 등기 열람 + AI 권리분석
 
-REST: `POST /rest/registry_realestate_ai` · 요금: 열람 1300P(접수 때) + 분석 성공 시 150P
+REST: `POST /rest/registry_realestate_ai` · 요금: 접수 때 1450P(열람 1300P + 분석 150P), 결과 1회 무료, 2회부터 회당 30P
 
-View a Korean real estate registry and analyze its rights in two steps. 1단계: pin(부동산고유번호) 또는 query(주소)로 호출하면 등기 열람을 접수하고 job_id 를 돌려줍니다(열람 1300P). 2단계: 같은 Tool 에 job_id 를 넣어 다시 호출하면 열람이 끝난 등기부를 AI 로 분석합니다(성공 40P). 아직 열람 중이면 무과금으로 준비 중을 알려주니 잠시 뒤 다시 호출하세요. 열람 과금이 크므로 사용자 확인 후 호출하세요.
+View a Korean real estate registry and analyze its rights in two steps. 1단계: pin(부동산고유번호) 또는 query(주소)로 호출하면 등기 열람과 분석을 접수하고 전액 1450P 를 결제한 뒤 job_id 를 돌려줍니다. 2단계: 같은 Tool 에 job_id 를 넣어 다시 호출하면 열람이 끝난 등기부의 AI 분석 결과를 돌려줍니다(1회 무료, 2회부터 회당 30P). 아직 열람 중이면 무과금으로 준비 중을 알려주니 잠시 뒤 다시 호출하세요. 열람 과금이 크므로 사용자 확인 후 호출하세요.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8025,7 +8025,7 @@ View a Korean real estate registry and analyze its rights in two steps. 1단계:
 | `price_round` | `integer` | 선택 / optional | 매각물건명세서의 몇 회차 최저가를 기준으로 할지(1~20, 선택) |
 | `tenants` | `array` | 선택 / optional | 알고 있는 임차인 정보 배열(최대 20건, 선택). 각 항목은 unit(호실)·deposit(보증금)·move_in(전입일)·fixed_date(확정일자) 등을 담는다 |
 | `format` | `string` (json / both) | 선택 / optional | 응답 형식. json(기본)·both(JSON 에 보고서 PDF base64 포함). 형식은 요금에 영향 없음 |
-| `auction_lookup` | `boolean` | 선택 / optional | true 면 법원 경매 진행 정보(회차별 유찰·다음 매각기일·청구금액)를 결합한다. 조회 성공 80P, 조회 실패 시 40P(선택) |
+| `auction_lookup` | `boolean` | 선택 / optional | true 면 법원 경매 진행 정보(회차별 유찰·다음 매각기일·청구금액)를 결합한다. 조회에 성공하면 40P가 더해진다(선택) |
 | `case_no` | `string` | 선택 / optional | 결합할 경매 사건번호(예: 2024타경50731). 생략하면 매각물건명세서의 사건번호(선택) |
 | `court` | `string` | 선택 / optional | 관할 법원 이름(예: 수원지방법원). 생략하면 매각물건명세서의 법원(선택) |
 | `item_no` | `integer` | 선택 / optional | 경매 물건번호(1~999, 선택) |
@@ -11518,7 +11518,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `registry_case_status` | 등기신청사건 처리현황 | Check the processing status of a real estate or corporate registration application in Korea once, without a receipt number. | `target_type` |
 | `sanctions_screening` | 제재명단 조회(AML 스크리닝) | Screen a name against public sanctions lists for AML / counterparty due diligence. | `name` |
 | `registry_ai_analysis` | 등기부등본 AI 권리분석 | Analyze a Korean real estate registry certificate for auction rights. | — |
-| `registry_realestate_ai` | 부동산 등기 열람 + AI 권리분석 | View a Korean real estate registry and analyze its rights in two steps. 1단계: pin(부동산고유번호) 또는 query(주소)로 호출하면 등기 열람을 접수하고 job_id 를 돌려줍니다(열람 1300P). 2단계: 같은 Tool 에 job_id 를 넣어 다시 호출하면 열람이 끝난 등기부를 AI 로 분석합니다(성공 40P). | — |
+| `registry_realestate_ai` | 부동산 등기 열람 + AI 권리분석 | View a Korean real estate registry and analyze its rights in two steps. 1단계: pin(부동산고유번호) 또는 query(주소)로 호출하면 등기 열람과 분석을 접수하고 전액 1450P 를 결제한 뒤 job_id 를 돌려줍니다. 2단계: 같은 Tool 에 job_id 를 넣어 다시 호출하면 열람이 끝난 등기부의 AI 분석 결과를 돌려줍니다(1회 무료, 2회부터 회당 30P). 아직 열람 중이면 무과금으로 준비 중을 알려주니 잠시 뒤 다시 호출하세요. 열람 과금이 크므로 사용자 확인 후 호출하세요. | — |
 | `court_auction_rights_ai_request` | 경매 물건 권리분석 요청(등기 직접 입력) | Start an AI rights analysis of a Korean court auction item using registries the user already has. | `court`, `case_no`, `item_no` |
 | `court_auction_rights_ai_result` | 경매 물건 권리분석 결과(등기 직접 입력) | Get the result of court_auction_rights_ai_request. | `job_id` |
 | `court_auction_total_ai_request` | 경매 물건 토탈 권리분석 요청(등기 발급 포함) | Start a full AI rights analysis of a Korean court auction item, including registry retrieval. | `court`, `case_no`, `item_no` |

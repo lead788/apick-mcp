@@ -166,8 +166,8 @@ test('배포 대상 711개 목록과 Business 절 354개·Web 35개 상세·상�
 		for (const section of sections) assert.ok(detail.includes('result.' + section), bundle + ' / ' + section);
 	}
 	for (const field of ['year', 'use_purpose', 'submit_to', 'delivery', 'business_no', 'agreed', 'bind_id']) assert.ok(tools.includes('`' + field + '`'), field);
-	assert.match(tools, /최초 결과 84P/);
-	assert.match(tools, /최초 결과 126P/);
+	assert.match(tools, /결과 단가 84P/);
+	assert.match(tools, /결과 단가 126P/);
 	for (const name of names) {
 		assert.ok(listed.includes(name), name);
 		assert.ok(readme.includes('`' + name + '`'), name);
@@ -180,7 +180,7 @@ test('배포 대상 711개 목록과 Business 절 354개·Web 35개 상세·상�
 	assert.match(tools, /업무 상태 오류는 `isError: false`/);
 	const pkg = JSON.parse(read('package.json'));
 	const lock = JSON.parse(read('package-lock.json'));
-	assert.equal(pkg.version, '5.33.2');
+	assert.equal(pkg.version, '5.33.3');
 	assert.equal(lock.version, pkg.version);
 	assert.equal(lock.packages[''].version, pkg.version);
 	// 공개 JSON-RPC 예시도 실제 목록의 Tool을 참조해야 한다. skills 서버는 all 과 별도 목록이다.

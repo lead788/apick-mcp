@@ -1,3 +1,10 @@
+## 5.33.3 (2026-12-22)
+
+- 요금 안내를 새 요금으로 갱신했습니다: 접수할 때 전액을 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 20P입니다.
+- 등기·경매 AI 권리분석도 접수할 때 분석료까지 결제하고, 결과는 1회 무료, 2회부터 회당 30P입니다.
+- `TOOLS.md`·`README.md`·`reference/` 의 도구별 요금을 운영 기준으로 맞췄습니다. 브리지 동작은 바뀌지 않았습니다.
+- Pricing notes updated: the full price is paid once at submission; the first result delivery is free and each delivery from the second costs 20P. Registry and auction AI analyses are also paid in full at submission; the first result is free, then 30P per delivery. No bridge changes.
+
 ## 5.33.1 (2026-12-22)
 
 - README 의 전체 상품 표를 최신 상품 목록(539개)으로 갱신했습니다.

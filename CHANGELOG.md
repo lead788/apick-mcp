@@ -1,3 +1,9 @@
+## 5.35.0 (2026-12-23)
+
+- 파일 변환 Tool 3개를 추가했습니다: `file_convert`(한글·워드·엑셀·PPT·이메일·전자책·이미지 등), `hwp_to_pdf`, `file_to_markdown`.
+- `docx_to_pdf` 는 DOC·XLSX·PPTX·HWP·HWPX 도 받습니다. 브리지 동작은 바뀌지 않았습니다.
+- Added 3 file conversion tools: `file_convert`, `hwp_to_pdf` and `file_to_markdown`. `docx_to_pdf` accepts more document formats. No bridge changes.
+
 ## 5.34.0 (2026-12-22)
 
 - 한 번에 조회하는 패키지 6종의 Tool 10개를 추가했습니다: 자동차 종합(`pkg_vehicle_total_check`), 부동산 통합(`pkg_realestate_total_check`), 헬스케어·부가가치세·가맹점 매출·거래처 검증 서류(`req_/get_pkg_*_check`).

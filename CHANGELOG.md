@@ -1,3 +1,9 @@
+## 5.36.0 (2026-12-23)
+
+- 실서버에 이미 있던 Tool 9개를 문서와 목록에 추가했습니다(전체 736개): 워터마크 제거 `remove_watermark_image`·`remove_watermark_pdf`·`remove_watermark_video`, 부동산 `building_std_value`·`house_market_value`, 지적도·임야도 등본 `req_cadastral_map`·`get_cadastral_map`·`req_forest_map`·`get_forest_map`.
+- 브리지 동작은 바뀌지 않았습니다.
+- Documented 9 tools that were already live: watermark removal, property value lookups, and cadastral/forest map issuance. No bridge changes.
+
 ## 5.35.0 (2026-12-23)
 
 - 파일 변환 Tool 3개를 추가했습니다: `file_convert`(한글·워드·엑셀·PPT·이메일·전자책·이미지 등), `hwp_to_pdf`, `file_to_markdown`.

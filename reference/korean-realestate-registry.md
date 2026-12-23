@@ -121,6 +121,7 @@ curl -X POST https://apick.app/rest/registry_jobs/JOB_ID/download \
 | `usage` | string | 선택 / Optional | `view`(열람) 또는 `issue`(발급). 기본 `view`. | `view` (view) or `issue` (issue). Default `view`. |
 | `record_scope` | string | 선택 / Optional | `all`(전부) / `part`(일부). 기본 `all`. | `all` (everything) / `part` (partial). Default `all`. |
 | `include_cancelled` | boolean | 선택 / Optional | 말소사항 포함 여부입니다. 기본 `true`. | Whether to include cancelled entries. Default `true`. |
+| `extras.joint_collateral` | boolean | 선택 / Optional | 공동담보목록 포함 여부입니다. 기본 `true`. `false`면 목록이 온라인 발급 한도를 넘을 때만 빼고 발급합니다. 폼으로 보낼 때 이름은 `extras[joint_collateral]`입니다. | Whether to include the joint collateral list. Default `true`. With `false`, the list is dropped only when it exceeds the online issuance limit. The form field name is `extras[joint_collateral]`. |
 | `publish_resident_no` | boolean | 선택 / Optional | 주민등록번호 공개 여부입니다. 기본 `false`. | Whether to reveal the resident registration number. Default `false`. |
 | `idempotency_key` | string | 선택 / Optional | 같은 요청을 두 번 발급·과금하지 않도록 막는 키(8~128자)입니다. 네트워크 오류로 다시 보낼 때 같은 값을 쓰면 추가 과금 없이 기존 작업의 PDF를 돌려줍니다. 생략해도 같은 요청을 다시 보내면 기존 작업을 그대로 돌려주며, 새로 발급받으려면 새 키를 보내세요. | Key (8~128 characters) that prevents the same request from being issued and billed twice. Resending with the same value after a network error returns the PDF of the existing job without extra charge. Even if omitted, resending the same request returns the existing job as is; to get a new issuance, send a new key. |
 

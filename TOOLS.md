@@ -5,7 +5,7 @@
 **736 tools** in the combined `all` server: 735 domain tools across **9 domain servers** plus `find_tools`.
 통합 서버 `all` 에 **Tool 736개**: 분야별 서버 9개의 Tool 735개와 `find_tools`.
 
-5.36.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-736)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.36.1 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-736)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -2697,8 +2697,9 @@ View and issue a real estate registry certificate in one call.
 | `index` | `integer` | 선택 / optional | 주소(query) 접수 때 입력 주소와 맞는 결과 중 순번(1부터), 기본 1(맨 위) |
 | `usage` | `string` (view / issue / transfer-gov24 / transfer-court) | 선택 / optional | 열람(view)·발급(issue) 등, 기본 view |
 | `record_scope` | `string` (all / part) | 선택 / optional | 전부(all)·일부(part), 기본 all |
-| `include_cancelled` | `boolean` | 선택 / optional | 말소사항 포함 여부, 기본 true |
+| `include_cancelled` | `boolean` | 선택 / optional | 말소사항 포함 여부, 기본 true. false면 현재 유효사항만 |
 | `publish_resident_no` | `boolean` | 선택 / optional | 주민등록번호 공개 여부, 기본 false |
+| `extras` | `object` | 선택 / optional | { joint_collateral: false }를 보내면 공동담보목록이 온라인 발급 한도를 넘을 때만 빼고 발급. 기본은 포함 |
 | `idempotency_key` | `string` | 선택 / optional | 중복 결제 방지 키. 같은 키로 다시 호출하면 기존 작업의 PDF를 받습니다 |
 
 ```json
@@ -2721,6 +2722,10 @@ View and issue a corporate registry certificate in one call.
 | `biz_no` | `string` | 선택 / optional | 사업자등록번호 10자리(corp_reg_no가 없을 때) |
 | `index` | `integer` | 선택 / optional | 검색 결과 행 번호(1부터), 기본 1 |
 | `usage` | `string` (view / issue) | 선택 / optional | 열람(view)·발급(issue), 기본 view |
+| `include_cancelled` | `boolean` | 선택 / optional | 말소사항 포함 여부, 기본 true. false면 현재 유효사항만 |
+| `include_branches` | `boolean` | 선택 / optional | 지점/분사무소 포함 여부, 기본 true. 과다등기면 false로 빼고 다시 접수 |
+| `include_managers` | `boolean` | 선택 / optional | 지배인/대리인 포함 여부, 기본 true. 과다등기면 false로 빼고 다시 접수 |
+| `overload_fallback` | `boolean` | 선택 / optional | 지점/분사무소·지배인/대리인 중 하나만 선택할 수 있는 법인의 처리. 기본은 실패 처리, true면 가능한 항목만 남겨 발급 |
 | `idempotency_key` | `string` | 선택 / optional | 중복 결제 방지 키. 같은 키로 다시 호출하면 기존 작업의 PDF를 받습니다 |
 
 ```json

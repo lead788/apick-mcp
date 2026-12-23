@@ -1,3 +1,9 @@
+## 5.36.1 (2026-12-23)
+
+- 등기 열람·발급 Tool 문서에 새 입력값을 추가했습니다: 법인 `include_cancelled`·`include_branches`·`include_managers`·`overload_fallback`, 부동산 `extras.joint_collateral`. 과다등기로 실패하면 항목을 빼고 다시 접수할 수 있습니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Documented new registry options for leaving out items when a registry is oversized. No bridge changes.
+
 ## 5.36.0 (2026-12-23)
 
 - 실서버에 이미 있던 Tool 9개를 문서와 목록에 추가했습니다(전체 736개): 워터마크 제거 `remove_watermark_image`·`remove_watermark_pdf`·`remove_watermark_video`, 부동산 `building_std_value`·`house_market_value`, 지적도·임야도 등본 `req_cadastral_map`·`get_cadastral_map`·`req_forest_map`·`get_forest_map`.

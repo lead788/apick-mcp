@@ -16,7 +16,7 @@
 | 경매 예상 낙찰가 | `court_auction_estimate` | Estimate the likely winning bid range from appraisal price, failed count and comparable court auction sales. 감정가·최저가·유찰 횟수가 같은 용도·지역의 과거 매각 표본으로 예상 낙찰가 범위와 낙찰 확률을 계산합니다. 표본이 10건 미만이면 값을 만들지 않고 무과금 오류로 응답합니다. |
 | 경매 지역·용도 통계 | `court_auction_stats` | Aggregate Korean court auction sale rate, failed rate and bid ratio by region, property kind and period. 기간·지역·용도별 매각 건수·유찰 건수·낙찰률·낙찰가율·평균 유찰 횟수를 집계합니다. 매각·유찰 결과가 있는 물건만 표본으로 씁니다. |
 | 경매 시세 비교 | `court_auction_market` | Compare a court auction appraisal and minimum price with recent real transaction medians in the same district and property type. 같은 시군구·유형의 최근 실거래 중위 금액과 감정가·최저가를 비교합니다. 경매 색인에 면적이 없어 총 거래금액 기준이며 면적 보정은 하지 않습니다. |
-| 경매 권리관계 요약 | `court_auction_rights` | Summarize Korean court auction distribution claims, interested persons, related cases and risk signals. 배당요구·이해관계인·관련사건·기일을 실시간으로 읽어 공유자·지분, 배당요구, 3회 이상 유찰, 임박한 매각기일을 위험 신호로 요약합니다. 이름·상세주소는 돌려주지 않습니다. |
+| 경매 권리관계 요약 | `court_auction_rights` | Summarize Korean court auction distribution claims, interested persons, related cases and risk signals. 배당요구·이해관계인·관련사건·기일을 읽어 공유자·지분, 배당요구, 3회 이상 유찰, 임박한 매각기일을 위험 신호로 요약합니다. 이름·상세주소는 돌려주지 않습니다. |
 | 경매 종합 보고서 | `court_auction_report` | One court auction report combining estimated winning bid, regional stats, market comparison and rights summary. 한 물건의 예상 낙찰가·지역 통계·시세 비교·권리관계 요약을 한 번의 호출로 묶습니다. 느린 항목이 제한 시간을 넘기면 partial=true 와 source_status 로 실패 사유를 알려 |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
@@ -55,10 +55,12 @@ curl -X POST https://apick.app/rest/court_auction_estimate \
     "success": 1,
     "query": "서울특별시 강서구 등촌동 123-4",
     "match_type": "partial",
+    "match_reason": "lot_partial",
     "total": 1,
     "matches": [
       {
         "match_score": 80,
+        "match_reason": "lot_partial",
         "caseNo": "2025타경12345",
         "court": "서울남부지방법원",
         "courtCode": "B000230",
@@ -72,6 +74,7 @@ curl -X POST https://apick.app/rest/court_auction_estimate \
         "status": "bidding"
       }
     ],
+    "guidance": "비슷한 물건입니다. match_score와 소재지·사건번호를 확인해 주세요.",
     "synced_at": "2026-12-12T01:10:00.000Z"
   },
   "api": {
@@ -88,8 +91,10 @@ curl -X POST https://apick.app/rest/court_auction_estimate \
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
 | `data.match_type` | string | exact 정확 일치, partial 일부 일치, none 후보 없음 | exact = exact match, partial = partial match, none = no candidates |
+| `data.match_reason` | string | 최고 후보의 일치 근거입니다. lot_exact, lot_partial, road_exact, road_match, lotno, tokens 중 하나 | Why the top candidate matched: one of lot_exact, lot_partial, road_exact, road_match, lotno, tokens |
+| `data.guidance` | string | 부분 일치·후보 없음일 때 다음에 확인할 내용 | What to check next when the match is partial or there is no candidate |
 | `data.total` | integer | 일치 점수가 있는 후보 전체 수 | Total number of candidates that have a match score |
-| `data.matches[]` | array | match_score와 물건 요약. 물건 필드는 법원 경매 목록 검색과 같습니다 | match_score and an item summary. Item fields are the same as in the court auction list search |
+| `data.matches[]` | array | match_score·match_reason과 물건 요약. 물건 필드는 법원 경매 목록 검색과 같습니다 | match_score, match_reason and an item summary. Item fields are the same as in court auction search |
 | `data.synced_at` | string | 색인을 마지막으로 갱신한 시각 | When the index was last refreshed |
 | `api.success` | boolean | 요청이 처리됐는지 나타냅니다. | Indicates whether the request was processed. |
 | `api.cost` | integer | 이번 요청에 차감된 포인트입니다. 오류면 0입니다. | Points deducted for this request. 0 on error. |
@@ -136,11 +141,12 @@ curl -X POST https://apick.app/rest/court_auction_stats \
       "saleDate": "2026-12-22"
     },
     "estimate": {
-      "low": 286000000,
-      "mid": 312000000,
-      "high": 341000000,
+      "low": 300096000,
+      "mid": 311904000,
+      "high": 330912000,
       "currency": "KRW",
-      "basis": "감정가 × 같은 조건 매각 낙찰가율 사분위",
+      "method": "minimum",
+      "basis": "최저매각가격 × 같은 조건 매각의 최저가 대비 낙찰가율 사분위",
       "minimum_price": 288000000
     },
     "confidence": "medium",
@@ -157,6 +163,13 @@ curl -X POST https://apick.app/rest/court_auction_stats \
         "median_pct": 68.4,
         "p25_pct": 63.6,
         "p75_pct": 75.8
+      },
+      "minimum_ratio": {
+        "sample_count": 46,
+        "avg_pct": 109.6,
+        "median_pct": 108.3,
+        "p25_pct": 104.2,
+        "p75_pct": 114.9
       }
     },
     "comparables": [
@@ -165,6 +178,7 @@ curl -X POST https://apick.app/rest/court_auction_stats \
         "sale_price": 318000000,
         "appraised_price": 450000000,
         "bid_ratio_pct": 70.7,
+        "minimum_ratio_pct": 110.4,
         "failed_count": 2,
         "property_kind": "아파트",
         "sigungu": "강서구"
@@ -186,7 +200,8 @@ curl -X POST https://apick.app/rest/court_auction_stats \
 | --- | --- | --- | --- |
 | `data.item` | object | 감정가·최저가·유찰 횟수·매각기일 등 물건 요약 | Item summary: appraised value, minimum bid, failed-bid count, sale date, etc. |
 | `data.estimate` | object | low·mid·high 예상 낙찰가(원). 최저매각가격 아래로 내려가지 않게 보정 | low, mid and high estimated winning bids (KRW), adjusted so they never fall below the minimum sale price |
-| `data.basis` | object | 표본 수·낙찰률·낙찰가율 사분위·신뢰도 | Sample size, winning rate, winning-price ratio quartiles and confidence |
+| `data.estimate.method` | string | minimum(최저가 × 최저가 대비 낙찰가율) / appraised(감정가 × 감정가 대비 낙찰가율) | minimum (minimum price x bid ratio to minimum price) / appraised (appraised value x bid ratio to appraised value) |
+| `data.basis` | object | 표본 수·낙찰률·낙찰가율 사분위(bid_ratio 감정가 대비, minimum_ratio 최저가 대비)·신뢰도 | Sample count, sale rate, bid ratio quartiles (bid_ratio against the appraised value, minimum_ratio against the minimum price) and confidence |
 | `data.comparables[]` | array | 최근 매각 표본 5건(주소 제외) | Five recent sale samples (addresses excluded) |
 | `data.confidence` | string | high(100건 이상), medium(30건 이상), low | high (100+ samples), medium (30+ samples), low |
 | `api.success` | boolean | 요청이 처리됐는지 나타냅니다. | Indicates whether the request was processed. |

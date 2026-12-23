@@ -405,9 +405,9 @@ Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. T
 
 | Tool | What it does / 하는 일 |
 | --- | --- |
-| `court_auction_photos` | Reserves points for an auction photo job · 경매 물건 사진 작업 접수·과금 |
-| `court_auction_docs` | Reserves points for an auction document job · 경매 문서 작업 접수·과금 |
-| `court_auction_appraisal` | Reserves points for an auction appraisal report job · 경매 감정평가서 작업 접수·과금 |
+| `court_auction_photos` | Returns auction item photos and charges points; not charged when not ready yet · 경매 물건 사진 조회·과금(아직 준비되지 않았으면 과금 없음) |
+| `court_auction_docs` | Returns auction documents and charges points; not charged when not ready yet · 경매 문서 조회·과금(아직 준비되지 않았으면 과금 없음) |
+| `court_auction_appraisal` | Returns the auction appraisal report and charges points; not charged when not ready yet · 경매 감정평가서 조회·과금(아직 준비되지 않았으면 과금 없음) |
 | `llm_sessions` | Creates, resets or deletes stored conversations · 대화 세션 생성·초기화·삭제 |
 | `req_employment` | Requests phone approval and charges the full price · 재직·보험료 확인 인증 요청·전액 결제 |
 | `get_employment` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |

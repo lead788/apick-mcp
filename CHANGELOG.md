@@ -1,3 +1,10 @@
+## 5.36.2 (2026-12-23)
+
+- 법원 경매 Tool 문서를 현재 응답에 맞췄습니다: 사진·문서·감정평가서는 바로 돌려주고, 아직 준비되지 않은 물건은 과금 없이 `COURT_AUCTION_NOT_PREPARED`(422)로 답합니다. 안내된 시간 뒤 같은 요청을 다시 보내면 됩니다.
+- `court_auction_search` 의 새 조건(`case_no`, `status` 의 `ended`·`sold`·`failed`)과 0건 무과금, `court_auction` 의 `detail`·`item_no` 를 문서에 추가했습니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Updated the court auction tool docs: photos, documents and appraisals are returned right away, or `COURT_AUCTION_NOT_PREPARED` (422) at no charge when not ready yet. No bridge changes.
+
 ## 5.36.1 (2026-12-23)
 
 - 등기 열람·발급 Tool 문서에 새 입력값을 추가했습니다: 법인 `include_cancelled`·`include_branches`·`include_managers`·`overload_fallback`, 부동산 `extras.joint_collateral`. 과다등기로 실패하면 항목을 빼고 다시 접수할 수 있습니다.

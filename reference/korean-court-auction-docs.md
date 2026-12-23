@@ -12,7 +12,7 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 법원 경매 문서 조회 | (REST 전용 / REST only) | - |
+| 법원 경매 문서 조회 | `court_auction_docs` | Get Korean court auction documents: the sale item specification (page images, image PDF and structured JSON) and the site survey report (structured JSON). 법원 경매 물건의 매각물건명세서(쪽 이미지·이미지 PDF·판독 JSON)와 현황조사서(정형 JSON)를 받습니다. d |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -32,9 +32,9 @@
 | `court` | string | 필수 / Required | 법원 이름 또는 법원 코드(`B` + 숫자, 예 `B000210`)입니다. 이름은 앞부분만 넣어도 됩니다(`서울중앙`). 목록 검색 응답의 `courtCode`를 그대로 보내는 것이 가장 정확합니다. | Court name or court code (`B` + digits, e.g., `B000210`). A leading part of the name is enough (`서울중앙`). Sending the `courtCode` from the list search response as-is is the most accurate. |
 | `case_no` | string | 필수 / Required | 사건번호입니다. 예: `2025타경12345` | Case number. Example: `2025타경12345` |
 | `item_no` | integer | 필수 / Required | 물건 번호입니다(1 이상). 예: `1` | Item number (1 or more). Example: `1` |
-| `doc_type` | string | 선택 / Optional | 받을 문서 종류입니다. `specification` · `status_report` · `all` 중 하나이며 생략하면 `all`입니다. 그 밖의 문서 종류(`appraisal`·`distribution`·`residence_register`)는 제공하지 않아 거절됩니다. 아래 문서 종류 표를 보세요. | Document type to receive. One of `specification`, `status_report`, `all`; `all` if omitted. Other document types (`appraisal`, `distribution`, `residence_register`) are not provided and are rejected. See the document type table below. |
+| `doc_type` | string | 선택 / Optional | 받을 문서 종류입니다. `specification` · `status_report` · `appraisal` · `all` 중 하나이며 생략하면 `all`입니다. `distribution`·`residence_register`는 제공하지 않아 거절됩니다. 아래 문서 종류 표를 보세요. | Document type to receive: one of `specification`, `status_report`, `appraisal` or `all`. Defaults to `all`. `distribution` and `residence_register` are not provided and are rejected. |
 | `idempotency_key` | string | 선택 / Optional | 같은 요청을 두 번 접수·과금하지 않도록 막는 키(최대 64자)입니다. 응답을 못 받아 다시 보낼 때 같은 값을 쓰면 기존 작업을 돌려줍니다. 같은 키로 다른 요청을 보내면 거절됩니다. | Key that prevents the same request from being submitted and charged twice (up to 64 characters). Using the same value when resending after a lost response returns the existing job. Sending a different request with the same key is rejected. |
-| `job_id` | string | 필수 / Required | 접수 응답의 작업 번호입니다. 접수한 계정으로만 조회됩니다. | Job number from the submission response. Only the submitting account can query it. |
+| `job_id` | string | 필수 / Required | 자료 요청 응답의 작업 번호입니다. 요청한 계정으로만 조회됩니다. | Job number from the file request response. Only the requesting account can query it. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -42,7 +42,7 @@
 {
   "data": {
     "job_id": "8f3a1c0d5e7b4a29b6d1c2e3f4a5b6c7",
-    "source": "대한민국법원 법원경매정보",
+    "source": "(기관명)",
     "status": "ready",
     "success": 1,
     "doc_count": 2,
@@ -141,9 +141,7 @@
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
 | `data.job_id` | string | 작업 번호입니다. 상태 조회와 파일 내려받기에 씁니다. | Job number. Used for status lookup and file download. |
-| `data.status` | string | preparing(준비 중) · ready(준비 완료) · failed(실패, 환불) | preparing (in preparation) · ready (ready) · failed (failed, refunded) |
-| `data.estimate_seconds` | integer | 준비 중일 때 예상 대기 시간(초)입니다. | Estimated wait time (seconds) while preparing. |
-| `data.notice` | string | 새벽 1시~6시 접수처럼 처리가 늦어질 수 있을 때만 안내 문구가 옵니다. | A notice is included only when processing may be delayed, such as for requests submitted between 1 AM and 6 AM. |
+| `data.status` | string | 자료가 함께 오면 ready입니다. | ready when the files are included. |
 | `data.doc_type` | string | 요청한 문서 종류입니다. | Requested document type. |
 | `data.publish_from · publish_until` | string | 이 문서 종류의 공개 구간입니다(YYYY-MM-DD). 구간이 정해진 종류에만 옵니다. | Disclosure period for this document type (YYYY-MM-DD). Present only for types with a defined period. |
 | `data.docs[]` | array | 문서 파일 목록입니다. 매각물건명세서는 이미지로 만든 PDF 한 개(application/pdf), 현황조사서는 JSON 파일(application/json)입니다. 준비 완료일 때만 옵니다. | List of document files. The sale specification is a single PDF made from images (application/pdf); the status report is a JSON file (application/json). Present only when ready. |
@@ -161,8 +159,9 @@
 | `data.charged_point` | integer | 이 작업으로 확정 차감된 포인트입니다. | Points finalized and charged for this job. |
 | `data.expires_at` | string | 파일을 받을 수 있는 마지막 시각입니다(준비 후 48시간). | Last time the files can be downloaded (48 hours after preparation). |
 | `data.cached` | boolean | 이미 준비돼 있던 문서 묶음을 바로 받았으면 true입니다(요금은 같습니다). | true if an already prepared document bundle was received immediately (the fee is the same). |
-| `data.source` | string | 표시 문구입니다. 값은 대한민국법원 법원경매정보입니다. | Display text. The value is 대한민국법원 법원경매정보. |
-| `api.cost` | integer | 이번 응답에서 차감된 포인트입니다. 준비 중이면 0, 바로 준비돼 오면 120입니다. | Points charged in this response. 0 while preparing, 120 if it was ready immediately. |
+| `api.cost` | integer | 이번 응답에서 차감된 포인트입니다. 자료를 받으면 120, 상태 조회는 0입니다. | Points charged for this response: 120 when files are returned, 0 for a status check. |
 | `본문` | string | PDF·이미지(PNG)·JSON 파일 바이너리입니다. 요청한 kind(pdf·image·text·json)와 seq는 응답의 url에 이미 들어 있습니다. | Binary of the PDF, image (PNG), or JSON file. The requested kind (pdf·image·text·json) and seq are already included in the response url. |
+| `헤더` | string | Content-Type, Content-Disposition, X-Apick-Job(작업 번호), X-Apick-Expires-At(받을 수 있는 마지막 시각) | Content-Type, Content-Disposition, X-Apick-Job (job number) and X-Apick-Expires-At (last time the file can be downloaded) |
+| `오류` | string | JSON 오류 본문으로 옵니다. 보관 기간이 지났으면 410(COURT_AUCTION_FILE_EXPIRED)입니다. | Returned as a JSON error body. 410 (COURT_AUCTION_FILE_EXPIRED) once the retention period has passed. |
 
 

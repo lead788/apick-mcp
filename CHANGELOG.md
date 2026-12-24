@@ -1,3 +1,10 @@
+## 5.39.0 (2026-12-24)
+
+- 묶음 조회 Tool 8개를 추가했습니다(전체 745개): `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle`.
+- 성공한 조회가 하나라도 있으면 묶음 요금을 한 번 과금하고, 전부 실패하면 과금하지 않습니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Added 8 one-call bundle tools. No bridge changes.
+
 ## 5.38.0 (2026-12-24)
 
 - 개발 업무별 MCP 서버 5종(ERP·인트라넷·CRM·HR·커머스)을 README 에 소개했습니다. 서버에 에이전트 지시문이 함께 실립니다.

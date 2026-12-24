@@ -1,3 +1,9 @@
+## 5.37.0 (2026-12-24)
+
+- 등기부등본 PDF 분석 Tool `registry_pdf_parse` 를 추가했습니다. 부동산·법인 등기부등본 PDF의 기재 사항을 항목별 JSON으로 돌려줍니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Added `registry_pdf_parse`, which turns a Korean real estate or corporate registry certificate PDF into structured JSON. No bridge changes.
+
 ## 5.36.2 (2026-12-23)
 
 - 법원 경매 Tool 문서를 현재 응답에 맞췄습니다: 사진·문서·감정평가서는 바로 돌려주고, 아직 준비되지 않은 물건은 과금 없이 `COURT_AUCTION_NOT_PREPARED`(422)로 답합니다. 안내된 시간 뒤 같은 요청을 다시 보내면 됩니다.

@@ -1,3 +1,9 @@
+## 5.38.0 (2026-12-24)
+
+- 개발 업무별 MCP 서버 5종(ERP·인트라넷·CRM·HR·커머스)을 README 에 소개했습니다. 서버에 에이전트 지시문이 함께 실립니다.
+- 도구와 브리지 동작은 바뀌지 않았습니다.
+- Introduced five developer kits (ERP, intranet, CRM, HR, commerce). No tool or bridge changes.
+
 ## 5.37.0 (2026-12-24)
 
 - 등기부등본 PDF 분석 Tool `registry_pdf_parse` 를 추가했습니다. 부동산·법인 등기부등본 PDF의 기재 사항을 항목별 JSON으로 돌려줍니다.

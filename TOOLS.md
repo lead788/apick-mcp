@@ -5,7 +5,7 @@
 **737 tools** in the combined `all` server: 736 domain tools across **9 domain servers** plus `find_tools`.
 통합 서버 `all` 에 **Tool 737개**: 분야별 서버 9개의 Tool 736개와 `find_tools`.
 
-5.37.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-737)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.38.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-737)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 

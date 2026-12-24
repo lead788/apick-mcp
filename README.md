@@ -40,6 +40,26 @@ https://apick.app/mcp/all
 
 ---
 
+## Developer kits / 개발 업무별 필수 도구
+
+**EN** — Building an ERP, intranet, CRM, HR system or online shop? Connect one focused kit instead of the whole catalog. Each kit ships an MCP server with built-in agent instructions, an `AGENTS.md`, an Agent Skill and Node/Python integration code that runs against free test endpoints.
+
+**KO** — ERP·사내 인트라넷·CRM·HR·쇼핑몰을 만들 때는 전체 대신 묶음 하나만 연결하세요. MCP 서버에 에이전트 지시문이 함께 실리고, `AGENTS.md`·스킬·Node·Python 연동 코드가 한 세트입니다. 예제는 무료 테스트 경로로 먼저 실행됩니다.
+
+| 만들 것 | MCP 서버 | 도구 수 | 지시문·스킬·연동 코드 |
+| --- | --- | --- | --- |
+| **ERP** — ERP·ERP개발·거래처관리 | `https://apick.app/mcp/erp-toolkit` | 25 | [solutions/erp-toolkit](https://github.com/lead788/apick-mcp-servers/tree/main/solutions/erp-toolkit) |
+| **Intranet** — 인트라넷·그룹웨어·전자결재 | `https://apick.app/mcp/intranet-toolkit` | 33 | [solutions/intranet-toolkit](https://github.com/lead788/apick-mcp-servers/tree/main/solutions/intranet-toolkit) |
+| **CRM** — CRM·영업관리·리드 | `https://apick.app/mcp/crm-toolkit` | 15 | [solutions/crm-toolkit](https://github.com/lead788/apick-mcp-servers/tree/main/solutions/crm-toolkit) |
+| **HR** — HR·인사관리·입사서류 | `https://apick.app/mcp/hr-toolkit` | 16 | [solutions/hr-toolkit](https://github.com/lead788/apick-mcp-servers/tree/main/solutions/hr-toolkit) |
+| **Commerce** — 쇼핑몰·커머스·주문관리 | `https://apick.app/mcp/commerce-toolkit` | 13 | [solutions/commerce-toolkit](https://github.com/lead788/apick-mcp-servers/tree/main/solutions/commerce-toolkit) |
+
+```bash
+claude mcp add --transport http apick-erp https://apick.app/mcp/erp-toolkit --header "Authorization: Bearer YOUR_KEY"
+```
+
+---
+
 ## Quick start / 빠른 시작
 
 ### 1. Get an API key / 인증키 발급

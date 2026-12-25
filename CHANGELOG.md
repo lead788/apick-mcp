@@ -1,3 +1,9 @@
+## 5.40.0 (2026-12-25)
+
+- 은행 계좌 조회 Tool 94개를 추가했습니다(전체 839개): 국민·기업·하나·농협·신한은행의 계좌목록·거래내역·계좌 상세·이체한도·통장사본·통합조회. 본인 동의(간편인증 또는 공동인증서)를 받아 조회합니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Added 94 Korean bank account lookup tools (user consent required). No bridge changes.
+
 ## 5.39.0 (2026-12-24)
 
 - 묶음 조회 Tool 8개를 추가했습니다(전체 745개): `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle`.

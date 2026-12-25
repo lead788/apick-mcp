@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**745 tools** in the combined `all` server: 744 domain tools across **9 domain servers** plus `find_tools`.
-통합 서버 `all` 에 **Tool 745개**: 분야별 서버 9개의 Tool 744개와 `find_tools`.
+**839 tools** in the combined `all` server: 838 domain tools across **9 domain servers** plus `find_tools`.
+통합 서버 `all` 에 **Tool 839개**: 분야별 서버 9개의 Tool 838개와 `find_tools`.
 
-5.39.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-745)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.39.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-839)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,7 +18,7 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 522 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 616 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
@@ -27,11 +27,11 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 63 | 한글·워드·엑셀·PPT·PDF·이미지 파일 변환, 문서 Markdown 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 35 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **745** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **839** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 745 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 839 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `registry_pdf_parse` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `building_std_value` · `house_market_value` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_cadastral_map` · `get_cadastral_map` · `req_forest_map` · `get_forest_map` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `req_pkg_healthcare_check` · `get_pkg_healthcare_check` · `req_pkg_vat_filing_check` · `get_pkg_vat_filing_check` · `req_pkg_franchise_sales_check` · `get_pkg_franchise_sales_check` · `req_pkg_counterparty_docs_check` · `get_pkg_counterparty_docs_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_vehicle_total_check` · `pkg_realestate_total_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup` · `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle`
+Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `registry_pdf_parse` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `building_std_value` · `house_market_value` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_cadastral_map` · `get_cadastral_map` · `req_forest_map` · `get_forest_map` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `req_pkg_healthcare_check` · `get_pkg_healthcare_check` · `req_pkg_vat_filing_check` · `get_pkg_vat_filing_check` · `req_pkg_franchise_sales_check` · `get_pkg_franchise_sales_check` · `req_pkg_counterparty_docs_check` · `get_pkg_counterparty_docs_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_vehicle_total_check` · `pkg_realestate_total_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup` · `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle` · `req_kb_account_list` · `get_kb_account_list` · `req_kb_transaction_history` · `get_kb_transaction_history` · `req_kb_biz_account_list` · `get_kb_biz_account_list` · `req_kb_biz_transaction_history` · `get_kb_biz_transaction_history` · `req_ibk_account_list` · `get_ibk_account_list` · `req_ibk_transaction_history` · `get_ibk_transaction_history` · `req_ibk_biz_account_list` · `get_ibk_biz_account_list` · `req_ibk_biz_transaction_history` · `get_ibk_biz_transaction_history` · `req_hana_account_list` · `get_hana_account_list` · `req_hana_transaction_history` · `get_hana_transaction_history` · `req_hana_biz_account_list` · `get_hana_biz_account_list` · `req_hana_biz_transaction_history` · `get_hana_biz_transaction_history` · `req_nh_account_list` · `get_nh_account_list` · `req_nh_transaction_history` · `get_nh_transaction_history` · `req_kb_account_detail` · `get_kb_account_detail` · `req_kb_biz_account_detail` · `get_kb_biz_account_detail` · `req_ibk_account_detail` · `get_ibk_account_detail` · `req_ibk_biz_account_detail` · `get_ibk_biz_account_detail` · `req_hana_account_detail` · `get_hana_account_detail` · `req_hana_biz_account_detail` · `get_hana_biz_account_detail` · `req_nh_account_detail` · `get_nh_account_detail` · `req_kb_transfer_limit` · `get_kb_transfer_limit` · `req_kb_biz_transfer_limit` · `get_kb_biz_transfer_limit` · `req_ibk_transfer_limit` · `get_ibk_transfer_limit` · `req_ibk_biz_transfer_limit` · `get_ibk_biz_transfer_limit` · `req_hana_transfer_limit` · `get_hana_transfer_limit` · `req_hana_biz_transfer_limit` · `get_hana_biz_transfer_limit` · `req_nh_transfer_limit` · `get_nh_transfer_limit` · `req_kb_passbook_copy` · `get_kb_passbook_copy` · `req_kb_biz_passbook_copy` · `get_kb_biz_passbook_copy` · `req_ibk_passbook_copy` · `get_ibk_passbook_copy` · `req_ibk_biz_passbook_copy` · `get_ibk_biz_passbook_copy` · `req_hana_passbook_copy` · `get_hana_passbook_copy` · `req_hana_biz_passbook_copy` · `get_hana_biz_passbook_copy` · `req_nh_passbook_copy` · `get_nh_passbook_copy` · `req_kb_bank_bundle` · `get_kb_bank_bundle` · `req_kb_biz_bank_bundle` · `get_kb_biz_bank_bundle` · `req_ibk_bank_bundle` · `get_ibk_bank_bundle` · `req_ibk_biz_bank_bundle` · `get_ibk_biz_bank_bundle` · `req_hana_bank_bundle` · `get_hana_bank_bundle` · `req_hana_biz_bank_bundle` · `get_hana_biz_bank_bundle` · `req_shinhan_biz_account_list` · `get_shinhan_biz_account_list` · `req_shinhan_biz_transaction_history` · `get_shinhan_biz_transaction_history` · `req_shinhan_biz_account_detail` · `get_shinhan_biz_account_detail` · `req_shinhan_biz_passbook_copy` · `get_shinhan_biz_passbook_copy` · `req_shinhan_biz_bank_bundle` · `get_shinhan_biz_bank_bundle` · `req_nh_bank_bundle` · `get_nh_bank_bundle`
 
 Identity`identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -197,7 +197,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 522 tools
+`https://apick.app/mcp/business` — 616 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -576,6 +576,100 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`iros_monitor_status`](#iros-monitor-status) | 등기 변동 모니터링 상태 | `target_id` |
 | [`iros_monitor_changed`](#iros-monitor-changed) | 등기 변동 감지 대상 목록 | — |
 | [`iros_monitor_list`](#iros-monitor-list) | 등기 변동 모니터링 목록 | — |
+| [`req_kb_account_list`](#req-kb-account-list) | 국민은행 계좌목록 인증 요청 | — |
+| [`get_kb_account_list`](#get-kb-account-list) | 국민은행 계좌목록 결과 | `transactionId` |
+| [`req_kb_transaction_history`](#req-kb-transaction-history) | 국민은행 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_kb_transaction_history`](#get-kb-transaction-history) | 국민은행 계좌 거래내역 결과 | `transactionId` |
+| [`req_kb_biz_account_list`](#req-kb-biz-account-list) | 국민은행 기업 계좌목록 인증 요청 | — |
+| [`get_kb_biz_account_list`](#get-kb-biz-account-list) | 국민은행 기업 계좌목록 결과 | `transactionId` |
+| [`req_kb_biz_transaction_history`](#req-kb-biz-transaction-history) | 국민은행 기업 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_kb_biz_transaction_history`](#get-kb-biz-transaction-history) | 국민은행 기업 계좌 거래내역 결과 | `transactionId` |
+| [`req_ibk_account_list`](#req-ibk-account-list) | IBK기업은행 계좌목록 인증 요청 | — |
+| [`get_ibk_account_list`](#get-ibk-account-list) | IBK기업은행 계좌목록 결과 | `transactionId` |
+| [`req_ibk_transaction_history`](#req-ibk-transaction-history) | IBK기업은행 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_ibk_transaction_history`](#get-ibk-transaction-history) | IBK기업은행 계좌 거래내역 결과 | `transactionId` |
+| [`req_ibk_biz_account_list`](#req-ibk-biz-account-list) | IBK기업은행 기업 계좌목록 인증 요청 | — |
+| [`get_ibk_biz_account_list`](#get-ibk-biz-account-list) | IBK기업은행 기업 계좌목록 결과 | `transactionId` |
+| [`req_ibk_biz_transaction_history`](#req-ibk-biz-transaction-history) | IBK기업은행 기업 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_ibk_biz_transaction_history`](#get-ibk-biz-transaction-history) | IBK기업은행 기업 계좌 거래내역 결과 | `transactionId` |
+| [`req_hana_account_list`](#req-hana-account-list) | 하나은행 계좌목록 인증 요청 | — |
+| [`get_hana_account_list`](#get-hana-account-list) | 하나은행 계좌목록 결과 | `transactionId` |
+| [`req_hana_transaction_history`](#req-hana-transaction-history) | 하나은행 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_hana_transaction_history`](#get-hana-transaction-history) | 하나은행 계좌 거래내역 결과 | `transactionId` |
+| [`req_hana_biz_account_list`](#req-hana-biz-account-list) | 하나은행 기업 계좌목록 인증 요청 | — |
+| [`get_hana_biz_account_list`](#get-hana-biz-account-list) | 하나은행 기업 계좌목록 결과 | `transactionId` |
+| [`req_hana_biz_transaction_history`](#req-hana-biz-transaction-history) | 하나은행 기업 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_hana_biz_transaction_history`](#get-hana-biz-transaction-history) | 하나은행 기업 계좌 거래내역 결과 | `transactionId` |
+| [`req_nh_account_list`](#req-nh-account-list) | NH농협은행 계좌목록 인증 요청 | — |
+| [`get_nh_account_list`](#get-nh-account-list) | NH농협은행 계좌목록 결과 | `transactionId` |
+| [`req_nh_transaction_history`](#req-nh-transaction-history) | NH농협은행 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_nh_transaction_history`](#get-nh-transaction-history) | NH농협은행 계좌 거래내역 결과 | `transactionId` |
+| [`req_kb_account_detail`](#req-kb-account-detail) | KB국민은행 계좌 상세정보 인증 요청 | `accountNumber` |
+| [`get_kb_account_detail`](#get-kb-account-detail) | KB국민은행 계좌 상세정보 결과 | `transactionId` |
+| [`req_kb_biz_account_detail`](#req-kb-biz-account-detail) | KB국민은행 기업 계좌 상세정보 인증 요청 | `accountNumber` |
+| [`get_kb_biz_account_detail`](#get-kb-biz-account-detail) | KB국민은행 기업 계좌 상세정보 결과 | `transactionId` |
+| [`req_ibk_account_detail`](#req-ibk-account-detail) | IBK기업은행 계좌 상세내역 인증 요청 | `accountNumber` |
+| [`get_ibk_account_detail`](#get-ibk-account-detail) | IBK기업은행 계좌 상세내역 결과 | `transactionId` |
+| [`req_ibk_biz_account_detail`](#req-ibk-biz-account-detail) | IBK기업은행 기업 계좌 상세내역 인증 요청 | `accountNumber` |
+| [`get_ibk_biz_account_detail`](#get-ibk-biz-account-detail) | IBK기업은행 기업 계좌 상세내역 결과 | `transactionId` |
+| [`req_hana_account_detail`](#req-hana-account-detail) | 하나은행 계좌 상세정보 인증 요청 | `accountNumber` |
+| [`get_hana_account_detail`](#get-hana-account-detail) | 하나은행 계좌 상세정보 결과 | `transactionId` |
+| [`req_hana_biz_account_detail`](#req-hana-biz-account-detail) | 하나은행 기업 계좌 상세정보 인증 요청 | `accountNumber` |
+| [`get_hana_biz_account_detail`](#get-hana-biz-account-detail) | 하나은행 기업 계좌 상세정보 결과 | `transactionId` |
+| [`req_nh_account_detail`](#req-nh-account-detail) | NH농협은행 계좌 상세정보 인증 요청 | `accountNumber` |
+| [`get_nh_account_detail`](#get-nh-account-detail) | NH농협은행 계좌 상세정보 결과 | `transactionId` |
+| [`req_kb_transfer_limit`](#req-kb-transfer-limit) | KB국민은행 이체한도 인증 요청 | — |
+| [`get_kb_transfer_limit`](#get-kb-transfer-limit) | KB국민은행 이체한도 결과 | `transactionId` |
+| [`req_kb_biz_transfer_limit`](#req-kb-biz-transfer-limit) | KB국민은행 기업 이체한도 인증 요청 | — |
+| [`get_kb_biz_transfer_limit`](#get-kb-biz-transfer-limit) | KB국민은행 기업 이체한도 결과 | `transactionId` |
+| [`req_ibk_transfer_limit`](#req-ibk-transfer-limit) | IBK기업은행 이체한도 인증 요청 | — |
+| [`get_ibk_transfer_limit`](#get-ibk-transfer-limit) | IBK기업은행 이체한도 결과 | `transactionId` |
+| [`req_ibk_biz_transfer_limit`](#req-ibk-biz-transfer-limit) | IBK기업은행 기업 이체한도 인증 요청 | — |
+| [`get_ibk_biz_transfer_limit`](#get-ibk-biz-transfer-limit) | IBK기업은행 기업 이체한도 결과 | `transactionId` |
+| [`req_hana_transfer_limit`](#req-hana-transfer-limit) | 하나은행 출금가능금액·이체한도 인증 요청 | — |
+| [`get_hana_transfer_limit`](#get-hana-transfer-limit) | 하나은행 출금가능금액·이체한도 결과 | `transactionId` |
+| [`req_hana_biz_transfer_limit`](#req-hana-biz-transfer-limit) | 하나은행 기업 출금가능금액·이체한도 인증 요청 | — |
+| [`get_hana_biz_transfer_limit`](#get-hana-biz-transfer-limit) | 하나은행 기업 출금가능금액·이체한도 결과 | `transactionId` |
+| [`req_nh_transfer_limit`](#req-nh-transfer-limit) | NH농협은행 이체한도 인증 요청 | — |
+| [`get_nh_transfer_limit`](#get-nh-transfer-limit) | NH농협은행 이체한도 결과 | `transactionId` |
+| [`req_kb_passbook_copy`](#req-kb-passbook-copy) | KB국민은행 통장사본 인증 요청 | `accountNumber` |
+| [`get_kb_passbook_copy`](#get-kb-passbook-copy) | KB국민은행 통장사본 결과 | `transactionId` |
+| [`req_kb_biz_passbook_copy`](#req-kb-biz-passbook-copy) | KB국민은행 기업 통장사본 인증 요청 | `accountNumber` |
+| [`get_kb_biz_passbook_copy`](#get-kb-biz-passbook-copy) | KB국민은행 기업 통장사본 결과 | `transactionId` |
+| [`req_ibk_passbook_copy`](#req-ibk-passbook-copy) | IBK기업은행 통장사본 인증 요청 | `accountNumber` |
+| [`get_ibk_passbook_copy`](#get-ibk-passbook-copy) | IBK기업은행 통장사본 결과 | `transactionId` |
+| [`req_ibk_biz_passbook_copy`](#req-ibk-biz-passbook-copy) | IBK기업은행 기업 통장사본 인증 요청 | `accountNumber` |
+| [`get_ibk_biz_passbook_copy`](#get-ibk-biz-passbook-copy) | IBK기업은행 기업 통장사본 결과 | `transactionId` |
+| [`req_hana_passbook_copy`](#req-hana-passbook-copy) | 하나은행 통장사본 인증 요청 | `accountNumber` |
+| [`get_hana_passbook_copy`](#get-hana-passbook-copy) | 하나은행 통장사본 결과 | `transactionId` |
+| [`req_hana_biz_passbook_copy`](#req-hana-biz-passbook-copy) | 하나은행 기업 통장사본 인증 요청 | `accountNumber` |
+| [`get_hana_biz_passbook_copy`](#get-hana-biz-passbook-copy) | 하나은행 기업 통장사본 결과 | `transactionId` |
+| [`req_nh_passbook_copy`](#req-nh-passbook-copy) | NH농협은행 통장사본 인증 요청 | `accountNumber` |
+| [`get_nh_passbook_copy`](#get-nh-passbook-copy) | NH농협은행 통장사본 결과 | `transactionId` |
+| [`req_kb_bank_bundle`](#req-kb-bank-bundle) | KB국민은행 계좌·거래내역 통합 인증 요청 | — |
+| [`get_kb_bank_bundle`](#get-kb-bank-bundle) | KB국민은행 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_kb_biz_bank_bundle`](#req-kb-biz-bank-bundle) | KB국민은행 기업 계좌·거래내역 통합 인증 요청 | — |
+| [`get_kb_biz_bank_bundle`](#get-kb-biz-bank-bundle) | KB국민은행 기업 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_ibk_bank_bundle`](#req-ibk-bank-bundle) | IBK기업은행 계좌·거래내역 통합 인증 요청 | — |
+| [`get_ibk_bank_bundle`](#get-ibk-bank-bundle) | IBK기업은행 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_ibk_biz_bank_bundle`](#req-ibk-biz-bank-bundle) | IBK기업은행 기업 계좌·거래내역 통합 인증 요청 | — |
+| [`get_ibk_biz_bank_bundle`](#get-ibk-biz-bank-bundle) | IBK기업은행 기업 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_hana_bank_bundle`](#req-hana-bank-bundle) | 하나은행 계좌·거래내역 통합 인증 요청 | — |
+| [`get_hana_bank_bundle`](#get-hana-bank-bundle) | 하나은행 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_hana_biz_bank_bundle`](#req-hana-biz-bank-bundle) | 하나은행 기업 계좌·거래내역 통합 인증 요청 | — |
+| [`get_hana_biz_bank_bundle`](#get-hana-biz-bank-bundle) | 하나은행 기업 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_shinhan_biz_account_list`](#req-shinhan-biz-account-list) | 신한은행 기업 계좌목록 인증 요청 | — |
+| [`get_shinhan_biz_account_list`](#get-shinhan-biz-account-list) | 신한은행 기업 계좌목록 결과 | `transactionId` |
+| [`req_shinhan_biz_transaction_history`](#req-shinhan-biz-transaction-history) | 신한은행 기업 계좌 거래내역 인증 요청 | `accountNumber` |
+| [`get_shinhan_biz_transaction_history`](#get-shinhan-biz-transaction-history) | 신한은행 기업 계좌 거래내역 결과 | `transactionId` |
+| [`req_shinhan_biz_account_detail`](#req-shinhan-biz-account-detail) | 신한은행 기업 계좌 상세내역 인증 요청 | `accountNumber` |
+| [`get_shinhan_biz_account_detail`](#get-shinhan-biz-account-detail) | 신한은행 기업 계좌 상세내역 결과 | `transactionId` |
+| [`req_shinhan_biz_passbook_copy`](#req-shinhan-biz-passbook-copy) | 신한은행 기업 통장사본 인증 요청 | `accountNumber` |
+| [`get_shinhan_biz_passbook_copy`](#get-shinhan-biz-passbook-copy) | 신한은행 기업 통장사본 결과 | `transactionId` |
+| [`req_shinhan_biz_bank_bundle`](#req-shinhan-biz-bank-bundle) | 신한은행 기업 계좌·거래내역 통합 인증 요청 | — |
+| [`get_shinhan_biz_bank_bundle`](#get-shinhan-biz-bank-bundle) | 신한은행 기업 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_nh_bank_bundle`](#req-nh-bank-bundle) | NH농협은행 계좌·거래내역 통합 인증 요청 | — |
+| [`get_nh_bank_bundle`](#get-nh-bank-bundle) | NH농협은행 계좌·거래내역 통합 결과 | `transactionId` |
 | `vehicle_parts` | 차량 적용부품 조회 | `model` |
 | `vehicle_part` | 부품 품번 조회 | `partNo` |
 | `vehicle_part_fit` | 차량 부품 적용성 확인 | `partNo`, `model` |
@@ -8677,6 +8771,1134 @@ Vehicle checks in one call: recall, unpaid toll and vehicle tax estimate. 리콜
 | `cc` | `integer` | 조건부 | 배기량(cc, 50~10000)입니다. 자동차세 계산에 씁니다. |
 | `car_age_years` | `integer` | 조건부 | 차령(년, 0~40)입니다. 자동차세 계산에 씁니다. 생략하면 0으로 계산합니다. |
 
+---
+
+<a id="req-kb-account-list"></a>
+
+### `req_kb_account_list` — 국민은행 계좌목록 인증 요청
+
+REST: `POST /rest/req_kb_account_list` · SDK: `requestKbAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-account-list"></a>
+
+### `get_kb_account_list` — 국민은행 계좌목록 결과
+
+REST: `POST /rest/get_kb_account_list` · SDK: `getKbAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.kbAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-transaction-history"></a>
+
+### `req_kb_transaction_history` — 국민은행 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_kb_transaction_history` · SDK: `requestKbTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-transaction-history"></a>
+
+### `get_kb_transaction_history` — 국민은행 계좌 거래내역 결과
+
+REST: `POST /rest/get_kb_transaction_history` · SDK: `getKbTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.kbTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-biz-account-list"></a>
+
+### `req_kb_biz_account_list` — 국민은행 기업 계좌목록 인증 요청
+
+REST: `POST /rest/req_kb_biz_account_list` · SDK: `requestKbBizAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-biz-account-list"></a>
+
+### `get_kb_biz_account_list` — 국민은행 기업 계좌목록 결과
+
+REST: `POST /rest/get_kb_biz_account_list` · SDK: `getKbBizAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.kbBizAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-biz-transaction-history"></a>
+
+### `req_kb_biz_transaction_history` — 국민은행 기업 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_kb_biz_transaction_history` · SDK: `requestKbBizTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-biz-transaction-history"></a>
+
+### `get_kb_biz_transaction_history` — 국민은행 기업 계좌 거래내역 결과
+
+REST: `POST /rest/get_kb_biz_transaction_history` · SDK: `getKbBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.kbBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-account-list"></a>
+
+### `req_ibk_account_list` — IBK기업은행 계좌목록 인증 요청
+
+REST: `POST /rest/req_ibk_account_list` · SDK: `requestIbkAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-account-list"></a>
+
+### `get_ibk_account_list` — IBK기업은행 계좌목록 결과
+
+REST: `POST /rest/get_ibk_account_list` · SDK: `getIbkAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.ibkAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-transaction-history"></a>
+
+### `req_ibk_transaction_history` — IBK기업은행 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_ibk_transaction_history` · SDK: `requestIbkTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-transaction-history"></a>
+
+### `get_ibk_transaction_history` — IBK기업은행 계좌 거래내역 결과
+
+REST: `POST /rest/get_ibk_transaction_history` · SDK: `getIbkTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.ibkTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-account-list"></a>
+
+### `req_ibk_biz_account_list` — IBK기업은행 기업 계좌목록 인증 요청
+
+REST: `POST /rest/req_ibk_biz_account_list` · SDK: `requestIbkBizAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-account-list"></a>
+
+### `get_ibk_biz_account_list` — IBK기업은행 기업 계좌목록 결과
+
+REST: `POST /rest/get_ibk_biz_account_list` · SDK: `getIbkBizAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-transaction-history"></a>
+
+### `req_ibk_biz_transaction_history` — IBK기업은행 기업 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_ibk_biz_transaction_history` · SDK: `requestIbkBizTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-transaction-history"></a>
+
+### `get_ibk_biz_transaction_history` — IBK기업은행 기업 계좌 거래내역 결과
+
+REST: `POST /rest/get_ibk_biz_transaction_history` · SDK: `getIbkBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-account-list"></a>
+
+### `req_hana_account_list` — 하나은행 계좌목록 인증 요청
+
+REST: `POST /rest/req_hana_account_list` · SDK: `requestHanaAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-account-list"></a>
+
+### `get_hana_account_list` — 하나은행 계좌목록 결과
+
+REST: `POST /rest/get_hana_account_list` · SDK: `getHanaAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.hanaAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-transaction-history"></a>
+
+### `req_hana_transaction_history` — 하나은행 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_hana_transaction_history` · SDK: `requestHanaTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-transaction-history"></a>
+
+### `get_hana_transaction_history` — 하나은행 계좌 거래내역 결과
+
+REST: `POST /rest/get_hana_transaction_history` · SDK: `getHanaTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.hanaTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-account-list"></a>
+
+### `req_hana_biz_account_list` — 하나은행 기업 계좌목록 인증 요청
+
+REST: `POST /rest/req_hana_biz_account_list` · SDK: `requestHanaBizAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-account-list"></a>
+
+### `get_hana_biz_account_list` — 하나은행 기업 계좌목록 결과
+
+REST: `POST /rest/get_hana_biz_account_list` · SDK: `getHanaBizAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-transaction-history"></a>
+
+### `req_hana_biz_transaction_history` — 하나은행 기업 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_hana_biz_transaction_history` · SDK: `requestHanaBizTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-transaction-history"></a>
+
+### `get_hana_biz_transaction_history` — 하나은행 기업 계좌 거래내역 결과
+
+REST: `POST /rest/get_hana_biz_transaction_history` · SDK: `getHanaBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-account-list"></a>
+
+### `req_nh_account_list` — NH농협은행 계좌목록 인증 요청
+
+REST: `POST /rest/req_nh_account_list` · SDK: `requestNhAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-account-list"></a>
+
+### `get_nh_account_list` — NH농협은행 계좌목록 결과
+
+REST: `POST /rest/get_nh_account_list` · SDK: `getNhAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.nhAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-transaction-history"></a>
+
+### `req_nh_transaction_history` — NH농협은행 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_nh_transaction_history` · SDK: `requestNhTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-transaction-history"></a>
+
+### `get_nh_transaction_history` — NH농협은행 계좌 거래내역 결과
+
+REST: `POST /rest/get_nh_transaction_history` · SDK: `getNhTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.nhTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-account-detail"></a>
+
+### `req_kb_account_detail` — KB국민은행 계좌 상세정보 인증 요청
+
+REST: `POST /rest/req_kb_account_detail` · SDK: `requestKbAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-account-detail"></a>
+
+### `get_kb_account_detail` — KB국민은행 계좌 상세정보 결과
+
+REST: `POST /rest/get_kb_account_detail` · SDK: `getKbAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.kbAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-biz-account-detail"></a>
+
+### `req_kb_biz_account_detail` — KB국민은행 기업 계좌 상세정보 인증 요청
+
+REST: `POST /rest/req_kb_biz_account_detail` · SDK: `requestKbBizAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-biz-account-detail"></a>
+
+### `get_kb_biz_account_detail` — KB국민은행 기업 계좌 상세정보 결과
+
+REST: `POST /rest/get_kb_biz_account_detail` · SDK: `getKbBizAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.kbBizAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-account-detail"></a>
+
+### `req_ibk_account_detail` — IBK기업은행 계좌 상세내역 인증 요청
+
+REST: `POST /rest/req_ibk_account_detail` · SDK: `requestIbkAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-account-detail"></a>
+
+### `get_ibk_account_detail` — IBK기업은행 계좌 상세내역 결과
+
+REST: `POST /rest/get_ibk_account_detail` · SDK: `getIbkAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.ibkAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-account-detail"></a>
+
+### `req_ibk_biz_account_detail` — IBK기업은행 기업 계좌 상세내역 인증 요청
+
+REST: `POST /rest/req_ibk_biz_account_detail` · SDK: `requestIbkBizAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-account-detail"></a>
+
+### `get_ibk_biz_account_detail` — IBK기업은행 기업 계좌 상세내역 결과
+
+REST: `POST /rest/get_ibk_biz_account_detail` · SDK: `getIbkBizAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-account-detail"></a>
+
+### `req_hana_account_detail` — 하나은행 계좌 상세정보 인증 요청
+
+REST: `POST /rest/req_hana_account_detail` · SDK: `requestHanaAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-account-detail"></a>
+
+### `get_hana_account_detail` — 하나은행 계좌 상세정보 결과
+
+REST: `POST /rest/get_hana_account_detail` · SDK: `getHanaAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.hanaAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-account-detail"></a>
+
+### `req_hana_biz_account_detail` — 하나은행 기업 계좌 상세정보 인증 요청
+
+REST: `POST /rest/req_hana_biz_account_detail` · SDK: `requestHanaBizAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-account-detail"></a>
+
+### `get_hana_biz_account_detail` — 하나은행 기업 계좌 상세정보 결과
+
+REST: `POST /rest/get_hana_biz_account_detail` · SDK: `getHanaBizAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-account-detail"></a>
+
+### `req_nh_account_detail` — NH농협은행 계좌 상세정보 인증 요청
+
+REST: `POST /rest/req_nh_account_detail` · SDK: `requestNhAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-account-detail"></a>
+
+### `get_nh_account_detail` — NH농협은행 계좌 상세정보 결과
+
+REST: `POST /rest/get_nh_account_detail` · SDK: `getNhAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.nhAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-transfer-limit"></a>
+
+### `req_kb_transfer_limit` — KB국민은행 이체한도 인증 요청
+
+REST: `POST /rest/req_kb_transfer_limit` · SDK: `requestKbTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-transfer-limit"></a>
+
+### `get_kb_transfer_limit` — KB국민은행 이체한도 결과
+
+REST: `POST /rest/get_kb_transfer_limit` · SDK: `getKbTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.kbTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-biz-transfer-limit"></a>
+
+### `req_kb_biz_transfer_limit` — KB국민은행 기업 이체한도 인증 요청
+
+REST: `POST /rest/req_kb_biz_transfer_limit` · SDK: `requestKbBizTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-biz-transfer-limit"></a>
+
+### `get_kb_biz_transfer_limit` — KB국민은행 기업 이체한도 결과
+
+REST: `POST /rest/get_kb_biz_transfer_limit` · SDK: `getKbBizTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.kbBizTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-transfer-limit"></a>
+
+### `req_ibk_transfer_limit` — IBK기업은행 이체한도 인증 요청
+
+REST: `POST /rest/req_ibk_transfer_limit` · SDK: `requestIbkTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-transfer-limit"></a>
+
+### `get_ibk_transfer_limit` — IBK기업은행 이체한도 결과
+
+REST: `POST /rest/get_ibk_transfer_limit` · SDK: `getIbkTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.ibkTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-transfer-limit"></a>
+
+### `req_ibk_biz_transfer_limit` — IBK기업은행 기업 이체한도 인증 요청
+
+REST: `POST /rest/req_ibk_biz_transfer_limit` · SDK: `requestIbkBizTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-transfer-limit"></a>
+
+### `get_ibk_biz_transfer_limit` — IBK기업은행 기업 이체한도 결과
+
+REST: `POST /rest/get_ibk_biz_transfer_limit` · SDK: `getIbkBizTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-transfer-limit"></a>
+
+### `req_hana_transfer_limit` — 하나은행 출금가능금액·이체한도 인증 요청
+
+REST: `POST /rest/req_hana_transfer_limit` · SDK: `requestHanaTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-transfer-limit"></a>
+
+### `get_hana_transfer_limit` — 하나은행 출금가능금액·이체한도 결과
+
+REST: `POST /rest/get_hana_transfer_limit` · SDK: `getHanaTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.hanaTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-transfer-limit"></a>
+
+### `req_hana_biz_transfer_limit` — 하나은행 기업 출금가능금액·이체한도 인증 요청
+
+REST: `POST /rest/req_hana_biz_transfer_limit` · SDK: `requestHanaBizTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-transfer-limit"></a>
+
+### `get_hana_biz_transfer_limit` — 하나은행 기업 출금가능금액·이체한도 결과
+
+REST: `POST /rest/get_hana_biz_transfer_limit` · SDK: `getHanaBizTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-transfer-limit"></a>
+
+### `req_nh_transfer_limit` — NH농협은행 이체한도 인증 요청
+
+REST: `POST /rest/req_nh_transfer_limit` · SDK: `requestNhTransferLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-transfer-limit"></a>
+
+### `get_nh_transfer_limit` — NH농협은행 이체한도 결과
+
+REST: `POST /rest/get_nh_transfer_limit` · SDK: `getNhTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.nhTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-passbook-copy"></a>
+
+### `req_kb_passbook_copy` — KB국민은행 통장사본 인증 요청
+
+REST: `POST /rest/req_kb_passbook_copy` · SDK: `requestKbPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-passbook-copy"></a>
+
+### `get_kb_passbook_copy` — KB국민은행 통장사본 결과
+
+REST: `POST /rest/get_kb_passbook_copy` · SDK: `getKbPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.kbPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-biz-passbook-copy"></a>
+
+### `req_kb_biz_passbook_copy` — KB국민은행 기업 통장사본 인증 요청
+
+REST: `POST /rest/req_kb_biz_passbook_copy` · SDK: `requestKbBizPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-biz-passbook-copy"></a>
+
+### `get_kb_biz_passbook_copy` — KB국민은행 기업 통장사본 결과
+
+REST: `POST /rest/get_kb_biz_passbook_copy` · SDK: `getKbBizPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.kbBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-passbook-copy"></a>
+
+### `req_ibk_passbook_copy` — IBK기업은행 통장사본 인증 요청
+
+REST: `POST /rest/req_ibk_passbook_copy` · SDK: `requestIbkPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-passbook-copy"></a>
+
+### `get_ibk_passbook_copy` — IBK기업은행 통장사본 결과
+
+REST: `POST /rest/get_ibk_passbook_copy` · SDK: `getIbkPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.ibkPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-passbook-copy"></a>
+
+### `req_ibk_biz_passbook_copy` — IBK기업은행 기업 통장사본 인증 요청
+
+REST: `POST /rest/req_ibk_biz_passbook_copy` · SDK: `requestIbkBizPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-passbook-copy"></a>
+
+### `get_ibk_biz_passbook_copy` — IBK기업은행 기업 통장사본 결과
+
+REST: `POST /rest/get_ibk_biz_passbook_copy` · SDK: `getIbkBizPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-passbook-copy"></a>
+
+### `req_hana_passbook_copy` — 하나은행 통장사본 인증 요청
+
+REST: `POST /rest/req_hana_passbook_copy` · SDK: `requestHanaPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-passbook-copy"></a>
+
+### `get_hana_passbook_copy` — 하나은행 통장사본 결과
+
+REST: `POST /rest/get_hana_passbook_copy` · SDK: `getHanaPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.hanaPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-passbook-copy"></a>
+
+### `req_hana_biz_passbook_copy` — 하나은행 기업 통장사본 인증 요청
+
+REST: `POST /rest/req_hana_biz_passbook_copy` · SDK: `requestHanaBizPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-passbook-copy"></a>
+
+### `get_hana_biz_passbook_copy` — 하나은행 기업 통장사본 결과
+
+REST: `POST /rest/get_hana_biz_passbook_copy` · SDK: `getHanaBizPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-passbook-copy"></a>
+
+### `req_nh_passbook_copy` — NH농협은행 통장사본 인증 요청
+
+REST: `POST /rest/req_nh_passbook_copy` · SDK: `requestNhPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-passbook-copy"></a>
+
+### `get_nh_passbook_copy` — NH농협은행 통장사본 결과
+
+REST: `POST /rest/get_nh_passbook_copy` · SDK: `getNhPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.nhPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-bank-bundle"></a>
+
+### `req_kb_bank_bundle` — KB국민은행 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_kb_bank_bundle` · SDK: `requestKbBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-bank-bundle"></a>
+
+### `get_kb_bank_bundle` — KB국민은행 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_kb_bank_bundle` · SDK: `getKbBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.kbAccountList`, `result.kbAccountDetail`, `result.kbTransactionHistory`, `result.kbTransferLimit`, `result.kbPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kb-biz-bank-bundle"></a>
+
+### `req_kb_biz_bank_bundle` — KB국민은행 기업 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_kb_biz_bank_bundle` · SDK: `requestKbBizBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kb-biz-bank-bundle"></a>
+
+### `get_kb_biz_bank_bundle` — KB국민은행 기업 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_kb_biz_bank_bundle` · SDK: `getKbBizBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.kbBizAccountList`, `result.kbBizAccountDetail`, `result.kbBizTransactionHistory`, `result.kbBizTransferLimit`, `result.kbBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-bank-bundle"></a>
+
+### `req_ibk_bank_bundle` — IBK기업은행 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_ibk_bank_bundle` · SDK: `requestIbkBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-bank-bundle"></a>
+
+### `get_ibk_bank_bundle` — IBK기업은행 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_ibk_bank_bundle` · SDK: `getIbkBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.ibkAccountList`, `result.ibkAccountDetail`, `result.ibkTransactionHistory`, `result.ibkTransferLimit`, `result.ibkPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-bank-bundle"></a>
+
+### `req_ibk_biz_bank_bundle` — IBK기업은행 기업 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_ibk_biz_bank_bundle` · SDK: `requestIbkBizBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-bank-bundle"></a>
+
+### `get_ibk_biz_bank_bundle` — IBK기업은행 기업 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_ibk_biz_bank_bundle` · SDK: `getIbkBizBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizAccountList`, `result.ibkBizAccountDetail`, `result.ibkBizTransactionHistory`, `result.ibkBizTransferLimit`, `result.ibkBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-bank-bundle"></a>
+
+### `req_hana_bank_bundle` — 하나은행 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_hana_bank_bundle` · SDK: `requestHanaBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-bank-bundle"></a>
+
+### `get_hana_bank_bundle` — 하나은행 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_hana_bank_bundle` · SDK: `getHanaBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.hanaAccountList`, `result.hanaAccountDetail`, `result.hanaTransactionHistory`, `result.hanaTransferLimit`, `result.hanaPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-bank-bundle"></a>
+
+### `req_hana_biz_bank_bundle` — 하나은행 기업 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_hana_biz_bank_bundle` · SDK: `requestHanaBizBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-bank-bundle"></a>
+
+### `get_hana_biz_bank_bundle` — 하나은행 기업 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_hana_biz_bank_bundle` · SDK: `getHanaBizBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizAccountList`, `result.hanaBizAccountDetail`, `result.hanaBizTransactionHistory`, `result.hanaBizTransferLimit`, `result.hanaBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-account-list"></a>
+
+### `req_shinhan_biz_account_list` — 신한은행 기업 계좌목록 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_account_list` · SDK: `requestShinhanBizAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-account-list"></a>
+
+### `get_shinhan_biz_account_list` — 신한은행 기업 계좌목록 결과
+
+REST: `POST /rest/get_shinhan_biz_account_list` · SDK: `getShinhanBizAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-transaction-history"></a>
+
+### `req_shinhan_biz_transaction_history` — 신한은행 기업 계좌 거래내역 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_transaction_history` · SDK: `requestShinhanBizTransactionHistory()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-transaction-history"></a>
+
+### `get_shinhan_biz_transaction_history` — 신한은행 기업 계좌 거래내역 결과
+
+REST: `POST /rest/get_shinhan_biz_transaction_history` · SDK: `getShinhanBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-account-detail"></a>
+
+### `req_shinhan_biz_account_detail` — 신한은행 기업 계좌 상세내역 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_account_detail` · SDK: `requestShinhanBizAccountDetail()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-account-detail"></a>
+
+### `get_shinhan_biz_account_detail` — 신한은행 기업 계좌 상세내역 결과
+
+REST: `POST /rest/get_shinhan_biz_account_detail` · SDK: `getShinhanBizAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-passbook-copy"></a>
+
+### `req_shinhan_biz_passbook_copy` — 신한은행 기업 통장사본 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_passbook_copy` · SDK: `requestShinhanBizPassbookCopy()`
+
+필수: `accountNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-passbook-copy"></a>
+
+### `get_shinhan_biz_passbook_copy` — 신한은행 기업 통장사본 결과
+
+REST: `POST /rest/get_shinhan_biz_passbook_copy` · SDK: `getShinhanBizPassbookCopy()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-bank-bundle"></a>
+
+### `req_shinhan_biz_bank_bundle` — 신한은행 기업 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_bank_bundle` · SDK: `requestShinhanBizBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-bank-bundle"></a>
+
+### `get_shinhan_biz_bank_bundle` — 신한은행 기업 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_shinhan_biz_bank_bundle` · SDK: `getShinhanBizBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizAccountList`, `result.shinhanBizAccountDetail`, `result.shinhanBizTransactionHistory`, `result.shinhanBizPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-bank-bundle"></a>
+
+### `req_nh_bank_bundle` — NH농협은행 계좌·거래내역 통합 인증 요청
+
+REST: `POST /rest/req_nh_bank_bundle` · SDK: `requestNhBankBundle()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-bank-bundle"></a>
+
+### `get_nh_bank_bundle` — NH농협은행 계좌·거래내역 통합 결과
+
+REST: `POST /rest/get_nh_bank_bundle` · SDK: `getNhBankBundle()`
+
+필수: `transactionId`. 성공 결과: `result.nhAccountList`, `result.nhAccountDetail`, `result.nhTransactionHistory`, `result.nhTransferLimit`, `result.nhPassbookCopy`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
 <a id="identity"></a>
 
 ## Identity Verification · 신분증 진위확인 · 마스킹
@@ -11839,14 +13061,14 @@ Finalize only if verification for the current version contains no blocking issue
 | `version` | `integer` | 필수 / Yes | 마지막으로 읽은 문서 버전 / Last read document version |
 | `verification_hash` | `string` | 필수 / Yes | 직전 검증 응답의 검증 해시 / Verification hash returned for this document version |
 
-<!-- inventory:start (generated from live tools/list, 2026-12-22) -->
+<!-- inventory:start (generated from live tools/list, 2026-12-25) -->
 
-## Complete inventory / 전체 Tool 목록 (745)
+## Complete inventory / 전체 Tool 목록 (839)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 522)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 616)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -12372,6 +13594,100 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `address_realestate_bundle` | 주소·실거래가 묶음 | Address cleanup plus real estate trade and rent prices in one call. | — |
 | `realestate_bundle` | 매매·전월세 실거래가 묶음 | Real estate trade and rent prices for a district and month in one call. | — |
 | `vehicle_identity_bundle` | 차량 공적 확인 묶음 | Vehicle checks in one call: recall, unpaid toll and vehicle tax estimate. | — |
+| `req_kb_account_list` | 국민은행 계좌목록 인증 요청 | Request consent for KB Kookmin Bank account list lookup. | — |
+| `get_kb_account_list` | 국민은행 계좌목록 결과 | Get the result of KB Kookmin Bank account list lookup. | `transactionId` |
+| `req_kb_transaction_history` | 국민은행 계좌 거래내역 인증 요청 | Request consent for KB Kookmin Bank transaction history lookup. | `accountNumber` |
+| `get_kb_transaction_history` | 국민은행 계좌 거래내역 결과 | Get the result of KB Kookmin Bank transaction history lookup. | `transactionId` |
+| `req_kb_biz_account_list` | 국민은행 기업 계좌목록 인증 요청 | Request consent for KB Kookmin Bank business account list lookup. | — |
+| `get_kb_biz_account_list` | 국민은행 기업 계좌목록 결과 | Get the result of KB Kookmin Bank business account list lookup. | `transactionId` |
+| `req_kb_biz_transaction_history` | 국민은행 기업 계좌 거래내역 인증 요청 | Request consent for KB Kookmin Bank business transaction history lookup. | `accountNumber` |
+| `get_kb_biz_transaction_history` | 국민은행 기업 계좌 거래내역 결과 | Get the result of KB Kookmin Bank business transaction history lookup. | `transactionId` |
+| `req_ibk_account_list` | IBK기업은행 계좌목록 인증 요청 | Request consent for IBK account list lookup. | — |
+| `get_ibk_account_list` | IBK기업은행 계좌목록 결과 | Get the result of IBK account list lookup. | `transactionId` |
+| `req_ibk_transaction_history` | IBK기업은행 계좌 거래내역 인증 요청 | Request consent for IBK transaction history lookup. | `accountNumber` |
+| `get_ibk_transaction_history` | IBK기업은행 계좌 거래내역 결과 | Get the result of IBK transaction history lookup. | `transactionId` |
+| `req_ibk_biz_account_list` | IBK기업은행 기업 계좌목록 인증 요청 | Request consent for IBK business account list lookup. | — |
+| `get_ibk_biz_account_list` | IBK기업은행 기업 계좌목록 결과 | Get the result of IBK business account list lookup. | `transactionId` |
+| `req_ibk_biz_transaction_history` | IBK기업은행 기업 계좌 거래내역 인증 요청 | Request consent for IBK business transaction history lookup. | `accountNumber` |
+| `get_ibk_biz_transaction_history` | IBK기업은행 기업 계좌 거래내역 결과 | Get the result of IBK business transaction history lookup. | `transactionId` |
+| `req_hana_account_list` | 하나은행 계좌목록 인증 요청 | Request consent for Hana Bank account list lookup. | — |
+| `get_hana_account_list` | 하나은행 계좌목록 결과 | Get the result of Hana Bank account list lookup. | `transactionId` |
+| `req_hana_transaction_history` | 하나은행 계좌 거래내역 인증 요청 | Request consent for Hana Bank transaction history lookup. | `accountNumber` |
+| `get_hana_transaction_history` | 하나은행 계좌 거래내역 결과 | Get the result of Hana Bank transaction history lookup. | `transactionId` |
+| `req_hana_biz_account_list` | 하나은행 기업 계좌목록 인증 요청 | Request consent for Hana Bank business account list lookup. | — |
+| `get_hana_biz_account_list` | 하나은행 기업 계좌목록 결과 | Get the result of Hana Bank business account list lookup. | `transactionId` |
+| `req_hana_biz_transaction_history` | 하나은행 기업 계좌 거래내역 인증 요청 | Request consent for Hana Bank business transaction history lookup. | `accountNumber` |
+| `get_hana_biz_transaction_history` | 하나은행 기업 계좌 거래내역 결과 | Get the result of Hana Bank business transaction history lookup. | `transactionId` |
+| `req_nh_account_list` | NH농협은행 계좌목록 인증 요청 | Request consent for NH Nonghyup Bank account list lookup. | — |
+| `get_nh_account_list` | NH농협은행 계좌목록 결과 | Get the result of NH Nonghyup Bank account list lookup. | `transactionId` |
+| `req_nh_transaction_history` | NH농협은행 계좌 거래내역 인증 요청 | Request consent for NH Nonghyup Bank transaction history lookup. | `accountNumber` |
+| `get_nh_transaction_history` | NH농협은행 계좌 거래내역 결과 | Get the result of NH Nonghyup Bank transaction history lookup. | `transactionId` |
+| `req_kb_account_detail` | KB국민은행 계좌 상세정보 인증 요청 | Request consent for KB Kookmin Bank account detail lookup. | `accountNumber` |
+| `get_kb_account_detail` | KB국민은행 계좌 상세정보 결과 | Get the result of KB Kookmin Bank account detail lookup. | `transactionId` |
+| `req_kb_biz_account_detail` | KB국민은행 기업 계좌 상세정보 인증 요청 | Request consent for KB Kookmin Bank business account detail lookup. | `accountNumber` |
+| `get_kb_biz_account_detail` | KB국민은행 기업 계좌 상세정보 결과 | Get the result of KB Kookmin Bank business account detail lookup. | `transactionId` |
+| `req_ibk_account_detail` | IBK기업은행 계좌 상세내역 인증 요청 | Request consent for IBK account detail lookup. | `accountNumber` |
+| `get_ibk_account_detail` | IBK기업은행 계좌 상세내역 결과 | Get the result of IBK account detail lookup. | `transactionId` |
+| `req_ibk_biz_account_detail` | IBK기업은행 기업 계좌 상세내역 인증 요청 | Request consent for IBK business account detail lookup. | `accountNumber` |
+| `get_ibk_biz_account_detail` | IBK기업은행 기업 계좌 상세내역 결과 | Get the result of IBK business account detail lookup. | `transactionId` |
+| `req_hana_account_detail` | 하나은행 계좌 상세정보 인증 요청 | Request consent for Hana Bank account detail lookup. | `accountNumber` |
+| `get_hana_account_detail` | 하나은행 계좌 상세정보 결과 | Get the result of Hana Bank account detail lookup. | `transactionId` |
+| `req_hana_biz_account_detail` | 하나은행 기업 계좌 상세정보 인증 요청 | Request consent for Hana Bank business account detail lookup. | `accountNumber` |
+| `get_hana_biz_account_detail` | 하나은행 기업 계좌 상세정보 결과 | Get the result of Hana Bank business account detail lookup. | `transactionId` |
+| `req_nh_account_detail` | NH농협은행 계좌 상세정보 인증 요청 | Request consent for NH Nonghyup Bank account detail lookup. | `accountNumber` |
+| `get_nh_account_detail` | NH농협은행 계좌 상세정보 결과 | Get the result of NH Nonghyup Bank account detail lookup. | `transactionId` |
+| `req_kb_transfer_limit` | KB국민은행 이체한도 인증 요청 | Request consent for KB Kookmin Bank transfer limit lookup. | — |
+| `get_kb_transfer_limit` | KB국민은행 이체한도 결과 | Get the result of KB Kookmin Bank transfer limit lookup. | `transactionId` |
+| `req_kb_biz_transfer_limit` | KB국민은행 기업 이체한도 인증 요청 | Request consent for KB Kookmin Bank business transfer limit lookup. | — |
+| `get_kb_biz_transfer_limit` | KB국민은행 기업 이체한도 결과 | Get the result of KB Kookmin Bank business transfer limit lookup. | `transactionId` |
+| `req_ibk_transfer_limit` | IBK기업은행 이체한도 인증 요청 | Request consent for IBK transfer limit lookup. | — |
+| `get_ibk_transfer_limit` | IBK기업은행 이체한도 결과 | Get the result of IBK transfer limit lookup. | `transactionId` |
+| `req_ibk_biz_transfer_limit` | IBK기업은행 기업 이체한도 인증 요청 | Request consent for IBK business transfer limit lookup. | — |
+| `get_ibk_biz_transfer_limit` | IBK기업은행 기업 이체한도 결과 | Get the result of IBK business transfer limit lookup. | `transactionId` |
+| `req_hana_transfer_limit` | 하나은행 출금가능금액·이체한도 인증 요청 | Request consent for Hana Bank transfer limit lookup. | — |
+| `get_hana_transfer_limit` | 하나은행 출금가능금액·이체한도 결과 | Get the result of Hana Bank transfer limit lookup. | `transactionId` |
+| `req_hana_biz_transfer_limit` | 하나은행 기업 출금가능금액·이체한도 인증 요청 | Request consent for Hana Bank business transfer limit lookup. | — |
+| `get_hana_biz_transfer_limit` | 하나은행 기업 출금가능금액·이체한도 결과 | Get the result of Hana Bank business transfer limit lookup. | `transactionId` |
+| `req_nh_transfer_limit` | NH농협은행 이체한도 인증 요청 | Request consent for NH Nonghyup Bank transfer limit lookup. | — |
+| `get_nh_transfer_limit` | NH농협은행 이체한도 결과 | Get the result of NH Nonghyup Bank transfer limit lookup. | `transactionId` |
+| `req_kb_passbook_copy` | KB국민은행 통장사본 인증 요청 | Request consent for KB Kookmin Bank passbook copy lookup. | `accountNumber` |
+| `get_kb_passbook_copy` | KB국민은행 통장사본 결과 | Get the result of KB Kookmin Bank passbook copy lookup. | `transactionId` |
+| `req_kb_biz_passbook_copy` | KB국민은행 기업 통장사본 인증 요청 | Request consent for KB Kookmin Bank business passbook copy lookup. | `accountNumber` |
+| `get_kb_biz_passbook_copy` | KB국민은행 기업 통장사본 결과 | Get the result of KB Kookmin Bank business passbook copy lookup. | `transactionId` |
+| `req_ibk_passbook_copy` | IBK기업은행 통장사본 인증 요청 | Request consent for IBK passbook copy lookup. | `accountNumber` |
+| `get_ibk_passbook_copy` | IBK기업은행 통장사본 결과 | Get the result of IBK passbook copy lookup. | `transactionId` |
+| `req_ibk_biz_passbook_copy` | IBK기업은행 기업 통장사본 인증 요청 | Request consent for IBK business passbook copy lookup. | `accountNumber` |
+| `get_ibk_biz_passbook_copy` | IBK기업은행 기업 통장사본 결과 | Get the result of IBK business passbook copy lookup. | `transactionId` |
+| `req_hana_passbook_copy` | 하나은행 통장사본 인증 요청 | Request consent for Hana Bank passbook copy lookup. | `accountNumber` |
+| `get_hana_passbook_copy` | 하나은행 통장사본 결과 | Get the result of Hana Bank passbook copy lookup. | `transactionId` |
+| `req_hana_biz_passbook_copy` | 하나은행 기업 통장사본 인증 요청 | Request consent for Hana Bank business passbook copy lookup. | `accountNumber` |
+| `get_hana_biz_passbook_copy` | 하나은행 기업 통장사본 결과 | Get the result of Hana Bank business passbook copy lookup. | `transactionId` |
+| `req_nh_passbook_copy` | NH농협은행 통장사본 인증 요청 | Request consent for NH Nonghyup Bank passbook copy lookup. | `accountNumber` |
+| `get_nh_passbook_copy` | NH농협은행 통장사본 결과 | Get the result of NH Nonghyup Bank passbook copy lookup. | `transactionId` |
+| `req_kb_bank_bundle` | KB국민은행 계좌·거래내역 통합 인증 요청 | Request consent for KB Kookmin Bank bank bundle lookup. | — |
+| `get_kb_bank_bundle` | KB국민은행 계좌·거래내역 통합 결과 | Get the result of KB Kookmin Bank bank bundle lookup. | `transactionId` |
+| `req_kb_biz_bank_bundle` | KB국민은행 기업 계좌·거래내역 통합 인증 요청 | Request consent for KB Kookmin Bank business bank bundle lookup. | — |
+| `get_kb_biz_bank_bundle` | KB국민은행 기업 계좌·거래내역 통합 결과 | Get the result of KB Kookmin Bank business bank bundle lookup. | `transactionId` |
+| `req_ibk_bank_bundle` | IBK기업은행 계좌·거래내역 통합 인증 요청 | Request consent for IBK bank bundle lookup. | — |
+| `get_ibk_bank_bundle` | IBK기업은행 계좌·거래내역 통합 결과 | Get the result of IBK bank bundle lookup. | `transactionId` |
+| `req_ibk_biz_bank_bundle` | IBK기업은행 기업 계좌·거래내역 통합 인증 요청 | Request consent for IBK business bank bundle lookup. | — |
+| `get_ibk_biz_bank_bundle` | IBK기업은행 기업 계좌·거래내역 통합 결과 | Get the result of IBK business bank bundle lookup. | `transactionId` |
+| `req_hana_bank_bundle` | 하나은행 계좌·거래내역 통합 인증 요청 | Request consent for Hana Bank bank bundle lookup. | — |
+| `get_hana_bank_bundle` | 하나은행 계좌·거래내역 통합 결과 | Get the result of Hana Bank bank bundle lookup. | `transactionId` |
+| `req_hana_biz_bank_bundle` | 하나은행 기업 계좌·거래내역 통합 인증 요청 | Request consent for Hana Bank business bank bundle lookup. | — |
+| `get_hana_biz_bank_bundle` | 하나은행 기업 계좌·거래내역 통합 결과 | Get the result of Hana Bank business bank bundle lookup. | `transactionId` |
+| `req_shinhan_biz_account_list` | 신한은행 기업 계좌목록 인증 요청 | Request consent for Shinhan Bank business account list lookup. | — |
+| `get_shinhan_biz_account_list` | 신한은행 기업 계좌목록 결과 | Get the result of Shinhan Bank business account list lookup. | `transactionId` |
+| `req_shinhan_biz_transaction_history` | 신한은행 기업 계좌 거래내역 인증 요청 | Request consent for Shinhan Bank business transaction history lookup. | `accountNumber` |
+| `get_shinhan_biz_transaction_history` | 신한은행 기업 계좌 거래내역 결과 | Get the result of Shinhan Bank business transaction history lookup. | `transactionId` |
+| `req_shinhan_biz_account_detail` | 신한은행 기업 계좌 상세내역 인증 요청 | Request consent for Shinhan Bank business account detail lookup. | `accountNumber` |
+| `get_shinhan_biz_account_detail` | 신한은행 기업 계좌 상세내역 결과 | Get the result of Shinhan Bank business account detail lookup. | `transactionId` |
+| `req_shinhan_biz_passbook_copy` | 신한은행 기업 통장사본 인증 요청 | Request consent for Shinhan Bank business passbook copy lookup. | `accountNumber` |
+| `get_shinhan_biz_passbook_copy` | 신한은행 기업 통장사본 결과 | Get the result of Shinhan Bank business passbook copy lookup. | `transactionId` |
+| `req_shinhan_biz_bank_bundle` | 신한은행 기업 계좌·거래내역 통합 인증 요청 | Request consent for Shinhan Bank business bank bundle lookup. | — |
+| `get_shinhan_biz_bank_bundle` | 신한은행 기업 계좌·거래내역 통합 결과 | Get the result of Shinhan Bank business bank bundle lookup. | `transactionId` |
+| `req_nh_bank_bundle` | NH농협은행 계좌·거래내역 통합 인증 요청 | Request consent for NH Nonghyup Bank bank bundle lookup. | — |
+| `get_nh_bank_bundle` | NH농협은행 계좌·거래내역 통합 결과 | Get the result of NH Nonghyup Bank bank bundle lookup. | `transactionId` |
 
 ### Identity · 신분증 (`/mcp/identity`, 16)
 

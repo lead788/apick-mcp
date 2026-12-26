@@ -1,3 +1,10 @@
+## 5.41.1 (2026-12-26)
+
+- `used_car_price`·`car_market_trend` 에 조회 조건을 추가했습니다: 연식(`year_from`·`year_to`), 등급(`grade`), 주행거리, 가격, 연료, 지역, 차량 구분. `used_car_price` 는 정렬(`sort`)도 지원합니다.
+- 응답에 중앙값·연식별 집계와 기준 문구(`data.basis.citation`)를 추가했습니다. 값은 판매 희망가입니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Used car tools now accept year, grade, mileage, price, fuel, region and vehicle type filters, and return median and per-year statistics of asking prices. No bridge changes.
+
 ## 5.41.0 (2026-12-26)
 
 - 법인카드와 기업 계좌 조회 Tool 102개를 추가했습니다(전체 945개): 국민·BC·신한·하나·롯데·삼성·우리·농협·현대카드와 기업·하나·신한·우리은행 발행 법인카드의 카드목록·이용내역·한도, 우리·농협은행 기업 계좌, 신한은행 기업 이체한도. 본인 동의(간편인증 또는 공동인증서)를 받아 조회합니다.

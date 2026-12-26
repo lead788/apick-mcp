@@ -5,7 +5,7 @@
 **945 tools** in the combined `all` server: 944 domain tools across **9 domain servers** plus `find_tools`.
 통합 서버 `all` 에 **Tool 945개**: 분야별 서버 9개의 Tool 944개와 `find_tools`.
 
-5.41.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-945)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.41.1 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-945)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -15230,8 +15230,8 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `hiring_signal` | 채용 증가 신호 | 기업별 채용공고 수와 직무 분포로 성장 신호를 계산합니다. | `keyword` |
 | `subsidy_program` | 정부 지원사업 공고 | 키워드로 정부·지자체 지원사업 공고를 찾아 제목·기관·기간·링크를 돌려줍니다. | `keyword` |
 | `company_news` | 기업 뉴스 조회 | 기업명으로 최근 뉴스를 모아 제목·날짜·언론사·링크를 돌려줍니다. | `keyword` |
-| `used_car_price` | 중고차 시세 | 차종(모델명) 검색어로 최근 중고차 매물의 가격·연식·주행거리와 평균을 돌려줍니다. | `keyword` |
-| `car_market_trend` | 차종별 시세 추이 | 차종별 매물 가격을 가격대 구간으로 나눠 분포와 최저·최고·평균을 계산합니다. | `keyword` |
+| `used_car_price` | 중고차 시세 | 차종 이름으로 중고차 매물의 판매 희망가·연식·등급·주행거리와 평균·중앙값을 돌려줍니다. 국산차·수입차·승합차·화물차를 연식(`year_from`·`year_to`)·등급(`grade`)·주행거리·가격·연료·지역으로 좁힐 수 있습니다. | `keyword` |
+| `car_market_trend` | 차종별 시세 추이 | 차종별로 매물의 판매 희망가를 가격대와 연식별로 나눠 분포와 최저·최고·평균·중앙값을 계산합니다. 연식·등급·주행거리·연료·지역으로 좁힐 수 있습니다. | `keyword` |
 | `apt_school` | 학교 기본정보·위치 조회 | 학교명(최대 10개)으로 학교 기본정보(주소·전화·홈페이지·설립 구분)를 돌려줍니다. | `keyword` |
 | `commercial_zone` | 상권 업종 분석 | 반경 내 점포 수와 업종 밀집도, 단위 면적당 점포 밀도를 공개 상가업소 목록으로 계산합니다. | `keyword` |
 | `auction_insight` | 경매 수익성 분석 | 경매 물건의 감정가·최저입찰가·유찰 횟수에 같은 지역 낙찰가율을 적용해 예상 낙찰가와 최저가 대비 격차를 계산합니다. | `keyword` |

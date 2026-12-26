@@ -5,7 +5,7 @@
 **945 tools** in the combined `all` server: 944 domain tools across **9 domain servers** plus `find_tools`.
 통합 서버 `all` 에 **Tool 945개**: 분야별 서버 9개의 Tool 944개와 `find_tools`.
 
-5.41.2 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-945)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.41.3 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-945)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -2883,9 +2883,9 @@ Find real estate registry targets in Korea by road/lot address or 14-digit prope
 
 ### `registry_corporate_search` — 법인 등기 검색
 
-Find corporate registry targets in Korea by 13-digit corporate registration number or 10-digit business number.
+Find corporate registry targets in Korea by 13-digit corporate registration number, 10-digit business number, or company name.
 
-법인등록번호 또는 사업자등록번호로 법인 등기 대상을 찾습니다. 개인사업자·미등록이면 결과가 없으며, 검색이 정상으로 끝났으면 결과가 없어도 40P가 차감됩니다.
+법인등록번호·사업자등록번호 또는 상호(`corp_name`)와 관할 등기소로 법인 등기 대상을 찾습니다. 상호로 찾으면 `same_name_total`(같은 상호 등기 수)·`same_name_active`(그중 살아 있는 등기 수)로 설립 전 상호 중복을 확인할 수 있고, 이때는 `index` 대신 `targets` 의 `corp_reg_no` 로 접수합니다. 개인사업자·미등록이면 결과가 없으며, 검색이 정상으로 끝났으면 결과가 없어도 40P가 차감됩니다.
 
 > 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
 
@@ -2893,10 +2893,12 @@ Find corporate registry targets in Korea by 13-digit corporate registration numb
 | --- | --- | --- | --- |
 | `corp_reg_no` | `string` | 선택 / optional | 법인등록번호 13자리(하이픈 제외) |
 | `biz_no` | `string` | 선택 / optional | 사업자등록번호 10자리(하이픈 제외). corp_reg_no가 없을 때 사용 |
-| `page` | `integer` | 선택 / optional | 결과 쪽 번호(1~50, 쪽당 10건, 쪽마다 40P). 생략하면 전체 |
+| `corp_name` | `string` | 선택 / optional | 찾을 상호(한글·숫자 1~50글자). 번호를 모를 때 보냅니다. 영문은 등기된 한글 표기로 바꿔 보내세요(예: LG전자 → 엘지전자). 3글자 이하는 상호가 같은 등기만, 4글자 이상은 그 상호로 시작하는 등기까지 찾습니다 |
+| `registry_office` | `string` | 선택 / optional | 관할 등기소의 전체 이름이나 한 곳만 가리키는 이름(예: 서울중앙지방법원 등기국, 분당등기소). corp_name과 함께 보냅니다. 생략하면 전국에서 찾습니다 |
+| `page` | `integer` | 선택 / optional | 쪽 번호(쪽당 10건). 번호 검색은 생략하면 전체를, 상호 검색은 생략하면 1쪽을 받습니다. 쪽마다 검색 1건으로 과금됩니다 |
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_corporate_search","arguments":{}}}
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"registry_corporate_search","arguments":{"corp_name":"예시상사","registry_office":"분당등기소"}}}
 ```
 
 <a id="registry-realestate-jobs-create"></a>
@@ -14789,7 +14791,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `req_pkg_counterparty_docs_check` | 거래처 검증 서류 패키지 인증 요청 | 거래처 검증 서류 패키지를 위한 본인 간편인증을 요청합니다. | `name`, `birthDate`, `phone`, `authProvider`, `business_no`, `year` |
 | `get_pkg_counterparty_docs_check` | 거래처 검증 서류 패키지 결과 | req_pkg_counterparty_docs_check의 transactionId로 승인 상태와 거래처 검증 서류 패키지 결과를 조회합니다. | `transactionId` |
 | `registry_realestate_search` | 부동산 등기 검색 | Find real estate registry targets in Korea by road/lot address or 14-digit property number. | `query` |
-| `registry_corporate_search` | 법인 등기 검색 | Find corporate registry targets in Korea by 13-digit corporate registration number or 10-digit business number. | — |
+| `registry_corporate_search` | 법인 등기 검색 | Find corporate registry targets in Korea by 13-digit corporate registration number, 10-digit business number, or company name. | — |
 | `registry_realestate_jobs_create` | 부동산 등기 열람·발급 | View and issue a real estate registry certificate in one call. | — |
 | `registry_corporate_jobs_create` | 법인 등기 열람·발급 | View and issue a corporate registry certificate in one call. | — |
 | `kras_report_jobs_create` | 부동산종합보고서 접수 | Submit a real estate comprehensive report (부동산종합보고서) request for a land/building lot by legal district code (bjd_code) and lot number. | `bjd_code`, `bonbun` |

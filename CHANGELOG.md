@@ -1,3 +1,10 @@
+## 5.41.3 (2026-12-26)
+
+- `registry_corporate_search` 에 상호 검색을 추가했습니다: `corp_name`(상호)·`registry_office`(관할 등기소, 생략하면 전국). 번호 검색은 그대로 동작합니다.
+- 상호 검색 응답의 `same_name_total`·`same_name_active` 로 같은 상호로 등기된 기록 수와 그중 살아 있는 등기 수를 확인할 수 있습니다. 쪽당 10건이며 쪽마다 40P입니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- `registry_corporate_search` now accepts `corp_name` and `registry_office`, and returns `same_name_total`/`same_name_active`. No bridge changes.
+
 ## 5.41.2 (2026-12-26)
 
 - `building_std_value` 에 `page`·`page_size`(최대 5,000)를 추가했습니다. 동·호를 `A동`·`7층`·`B-87호`·`지하101호` 처럼 건물에 적힌 표기로 보낼 수 있습니다.

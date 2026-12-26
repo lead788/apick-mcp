@@ -1,3 +1,11 @@
+## 5.41.2 (2026-12-26)
+
+- `building_std_value` 에 `page`·`page_size`(최대 5,000)를 추가했습니다. 동·호를 `A동`·`7층`·`B-87호`·`지하101호` 처럼 건물에 적힌 표기로 보낼 수 있습니다.
+- 금액의 상태를 `value_status` 로 돌려줍니다(고시된 금액, 계산한 금액, 고시 전 금액 등).
+- 요금 안내를 현재 기준으로 바로잡았습니다. 자료 없음도 정상 조회로 과금하며, 입력 오류와 실패는 과금하지 않습니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- `building_std_value` now accepts `page`/`page_size` and building-style unit names, and returns `value_status`. Corrected the pricing note: lookups with no data are charged. No bridge changes.
+
 ## 5.41.1 (2026-12-26)
 
 - `used_car_price`·`car_market_trend` 에 조회 조건을 추가했습니다: 연식(`year_from`·`year_to`), 등급(`grade`), 주행거리, 가격, 연료, 지역, 차량 구분. `used_car_price` 는 정렬(`sort`)도 지원합니다.

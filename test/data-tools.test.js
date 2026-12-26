@@ -50,8 +50,8 @@ function documentedResultKey(tools, product) {
 }
 
 // 공개 REST 타입과 SDK 예제 기준(네트워크 없이 검증):
-// https://github.com/lead788/apick-api/blob/8b2cde8d27e3035557f7e342e3c8390e67657182/src/index.d.ts#L69-L103
-// https://github.com/lead788/apick-api/blob/8b2cde8d27e3035557f7e342e3c8390e67657182/test/client.test.cjs#L308-L320
+// https://github.com/lead788/apick-api/blob/8b2cde8d27e3035557f7e342e3c9450e67657182/src/index.d.ts#L69-L103
+// https://github.com/lead788/apick-api/blob/8b2cde8d27e3035557f7e342e3c9450e67657182/test/client.test.cjs#L308-L320
 // fixture 전용 검사다. 브릿지의 응답 검증·변환 규칙으로 사용하지 않는다.
 function assertDataContract(data) {
 	assert.equal(data.schemaVersion, '1.0');
@@ -121,37 +121,37 @@ test('응답 fixture가 공개 REST 필드 타입을 지키며 과거의 잘못�
 	]) assert.throws(() => assertDataContract({ ...valid, ...invalid }), assert.AssertionError);
 });
 
-test('배포 대상 839개 목록과 Business 절 473개·Web 35개 상세·상태 변경 445개 메타데이터가 일치한다', () => {
+test('배포 대상 945개 목록과 Business 절 575개·Web 35개 상세·상태 변경 547개 메타데이터가 일치한다', () => {
 	const tools = read('TOOLS.md');
 	const readme = read('README.md');
 	const inventory = tools.match(/<details>[\s\S]*?<\/details>/)[0];
 	const listed = [...inventory.matchAll(/`([a-z0-9_]+)`/g)].map(m => m[1]);
-	assert.equal(listed.length, 839);
-	assert.equal(new Set(listed).size, 839);
+	assert.equal(listed.length, 945);
+	assert.equal(new Set(listed).size, 945);
 	// 5.22.0: 상세 절이 없는 Tool 도 끝의 전체 Tool 목록(inventory)에 모두 있다.
 	const full = tools.split('<!-- inventory:start')[1];
 	for (const name of listed) assert.ok(full.includes('| `' + name + '` |'), name + ' missing from inventory');
 	const business = tools.split('## Business & Commerce')[1].split('<a id="identity">')[0];
-	assert.equal([...business.matchAll(/^### `([a-z0-9_]+)`/gm)].length, 473);
+	assert.equal([...business.matchAll(/^### `([a-z0-9_]+)`/gm)].length, 575);
 	const unavailable = [...business.matchAll(/^### `([a-z0-9_]+)`[^\n]*(?:\r?\n)+> 현재 공개 전 점검으로 비활성/gm)].map(m => m[1]);
 	// 4.14.0: 공개 전 점검 중인 상품 계약은 공개 문서에 두지 않는다.
 	assert.equal(unavailable.length, 0);
 	for (const name of unavailable) assert.ok(!listed.includes(name), name + ' must not be advertised as available');
-	assert.match(readme, /`https:\/\/apick\.app\/mcp\/business` \| 616 \|/);
+	assert.match(readme, /`https:\/\/apick\.app\/mcp\/business` \| 718 \|/);
 	const web = tools.split('## Web & Search')[1].split('<a id="convert">')[0];
 	assert.equal([...web.matchAll(/^### `([a-z0-9_]+)`/gm)].length, 35);
-	assert.match(readme, /`https:\/\/apick\.app\/mcp\/web` \| 85 \|/);
+	assert.match(readme, /`https:\/\/apick\.app\/mcp\/web` \| 89 \|/);
 	for (const name of ['youtube_metadata', 'youtube_thumbnail', 'youtube_subtitle_list', 'youtube_subtitle', 'youtube_search', 'youtube_channel', 'youtube_playlist', 'youtube_hashtag', 'youtube_comments', 'google_news_search', 'google_shopping_search', 'google_maps_search', 'google_rank_check', 'instagram_profile', 'instagram_post', 'amazon_product', 'coupang_product', 'linkedin_company', 'linkedin_job', 'x_profile', 'x_post']) {
 		assert.ok(listed.includes(name), name);
 		assert.ok(web.includes('### `' + name + '`'), name);
 	}
-	assert.match(readme, /445 of 839 are not read-only/);
-	assert.match(readme, /394 of 839 tools are read-only/);
+	assert.match(readme, /547 of 945 are not read-only/);
+	assert.match(readme, /398 of 945 tools are read-only/);
 	// 3.7.0: all 서버 전용 find_tools 가 전체 목록과 README 한눈에 보기에 포함된다.
 	assert.ok(listed.includes('find_tools'));
 	assert.ok(tools.includes('### `find_tools`'));
 	assert.match(readme, /\*\*All only 통합 서버 전용\*\* `find_tools`/);
-	assert.match(readme, /`https:\/\/apick\.app\/mcp\/all` \| \*\*839\*\* \|/);
+	assert.match(readme, /`https:\/\/apick\.app\/mcp\/all` \| \*\*945\*\* \|/);
 	// 증빙서류 묶음은 목록·README·상세 절·REST 경로·결과 섹션·대표자 확인 안내를 모두 갖는다.
 	for (const [bundle, sections] of Object.entries(bundles)) {
 		for (const name of ['req_' + bundle, 'get_' + bundle]) {
@@ -180,7 +180,7 @@ test('배포 대상 839개 목록과 Business 절 473개·Web 35개 상세·상�
 	assert.match(tools, /업무 상태 오류는 `isError: false`/);
 	const pkg = JSON.parse(read('package.json'));
 	const lock = JSON.parse(read('package-lock.json'));
-	assert.equal(pkg.version, '5.40.0');
+	assert.equal(pkg.version, '5.41.0');
 	assert.equal(lock.version, pkg.version);
 	assert.equal(lock.packages[''].version, pkg.version);
 	// 공개 JSON-RPC 예시도 실제 목록의 Tool을 참조해야 한다. skills 서버는 all 과 별도 목록이다.

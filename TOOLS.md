@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**839 tools** in the combined `all` server: 838 domain tools across **9 domain servers** plus `find_tools`.
-통합 서버 `all` 에 **Tool 839개**: 분야별 서버 9개의 Tool 838개와 `find_tools`.
+**945 tools** in the combined `all` server: 944 domain tools across **9 domain servers** plus `find_tools`.
+통합 서버 `all` 에 **Tool 945개**: 분야별 서버 9개의 Tool 944개와 `find_tools`.
 
-5.39.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-839)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.41.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-945)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,20 +18,20 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 616 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 718 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
 | [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 27 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집. |
-| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 85 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
+| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 89 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 63 | 한글·워드·엑셀·PPT·PDF·이미지 파일 변환, 문서 Markdown 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 35 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **839** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **945** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 839 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 945 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `registry_pdf_parse` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `building_std_value` · `house_market_value` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_cadastral_map` · `get_cadastral_map` · `req_forest_map` · `get_forest_map` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `req_pkg_healthcare_check` · `get_pkg_healthcare_check` · `req_pkg_vat_filing_check` · `get_pkg_vat_filing_check` · `req_pkg_franchise_sales_check` · `get_pkg_franchise_sales_check` · `req_pkg_counterparty_docs_check` · `get_pkg_counterparty_docs_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_vehicle_total_check` · `pkg_realestate_total_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup` · `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle` · `req_kb_account_list` · `get_kb_account_list` · `req_kb_transaction_history` · `get_kb_transaction_history` · `req_kb_biz_account_list` · `get_kb_biz_account_list` · `req_kb_biz_transaction_history` · `get_kb_biz_transaction_history` · `req_ibk_account_list` · `get_ibk_account_list` · `req_ibk_transaction_history` · `get_ibk_transaction_history` · `req_ibk_biz_account_list` · `get_ibk_biz_account_list` · `req_ibk_biz_transaction_history` · `get_ibk_biz_transaction_history` · `req_hana_account_list` · `get_hana_account_list` · `req_hana_transaction_history` · `get_hana_transaction_history` · `req_hana_biz_account_list` · `get_hana_biz_account_list` · `req_hana_biz_transaction_history` · `get_hana_biz_transaction_history` · `req_nh_account_list` · `get_nh_account_list` · `req_nh_transaction_history` · `get_nh_transaction_history` · `req_kb_account_detail` · `get_kb_account_detail` · `req_kb_biz_account_detail` · `get_kb_biz_account_detail` · `req_ibk_account_detail` · `get_ibk_account_detail` · `req_ibk_biz_account_detail` · `get_ibk_biz_account_detail` · `req_hana_account_detail` · `get_hana_account_detail` · `req_hana_biz_account_detail` · `get_hana_biz_account_detail` · `req_nh_account_detail` · `get_nh_account_detail` · `req_kb_transfer_limit` · `get_kb_transfer_limit` · `req_kb_biz_transfer_limit` · `get_kb_biz_transfer_limit` · `req_ibk_transfer_limit` · `get_ibk_transfer_limit` · `req_ibk_biz_transfer_limit` · `get_ibk_biz_transfer_limit` · `req_hana_transfer_limit` · `get_hana_transfer_limit` · `req_hana_biz_transfer_limit` · `get_hana_biz_transfer_limit` · `req_nh_transfer_limit` · `get_nh_transfer_limit` · `req_kb_passbook_copy` · `get_kb_passbook_copy` · `req_kb_biz_passbook_copy` · `get_kb_biz_passbook_copy` · `req_ibk_passbook_copy` · `get_ibk_passbook_copy` · `req_ibk_biz_passbook_copy` · `get_ibk_biz_passbook_copy` · `req_hana_passbook_copy` · `get_hana_passbook_copy` · `req_hana_biz_passbook_copy` · `get_hana_biz_passbook_copy` · `req_nh_passbook_copy` · `get_nh_passbook_copy` · `req_kb_bank_bundle` · `get_kb_bank_bundle` · `req_kb_biz_bank_bundle` · `get_kb_biz_bank_bundle` · `req_ibk_bank_bundle` · `get_ibk_bank_bundle` · `req_ibk_biz_bank_bundle` · `get_ibk_biz_bank_bundle` · `req_hana_bank_bundle` · `get_hana_bank_bundle` · `req_hana_biz_bank_bundle` · `get_hana_biz_bank_bundle` · `req_shinhan_biz_account_list` · `get_shinhan_biz_account_list` · `req_shinhan_biz_transaction_history` · `get_shinhan_biz_transaction_history` · `req_shinhan_biz_account_detail` · `get_shinhan_biz_account_detail` · `req_shinhan_biz_passbook_copy` · `get_shinhan_biz_passbook_copy` · `req_shinhan_biz_bank_bundle` · `get_shinhan_biz_bank_bundle` · `req_nh_bank_bundle` · `get_nh_bank_bundle`
+Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `registry_pdf_parse` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `building_std_value` · `house_market_value` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_cadastral_map` · `get_cadastral_map` · `req_forest_map` · `get_forest_map` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `req_pkg_healthcare_check` · `get_pkg_healthcare_check` · `req_pkg_vat_filing_check` · `get_pkg_vat_filing_check` · `req_pkg_franchise_sales_check` · `get_pkg_franchise_sales_check` · `req_pkg_counterparty_docs_check` · `get_pkg_counterparty_docs_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_vehicle_total_check` · `pkg_realestate_total_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup` · `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle` · `req_kb_account_list` · `get_kb_account_list` · `req_kb_transaction_history` · `get_kb_transaction_history` · `req_kb_biz_account_list` · `get_kb_biz_account_list` · `req_kb_biz_transaction_history` · `get_kb_biz_transaction_history` · `req_ibk_account_list` · `get_ibk_account_list` · `req_ibk_transaction_history` · `get_ibk_transaction_history` · `req_ibk_biz_account_list` · `get_ibk_biz_account_list` · `req_ibk_biz_transaction_history` · `get_ibk_biz_transaction_history` · `req_hana_account_list` · `get_hana_account_list` · `req_hana_transaction_history` · `get_hana_transaction_history` · `req_hana_biz_account_list` · `get_hana_biz_account_list` · `req_hana_biz_transaction_history` · `get_hana_biz_transaction_history` · `req_nh_account_list` · `get_nh_account_list` · `req_nh_transaction_history` · `get_nh_transaction_history` · `req_kb_account_detail` · `get_kb_account_detail` · `req_kb_biz_account_detail` · `get_kb_biz_account_detail` · `req_ibk_account_detail` · `get_ibk_account_detail` · `req_ibk_biz_account_detail` · `get_ibk_biz_account_detail` · `req_hana_account_detail` · `get_hana_account_detail` · `req_hana_biz_account_detail` · `get_hana_biz_account_detail` · `req_nh_account_detail` · `get_nh_account_detail` · `req_kb_transfer_limit` · `get_kb_transfer_limit` · `req_kb_biz_transfer_limit` · `get_kb_biz_transfer_limit` · `req_ibk_transfer_limit` · `get_ibk_transfer_limit` · `req_ibk_biz_transfer_limit` · `get_ibk_biz_transfer_limit` · `req_hana_transfer_limit` · `get_hana_transfer_limit` · `req_hana_biz_transfer_limit` · `get_hana_biz_transfer_limit` · `req_nh_transfer_limit` · `get_nh_transfer_limit` · `req_kb_passbook_copy` · `get_kb_passbook_copy` · `req_kb_biz_passbook_copy` · `get_kb_biz_passbook_copy` · `req_ibk_passbook_copy` · `get_ibk_passbook_copy` · `req_ibk_biz_passbook_copy` · `get_ibk_biz_passbook_copy` · `req_hana_passbook_copy` · `get_hana_passbook_copy` · `req_hana_biz_passbook_copy` · `get_hana_biz_passbook_copy` · `req_nh_passbook_copy` · `get_nh_passbook_copy` · `req_kb_bank_bundle` · `get_kb_bank_bundle` · `req_kb_biz_bank_bundle` · `get_kb_biz_bank_bundle` · `req_ibk_bank_bundle` · `get_ibk_bank_bundle` · `req_ibk_biz_bank_bundle` · `get_ibk_biz_bank_bundle` · `req_hana_bank_bundle` · `get_hana_bank_bundle` · `req_hana_biz_bank_bundle` · `get_hana_biz_bank_bundle` · `req_shinhan_biz_account_list` · `get_shinhan_biz_account_list` · `req_shinhan_biz_transaction_history` · `get_shinhan_biz_transaction_history` · `req_shinhan_biz_account_detail` · `get_shinhan_biz_account_detail` · `req_shinhan_biz_passbook_copy` · `get_shinhan_biz_passbook_copy` · `req_shinhan_biz_bank_bundle` · `get_shinhan_biz_bank_bundle` · `req_nh_bank_bundle` · `get_nh_bank_bundle` · `req_shinhan_biz_transfer_limit` · `get_shinhan_biz_transfer_limit` · `req_woori_biz_transfer_limit` · `get_woori_biz_transfer_limit` · `req_nh_biz_transfer_limit` · `get_nh_biz_transfer_limit` · `req_bccard_biz_card_limit` · `get_bccard_biz_card_limit` · `req_shinhancard_biz_card_limit` · `get_shinhancard_biz_card_limit` · `req_hanacard_biz_card_limit` · `get_hanacard_biz_card_limit` · `req_hana_biz_card_limit` · `get_hana_biz_card_limit` · `req_woori_biz_card_limit` · `get_woori_biz_card_limit` · `req_shinhan_biz_card_limit` · `get_shinhan_biz_card_limit` · `req_lottecard_biz_card_list` · `get_lottecard_biz_card_list` · `req_lottecard_biz_transaction_history` · `get_lottecard_biz_transaction_history` · `req_lottecard_biz_card_limit` · `get_lottecard_biz_card_limit` · `req_samsungcard_biz_card_list` · `get_samsungcard_biz_card_list` · `req_samsungcard_biz_transaction_history` · `get_samsungcard_biz_transaction_history` · `req_samsungcard_biz_card_limit` · `get_samsungcard_biz_card_limit` · `req_wooricard_biz_card_list` · `get_wooricard_biz_card_list` · `req_wooricard_biz_transaction_history` · `get_wooricard_biz_transaction_history` · `req_wooricard_biz_card_limit` · `get_wooricard_biz_card_limit` · `req_nhcard_biz_card_list` · `get_nhcard_biz_card_list` · `req_nhcard_biz_transaction_history` · `get_nhcard_biz_transaction_history` · `req_nhcard_biz_card_limit` · `get_nhcard_biz_card_limit` · `req_hyundaicard_biz_card_list` · `get_hyundaicard_biz_card_list` · `req_hyundaicard_biz_transaction_history` · `get_hyundaicard_biz_transaction_history` · `req_hyundaicard_biz_card_limit` · `get_hyundaicard_biz_card_limit` · `req_woori_biz_account_list` · `get_woori_biz_account_list` · `req_woori_biz_transaction_history` · `get_woori_biz_transaction_history` · `req_woori_biz_account_detail` · `get_woori_biz_account_detail` · `req_nh_biz_account_list` · `get_nh_biz_account_list` · `req_nh_biz_transaction_history` · `get_nh_biz_transaction_history` · `req_kbcard_biz_card_list` · `get_kbcard_biz_card_list` · `req_kbcard_biz_card_limit` · `get_kbcard_biz_card_limit` · `req_kbcard_biz_card_detail` · `get_kbcard_biz_card_detail` · `req_kbcard_biz_transaction_history` · `get_kbcard_biz_transaction_history` · `req_kbcard_biz_transaction_detail` · `get_kbcard_biz_transaction_detail` · `req_hana_biz_card_list` · `get_hana_biz_card_list` · `req_hana_biz_card_transaction_history` · `get_hana_biz_card_transaction_history` · `req_hanacard_biz_card_list` · `get_hanacard_biz_card_list` · `req_hanacard_biz_transaction_history` · `get_hanacard_biz_transaction_history` · `req_shinhan_biz_card_list` · `get_shinhan_biz_card_list` · `req_shinhan_biz_card_transaction_history` · `get_shinhan_biz_card_transaction_history` · `req_woori_biz_card_list` · `get_woori_biz_card_list` · `req_ibk_biz_card_list` · `get_ibk_biz_card_list` · `req_ibk_biz_card_limit` · `get_ibk_biz_card_limit` · `req_ibk_biz_card_transaction_history` · `get_ibk_biz_card_transaction_history` · `req_ibk_biz_card_transaction_detail` · `get_ibk_biz_card_transaction_detail` · `req_ibk_biz_monthly_usage` · `get_ibk_biz_monthly_usage` · `req_ibk_biz_next_payment` · `get_ibk_biz_next_payment` · `req_ibk_biz_statement` · `get_ibk_biz_statement` · `req_ibk_biz_overdue` · `get_ibk_biz_overdue` · `req_ibk_biz_slip_history` · `get_ibk_biz_slip_history` · `req_ibk_biz_transit_history` · `get_ibk_biz_transit_history`
 
 Identity`identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -39,7 +39,7 @@ OCR`ocr` · `business_doc_ocr` · `payment_card_ocr` · `ocr_identi1` · `ocr_id
 
 Finance`transfer_1won` · `account_realname` · `bank_code` · `crypto_market` · `exchange_rate` · `loan_interest_rate` · `intl_interest_rate`
 
-Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news` · `ip_geo_basic` · `ip_geo_detail` · `ip_asn` · `ip_isp` · `ip_domain` · `ip_connection_type` · `ip_network` · `ip_geo_confidence` · `ip_eu_check` · `ip_company` · `ip_vpn_check` · `ip_proxy_check` · `ip_hosting_check` · `ip_tor_check` · `ip_anonymous` · `ip_risk_score` · `ip_region_policy` · `ip_bot_likelihood` · `threat_ip_check` · `threat_wallet_check` · `threat_phone_check` · `ip_geo_batch`
+Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news` · `ip_geo_basic` · `ip_geo_detail` · `ip_asn` · `ip_isp` · `ip_domain` · `ip_connection_type` · `ip_network` · `ip_geo_confidence` · `ip_eu_check` · `ip_company` · `ip_vpn_check` · `ip_proxy_check` · `ip_hosting_check` · `ip_tor_check` · `ip_anonymous` · `ip_risk_score` · `ip_region_policy` · `ip_bot_likelihood` · `threat_ip_check` · `threat_wallet_check` · `threat_phone_check` · `ip_geo_batch` · `ip_threat` · `ip_threat_bulk` · `ip_threat_feed` · `threat_ip_list`
 
 Convert`stt` · `tts_jobs_create` · `tts_gemini_create` · `tts_gemini_voices` · `tts_openai_create` · `tts_openai_voices` · `tts_options` · `tts_quote` · `tts_jobs_status` · `tts_jobs_cancel` · `tts_jobs_result` · `tts_jobs_subtitles` · `voice_change` · `face_blur` · `pdf_to_docx` · `pdf_to_image` · `pdf_merge` · `html_to_pdf` · `docx_to_pdf` · `hwp_to_pdf` · `file_convert` · `file_to_markdown` · `json_to_excel` · `base64_to_image` · `set_watermark` · `get_watermark` · `draw_watermark_pdf` · `draw_watermark_image` · `remove_watermark_image` · `remove_watermark_pdf` · `remove_watermark_video` · `form_document` · `form_list` · `form_fields` · `form_preview` · `form_bundle` · `form_ai_fill` · `document_create` · `document_list` · `document_get` · `document_update` · `document_delete` · `document_ai_write` · `document_quote` · `document_download` · `document_quota` · `document_template` · `document_templates` · `document_assist` · `document_review` · `document_attachment_list` · `document_attachment_add` · `document_attachment_remove` · `document_download_bundle` · `document_download_pdf` · `document_workflow_quote` · `document_workflow_start` · `document_workflow_get` · `document_workflow_answer` · `document_workflow_apply` · `document_workflow_cancel` · `document_verify` · `document_finalize`
 
@@ -197,7 +197,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 616 tools
+`https://apick.app/mcp/business` — 718 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -670,6 +670,108 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`get_shinhan_biz_bank_bundle`](#get-shinhan-biz-bank-bundle) | 신한은행 기업 계좌·거래내역 통합 결과 | `transactionId` |
 | [`req_nh_bank_bundle`](#req-nh-bank-bundle) | NH농협은행 계좌·거래내역 통합 인증 요청 | — |
 | [`get_nh_bank_bundle`](#get-nh-bank-bundle) | NH농협은행 계좌·거래내역 통합 결과 | `transactionId` |
+| [`req_shinhan_biz_transfer_limit`](#req-shinhan-biz-transfer-limit) | 신한은행 기업 이체한도 조회 인증 요청 | — |
+| [`get_shinhan_biz_transfer_limit`](#get-shinhan-biz-transfer-limit) | 신한은행 기업 이체한도 조회 결과 | `transactionId` |
+| [`req_woori_biz_transfer_limit`](#req-woori-biz-transfer-limit) | 우리은행 기업 이체한도 조회 인증 요청 | — |
+| [`get_woori_biz_transfer_limit`](#get-woori-biz-transfer-limit) | 우리은행 기업 이체한도 조회 결과 | `transactionId` |
+| [`req_nh_biz_transfer_limit`](#req-nh-biz-transfer-limit) | NH농협은행 기업 이체한도 조회 인증 요청 | — |
+| [`get_nh_biz_transfer_limit`](#get-nh-biz-transfer-limit) | NH농협은행 기업 이체한도 조회 결과 | `transactionId` |
+| [`req_bccard_biz_card_limit`](#req-bccard-biz-card-limit) | BC카드 법인카드 한도조회 인증 요청 | — |
+| [`get_bccard_biz_card_limit`](#get-bccard-biz-card-limit) | BC카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_shinhancard_biz_card_limit`](#req-shinhancard-biz-card-limit) | 신한카드 법인카드 한도조회 인증 요청 | — |
+| [`get_shinhancard_biz_card_limit`](#get-shinhancard-biz-card-limit) | 신한카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_hanacard_biz_card_limit`](#req-hanacard-biz-card-limit) | 하나카드 법인카드 한도조회 인증 요청 | — |
+| [`get_hanacard_biz_card_limit`](#get-hanacard-biz-card-limit) | 하나카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_hana_biz_card_limit`](#req-hana-biz-card-limit) | 하나은행 기업 법인카드 한도조회 인증 요청 | — |
+| [`get_hana_biz_card_limit`](#get-hana-biz-card-limit) | 하나은행 기업 법인카드 한도조회 결과 | `transactionId` |
+| [`req_woori_biz_card_limit`](#req-woori-biz-card-limit) | 우리은행 기업 법인카드 한도조회 인증 요청 | — |
+| [`get_woori_biz_card_limit`](#get-woori-biz-card-limit) | 우리은행 기업 법인카드 한도조회 결과 | `transactionId` |
+| [`req_shinhan_biz_card_limit`](#req-shinhan-biz-card-limit) | 신한은행 기업 법인카드 한도조회 인증 요청 | — |
+| [`get_shinhan_biz_card_limit`](#get-shinhan-biz-card-limit) | 신한은행 기업 법인카드 한도조회 결과 | `transactionId` |
+| [`req_lottecard_biz_card_list`](#req-lottecard-biz-card-list) | 롯데카드 법인카드 목록조회 인증 요청 | — |
+| [`get_lottecard_biz_card_list`](#get-lottecard-biz-card-list) | 롯데카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_lottecard_biz_transaction_history`](#req-lottecard-biz-transaction-history) | 롯데카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_lottecard_biz_transaction_history`](#get-lottecard-biz-transaction-history) | 롯데카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_lottecard_biz_card_limit`](#req-lottecard-biz-card-limit) | 롯데카드 법인카드 한도조회 인증 요청 | — |
+| [`get_lottecard_biz_card_limit`](#get-lottecard-biz-card-limit) | 롯데카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_samsungcard_biz_card_list`](#req-samsungcard-biz-card-list) | 삼성카드 법인카드 목록조회 인증 요청 | — |
+| [`get_samsungcard_biz_card_list`](#get-samsungcard-biz-card-list) | 삼성카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_samsungcard_biz_transaction_history`](#req-samsungcard-biz-transaction-history) | 삼성카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_samsungcard_biz_transaction_history`](#get-samsungcard-biz-transaction-history) | 삼성카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_samsungcard_biz_card_limit`](#req-samsungcard-biz-card-limit) | 삼성카드 법인카드 한도조회 인증 요청 | — |
+| [`get_samsungcard_biz_card_limit`](#get-samsungcard-biz-card-limit) | 삼성카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_wooricard_biz_card_list`](#req-wooricard-biz-card-list) | 우리카드 법인카드 목록조회 인증 요청 | — |
+| [`get_wooricard_biz_card_list`](#get-wooricard-biz-card-list) | 우리카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_wooricard_biz_transaction_history`](#req-wooricard-biz-transaction-history) | 우리카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_wooricard_biz_transaction_history`](#get-wooricard-biz-transaction-history) | 우리카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_wooricard_biz_card_limit`](#req-wooricard-biz-card-limit) | 우리카드 법인카드 한도조회 인증 요청 | — |
+| [`get_wooricard_biz_card_limit`](#get-wooricard-biz-card-limit) | 우리카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_nhcard_biz_card_list`](#req-nhcard-biz-card-list) | NH농협카드 법인카드 목록조회 인증 요청 | — |
+| [`get_nhcard_biz_card_list`](#get-nhcard-biz-card-list) | NH농협카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_nhcard_biz_transaction_history`](#req-nhcard-biz-transaction-history) | NH농협카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_nhcard_biz_transaction_history`](#get-nhcard-biz-transaction-history) | NH농협카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_nhcard_biz_card_limit`](#req-nhcard-biz-card-limit) | NH농협카드 법인카드 한도조회 인증 요청 | — |
+| [`get_nhcard_biz_card_limit`](#get-nhcard-biz-card-limit) | NH농협카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_hyundaicard_biz_card_list`](#req-hyundaicard-biz-card-list) | 현대카드 법인카드 목록조회 인증 요청 | — |
+| [`get_hyundaicard_biz_card_list`](#get-hyundaicard-biz-card-list) | 현대카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_hyundaicard_biz_transaction_history`](#req-hyundaicard-biz-transaction-history) | 현대카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_hyundaicard_biz_transaction_history`](#get-hyundaicard-biz-transaction-history) | 현대카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_hyundaicard_biz_card_limit`](#req-hyundaicard-biz-card-limit) | 현대카드 법인카드 한도조회 인증 요청 | — |
+| [`get_hyundaicard_biz_card_limit`](#get-hyundaicard-biz-card-limit) | 현대카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_woori_biz_account_list`](#req-woori-biz-account-list) | 우리은행 기업 계좌목록 조회 인증 요청 | — |
+| [`get_woori_biz_account_list`](#get-woori-biz-account-list) | 우리은행 기업 계좌목록 조회 결과 | `transactionId` |
+| [`req_woori_biz_transaction_history`](#req-woori-biz-transaction-history) | 우리은행 기업 계좌 거래내역 조회 인증 요청 | `accountNumber` |
+| [`get_woori_biz_transaction_history`](#get-woori-biz-transaction-history) | 우리은행 기업 계좌 거래내역 조회 결과 | `transactionId` |
+| [`req_woori_biz_account_detail`](#req-woori-biz-account-detail) | 우리은행 기업 계좌상세 조회 인증 요청 | `accountNumber` |
+| [`get_woori_biz_account_detail`](#get-woori-biz-account-detail) | 우리은행 기업 계좌상세 조회 결과 | `transactionId` |
+| [`req_nh_biz_account_list`](#req-nh-biz-account-list) | NH농협은행 기업 계좌목록 조회 인증 요청 | — |
+| [`get_nh_biz_account_list`](#get-nh-biz-account-list) | NH농협은행 기업 계좌목록 조회 결과 | `transactionId` |
+| [`req_nh_biz_transaction_history`](#req-nh-biz-transaction-history) | NH농협은행 기업 계좌 거래내역 조회 인증 요청 | `accountNumber` |
+| [`get_nh_biz_transaction_history`](#get-nh-biz-transaction-history) | NH농협은행 기업 계좌 거래내역 조회 결과 | `transactionId` |
+| [`req_kbcard_biz_card_list`](#req-kbcard-biz-card-list) | KB국민카드 법인카드 목록조회 인증 요청 | — |
+| [`get_kbcard_biz_card_list`](#get-kbcard-biz-card-list) | KB국민카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_kbcard_biz_card_limit`](#req-kbcard-biz-card-limit) | KB국민카드 법인카드 한도조회 인증 요청 | — |
+| [`get_kbcard_biz_card_limit`](#get-kbcard-biz-card-limit) | KB국민카드 법인카드 한도조회 결과 | `transactionId` |
+| [`req_kbcard_biz_card_detail`](#req-kbcard-biz-card-detail) | KB국민카드 법인카드 카드상세조회 인증 요청 | — |
+| [`get_kbcard_biz_card_detail`](#get-kbcard-biz-card-detail) | KB국민카드 법인카드 카드상세조회 결과 | `transactionId` |
+| [`req_kbcard_biz_transaction_history`](#req-kbcard-biz-transaction-history) | KB국민카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_kbcard_biz_transaction_history`](#get-kbcard-biz-transaction-history) | KB국민카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_kbcard_biz_transaction_detail`](#req-kbcard-biz-transaction-detail) | KB국민카드 법인카드 이용내역상세조회 인증 요청 | `merchantNo` |
+| [`get_kbcard_biz_transaction_detail`](#get-kbcard-biz-transaction-detail) | KB국민카드 법인카드 이용내역상세조회 결과 | `transactionId` |
+| [`req_hana_biz_card_list`](#req-hana-biz-card-list) | 하나은행 기업 법인카드 목록·결제예정 조회 인증 요청 | — |
+| [`get_hana_biz_card_list`](#get-hana-biz-card-list) | 하나은행 기업 법인카드 목록·결제예정 조회 결과 | `transactionId` |
+| [`req_hana_biz_card_transaction_history`](#req-hana-biz-card-transaction-history) | 하나은행 기업 법인카드 승인내역조회 인증 요청 | — |
+| [`get_hana_biz_card_transaction_history`](#get-hana-biz-card-transaction-history) | 하나은행 기업 법인카드 승인내역조회 결과 | `transactionId` |
+| [`req_hanacard_biz_card_list`](#req-hanacard-biz-card-list) | 하나카드 법인카드 목록조회 인증 요청 | — |
+| [`get_hanacard_biz_card_list`](#get-hanacard-biz-card-list) | 하나카드 법인카드 목록조회 결과 | `transactionId` |
+| [`req_hanacard_biz_transaction_history`](#req-hanacard-biz-transaction-history) | 하나카드 법인카드 이용내역조회 인증 요청 | — |
+| [`get_hanacard_biz_transaction_history`](#get-hanacard-biz-transaction-history) | 하나카드 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_shinhan_biz_card_list`](#req-shinhan-biz-card-list) | 신한은행 기업 법인카드 목록조회 인증 요청 | — |
+| [`get_shinhan_biz_card_list`](#get-shinhan-biz-card-list) | 신한은행 기업 법인카드 목록조회 결과 | `transactionId` |
+| [`req_shinhan_biz_card_transaction_history`](#req-shinhan-biz-card-transaction-history) | 신한은행 기업 법인카드 이용내역조회 인증 요청 | — |
+| [`get_shinhan_biz_card_transaction_history`](#get-shinhan-biz-card-transaction-history) | 신한은행 기업 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_woori_biz_card_list`](#req-woori-biz-card-list) | 우리은행 기업 법인카드 목록조회 인증 요청 | — |
+| [`get_woori_biz_card_list`](#get-woori-biz-card-list) | 우리은행 기업 법인카드 목록조회 결과 | `transactionId` |
+| [`req_ibk_biz_card_list`](#req-ibk-biz-card-list) | IBK기업은행 법인카드 목록조회 인증 요청 | — |
+| [`get_ibk_biz_card_list`](#get-ibk-biz-card-list) | IBK기업은행 법인카드 목록조회 결과 | `transactionId` |
+| [`req_ibk_biz_card_limit`](#req-ibk-biz-card-limit) | IBK기업은행 법인카드 한도조회 인증 요청 | — |
+| [`get_ibk_biz_card_limit`](#get-ibk-biz-card-limit) | IBK기업은행 법인카드 한도조회 결과 | `transactionId` |
+| [`req_ibk_biz_card_transaction_history`](#req-ibk-biz-card-transaction-history) | IBK기업은행 법인카드 이용내역조회 인증 요청 | `cardNumber` |
+| [`get_ibk_biz_card_transaction_history`](#get-ibk-biz-card-transaction-history) | IBK기업은행 법인카드 이용내역조회 결과 | `transactionId` |
+| [`req_ibk_biz_card_transaction_detail`](#req-ibk-biz-card-transaction-detail) | IBK기업은행 법인카드 이용내역상세조회 인증 요청 | `cardNumber`, `approvalNo` |
+| [`get_ibk_biz_card_transaction_detail`](#get-ibk-biz-card-transaction-detail) | IBK기업은행 법인카드 이용내역상세조회 결과 | `transactionId` |
+| [`req_ibk_biz_monthly_usage`](#req-ibk-biz-monthly-usage) | IBK기업은행 법인카드 월별 결제금액조회 인증 요청 | `cardNumber` |
+| [`get_ibk_biz_monthly_usage`](#get-ibk-biz-monthly-usage) | IBK기업은행 법인카드 월별 결제금액조회 결과 | `transactionId` |
+| [`req_ibk_biz_next_payment`](#req-ibk-biz-next-payment) | IBK기업은행 법인카드 이번 결제예정금액조회 인증 요청 | — |
+| [`get_ibk_biz_next_payment`](#get-ibk-biz-next-payment) | IBK기업은행 법인카드 이번 결제예정금액조회 결과 | `transactionId` |
+| [`req_ibk_biz_statement`](#req-ibk-biz-statement) | IBK기업은행 법인카드 이용대금명세서조회 인증 요청 | — |
+| [`get_ibk_biz_statement`](#get-ibk-biz-statement) | IBK기업은행 법인카드 이용대금명세서조회 결과 | `transactionId` |
+| [`req_ibk_biz_overdue`](#req-ibk-biz-overdue) | IBK기업은행 법인카드 연체현황조회 인증 요청 | — |
+| [`get_ibk_biz_overdue`](#get-ibk-biz-overdue) | IBK기업은행 법인카드 연체현황조회 결과 | `transactionId` |
+| [`req_ibk_biz_slip_history`](#req-ibk-biz-slip-history) | IBK기업은행 법인카드 매출표매입내역조회 인증 요청 | `cardNumber` |
+| [`get_ibk_biz_slip_history`](#get-ibk-biz-slip-history) | IBK기업은행 법인카드 매출표매입내역조회 결과 | `transactionId` |
+| [`req_ibk_biz_transit_history`](#req-ibk-biz-transit-history) | IBK기업은행 법인카드 교통·하이패스 이용내역조회 인증 요청 | `cardNumber` |
+| [`get_ibk_biz_transit_history`](#get-ibk-biz-transit-history) | IBK기업은행 법인카드 교통·하이패스 이용내역조회 결과 | `transactionId` |
 | `vehicle_parts` | 차량 적용부품 조회 | `model` |
 | `vehicle_part` | 부품 품번 조회 | `partNo` |
 | `vehicle_part_fit` | 차량 부품 적용성 확인 | `partNo`, `model` |
@@ -976,7 +1078,7 @@ Request issuance of a certified copy of a Korean building register by address, w
 
 Get the issued Korean building register copy (document number, issue date, owner details and the PDF) by transaction ID.
 
-`req_building_register` 의 `transactionId` 로 발급 결과를 조회합니다. REST `POST /rest/get_building_register` 와 같습니다. `COLLECTING` 이면 문서를 준비 중이니 5초→10초→20초→30초 간격으로 같은 ID 로 다시 조회하세요. 결과는 `result.buildingRegisterDoc` 에 있으며 문서확인번호·발급일자·소유자정보와 발급문서(PDF base64)가 담깁니다. 요금은 접수 때 결제되었고 준비 중 조회는 무료입니다. 결과는 1회 무료, 2회부터 회당 20P이므로 받은 결과를 저장하세요. `resultExpiresAt` 이 지나면 `RESULT_EXPIRED` 가 반환되어 새로 접수해야 합니다.
+`req_building_register` 의 `transactionId` 로 발급 결과를 조회합니다. REST `POST /rest/get_building_register` 와 같습니다. `COLLECTING` 이면 문서를 준비 중이니 5초→10초→20초→30초 간격으로 같은 ID 로 다시 조회하세요. 결과는 `result.buildingRegisterDoc` 에 있으며 문서확인번호·발급일자·소유자정보와 발급문서(PDF base64)가 담깁니다. 요금은 접수 때 결제되었고 준비 중 조회는 무료입니다. 결과는 1회 무료, 2회부터 회당 30P이므로 받은 결과를 저장하세요. `resultExpiresAt` 이 지나면 `RESULT_EXPIRED` 가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -1128,7 +1230,7 @@ Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean
 
 Retrieve a Korean Personal Customs Clearance Code (PCCC) by transaction ID.
 
-req_pccc Tool 호출로 받은 tx_id 를 입력해 처리 상태를 확인합니다. 아직 승인 전이면 status 는 `pending`, message 는 "인증 대기중입니다." 이며 과금되지 않습니다. 승인이 끝나면 서버가 최종 정보를 조회해 개인통관고유부호와 주소, 조회 시각 `checked_at` 을 반환합니다. 요금은 `req_pccc` 때 결제되었습니다. 발급된 부호가 없으면 message 는 "조회된 개인통관고유부호가 없습니다." 이고 정상 조회로 처리되어 환급되지 않습니다. 결과는 24시간 동안 다시 받을 수 있고 2회부터 회당 20P가 차감됩니다.
+req_pccc Tool 호출로 받은 tx_id 를 입력해 처리 상태를 확인합니다. 아직 승인 전이면 status 는 `pending`, message 는 "인증 대기중입니다." 이며 과금되지 않습니다. 승인이 끝나면 서버가 최종 정보를 조회해 개인통관고유부호와 주소, 조회 시각 `checked_at` 을 반환합니다. 요금은 `req_pccc` 때 결제되었습니다. 발급된 부호가 없으면 message 는 "조회된 개인통관고유부호가 없습니다." 이고 정상 조회로 처리되어 환급되지 않습니다. 결과는 24시간 동안 다시 받을 수 있고 2회부터 회당 30P가 차감됩니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -1156,7 +1258,7 @@ Use request → user approval on the phone → result lookup. Confirm the reques
 | `authProvider` | `kakao`, `naver`, `toss`, `pass`, `samsung`, `kb`, `shinhan`, `hana`, `woori`, `ibk`, `nh`, `kakaobank`, `banksalad` | 필수 |
 | `telco` | 통신사 코드 `S`(SKT), `K`(KT), `L`(LGU+), `SA`(알뜰폰 SKT), `KA`(알뜰폰 KT), `LA`(알뜰폰 LGU+) | 조건부: `authProvider=pass`일 때만 필수, 다른 인증수단은 보내지 않음 |
 
-결과 Tool은 **같은 상품**의 접수 응답에서 받은 `transactionId`(소문자 16진수 32자리)만 받습니다. 접수·결과 Tool 모두 `readOnlyHint: false`입니다. 접수와 결과 조회 모두 `idempotentHint: false`입니다. 결과를 2회 이상 받으면 회당 20P가 차감되므로 첫 결과를 저장하세요.
+결과 Tool은 **같은 상품**의 접수 응답에서 받은 `transactionId`(소문자 16진수 32자리)만 받습니다. 접수·결과 Tool 모두 `readOnlyHint: false`입니다. 접수와 결과 조회 모두 `idempotentHint: false`입니다. 결과를 2회 이상 받으면 회당 30P가 차감되므로 첫 결과를 저장하세요.
 
 Result tools require the `transactionId` from the same product. Both stages are non-read-only because they may trigger notifications, collection or billing. The first result delivery is free; each delivery from the second costs 20P, so store the first result.
 
@@ -1187,7 +1289,7 @@ Result tools require the `transactionId` from the same product. Both stages are 
 
 `errorCode`는 `RESULT_EXPIRED`, `AUTH_EXPIRED`, `AUTH_REJECTED`, `COLLECT_FAILED`를 포함합니다. 만료된 결과는 다시 조회할 수 없으며 새로운 인증 접수가 필요합니다. 업무 상태 오류는 `isError: false`인 정상 MCP 응답에도 담길 수 있으므로 `status`와 `errorCode`를 함께 검사하세요.
 
-요금은 접수할 때 한 번에 모두 결제됩니다(접수 20P + 조회 범위별 결과 단가). 현금영수증 소득공제 내역과 국세 신고내역의 결과 단가는 60P × (1 + 0.5 × (연수 - 1))입니다. 승인 대기·조회 중 확인은 무료이고, 결과는 1회 무료, `resultExpiresAt` 전 2회부터 회당 20P입니다. **PCCC는 별도 계약**으로 입력 이름이 `birthday`·`provider`·`tx_id`이며, 요금 방식은 같습니다(접수 때 60P 결제).
+요금은 접수할 때 한 번에 모두 결제됩니다(접수 20P + 조회 범위별 결과 단가). 현금영수증 소득공제 내역과 국세 신고내역의 결과 단가는 60P × (1 + 0.5 × (연수 - 1))입니다. 승인 대기·조회 중 확인은 무료이고, 결과는 1회 무료, `resultExpiresAt` 전 2회부터 회당 30P입니다. **PCCC는 별도 계약**으로 입력 이름이 `birthday`·`provider`·`tx_id`이며, 요금 방식은 같습니다(접수 때 60P 결제).
 
 The full price (20P acceptance plus the result price for the requested scope) is paid once at submission. Waiting/collecting polls are free; the first result delivery is free and each delivery from the second, before `resultExpiresAt`, costs 20P. PCCC follows the same billing (60P at submission) but keeps its `birthday`/`provider`/`tx_id` input names.
 
@@ -1315,7 +1417,7 @@ REST: `POST /rest/req_nps_deduction_cert` · SDK: `requestNpsDeductionCert()`
 
 REST: `POST /rest/get_nps_deduction_cert` · SDK: `getNpsDeductionCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsDeductionCert` (`조회기간`, `신청인`, `생년월일`, `연도별내역[]`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsDeductionCert` (`조회기간`, `신청인`, `생년월일`, `연도별내역[]`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1363,7 +1465,7 @@ REST: `POST /rest/req_nps_join_cert` · SDK: `requestNpsJoinCert()`
 
 REST: `POST /rest/get_nps_join_cert` · SDK: `getNpsJoinCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsJoinCert`. PDF를 요청했으면 `result.npsJoinCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsJoinCert`. PDF를 요청했으면 `result.npsJoinCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1387,7 +1489,7 @@ REST: `POST /rest/req_nps_career_cert` · SDK: `requestNpsCareerCert()`
 
 REST: `POST /rest/get_nps_career_cert` · SDK: `getNpsCareerCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsCareerCert`. PDF를 요청했으면 `result.npsCareerCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsCareerCert`. PDF를 요청했으면 `result.npsCareerCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1411,7 +1513,7 @@ REST: `POST /rest/req_nps_lump_sum_cert` · SDK: `requestNpsLumpSumCert()`
 
 REST: `POST /rest/get_nps_lump_sum_cert` · SDK: `getNpsLumpSumCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsLumpSumCert`. PDF를 요청했으면 `result.npsLumpSumCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsLumpSumCert`. PDF를 요청했으면 `result.npsLumpSumCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1435,7 +1537,7 @@ REST: `POST /rest/req_nps_rehabilitation_cert` · SDK: `requestNpsRehabilitation
 
 REST: `POST /rest/get_nps_rehabilitation_cert` · SDK: `getNpsRehabilitationCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsRehabilitationCert`. PDF를 요청했으면 `result.npsRehabilitationCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsRehabilitationCert`. PDF를 요청했으면 `result.npsRehabilitationCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1459,7 +1561,7 @@ REST: `POST /rest/req_nps_pension_tax_cert` · SDK: `requestNpsPensionTaxCert()`
 
 REST: `POST /rest/get_nps_pension_tax_cert` · SDK: `getNpsPensionTaxCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsPensionTaxCert`. PDF를 요청했으면 `result.npsPensionTaxCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsPensionTaxCert`. PDF를 요청했으면 `result.npsPensionTaxCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1483,7 +1585,7 @@ REST: `POST /rest/req_nps_pension_payment_cert` · SDK: `requestNpsPensionPaymen
 
 REST: `POST /rest/get_nps_pension_payment_cert` · SDK: `getNpsPensionPaymentCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsPensionPaymentCert`. PDF를 요청했으면 `result.npsPensionPaymentCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsPensionPaymentCert`. PDF를 요청했으면 `result.npsPensionPaymentCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1507,7 +1609,7 @@ REST: `POST /rest/req_nps_member_cert` · SDK: `requestNpsMemberCert()`
 
 REST: `POST /rest/get_nps_member_cert` · SDK: `getNpsMemberCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsMemberCert`. PDF를 요청했으면 `result.npsMemberCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsMemberCert`. PDF를 요청했으면 `result.npsMemberCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1531,7 +1633,7 @@ REST: `POST /rest/req_nps_paid_cert` · SDK: `requestNpsPaidCert()`
 
 REST: `POST /rest/get_nps_paid_cert` · SDK: `getNpsPaidCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsPaidCert`. PDF를 요청했으면 `result.npsPaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsPaidCert`. PDF를 요청했으면 `result.npsPaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1555,7 +1657,7 @@ REST: `POST /rest/req_nps_contribution_unpaid_cert` · SDK: `requestNpsContribut
 
 REST: `POST /rest/get_nps_contribution_unpaid_cert` · SDK: `getNpsContributionUnpaidCert()`
 
-필수: `transactionId`. 성공 결과: `result.npsContributionUnpaidCert`. PDF를 요청했으면 `result.npsContributionUnpaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.npsContributionUnpaidCert`. PDF를 요청했으면 `result.npsContributionUnpaidCert.발급`에 `발급번호`·`PDF`(발급됨/발급하지 못함)가 오고, `format`이 pdf·both면 `발급문서`(PDF base64)·`문서파일명`이 함께 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1612,9 +1714,9 @@ REST: `POST /rest/req_driving_license_valid` · 요금: 인증 발송 성공 시
 
 ### `get_driving_license_valid` — 운전면허 유효 확인 결과
 
-REST: `POST /rest/get_driving_license_valid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_driving_license_valid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_driving_license_valid의 transactionId로 승인 상태와 운전면허 유효 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_driving_license_valid의 transactionId로 승인 상태와 운전면허 유효 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -1668,7 +1770,7 @@ REST: `POST /rest/req_cash_receipt_deduction` · SDK: `requestCashReceiptDeducti
 
 REST: `POST /rest/get_cash_receipt_deduction` · SDK: `getCashReceiptDeduction()`
 
-필수: `transactionId`. 성공 결과: `result.cashReceiptDeduction` (`조회연도`, `전체합계`, `연도별[].사용내역`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.cashReceiptDeduction` (`조회연도`, `전체합계`, `연도별[].사용내역`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1692,7 +1794,7 @@ REST: `POST /rest/req_tax_return_history` · SDK: `requestTaxReturnHistory()`
 
 REST: `POST /rest/get_tax_return_history` · SDK: `getTaxReturnHistory()`
 
-필수: `transactionId`. 성공 결과: `result.taxReturnHistory` (`조회기간`, `합계`, `신고내역`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.taxReturnHistory` (`조회기간`, `합계`, `신고내역`). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1746,7 +1848,7 @@ REST: `POST /rest/req_income_cert_bundle` · SDK: `requestIncomeCertBundle()`
 
 REST: `POST /rest/get_income_cert_bundle` · SDK: `getIncomeCertBundle()`
 
-필수: `transactionId`. 성공 결과: `result.incomeAmountCert` (`문서확인번호`, `귀속연도`, `소득금액` …), `result.pensionCreditCert` (`문서확인번호`, `귀속연도` …). 요금은 접수 때 결제되었고(결과 단가 84P, 개별 발급 합계 120P에서 30% 할인) 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과: `result.incomeAmountCert` (`문서확인번호`, `귀속연도`, `소득금액` …), `result.pensionCreditCert` (`문서확인번호`, `귀속연도` …). 요금은 접수 때 결제되었고(결과 단가 84P, 개별 발급 합계 120P에서 30% 할인) 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1776,7 +1878,7 @@ REST: `POST /rest/req_business_cert_bundle` · SDK: `requestBusinessCertBundle()
 
 REST: `POST /rest/get_business_cert_bundle` · SDK: `getBusinessCertBundle()`
 
-필수: `transactionId`. 성공 결과: `result.businessRegistrationCert` (`문서확인번호`, `상호`, `사업자등록번호`, `개업일자`, `업태`, `종목` …), `result.vatTaxBaseCert` (`문서확인번호`, `귀속연도`, `과세기간`, `과세표준`, `매출세액` …), `result.financialStatementCert` (`문서확인번호`, `귀속연도`, `자산총계`, `부채총계`, `자본총계`, `매출액`, `영업이익`, `당기순이익` …). 요금은 접수 때 결제되었고(결과 단가 126P, 개별 발급 합계 180P에서 30% 할인) 결과는 1회 무료, 2회부터 회당 20P입니다. 성공 응답에 `bind_id`가 함께 올 수 있습니다.
+필수: `transactionId`. 성공 결과: `result.businessRegistrationCert` (`문서확인번호`, `상호`, `사업자등록번호`, `개업일자`, `업태`, `종목` …), `result.vatTaxBaseCert` (`문서확인번호`, `귀속연도`, `과세기간`, `과세표준`, `매출세액` …), `result.financialStatementCert` (`문서확인번호`, `귀속연도`, `자산총계`, `부채총계`, `자본총계`, `매출액`, `영업이익`, `당기순이익` …). 요금은 접수 때 결제되었고(결과 단가 126P, 개별 발급 합계 180P에서 30% 할인) 결과는 1회 무료, 2회부터 회당 30P입니다. 성공 응답에 `bind_id`가 함께 올 수 있습니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1804,7 +1906,7 @@ REST: `POST /rest/req_nps_bundle` · SDK: `requestNpsBundle()`
 
 REST: `POST /rest/get_nps_bundle` · SDK: `getNpsBundle()`
 
-필수: `transactionId`. 성공 결과는 `result.npsJoinHistory`(`조회기간`, `합계`, `가입내역`), `result.npsDeductionCert`(`조회기간`, `연도별내역`), `result.npsCareerHistory`(`조회기간`, `합계`, `경력`, `사업장외가입`)에 나뉘어 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 성공 결과는 `result.npsJoinHistory`(`조회기간`, `합계`, `가입내역`), `result.npsDeductionCert`(`조회기간`, `연도별내역`), `result.npsCareerHistory`(`조회기간`, `합계`, `경력`, `사업장외가입`)에 나뉘어 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1832,7 +1934,7 @@ REST: `POST /rest/req_hometax_bundle` · SDK: `requestHometaxBundle()`
 
 REST: `POST /rest/get_hometax_bundle` · SDK: `getHometaxBundle()`
 
-필수: `transactionId`. 결과는 `result.personalIncome`·`result.cashReceiptDeduction`·`result.incomeByPayer`·`result.incomeDataCheck`·`result.taxReturnHistory`·`result.taxPaymentHistory`·`result.incomeAmountCert`·`result.pensionCreditCert`·`result.taxPaymentHistoryCert` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다.
+필수: `transactionId`. 결과는 `result.personalIncome`·`result.cashReceiptDeduction`·`result.incomeByPayer`·`result.incomeDataCheck`·`result.taxReturnHistory`·`result.taxPaymentHistory`·`result.incomeAmountCert`·`result.pensionCreditCert`·`result.taxPaymentHistoryCert` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -1862,7 +1964,7 @@ REST: `POST /rest/req_hometax_biz_bundle` · SDK: `requestHometaxBizBundle()`
 
 REST: `POST /rest/get_hometax_biz_bundle` · SDK: `getHometaxBizBundle()`
 
-필수: `transactionId`. 결과는 `result.businessSales`·`result.businessPurchase`·`result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`·`result.closureCert`·`result.taxClearanceCert`·`result.etaxSalesList`·`result.etaxPurchaseList`·`result.etaxSalesSummary`·`result.etaxPurchaseSummary`·`result.etaxStats`·`result.etaxClientList`·`result.etaxItemList`·`result.etaxStatus` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P입니다. 성공 응답에 다음 조회에 쓸 `bind_id` 가 함께 올 수 있습니다.
+필수: `transactionId`. 결과는 `result.businessSales`·`result.businessPurchase`·`result.businessRegistrationCert`·`result.vatTaxBaseCert`·`result.financialStatementCert`·`result.closureCert`·`result.taxClearanceCert`·`result.etaxSalesList`·`result.etaxPurchaseList`·`result.etaxSalesSummary`·`result.etaxPurchaseSummary`·`result.etaxStats`·`result.etaxClientList`·`result.etaxItemList`·`result.etaxStatus` 중 접수 때 `products` 로 고른 상품의 섹션만 옵니다. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P입니다. 성공 응답에 다음 조회에 쓸 `bind_id` 가 함께 올 수 있습니다.
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
@@ -3612,9 +3714,9 @@ REST: `POST /rest/req_efine_penalty_points` · 요금: 인증 발송 성공 시 
 
 ### `get_efine_penalty_points` — 운전면허 벌점 조회 결과
 
-REST: `POST /rest/get_efine_penalty_points` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_penalty_points` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_penalty_points의 transactionId로 승인 상태와 운전면허 벌점 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3650,9 +3752,9 @@ REST: `POST /rest/req_efine_muin_list` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_efine_muin_list` — 무인단속내역 조회 결과
 
-REST: `POST /rest/get_efine_muin_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_muin_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_muin_list의 transactionId로 승인 상태와 무인단속내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3694,9 +3796,9 @@ REST: `POST /rest/req_family_cert_basic` · 요금: 인증 발송 성공 시 80P
 
 ### `get_family_cert_basic` — 기본증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_basic` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_basic` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_basic의 transactionId로 승인 상태와 기본증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3738,9 +3840,9 @@ REST: `POST /rest/req_family_cert_family` · 요금: 인증 발송 성공 시 80
 
 ### `get_family_cert_family` — 가족관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_family` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_family` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_family의 transactionId로 승인 상태와 가족관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3782,9 +3884,9 @@ REST: `POST /rest/req_family_cert_marriage` · 요금: 인증 발송 성공 시 
 
 ### `get_family_cert_marriage` — 혼인관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_marriage` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_marriage` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_marriage의 transactionId로 승인 상태와 혼인관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3826,9 +3928,9 @@ REST: `POST /rest/req_family_cert_basic_detail` · 요금: 인증 발송 성공 
 
 ### `get_family_cert_basic_detail` — 기본증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_basic_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_basic_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_basic_detail의 transactionId로 승인 상태와 기본증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3870,9 +3972,9 @@ REST: `POST /rest/req_family_cert_family_detail` · 요금: 인증 발송 성공
 
 ### `get_family_cert_family_detail` — 가족관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_family_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_family_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_family_detail의 transactionId로 승인 상태와 가족관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3914,9 +4016,9 @@ REST: `POST /rest/req_family_cert_marriage_detail` · 요금: 인증 발송 성�
 
 ### `get_family_cert_marriage_detail` — 혼인관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_marriage_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_marriage_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_marriage_detail의 transactionId로 승인 상태와 혼인관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -3958,9 +4060,9 @@ REST: `POST /rest/req_family_cert_adoption` · 요금: 인증 발송 성공 시 
 
 ### `get_family_cert_adoption` — 입양관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_adoption` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_adoption` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_adoption의 transactionId로 승인 상태와 입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4002,9 +4104,9 @@ REST: `POST /rest/req_family_cert_adoption_detail` · 요금: 인증 발송 성�
 
 ### `get_family_cert_adoption_detail` — 입양관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_adoption_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_adoption_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_adoption_detail의 transactionId로 승인 상태와 입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4046,9 +4148,9 @@ REST: `POST /rest/req_family_cert_full_adoption` · 요금: 인증 발송 성공
 
 ### `get_family_cert_full_adoption` — 친양자입양관계증명서 발급 결과
 
-REST: `POST /rest/get_family_cert_full_adoption` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_full_adoption` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_full_adoption의 transactionId로 승인 상태와 친양자입양관계증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4090,9 +4192,9 @@ REST: `POST /rest/req_family_cert_full_adoption_detail` · 요금: 인증 발송
 
 ### `get_family_cert_full_adoption_detail` — 친양자입양관계증명서 상세 발급 결과
 
-REST: `POST /rest/get_family_cert_full_adoption_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_full_adoption_detail` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_full_adoption_detail의 transactionId로 승인 상태와 친양자입양관계증명서 상세 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4141,9 +4243,9 @@ REST: `POST /rest/req_nhis_payment_certificate` · 요금: 인증 발송 성공 
 
 ### `get_nhis_payment_certificate` — 건강보험료 납부확인서 발급 결과
 
-REST: `POST /rest/get_nhis_payment_certificate` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_nhis_payment_certificate` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4179,9 +4281,9 @@ REST: `POST /rest/req_efine_license_info` · 요금: 인증 발송 성공 시 80
 
 ### `get_efine_license_info` — 운전면허 보유·상태 조회 결과
 
-REST: `POST /rest/get_efine_license_info` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_license_info` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_license_info의 transactionId로 승인 상태와 운전면허 보유·상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4217,9 +4319,9 @@ REST: `POST /rest/req_efine_license_suspension` · 요금: 인증 발송 성공 
 
 ### `get_efine_license_suspension` — 운전면허 정지기간 조회 결과
 
-REST: `POST /rest/get_efine_license_suspension` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_license_suspension` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_license_suspension의 transactionId로 승인 상태와 운전면허 정지기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4255,9 +4357,9 @@ REST: `POST /rest/req_efine_license_incapacity` · 요금: 인증 발송 성공 
 
 ### `get_efine_license_incapacity` — 운전면허 결격기간 조회 결과
 
-REST: `POST /rest/get_efine_license_incapacity` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_license_incapacity` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_license_incapacity의 transactionId로 승인 상태와 운전면허 결격기간 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4293,9 +4395,9 @@ REST: `POST /rest/req_efine_international_license` · 요금: 인증 발송 성�
 
 ### `get_efine_international_license` — 국제운전면허 발급 조회 결과
 
-REST: `POST /rest/get_efine_international_license` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_international_license` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_international_license의 transactionId로 승인 상태와 국제운전면허 발급 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4331,9 +4433,9 @@ REST: `POST /rest/req_efine_fine_unpaid` · 요금: 인증 발송 성공 시 80P
 
 ### `get_efine_fine_unpaid` — 교통 미납과태료 조회 결과
 
-REST: `POST /rest/get_efine_fine_unpaid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_fine_unpaid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_fine_unpaid의 transactionId로 승인 상태와 교통 미납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4369,9 +4471,9 @@ REST: `POST /rest/req_efine_fine_paid` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_efine_fine_paid` — 교통 기납과태료 조회 결과
 
-REST: `POST /rest/get_efine_fine_paid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_fine_paid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_fine_paid의 transactionId로 승인 상태와 교통 기납과태료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4407,9 +4509,9 @@ REST: `POST /rest/req_efine_penalty_unpaid` · 요금: 인증 발송 성공 시 
 
 ### `get_efine_penalty_unpaid` — 교통 미납범칙금 조회 결과
 
-REST: `POST /rest/get_efine_penalty_unpaid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_penalty_unpaid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_penalty_unpaid의 transactionId로 승인 상태와 교통 미납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4445,9 +4547,9 @@ REST: `POST /rest/req_efine_penalty_paid` · 요금: 인증 발송 성공 시 80
 
 ### `get_efine_penalty_paid` — 교통 기납범칙금 조회 결과
 
-REST: `POST /rest/get_efine_penalty_paid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_penalty_paid` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_penalty_paid의 transactionId로 승인 상태와 교통 기납범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4483,9 +4585,9 @@ REST: `POST /rest/req_efine_violation_check` · 요금: 인증 발송 성공 시
 
 ### `get_efine_violation_check` — 교통법규 위반 사실확인 요청 조회 결과
 
-REST: `POST /rest/get_efine_violation_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_violation_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_violation_check의 transactionId로 승인 상태와 교통법규 위반 사실확인 요청 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4521,9 +4623,9 @@ REST: `POST /rest/req_efine_accident_confirm` · 요금: 인증 발송 성공 �
 
 ### `get_efine_accident_confirm` — 교통사고 사실확인원 대상 조회 결과
 
-REST: `POST /rest/get_efine_accident_confirm` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_efine_accident_confirm` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_efine_accident_confirm의 transactionId로 승인 상태와 교통사고 사실확인원 대상 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4569,9 +4671,9 @@ REST: `POST /rest/req_cash_receipt_issue` · 요금: 인증 발송 성공 시 80
 
 ### `get_cash_receipt_issue` — 현금영수증 발급 결과
 
-REST: `POST /rest/get_cash_receipt_issue` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_cash_receipt_issue` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_issue의 transactionId로 승인 상태와 현금영수증 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4618,9 +4720,9 @@ REST: `POST /rest/req_cash_receipt_cancel` · 요금: 인증 발송 성공 시 8
 
 ### `get_cash_receipt_cancel` — 현금영수증 취소 결과
 
-REST: `POST /rest/get_cash_receipt_cancel` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_cash_receipt_cancel` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_cancel의 transactionId로 승인 상태와 현금영수증 취소 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4664,9 +4766,9 @@ REST: `POST /rest/req_cash_receipt_amend` · 요금: 인증 발송 성공 시 80
 
 ### `get_cash_receipt_amend` — 현금영수증 정정 결과
 
-REST: `POST /rest/get_cash_receipt_amend` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_cash_receipt_amend` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_amend의 transactionId로 승인 상태와 현금영수증 정정 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4711,9 +4813,9 @@ REST: `POST /rest/req_cash_receipt_list` · 요금: 인증 발송 성공 시 80P
 
 ### `get_cash_receipt_list` — 현금영수증 발급내역 조회 결과
 
-REST: `POST /rest/get_cash_receipt_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_cash_receipt_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cash_receipt_list의 transactionId로 승인 상태와 현금영수증 발급내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4752,9 +4854,9 @@ REST: `POST /rest/req_income_by_payer` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_income_by_payer` — 일용·간이·용역 소득내역 결과
 
-REST: `POST /rest/get_income_by_payer` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_income_by_payer` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_by_payer의 transactionId로 승인 상태와 일용·간이·용역 소득내역 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4793,9 +4895,9 @@ REST: `POST /rest/req_income_data_check` · 요금: 인증 발송 성공 시 80P
 
 ### `get_income_data_check` — 소득자료 확인 결과
 
-REST: `POST /rest/get_income_data_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_income_data_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_data_check의 transactionId로 승인 상태와 소득자료 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4835,9 +4937,9 @@ REST: `POST /rest/req_withholding_submit_history` · 요금: 인증 발송 성�
 
 ### `get_withholding_submit_history` — 지급명세서 제출내역조회 결과
 
-REST: `POST /rest/get_withholding_submit_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_withholding_submit_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_withholding_submit_history의 transactionId로 승인 상태와 지급명세서 제출내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4877,9 +4979,9 @@ REST: `POST /rest/req_wage_income_statement` · 요금: 인증 발송 성공 시
 
 ### `get_wage_income_statement` — 근로소득지급명세서 조회 결과
 
-REST: `POST /rest/get_wage_income_statement` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_wage_income_statement` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_wage_income_statement의 transactionId로 승인 상태와 근로소득지급명세서 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4918,9 +5020,9 @@ REST: `POST /rest/req_tax_payment_history` · 요금: 인증 발송 성공 시 2
 
 ### `get_tax_payment_history` — 국세 납부·환급·체납조회 결과
 
-REST: `POST /rest/get_tax_payment_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_tax_payment_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_payment_history의 transactionId로 승인 상태와 국세 납부·환급·체납조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4956,9 +5058,9 @@ REST: `POST /rest/req_local_tax_payment` · 요금: 인증 발송 성공 시 260
 
 ### `get_local_tax_payment` — 지방세 납부·환급조회 결과
 
-REST: `POST /rest/get_local_tax_payment` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_local_tax_payment` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_local_tax_payment의 transactionId로 승인 상태와 지방세 납부·환급조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -4995,9 +5097,9 @@ REST: `POST /rest/req_police_penalty` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_police_penalty` — 기납 과태료·범칙금 조회 결과
 
-REST: `POST /rest/get_police_penalty` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_police_penalty` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5034,9 +5136,9 @@ REST: `POST /rest/req_mortgage_loan` · 요금: 인증 발송 성공 시 80P(결
 
 ### `get_mortgage_loan` — 주택담보대출 조회 결과
 
-REST: `POST /rest/get_mortgage_loan` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_mortgage_loan` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5073,9 +5175,9 @@ REST: `POST /rest/req_housing_refund_balance` · 요금: 인증 발송 성공 �
 
 ### `get_housing_refund_balance` — 주택자금대출 보증료 미환급금 조회 결과
 
-REST: `POST /rest/get_housing_refund_balance` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_housing_refund_balance` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5112,9 +5214,9 @@ REST: `POST /rest/req_housing_pension_balance` · 요금: 인증 발송 성공 �
 
 ### `get_housing_pension_balance` — 주택연금 보증잔액 조회 결과
 
-REST: `POST /rest/get_housing_pension_balance` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_housing_pension_balance` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5151,9 +5253,9 @@ REST: `POST /rest/req_housing_loan_stage` · 요금: 인증 발송 성공 시 80
 
 ### `get_housing_loan_stage` — 주택금융 대출진행단계 조회 결과
 
-REST: `POST /rest/get_housing_loan_stage` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_housing_loan_stage` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5190,9 +5292,9 @@ REST: `POST /rest/req_mortgage_application` · 요금: 인증 발송 성공 시 
 
 ### `get_mortgage_application` — 모기지론 신청결과 조회 결과
 
-REST: `POST /rest/get_mortgage_application` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_mortgage_application` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5229,9 +5331,9 @@ REST: `POST /rest/req_parking_fine_target` · 요금: 인증 발송 성공 시 8
 
 ### `get_parking_fine_target` — 주정차 과태료 납부 대상 확인 결과
 
-REST: `POST /rest/get_parking_fine_target` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_parking_fine_target` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_parking_fine_target의 transactionId로 승인 상태와 주정차 과태료 납부 대상 확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5269,9 +5371,9 @@ REST: `POST /rest/req_confirm_verify` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_confirm_verify` — 자격 확인서 진위확인 결과
 
-REST: `POST /rest/get_confirm_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_confirm_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_confirm_verify의 transactionId로 승인 상태와 자격 확인서 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5310,9 +5412,9 @@ REST: `POST /rest/req_power_bill` · 요금: 인증 발송 성공 시 80P(결과
 
 ### `get_power_bill` — 전기요금 납부내역 조회 결과
 
-REST: `POST /rest/get_power_bill` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_power_bill` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_power_bill의 transactionId로 승인 상태와 전기요금 납부내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5353,9 +5455,9 @@ REST: `POST /rest/req_employment_insurance_burden` · 요금: 인증 발송 성�
 
 ### `get_employment_insurance_burden` — 고용·산재보험 사업장 부과내역 조회 결과
 
-REST: `POST /rest/get_employment_insurance_burden` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_employment_insurance_burden` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5393,9 +5495,9 @@ REST: `POST /rest/req_gwangju_water_bill` · 요금: 인증 발송 성공 시 80
 
 ### `get_gwangju_water_bill` — 광주 상수도요금 전자고지 신청 결과 조회 결과
 
-REST: `POST /rest/get_gwangju_water_bill` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_gwangju_water_bill` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_gwangju_water_bill의 transactionId로 승인 상태와 광주 상수도요금 전자고지 신청 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5434,9 +5536,9 @@ REST: `POST /rest/req_tech_cert_verify` · 요금: 인증 발송 성공 시 80P(
 
 ### `get_tech_cert_verify` — 국가기술자격증 진위확인 결과
 
-REST: `POST /rest/get_tech_cert_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_tech_cert_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tech_cert_verify의 transactionId로 승인 상태와 국가기술자격증 진위확인 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5474,9 +5576,9 @@ REST: `POST /rest/req_social_insurance_workplace` · 요금: 인증 발송 성�
 
 ### `get_social_insurance_workplace` — 사업장 4대 사회보험료 조회 결과
 
-REST: `POST /rest/get_social_insurance_workplace` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_social_insurance_workplace` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5516,9 +5618,9 @@ REST: `POST /rest/req_nhis_premium_status` · 요금: 인증 발송 성공 시 8
 
 ### `get_nhis_premium_status` — 건강·연금보험료 납부 현황 조회 결과
 
-REST: `POST /rest/get_nhis_premium_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_nhis_premium_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5555,9 +5657,9 @@ REST: `POST /rest/req_accident_free_7y` · 요금: 인증 발송 성공 시 80P(
 
 ### `get_accident_free_7y` — 7년 무사고 조회 결과
 
-REST: `POST /rest/get_accident_free_7y` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_accident_free_7y` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5596,9 +5698,9 @@ REST: `POST /rest/req_franchise_sales_total` · 요금: 인증 발송 성공 시
 
 ### `get_franchise_sales_total` — 가맹점 매출내역 누계 조회 결과
 
-REST: `POST /rest/get_franchise_sales_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_franchise_sales_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_franchise_sales_total의 transactionId로 승인 상태와 가맹점 매출내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5637,9 +5739,9 @@ REST: `POST /rest/req_biz_purchase_total` · 요금: 인증 발송 성공 시 80
 
 ### `get_biz_purchase_total` — 사업자 매입내역 누계 조회 결과
 
-REST: `POST /rest/get_biz_purchase_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_biz_purchase_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_biz_purchase_total의 transactionId로 승인 상태와 사업자 매입내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5677,9 +5779,9 @@ REST: `POST /rest/req_consumer_usage_total` · 요금: 인증 발송 성공 시 
 
 ### `get_consumer_usage_total` — 소비자 사용내역 누계 조회 결과
 
-REST: `POST /rest/get_consumer_usage_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_consumer_usage_total` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_consumer_usage_total의 transactionId로 승인 상태와 소비자 사용내역 누계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5721,9 +5823,9 @@ REST: `POST /rest/req_standard_pay_history` · 요금: 인증 발송 성공 시 
 
 ### `get_standard_pay_history` — 중소기업사업주 기준보수이력 조회 결과
 
-REST: `POST /rest/get_standard_pay_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_standard_pay_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5761,9 +5863,9 @@ REST: `POST /rest/req_passport_status` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_passport_status` — 여권 발급 상태 조회 결과
 
-REST: `POST /rest/get_passport_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_passport_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_passport_status의 transactionId로 승인 상태와 여권 발급 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5800,9 +5902,9 @@ REST: `POST /rest/req_passport_history` · 요금: 인증 발송 성공 시 80P(
 
 ### `get_passport_history` — 여권 발급 이력 조회 결과
 
-REST: `POST /rest/get_passport_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_passport_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_passport_history의 transactionId로 승인 상태와 여권 발급 이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5845,9 +5947,9 @@ REST: `POST /rest/req_military_service_cert` · 요금: 인증 발송 성공 시
 
 ### `get_military_service_cert` — 병적증명서 발급 결과
 
-REST: `POST /rest/get_military_service_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_military_service_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_military_service_cert의 transactionId로 승인 상태와 병적증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5886,9 +5988,9 @@ REST: `POST /rest/req_vehicle_register_doc` · 요금: 접수 성공 시 80P(결
 
 ### `get_vehicle_register_doc` — 자동차등록원부 조회 결과
 
-REST: `POST /rest/get_vehicle_register_doc` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_vehicle_register_doc` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vehicle_register_doc의 transactionId로 자동차등록원부 조회 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5923,9 +6025,9 @@ REST: `POST /rest/req_vehicle_owner_verify` · 요금: 접수 성공 시 80P(결
 
 ### `get_vehicle_owner_verify` — 차량 소유자 확인 결과
 
-REST: `POST /rest/get_vehicle_owner_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_vehicle_owner_verify` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vehicle_owner_verify의 transactionId로 차량 소유자 확인 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -5964,9 +6066,9 @@ REST: `POST /rest/req_driver_career_cert` · 요금: 인증 발송 성공 시 10
 
 ### `get_driver_career_cert` — 운전경력증명서 발급 결과
 
-REST: `POST /rest/get_driver_career_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_driver_career_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6009,9 +6111,9 @@ REST: `POST /rest/req_local_tax_clearance_cert` · 요금: 인증 발송 성공 
 
 ### `get_local_tax_clearance_cert` — 지방세 납세증명서 발급 결과
 
-REST: `POST /rest/get_local_tax_clearance_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_local_tax_clearance_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_local_tax_clearance_cert의 transactionId로 승인 상태와 지방세 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6055,9 +6157,9 @@ REST: `POST /rest/req_immigration_fact_cert` · 요금: 인증 발송 성공 시
 
 ### `get_immigration_fact_cert` — 출입국에 관한 사실증명 발급 결과
 
-REST: `POST /rest/get_immigration_fact_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_immigration_fact_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_immigration_fact_cert의 transactionId로 승인 상태와 출입국에 관한 사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6101,9 +6203,9 @@ REST: `POST /rest/req_building_register_cho` · 요금: 접수 성공 시 100P(�
 
 ### `get_building_register_cho` — 건축물대장 초본 발급 결과
 
-REST: `POST /rest/get_building_register_cho` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_building_register_cho` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_building_register_cho의 transactionId로 건축물대장 초본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6143,9 +6245,9 @@ REST: `POST /rest/req_land_register` · 요금: 접수 성공 시 100P(결과 �
 
 ### `get_land_register` — 토지(임야)대장 등본 발급 결과
 
-REST: `POST /rest/get_land_register` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_land_register` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6187,9 +6289,9 @@ REST: `POST /rest/req_cadastral_map` · 요금: 접수 성공 시 120P(결과 �
 
 ### `get_cadastral_map` — 지적도 등본 발급 결과
 
-REST: `POST /rest/get_cadastral_map` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_cadastral_map` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_cadastral_map의 transactionId로 지적도 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_cadastral_map의 transactionId로 지적도 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6231,9 +6333,9 @@ REST: `POST /rest/req_forest_map` · 요금: 접수 성공 시 120P(결과 포�
 
 ### `get_forest_map` — 임야도 등본 발급 결과
 
-REST: `POST /rest/get_forest_map` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_forest_map` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_forest_map의 transactionId로 임야도 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_forest_map의 transactionId로 임야도 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6272,9 +6374,9 @@ REST: `POST /rest/req_tax_return_pdf` · 요금: 인증 발송 성공 시 100P(�
 
 ### `get_tax_return_pdf` — 국세 신고서 원본 PDF 결과
 
-REST: `POST /rest/get_tax_return_pdf` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_tax_return_pdf` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_return_pdf의 transactionId로 승인 상태와 국세 신고서 원본 PDF 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6326,9 +6428,9 @@ REST: `POST /rest/req_income_amount_cert` · 요금: 인증 발송 성공 시 80
 
 ### `get_income_amount_cert` — 소득금액증명 발급 결과
 
-REST: `POST /rest/get_income_amount_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_income_amount_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_amount_cert의 transactionId로 승인 상태와 소득금액증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6377,9 +6479,9 @@ REST: `POST /rest/req_pension_credit_cert` · 요금: 인증 발송 성공 시 8
 
 ### `get_pension_credit_cert` — 연금보험료등 소득세액 공제확인서 발급 결과
 
-REST: `POST /rest/get_pension_credit_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pension_credit_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pension_credit_cert의 transactionId로 승인 상태와 연금보험료등 소득세액 공제확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6429,9 +6531,9 @@ REST: `POST /rest/req_business_registration_cert` · 요금: 인증 발송 성�
 
 ### `get_business_registration_cert` — 사업자등록증명 발급 결과
 
-REST: `POST /rest/get_business_registration_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_business_registration_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_business_registration_cert의 transactionId로 승인 상태와 사업자등록증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6483,9 +6585,9 @@ REST: `POST /rest/req_vat_tax_base_cert` · 요금: 인증 발송 성공 시 80P
 
 ### `get_vat_tax_base_cert` — 부가가치세 과세표준증명 발급 결과
 
-REST: `POST /rest/get_vat_tax_base_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_vat_tax_base_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vat_tax_base_cert의 transactionId로 승인 상태와 부가가치세 과세표준증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6536,9 +6638,9 @@ REST: `POST /rest/req_financial_statement_cert` · 요금: 인증 발송 성공 
 
 ### `get_financial_statement_cert` — 표준재무제표증명 발급 결과
 
-REST: `POST /rest/get_financial_statement_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_financial_statement_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_financial_statement_cert의 transactionId로 승인 상태와 표준재무제표증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6589,9 +6691,9 @@ REST: `POST /rest/req_fact_cert` · 요금: 인증 발송 성공 시 80P(결과 
 
 ### `get_fact_cert` — 납부내역증명(납세사실증명) 발급 결과
 
-REST: `POST /rest/get_fact_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_fact_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_fact_cert의 transactionId로 승인 상태와 납부내역증명(납세사실증명) 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6644,9 +6746,9 @@ REST: `POST /rest/req_tax_clearance_cert` · 요금: 인증 발송 성공 시 80
 
 ### `get_tax_clearance_cert` — 납세증명서 발급 결과
 
-REST: `POST /rest/get_tax_clearance_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_tax_clearance_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_clearance_cert의 transactionId로 승인 상태와 납세증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6696,9 +6798,9 @@ REST: `POST /rest/req_closure_cert` · 요금: 인증 발송 성공 시 80P(결�
 
 ### `get_closure_cert` — 폐업사실증명 발급 결과
 
-REST: `POST /rest/get_closure_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_closure_cert` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_closure_cert의 transactionId로 승인 상태와 폐업사실증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6741,9 +6843,9 @@ REST: `POST /rest/req_resident_registration` · 요금: 인증 발송 성공 시
 
 ### `get_resident_registration` — 주민등록표등본 발급 결과
 
-REST: `POST /rest/get_resident_registration` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_resident_registration` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_resident_registration의 transactionId로 승인 상태와 주민등록표등본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6786,9 +6888,9 @@ REST: `POST /rest/req_resident_registration_cho` · 요금: 인증 발송 성공
 
 ### `get_resident_registration_cho` — 주민등록표초본 발급 결과
 
-REST: `POST /rest/get_resident_registration_cho` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_resident_registration_cho` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_resident_registration_cho의 transactionId로 승인 상태와 주민등록표초본 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6831,9 +6933,9 @@ REST: `POST /rest/req_business_sales` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_business_sales` — 사업자 매출조회 결과
 
-REST: `POST /rest/get_business_sales` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_business_sales` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_business_sales의 transactionId로 승인 상태와 사업자 매출조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6876,9 +6978,9 @@ REST: `POST /rest/req_business_purchase` · 요금: 인증 발송 성공 시 80P
 
 ### `get_business_purchase` — 사업자 매입조회 결과
 
-REST: `POST /rest/get_business_purchase` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_business_purchase` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_business_purchase의 transactionId로 승인 상태와 사업자 매입조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6921,9 +7023,9 @@ REST: `POST /rest/req_etax_sales_list` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_etax_sales_list` — 전자세금계산서 매출내역 조회 결과
 
-REST: `POST /rest/get_etax_sales_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_sales_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -6966,9 +7068,9 @@ REST: `POST /rest/req_etax_purchase_list` · 요금: 인증 발송 성공 시 80
 
 ### `get_etax_purchase_list` — 전자세금계산서 매입내역 조회 결과
 
-REST: `POST /rest/get_etax_purchase_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_purchase_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7011,9 +7113,9 @@ REST: `POST /rest/req_etax_sales_summary` · 요금: 인증 발송 성공 시 80
 
 ### `get_etax_sales_summary` — 전자세금계산서 매출 합계표 조회 결과
 
-REST: `POST /rest/get_etax_sales_summary` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_sales_summary` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7056,9 +7158,9 @@ REST: `POST /rest/req_etax_purchase_summary` · 요금: 인증 발송 성공 시
 
 ### `get_etax_purchase_summary` — 전자세금계산서 매입 합계표 조회 결과
 
-REST: `POST /rest/get_etax_purchase_summary` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_purchase_summary` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7101,9 +7203,9 @@ REST: `POST /rest/req_etax_stats` · 요금: 인증 발송 성공 시 80P(결과
 
 ### `get_etax_stats` — 전자세금계산서 매입·매출 통계 조회 결과
 
-REST: `POST /rest/get_etax_stats` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_stats` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7145,9 +7247,9 @@ REST: `POST /rest/req_etax_client_list` · 요금: 인증 발송 성공 시 80P(
 
 ### `get_etax_client_list` — 전자세금계산서 거래처 목록 조회 결과
 
-REST: `POST /rest/get_etax_client_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_client_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_client_list의 transactionId로 승인 상태와 전자세금계산서 거래처 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7189,9 +7291,9 @@ REST: `POST /rest/req_etax_item_list` · 요금: 인증 발송 성공 시 80P(�
 
 ### `get_etax_item_list` — 전자세금계산서 내품목 목록 조회 결과
 
-REST: `POST /rest/get_etax_item_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_item_list` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_item_list의 transactionId로 승인 상태와 전자세금계산서 내품목 목록 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7239,9 +7341,9 @@ REST: `POST /rest/req_etax_issue` · 요금: 인증 발송 성공 시 80P(결과
 
 ### `get_etax_issue` — 전자세금계산서 발급 결과
 
-REST: `POST /rest/get_etax_issue` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_issue` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7290,9 +7392,9 @@ REST: `POST /rest/req_etax_amend` · 요금: 인증 발송 성공 시 80P(결과
 
 ### `get_etax_amend` — 수정세금계산서 발급 결과
 
-REST: `POST /rest/get_etax_amend` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_amend` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7334,9 +7436,9 @@ REST: `POST /rest/req_etax_status` · 요금: 인증 발송 성공 시 80P(결�
 
 ### `get_etax_status` — 전자세금계산서 전송 상태 조회 결과
 
-REST: `POST /rest/get_etax_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_etax_status` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7379,9 +7481,9 @@ REST: `POST /rest/req_vehicle_history` · 요금: 인증 발송 성공 시 488P(
 
 ### `get_vehicle_history` — 차량 통합이력조회 결과
 
-REST: `POST /rest/get_vehicle_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_vehicle_history` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_vehicle_history의 transactionId로 승인 상태와 차량 통합이력조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7420,9 +7522,9 @@ REST: `POST /rest/req_income_bundle` · 요금: 인증 발송 성공 시 188P(�
 
 ### `get_income_bundle` — 소득 통합조회 결과
 
-REST: `POST /rest/get_income_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_income_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_income_bundle의 transactionId로 승인 상태와 소득 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7461,9 +7563,9 @@ REST: `POST /rest/req_tax_bundle` · 요금: 인증 발송 성공 시 230P(결�
 
 ### `get_tax_bundle` — 국세 신고·납부 통합조회 결과
 
-REST: `POST /rest/get_tax_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_tax_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_tax_bundle의 transactionId로 승인 상태와 국세 신고·납부 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7500,9 +7602,9 @@ REST: `POST /rest/req_housing_bundle` · 요금: 인증 발송 성공 시 230P(�
 
 ### `get_housing_bundle` — 주택금융 통합조회 결과
 
-REST: `POST /rest/get_housing_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_housing_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7539,9 +7641,9 @@ REST: `POST /rest/req_license_bundle` · 요금: 인증 발송 성공 시 146P(�
 
 ### `get_license_bundle` — 운전·차량 행정 통합조회 결과
 
-REST: `POST /rest/get_license_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_license_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7592,9 +7694,9 @@ REST: `POST /rest/req_nhis_bundle` · 요금: 인증 발송 성공 시 200P(결�
 
 ### `get_nhis_bundle` — 건강보험 통합조회·발급 결과
 
-REST: `POST /rest/get_nhis_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_nhis_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7636,9 +7738,9 @@ REST: `POST /rest/req_family_cert_bundle` · 요금: 인증 발송 성공 시 14
 
 ### `get_family_cert_bundle` — 가족관계 증명서 통합발급 결과
 
-REST: `POST /rest/get_family_cert_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_family_cert_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_family_cert_bundle의 transactionId로 승인 상태와 가족관계 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7681,9 +7783,9 @@ REST: `POST /rest/req_nps_cert_bundle` · 요금: 인증 발송 성공 시 146P(
 
 ### `get_nps_cert_bundle` — 국민연금 증명서 통합발급 결과
 
-REST: `POST /rest/get_nps_cert_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_nps_cert_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nps_cert_bundle의 transactionId로 승인 상태와 국민연금 증명서 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7723,9 +7825,9 @@ REST: `POST /rest/req_nps_insolvency_bundle` · 요금: 인증 발송 성공 시
 
 ### `get_nps_insolvency_bundle` — 개인회생 국민연금 증빙 통합발급 결과
 
-REST: `POST /rest/get_nps_insolvency_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_nps_insolvency_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_nps_insolvency_bundle의 transactionId로 승인 상태와 개인회생 국민연금 증빙 통합발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7790,9 +7892,9 @@ REST: `POST /rest/req_gov24_bundle` · 요금: 인증 발송 성공 시 1140P(�
 
 ### `get_gov24_bundle` — 민원서류 통합조회 결과
 
-REST: `POST /rest/get_gov24_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_gov24_bundle` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_gov24_bundle의 transactionId로 승인 상태와 민원서류 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7832,9 +7934,9 @@ REST: `POST /rest/req_pkg_driver_hiring_check` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_driver_hiring_check` — 운전직 채용 패키지 결과
 
-REST: `POST /rest/get_pkg_driver_hiring_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_driver_hiring_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7892,9 +7994,9 @@ REST: `POST /rest/req_pkg_career_verification` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_career_verification` — 경력 검증 패키지 결과
 
-REST: `POST /rest/get_pkg_career_verification` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_career_verification` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -7951,9 +8053,9 @@ REST: `POST /rest/req_pkg_year_end_tax_check` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_year_end_tax_check` — 연말정산·종소세 패키지 결과
 
-REST: `POST /rest/get_pkg_year_end_tax_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_year_end_tax_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8036,9 +8138,9 @@ REST: `POST /rest/req_pkg_personal_rehabilitation_check` · 요금: 인증 발�
 
 ### `get_pkg_personal_rehabilitation_check` — 개인회생·파산 신청 패키지 결과
 
-REST: `POST /rest/get_pkg_personal_rehabilitation_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_personal_rehabilitation_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8106,9 +8208,9 @@ REST: `POST /rest/req_pkg_business_loan_check` · 요금: 인증 발송 성공 �
 
 ### `get_pkg_business_loan_check` — 사업자 대출·정책자금 패키지 결과
 
-REST: `POST /rest/get_pkg_business_loan_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_business_loan_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8170,9 +8272,9 @@ REST: `POST /rest/req_pkg_business_closure_check` · 요금: 인증 발송 성�
 
 ### `get_pkg_business_closure_check` — 폐업 정리 패키지 결과
 
-REST: `POST /rest/get_pkg_business_closure_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_business_closure_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8208,9 +8310,9 @@ REST: `POST /rest/req_pkg_rental_eligibility_check` · 요금: 인증 발송 성
 
 ### `get_pkg_rental_eligibility_check` — 대여 자격 확인 패키지 결과
 
-REST: `POST /rest/get_pkg_rental_eligibility_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_rental_eligibility_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8256,9 +8358,9 @@ REST: `POST /rest/req_pkg_traffic_accident_check` · 요금: 인증 발송 성�
 
 ### `get_pkg_traffic_accident_check` — 교통사고 처리 패키지 결과
 
-REST: `POST /rest/get_pkg_traffic_accident_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_traffic_accident_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8310,9 +8412,9 @@ REST: `POST /rest/req_pkg_healthcare_check` · 요금: 인증 발송 성공 시 
 
 ### `get_pkg_healthcare_check` — 헬스케어 조회 패키지 결과
 
-REST: `POST /rest/get_pkg_healthcare_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_healthcare_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_healthcare_check의 transactionId로 승인 상태와 헬스케어 조회 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_healthcare_check의 transactionId로 승인 상태와 헬스케어 조회 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8371,9 +8473,9 @@ REST: `POST /rest/req_pkg_vat_filing_check` · 요금: 인증 발송 성공 시 
 
 ### `get_pkg_vat_filing_check` — 부가가치세 통합 조회 패키지 결과
 
-REST: `POST /rest/get_pkg_vat_filing_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_vat_filing_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_vat_filing_check의 transactionId로 승인 상태와 부가가치세 통합 조회 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_vat_filing_check의 transactionId로 승인 상태와 부가가치세 통합 조회 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8427,9 +8529,9 @@ REST: `POST /rest/req_pkg_franchise_sales_check` · 요금: 인증 발송 성공
 
 ### `get_pkg_franchise_sales_check` — 가맹점 매출 정산 패키지 결과
 
-REST: `POST /rest/get_pkg_franchise_sales_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_franchise_sales_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_franchise_sales_check의 transactionId로 승인 상태와 가맹점 매출 정산 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_franchise_sales_check의 transactionId로 승인 상태와 가맹점 매출 정산 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -8486,9 +8588,9 @@ REST: `POST /rest/req_pkg_counterparty_docs_check` · 요금: 인증 발송 성�
 
 ### `get_pkg_counterparty_docs_check` — 거래처 검증 서류 패키지 결과
 
-REST: `POST /rest/get_pkg_counterparty_docs_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 20P
+REST: `POST /rest/get_pkg_counterparty_docs_check` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
 
-req_pkg_counterparty_docs_check의 transactionId로 승인 상태와 거래처 검증 서류 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 20P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+req_pkg_counterparty_docs_check의 transactionId로 승인 상태와 거래처 검증 서류 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
@@ -9899,6 +10001,1232 @@ REST: `POST /rest/get_nh_bank_bundle` · SDK: `getNhBankBundle()`
 
 [공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
 
+---
+
+<a id="req-shinhan-biz-transfer-limit"></a>
+
+### `req_shinhan_biz_transfer_limit` — 신한은행 기업 이체한도 조회 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_transfer_limit` · SDK: `requestShinhanBizTransferLimit()`
+
+선택: `accountNumber`, `productCode`, `accountSeqNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-transfer-limit"></a>
+
+### `get_shinhan_biz_transfer_limit` — 신한은행 기업 이체한도 조회 결과
+
+REST: `POST /rest/get_shinhan_biz_transfer_limit` · SDK: `getShinhanBizTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-woori-biz-transfer-limit"></a>
+
+### `req_woori_biz_transfer_limit` — 우리은행 기업 이체한도 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_transfer_limit` · SDK: `requestWooriBizTransferLimit()`
+
+선택: `accountNumber`, `productCode`, `accountSeqNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-woori-biz-transfer-limit"></a>
+
+### `get_woori_biz_transfer_limit` — 우리은행 기업 이체한도 조회 결과
+
+REST: `POST /rest/get_woori_biz_transfer_limit` · SDK: `getWooriBizTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.wooriBizTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-biz-transfer-limit"></a>
+
+### `req_nh_biz_transfer_limit` — NH농협은행 기업 이체한도 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_transfer_limit` · SDK: `requestNhBizTransferLimit()`
+
+선택: `accountNumber`, `productCode`, `accountSeqNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-biz-transfer-limit"></a>
+
+### `get_nh_biz_transfer_limit` — NH농협은행 기업 이체한도 조회 결과
+
+REST: `POST /rest/get_nh_biz_transfer_limit` · SDK: `getNhBizTransferLimit()`
+
+필수: `transactionId`. 성공 결과: `result.nhBizTransferLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-bccard-biz-card-limit"></a>
+
+### `req_bccard_biz_card_limit` — BC카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_bccard_biz_card_limit` · SDK: `requestBccardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-bccard-biz-card-limit"></a>
+
+### `get_bccard_biz_card_limit` — BC카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_bccard_biz_card_limit` · SDK: `getBccardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.bccardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhancard-biz-card-limit"></a>
+
+### `req_shinhancard_biz_card_limit` — 신한카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_card_limit` · SDK: `requestShinhancardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhancard-biz-card-limit"></a>
+
+### `get_shinhancard_biz_card_limit` — 신한카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_card_limit` · SDK: `getShinhancardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.shinhancardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hanacard-biz-card-limit"></a>
+
+### `req_hanacard_biz_card_limit` — 하나카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_card_limit` · SDK: `requestHanacardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hanacard-biz-card-limit"></a>
+
+### `get_hanacard_biz_card_limit` — 하나카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_hanacard_biz_card_limit` · SDK: `getHanacardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.hanacardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-card-limit"></a>
+
+### `req_hana_biz_card_limit` — 하나은행 기업 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_hana_biz_card_limit` · SDK: `requestHanaBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-card-limit"></a>
+
+### `get_hana_biz_card_limit` — 하나은행 기업 법인카드 한도조회 결과
+
+REST: `POST /rest/get_hana_biz_card_limit` · SDK: `getHanaBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-woori-biz-card-limit"></a>
+
+### `req_woori_biz_card_limit` — 우리은행 기업 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_card_limit` · SDK: `requestWooriBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-woori-biz-card-limit"></a>
+
+### `get_woori_biz_card_limit` — 우리은행 기업 법인카드 한도조회 결과
+
+REST: `POST /rest/get_woori_biz_card_limit` · SDK: `getWooriBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.wooriBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-card-limit"></a>
+
+### `req_shinhan_biz_card_limit` — 신한은행 기업 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_card_limit` · SDK: `requestShinhanBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-card-limit"></a>
+
+### `get_shinhan_biz_card_limit` — 신한은행 기업 법인카드 한도조회 결과
+
+REST: `POST /rest/get_shinhan_biz_card_limit` · SDK: `getShinhanBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-lottecard-biz-card-list"></a>
+
+### `req_lottecard_biz_card_list` — 롯데카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_card_list` · SDK: `requestLottecardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-lottecard-biz-card-list"></a>
+
+### `get_lottecard_biz_card_list` — 롯데카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_lottecard_biz_card_list` · SDK: `getLottecardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.lottecardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-lottecard-biz-transaction-history"></a>
+
+### `req_lottecard_biz_transaction_history` — 롯데카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_transaction_history` · SDK: `requestLottecardBizTransactionHistory()`
+
+선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-lottecard-biz-transaction-history"></a>
+
+### `get_lottecard_biz_transaction_history` — 롯데카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_lottecard_biz_transaction_history` · SDK: `getLottecardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.lottecardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-lottecard-biz-card-limit"></a>
+
+### `req_lottecard_biz_card_limit` — 롯데카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_card_limit` · SDK: `requestLottecardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-lottecard-biz-card-limit"></a>
+
+### `get_lottecard_biz_card_limit` — 롯데카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_lottecard_biz_card_limit` · SDK: `getLottecardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.lottecardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-samsungcard-biz-card-list"></a>
+
+### `req_samsungcard_biz_card_list` — 삼성카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_samsungcard_biz_card_list` · SDK: `requestSamsungcardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-samsungcard-biz-card-list"></a>
+
+### `get_samsungcard_biz_card_list` — 삼성카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_samsungcard_biz_card_list` · SDK: `getSamsungcardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.samsungcardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-samsungcard-biz-transaction-history"></a>
+
+### `req_samsungcard_biz_transaction_history` — 삼성카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_samsungcard_biz_transaction_history` · SDK: `requestSamsungcardBizTransactionHistory()`
+
+선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-samsungcard-biz-transaction-history"></a>
+
+### `get_samsungcard_biz_transaction_history` — 삼성카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_samsungcard_biz_transaction_history` · SDK: `getSamsungcardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.samsungcardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-samsungcard-biz-card-limit"></a>
+
+### `req_samsungcard_biz_card_limit` — 삼성카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_samsungcard_biz_card_limit` · SDK: `requestSamsungcardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-samsungcard-biz-card-limit"></a>
+
+### `get_samsungcard_biz_card_limit` — 삼성카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_samsungcard_biz_card_limit` · SDK: `getSamsungcardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.samsungcardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-wooricard-biz-card-list"></a>
+
+### `req_wooricard_biz_card_list` — 우리카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_card_list` · SDK: `requestWooricardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-wooricard-biz-card-list"></a>
+
+### `get_wooricard_biz_card_list` — 우리카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_wooricard_biz_card_list` · SDK: `getWooricardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.wooricardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-wooricard-biz-transaction-history"></a>
+
+### `req_wooricard_biz_transaction_history` — 우리카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_transaction_history` · SDK: `requestWooricardBizTransactionHistory()`
+
+선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-wooricard-biz-transaction-history"></a>
+
+### `get_wooricard_biz_transaction_history` — 우리카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_wooricard_biz_transaction_history` · SDK: `getWooricardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.wooricardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-wooricard-biz-card-limit"></a>
+
+### `req_wooricard_biz_card_limit` — 우리카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_card_limit` · SDK: `requestWooricardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-wooricard-biz-card-limit"></a>
+
+### `get_wooricard_biz_card_limit` — 우리카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_wooricard_biz_card_limit` · SDK: `getWooricardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.wooricardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nhcard-biz-card-list"></a>
+
+### `req_nhcard_biz_card_list` — NH농협카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_card_list` · SDK: `requestNhcardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nhcard-biz-card-list"></a>
+
+### `get_nhcard_biz_card_list` — NH농협카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_nhcard_biz_card_list` · SDK: `getNhcardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.nhcardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nhcard-biz-transaction-history"></a>
+
+### `req_nhcard_biz_transaction_history` — NH농협카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_transaction_history` · SDK: `requestNhcardBizTransactionHistory()`
+
+선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nhcard-biz-transaction-history"></a>
+
+### `get_nhcard_biz_transaction_history` — NH농협카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_nhcard_biz_transaction_history` · SDK: `getNhcardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.nhcardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nhcard-biz-card-limit"></a>
+
+### `req_nhcard_biz_card_limit` — NH농협카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_card_limit` · SDK: `requestNhcardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nhcard-biz-card-limit"></a>
+
+### `get_nhcard_biz_card_limit` — NH농협카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_nhcard_biz_card_limit` · SDK: `getNhcardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.nhcardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hyundaicard-biz-card-list"></a>
+
+### `req_hyundaicard_biz_card_list` — 현대카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_hyundaicard_biz_card_list` · SDK: `requestHyundaicardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hyundaicard-biz-card-list"></a>
+
+### `get_hyundaicard_biz_card_list` — 현대카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_hyundaicard_biz_card_list` · SDK: `getHyundaicardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.hyundaicardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hyundaicard-biz-transaction-history"></a>
+
+### `req_hyundaicard_biz_transaction_history` — 현대카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_hyundaicard_biz_transaction_history` · SDK: `requestHyundaicardBizTransactionHistory()`
+
+선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hyundaicard-biz-transaction-history"></a>
+
+### `get_hyundaicard_biz_transaction_history` — 현대카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_hyundaicard_biz_transaction_history` · SDK: `getHyundaicardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.hyundaicardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hyundaicard-biz-card-limit"></a>
+
+### `req_hyundaicard_biz_card_limit` — 현대카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_hyundaicard_biz_card_limit` · SDK: `requestHyundaicardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hyundaicard-biz-card-limit"></a>
+
+### `get_hyundaicard_biz_card_limit` — 현대카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_hyundaicard_biz_card_limit` · SDK: `getHyundaicardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.hyundaicardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-woori-biz-account-list"></a>
+
+### `req_woori_biz_account_list` — 우리은행 기업 계좌목록 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_account_list` · SDK: `requestWooriBizAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-woori-biz-account-list"></a>
+
+### `get_woori_biz_account_list` — 우리은행 기업 계좌목록 조회 결과
+
+REST: `POST /rest/get_woori_biz_account_list` · SDK: `getWooriBizAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.wooriBizAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-woori-biz-transaction-history"></a>
+
+### `req_woori_biz_transaction_history` — 우리은행 기업 계좌 거래내역 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_transaction_history` · SDK: `requestWooriBizTransactionHistory()`
+
+필수: `accountNumber`. 선택: `startDate`, `endDate`, `productCode`, `accountSeqNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-woori-biz-transaction-history"></a>
+
+### `get_woori_biz_transaction_history` — 우리은행 기업 계좌 거래내역 조회 결과
+
+REST: `POST /rest/get_woori_biz_transaction_history` · SDK: `getWooriBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.wooriBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-woori-biz-account-detail"></a>
+
+### `req_woori_biz_account_detail` — 우리은행 기업 계좌상세 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_account_detail` · SDK: `requestWooriBizAccountDetail()`
+
+필수: `accountNumber`. 선택: `productCode`, `accountSeqNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-woori-biz-account-detail"></a>
+
+### `get_woori_biz_account_detail` — 우리은행 기업 계좌상세 조회 결과
+
+REST: `POST /rest/get_woori_biz_account_detail` · SDK: `getWooriBizAccountDetail()`
+
+필수: `transactionId`. 성공 결과: `result.wooriBizAccountDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-biz-account-list"></a>
+
+### `req_nh_biz_account_list` — NH농협은행 기업 계좌목록 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_account_list` · SDK: `requestNhBizAccountList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-biz-account-list"></a>
+
+### `get_nh_biz_account_list` — NH농협은행 기업 계좌목록 조회 결과
+
+REST: `POST /rest/get_nh_biz_account_list` · SDK: `getNhBizAccountList()`
+
+필수: `transactionId`. 성공 결과: `result.nhBizAccountList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-nh-biz-transaction-history"></a>
+
+### `req_nh_biz_transaction_history` — NH농협은행 기업 계좌 거래내역 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_transaction_history` · SDK: `requestNhBizTransactionHistory()`
+
+필수: `accountNumber`. 선택: `startDate`, `endDate`, `productCode`, `accountSeqNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-nh-biz-transaction-history"></a>
+
+### `get_nh_biz_transaction_history` — NH농협은행 기업 계좌 거래내역 조회 결과
+
+REST: `POST /rest/get_nh_biz_transaction_history` · SDK: `getNhBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.nhBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kbcard-biz-card-list"></a>
+
+### `req_kbcard_biz_card_list` — KB국민카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_kbcard_biz_card_list` · SDK: `requestKbcardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kbcard-biz-card-list"></a>
+
+### `get_kbcard_biz_card_list` — KB국민카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_kbcard_biz_card_list` · SDK: `getKbcardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.kbcardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kbcard-biz-card-limit"></a>
+
+### `req_kbcard_biz_card_limit` — KB국민카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_kbcard_biz_card_limit` · SDK: `requestKbcardBizCardLimit()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kbcard-biz-card-limit"></a>
+
+### `get_kbcard_biz_card_limit` — KB국민카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_kbcard_biz_card_limit` · SDK: `getKbcardBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.kbcardBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kbcard-biz-card-detail"></a>
+
+### `req_kbcard_biz_card_detail` — KB국민카드 법인카드 카드상세조회 인증 요청
+
+REST: `POST /rest/req_kbcard_biz_card_detail` · SDK: `requestKbcardBizCardDetail()`
+
+선택: `cardNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kbcard-biz-card-detail"></a>
+
+### `get_kbcard_biz_card_detail` — KB국민카드 법인카드 카드상세조회 결과
+
+REST: `POST /rest/get_kbcard_biz_card_detail` · SDK: `getKbcardBizCardDetail()`
+
+필수: `transactionId`. 성공 결과: `result.kbcardBizCardDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kbcard-biz-transaction-history"></a>
+
+### `req_kbcard_biz_transaction_history` — KB국민카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_kbcard_biz_transaction_history` · SDK: `requestKbcardBizTransactionHistory()`
+
+선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kbcard-biz-transaction-history"></a>
+
+### `get_kbcard_biz_transaction_history` — KB국민카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_kbcard_biz_transaction_history` · SDK: `getKbcardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.kbcardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-kbcard-biz-transaction-detail"></a>
+
+### `req_kbcard_biz_transaction_detail` — KB국민카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_kbcard_biz_transaction_detail` · SDK: `requestKbcardBizTransactionDetail()`
+
+필수: `merchantNo`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-kbcard-biz-transaction-detail"></a>
+
+### `get_kbcard_biz_transaction_detail` — KB국민카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_kbcard_biz_transaction_detail` · SDK: `getKbcardBizTransactionDetail()`
+
+필수: `transactionId`. 성공 결과: `result.kbcardBizTransactionDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-card-list"></a>
+
+### `req_hana_biz_card_list` — 하나은행 기업 법인카드 목록·결제예정 조회 인증 요청
+
+REST: `POST /rest/req_hana_biz_card_list` · SDK: `requestHanaBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-card-list"></a>
+
+### `get_hana_biz_card_list` — 하나은행 기업 법인카드 목록·결제예정 조회 결과
+
+REST: `POST /rest/get_hana_biz_card_list` · SDK: `getHanaBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hana-biz-card-transaction-history"></a>
+
+### `req_hana_biz_card_transaction_history` — 하나은행 기업 법인카드 승인내역조회 인증 요청
+
+REST: `POST /rest/req_hana_biz_card_transaction_history` · SDK: `requestHanaBizCardTransactionHistory()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hana-biz-card-transaction-history"></a>
+
+### `get_hana_biz_card_transaction_history` — 하나은행 기업 법인카드 승인내역조회 결과
+
+REST: `POST /rest/get_hana_biz_card_transaction_history` · SDK: `getHanaBizCardTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.hanaBizCardTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hanacard-biz-card-list"></a>
+
+### `req_hanacard_biz_card_list` — 하나카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_card_list` · SDK: `requestHanacardBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hanacard-biz-card-list"></a>
+
+### `get_hanacard_biz_card_list` — 하나카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_hanacard_biz_card_list` · SDK: `getHanacardBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.hanacardBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-hanacard-biz-transaction-history"></a>
+
+### `req_hanacard_biz_transaction_history` — 하나카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_transaction_history` · SDK: `requestHanacardBizTransactionHistory()`
+
+선택: `cardNumber`, `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-hanacard-biz-transaction-history"></a>
+
+### `get_hanacard_biz_transaction_history` — 하나카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_hanacard_biz_transaction_history` · SDK: `getHanacardBizTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.hanacardBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-card-list"></a>
+
+### `req_shinhan_biz_card_list` — 신한은행 기업 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_card_list` · SDK: `requestShinhanBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-card-list"></a>
+
+### `get_shinhan_biz_card_list` — 신한은행 기업 법인카드 목록조회 결과
+
+REST: `POST /rest/get_shinhan_biz_card_list` · SDK: `getShinhanBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-shinhan-biz-card-transaction-history"></a>
+
+### `req_shinhan_biz_card_transaction_history` — 신한은행 기업 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_shinhan_biz_card_transaction_history` · SDK: `requestShinhanBizCardTransactionHistory()`
+
+선택: `cardNumber`, `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-shinhan-biz-card-transaction-history"></a>
+
+### `get_shinhan_biz_card_transaction_history` — 신한은행 기업 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_shinhan_biz_card_transaction_history` · SDK: `getShinhanBizCardTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.shinhanBizCardTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-woori-biz-card-list"></a>
+
+### `req_woori_biz_card_list` — 우리은행 기업 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_card_list` · SDK: `requestWooriBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-woori-biz-card-list"></a>
+
+### `get_woori_biz_card_list` — 우리은행 기업 법인카드 목록조회 결과
+
+REST: `POST /rest/get_woori_biz_card_list` · SDK: `getWooriBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.wooriBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-card-list"></a>
+
+### `req_ibk_biz_card_list` — IBK기업은행 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_card_list` · SDK: `requestIbkBizCardList()`
+
+인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-card-list"></a>
+
+### `get_ibk_biz_card_list` — IBK기업은행 법인카드 목록조회 결과
+
+REST: `POST /rest/get_ibk_biz_card_list` · SDK: `getIbkBizCardList()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizCardList`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-card-limit"></a>
+
+### `req_ibk_biz_card_limit` — IBK기업은행 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_card_limit` · SDK: `requestIbkBizCardLimit()`
+
+선택: `cardNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-card-limit"></a>
+
+### `get_ibk_biz_card_limit` — IBK기업은행 법인카드 한도조회 결과
+
+REST: `POST /rest/get_ibk_biz_card_limit` · SDK: `getIbkBizCardLimit()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizCardLimit`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-card-transaction-history"></a>
+
+### `req_ibk_biz_card_transaction_history` — IBK기업은행 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_card_transaction_history` · SDK: `requestIbkBizCardTransactionHistory()`
+
+필수: `cardNumber`. 선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-card-transaction-history"></a>
+
+### `get_ibk_biz_card_transaction_history` — IBK기업은행 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_ibk_biz_card_transaction_history` · SDK: `getIbkBizCardTransactionHistory()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizTransactionHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-card-transaction-detail"></a>
+
+### `req_ibk_biz_card_transaction_detail` — IBK기업은행 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_card_transaction_detail` · SDK: `requestIbkBizCardTransactionDetail()`
+
+필수: `cardNumber`, `approvalNo`. 선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-card-transaction-detail"></a>
+
+### `get_ibk_biz_card_transaction_detail` — IBK기업은행 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_ibk_biz_card_transaction_detail` · SDK: `getIbkBizCardTransactionDetail()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizTransactionDetail`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-monthly-usage"></a>
+
+### `req_ibk_biz_monthly_usage` — IBK기업은행 법인카드 월별 결제금액조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_monthly_usage` · SDK: `requestIbkBizMonthlyUsage()`
+
+필수: `cardNumber`. 선택: `month`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-monthly-usage"></a>
+
+### `get_ibk_biz_monthly_usage` — IBK기업은행 법인카드 월별 결제금액조회 결과
+
+REST: `POST /rest/get_ibk_biz_monthly_usage` · SDK: `getIbkBizMonthlyUsage()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizMonthlyUsage`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-next-payment"></a>
+
+### `req_ibk_biz_next_payment` — IBK기업은행 법인카드 이번 결제예정금액조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_next_payment` · SDK: `requestIbkBizNextPayment()`
+
+선택: `cardNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-next-payment"></a>
+
+### `get_ibk_biz_next_payment` — IBK기업은행 법인카드 이번 결제예정금액조회 결과
+
+REST: `POST /rest/get_ibk_biz_next_payment` · SDK: `getIbkBizNextPayment()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizNextPayment`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-statement"></a>
+
+### `req_ibk_biz_statement` — IBK기업은행 법인카드 이용대금명세서조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_statement` · SDK: `requestIbkBizStatement()`
+
+선택: `month`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-statement"></a>
+
+### `get_ibk_biz_statement` — IBK기업은행 법인카드 이용대금명세서조회 결과
+
+REST: `POST /rest/get_ibk_biz_statement` · SDK: `getIbkBizStatement()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizStatement`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-overdue"></a>
+
+### `req_ibk_biz_overdue` — IBK기업은행 법인카드 연체현황조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_overdue` · SDK: `requestIbkBizOverdue()`
+
+선택: `cardNumber`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-overdue"></a>
+
+### `get_ibk_biz_overdue` — IBK기업은행 법인카드 연체현황조회 결과
+
+REST: `POST /rest/get_ibk_biz_overdue` · SDK: `getIbkBizOverdue()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizOverdue`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-slip-history"></a>
+
+### `req_ibk_biz_slip_history` — IBK기업은행 법인카드 매출표매입내역조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_slip_history` · SDK: `requestIbkBizSlipHistory()`
+
+필수: `cardNumber`. 선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-slip-history"></a>
+
+### `get_ibk_biz_slip_history` — IBK기업은행 법인카드 매출표매입내역조회 결과
+
+REST: `POST /rest/get_ibk_biz_slip_history` · SDK: `getIbkBizSlipHistory()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizSlipHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="req-ibk-biz-transit-history"></a>
+
+### `req_ibk_biz_transit_history` — IBK기업은행 법인카드 교통·하이패스 이용내역조회 인증 요청
+
+REST: `POST /rest/req_ibk_biz_transit_history` · SDK: `requestIbkBizTransitHistory()`
+
+필수: `cardNumber`. 선택: `startDate`, `endDate`. 인증은 간편인증(`name`, `birthDate`, `phone`, `authProvider`) 또는 공동인증서(`certificate_id`, `auth_type`) 중 하나를 씁니다.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
+<a id="get-ibk-biz-transit-history"></a>
+
+### `get_ibk_biz_transit_history` — IBK기업은행 법인카드 교통·하이패스 이용내역조회 결과
+
+REST: `POST /rest/get_ibk_biz_transit_history` · SDK: `getIbkBizTransitHistory()`
+
+필수: `transactionId`. 성공 결과: `result.ibkBizTransitHistory`.
+
+[공통 입력·응답·과금 계약](#simple-auth-data)을 따릅니다.
+
+---
+
 <a id="identity"></a>
 
 ## Identity Verification · 신분증 진위확인 · 마스킹
@@ -10592,7 +11920,7 @@ Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 읽습�
 
 ## Web & Search · 웹 · 검색
 
-`https://apick.app/mcp/web` — 85 tools
+`https://apick.app/mcp/web` — 89 tools
 
 Domain and IP intelligence, WHOIS, page capture, Google search (web, images, news, shopping, maps, rank check), YouTube (search, channels, playlists, comments, subtitles), Instagram and X (profiles, posts), and Amazon (products).
 
@@ -10684,6 +12012,10 @@ Domain and IP intelligence, WHOIS, page capture, Google search (web, images, new
 | `threat_ip_check` | IP 위협 이력 조회 | `ip` |
 | `threat_wallet_check` | 가상자산 지갑 위협 이력 조회 | `address` |
 | `threat_phone_check` | 해외 발신번호 신고 이력 조회 | `phone` |
+| `ip_threat` | IP 위협·악성 행위 조회 | `ip` |
+| `ip_threat_bulk` | IP 대량 위협 조회 | `ips` |
+| `ip_threat_feed` | IP 위협 피드 | — |
+| `threat_ip_list` | 악성 해킹 IP 목록 조회 | — |
 | `ip_geo_batch` | IP 위치·위험 일괄 조회 | `ips` |
 
 <a id="nslookup"></a>
@@ -13063,12 +14395,12 @@ Finalize only if verification for the current version contains no blocking issue
 
 <!-- inventory:start (generated from live tools/list, 2026-12-25) -->
 
-## Complete inventory / 전체 Tool 목록 (839)
+## Complete inventory / 전체 Tool 목록 (945)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 616)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 718)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -13688,6 +15020,108 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `get_shinhan_biz_bank_bundle` | 신한은행 기업 계좌·거래내역 통합 결과 | Get the result of Shinhan Bank business bank bundle lookup. | `transactionId` |
 | `req_nh_bank_bundle` | NH농협은행 계좌·거래내역 통합 인증 요청 | Request consent for NH Nonghyup Bank bank bundle lookup. | — |
 | `get_nh_bank_bundle` | NH농협은행 계좌·거래내역 통합 결과 | Get the result of NH Nonghyup Bank bank bundle lookup. | `transactionId` |
+| `req_shinhan_biz_transfer_limit` | 신한은행 기업 이체한도 조회 인증 요청 | Request consent for a Shinhan Bank business account lookup: transfer limit. | — |
+| `get_shinhan_biz_transfer_limit` | 신한은행 기업 이체한도 조회 결과 | Get the result of the Shinhan Bank business account lookup: transfer limit. | `transactionId` |
+| `req_woori_biz_transfer_limit` | 우리은행 기업 이체한도 조회 인증 요청 | Request consent for a Woori Bank business account lookup: transfer limit. | — |
+| `get_woori_biz_transfer_limit` | 우리은행 기업 이체한도 조회 결과 | Get the result of the Woori Bank business account lookup: transfer limit. | `transactionId` |
+| `req_nh_biz_transfer_limit` | NH농협은행 기업 이체한도 조회 인증 요청 | Request consent for a NH Nonghyup Bank business account lookup: transfer limit. | — |
+| `get_nh_biz_transfer_limit` | NH농협은행 기업 이체한도 조회 결과 | Get the result of the NH Nonghyup Bank business account lookup: transfer limit. | `transactionId` |
+| `req_bccard_biz_card_limit` | BC카드 법인카드 한도조회 인증 요청 | Request consent for a BC Card corporate card lookup: card limit. | — |
+| `get_bccard_biz_card_limit` | BC카드 법인카드 한도조회 결과 | Get the result of the BC Card corporate card lookup: card limit. | `transactionId` |
+| `req_shinhancard_biz_card_limit` | 신한카드 법인카드 한도조회 인증 요청 | Request consent for a Shinhan Card corporate card lookup: card limit. | — |
+| `get_shinhancard_biz_card_limit` | 신한카드 법인카드 한도조회 결과 | Get the result of the Shinhan Card corporate card lookup: card limit. | `transactionId` |
+| `req_hanacard_biz_card_limit` | 하나카드 법인카드 한도조회 인증 요청 | Request consent for a Hana Card corporate card lookup: card limit. | — |
+| `get_hanacard_biz_card_limit` | 하나카드 법인카드 한도조회 결과 | Get the result of the Hana Card corporate card lookup: card limit. | `transactionId` |
+| `req_hana_biz_card_limit` | 하나은행 기업 법인카드 한도조회 인증 요청 | Request consent for a Hana Bank corporate card lookup: card limit. | — |
+| `get_hana_biz_card_limit` | 하나은행 기업 법인카드 한도조회 결과 | Get the result of the Hana Bank corporate card lookup: card limit. | `transactionId` |
+| `req_woori_biz_card_limit` | 우리은행 기업 법인카드 한도조회 인증 요청 | Request consent for a Woori Bank corporate card lookup: card limit. | — |
+| `get_woori_biz_card_limit` | 우리은행 기업 법인카드 한도조회 결과 | Get the result of the Woori Bank corporate card lookup: card limit. | `transactionId` |
+| `req_shinhan_biz_card_limit` | 신한은행 기업 법인카드 한도조회 인증 요청 | Request consent for a Shinhan Bank corporate card lookup: card limit. | — |
+| `get_shinhan_biz_card_limit` | 신한은행 기업 법인카드 한도조회 결과 | Get the result of the Shinhan Bank corporate card lookup: card limit. | `transactionId` |
+| `req_lottecard_biz_card_list` | 롯데카드 법인카드 목록조회 인증 요청 | Request consent for a Lotte Card corporate card lookup: card list. | — |
+| `get_lottecard_biz_card_list` | 롯데카드 법인카드 목록조회 결과 | Get the result of the Lotte Card corporate card lookup: card list. | `transactionId` |
+| `req_lottecard_biz_transaction_history` | 롯데카드 법인카드 이용내역조회 인증 요청 | Request consent for a Lotte Card corporate card lookup: transaction history. | — |
+| `get_lottecard_biz_transaction_history` | 롯데카드 법인카드 이용내역조회 결과 | Get the result of the Lotte Card corporate card lookup: transaction history. | `transactionId` |
+| `req_lottecard_biz_card_limit` | 롯데카드 법인카드 한도조회 인증 요청 | Request consent for a Lotte Card corporate card lookup: card limit. | — |
+| `get_lottecard_biz_card_limit` | 롯데카드 법인카드 한도조회 결과 | Get the result of the Lotte Card corporate card lookup: card limit. | `transactionId` |
+| `req_samsungcard_biz_card_list` | 삼성카드 법인카드 목록조회 인증 요청 | Request consent for a Samsung Card corporate card lookup: card list. | — |
+| `get_samsungcard_biz_card_list` | 삼성카드 법인카드 목록조회 결과 | Get the result of the Samsung Card corporate card lookup: card list. | `transactionId` |
+| `req_samsungcard_biz_transaction_history` | 삼성카드 법인카드 이용내역조회 인증 요청 | Request consent for a Samsung Card corporate card lookup: transaction history. | — |
+| `get_samsungcard_biz_transaction_history` | 삼성카드 법인카드 이용내역조회 결과 | Get the result of the Samsung Card corporate card lookup: transaction history. | `transactionId` |
+| `req_samsungcard_biz_card_limit` | 삼성카드 법인카드 한도조회 인증 요청 | Request consent for a Samsung Card corporate card lookup: card limit. | — |
+| `get_samsungcard_biz_card_limit` | 삼성카드 법인카드 한도조회 결과 | Get the result of the Samsung Card corporate card lookup: card limit. | `transactionId` |
+| `req_wooricard_biz_card_list` | 우리카드 법인카드 목록조회 인증 요청 | Request consent for a Woori Card corporate card lookup: card list. | — |
+| `get_wooricard_biz_card_list` | 우리카드 법인카드 목록조회 결과 | Get the result of the Woori Card corporate card lookup: card list. | `transactionId` |
+| `req_wooricard_biz_transaction_history` | 우리카드 법인카드 이용내역조회 인증 요청 | Request consent for a Woori Card corporate card lookup: transaction history. | — |
+| `get_wooricard_biz_transaction_history` | 우리카드 법인카드 이용내역조회 결과 | Get the result of the Woori Card corporate card lookup: transaction history. | `transactionId` |
+| `req_wooricard_biz_card_limit` | 우리카드 법인카드 한도조회 인증 요청 | Request consent for a Woori Card corporate card lookup: card limit. | — |
+| `get_wooricard_biz_card_limit` | 우리카드 법인카드 한도조회 결과 | Get the result of the Woori Card corporate card lookup: card limit. | `transactionId` |
+| `req_nhcard_biz_card_list` | NH농협카드 법인카드 목록조회 인증 요청 | Request consent for a NH Nonghyup Card corporate card lookup: card list. | — |
+| `get_nhcard_biz_card_list` | NH농협카드 법인카드 목록조회 결과 | Get the result of the NH Nonghyup Card corporate card lookup: card list. | `transactionId` |
+| `req_nhcard_biz_transaction_history` | NH농협카드 법인카드 이용내역조회 인증 요청 | Request consent for a NH Nonghyup Card corporate card lookup: transaction history. | — |
+| `get_nhcard_biz_transaction_history` | NH농협카드 법인카드 이용내역조회 결과 | Get the result of the NH Nonghyup Card corporate card lookup: transaction history. | `transactionId` |
+| `req_nhcard_biz_card_limit` | NH농협카드 법인카드 한도조회 인증 요청 | Request consent for a NH Nonghyup Card corporate card lookup: card limit. | — |
+| `get_nhcard_biz_card_limit` | NH농협카드 법인카드 한도조회 결과 | Get the result of the NH Nonghyup Card corporate card lookup: card limit. | `transactionId` |
+| `req_hyundaicard_biz_card_list` | 현대카드 법인카드 목록조회 인증 요청 | Request consent for a Hyundai Card corporate card lookup: card list. | — |
+| `get_hyundaicard_biz_card_list` | 현대카드 법인카드 목록조회 결과 | Get the result of the Hyundai Card corporate card lookup: card list. | `transactionId` |
+| `req_hyundaicard_biz_transaction_history` | 현대카드 법인카드 이용내역조회 인증 요청 | Request consent for a Hyundai Card corporate card lookup: transaction history. | — |
+| `get_hyundaicard_biz_transaction_history` | 현대카드 법인카드 이용내역조회 결과 | Get the result of the Hyundai Card corporate card lookup: transaction history. | `transactionId` |
+| `req_hyundaicard_biz_card_limit` | 현대카드 법인카드 한도조회 인증 요청 | Request consent for a Hyundai Card corporate card lookup: card limit. | — |
+| `get_hyundaicard_biz_card_limit` | 현대카드 법인카드 한도조회 결과 | Get the result of the Hyundai Card corporate card lookup: card limit. | `transactionId` |
+| `req_woori_biz_account_list` | 우리은행 기업 계좌목록 조회 인증 요청 | Request consent for a Woori Bank business account lookup: account list. | — |
+| `get_woori_biz_account_list` | 우리은행 기업 계좌목록 조회 결과 | Get the result of the Woori Bank business account lookup: account list. | `transactionId` |
+| `req_woori_biz_transaction_history` | 우리은행 기업 계좌 거래내역 조회 인증 요청 | Request consent for a Woori Bank business account lookup: transaction history. | `accountNumber` |
+| `get_woori_biz_transaction_history` | 우리은행 기업 계좌 거래내역 조회 결과 | Get the result of the Woori Bank business account lookup: transaction history. | `transactionId` |
+| `req_woori_biz_account_detail` | 우리은행 기업 계좌상세 조회 인증 요청 | Request consent for a Woori Bank business account lookup: account detail. | `accountNumber` |
+| `get_woori_biz_account_detail` | 우리은행 기업 계좌상세 조회 결과 | Get the result of the Woori Bank business account lookup: account detail. | `transactionId` |
+| `req_nh_biz_account_list` | NH농협은행 기업 계좌목록 조회 인증 요청 | Request consent for a NH Nonghyup Bank business account lookup: account list. | — |
+| `get_nh_biz_account_list` | NH농협은행 기업 계좌목록 조회 결과 | Get the result of the NH Nonghyup Bank business account lookup: account list. | `transactionId` |
+| `req_nh_biz_transaction_history` | NH농협은행 기업 계좌 거래내역 조회 인증 요청 | Request consent for a NH Nonghyup Bank business account lookup: transaction history. | `accountNumber` |
+| `get_nh_biz_transaction_history` | NH농협은행 기업 계좌 거래내역 조회 결과 | Get the result of the NH Nonghyup Bank business account lookup: transaction history. | `transactionId` |
+| `req_kbcard_biz_card_list` | KB국민카드 법인카드 목록조회 인증 요청 | Request consent for a KB Kookmin Card corporate card lookup: card list. | — |
+| `get_kbcard_biz_card_list` | KB국민카드 법인카드 목록조회 결과 | Get the result of the KB Kookmin Card corporate card lookup: card list. | `transactionId` |
+| `req_kbcard_biz_card_limit` | KB국민카드 법인카드 한도조회 인증 요청 | Request consent for a KB Kookmin Card corporate card lookup: card limit. | — |
+| `get_kbcard_biz_card_limit` | KB국민카드 법인카드 한도조회 결과 | Get the result of the KB Kookmin Card corporate card lookup: card limit. | `transactionId` |
+| `req_kbcard_biz_card_detail` | KB국민카드 법인카드 카드상세조회 인증 요청 | Request consent for a KB Kookmin Card corporate card lookup: card detail. | — |
+| `get_kbcard_biz_card_detail` | KB국민카드 법인카드 카드상세조회 결과 | Get the result of the KB Kookmin Card corporate card lookup: card detail. | `transactionId` |
+| `req_kbcard_biz_transaction_history` | KB국민카드 법인카드 이용내역조회 인증 요청 | Request consent for a KB Kookmin Card corporate card lookup: transaction history. | — |
+| `get_kbcard_biz_transaction_history` | KB국민카드 법인카드 이용내역조회 결과 | Get the result of the KB Kookmin Card corporate card lookup: transaction history. | `transactionId` |
+| `req_kbcard_biz_transaction_detail` | KB국민카드 법인카드 이용내역상세조회 인증 요청 | Request consent for a KB Kookmin Card corporate card lookup: transaction detail. | `merchantNo` |
+| `get_kbcard_biz_transaction_detail` | KB국민카드 법인카드 이용내역상세조회 결과 | Get the result of the KB Kookmin Card corporate card lookup: transaction detail. | `transactionId` |
+| `req_hana_biz_card_list` | 하나은행 기업 법인카드 목록·결제예정 조회 인증 요청 | Request consent for a Hana Bank corporate card lookup: card list. | — |
+| `get_hana_biz_card_list` | 하나은행 기업 법인카드 목록·결제예정 조회 결과 | Get the result of the Hana Bank corporate card lookup: card list. | `transactionId` |
+| `req_hana_biz_card_transaction_history` | 하나은행 기업 법인카드 승인내역조회 인증 요청 | Request consent for a Hana Bank corporate card lookup: card transaction history. | — |
+| `get_hana_biz_card_transaction_history` | 하나은행 기업 법인카드 승인내역조회 결과 | Get the result of the Hana Bank corporate card lookup: card transaction history. | `transactionId` |
+| `req_hanacard_biz_card_list` | 하나카드 법인카드 목록조회 인증 요청 | Request consent for a Hana Card corporate card lookup: card list. | — |
+| `get_hanacard_biz_card_list` | 하나카드 법인카드 목록조회 결과 | Get the result of the Hana Card corporate card lookup: card list. | `transactionId` |
+| `req_hanacard_biz_transaction_history` | 하나카드 법인카드 이용내역조회 인증 요청 | Request consent for a Hana Card corporate card lookup: transaction history. | — |
+| `get_hanacard_biz_transaction_history` | 하나카드 법인카드 이용내역조회 결과 | Get the result of the Hana Card corporate card lookup: transaction history. | `transactionId` |
+| `req_shinhan_biz_card_list` | 신한은행 기업 법인카드 목록조회 인증 요청 | Request consent for a Shinhan Bank corporate card lookup: card list. | — |
+| `get_shinhan_biz_card_list` | 신한은행 기업 법인카드 목록조회 결과 | Get the result of the Shinhan Bank corporate card lookup: card list. | `transactionId` |
+| `req_shinhan_biz_card_transaction_history` | 신한은행 기업 법인카드 이용내역조회 인증 요청 | Request consent for a Shinhan Bank corporate card lookup: card transaction history. | — |
+| `get_shinhan_biz_card_transaction_history` | 신한은행 기업 법인카드 이용내역조회 결과 | Get the result of the Shinhan Bank corporate card lookup: card transaction history. | `transactionId` |
+| `req_woori_biz_card_list` | 우리은행 기업 법인카드 목록조회 인증 요청 | Request consent for a Woori Bank corporate card lookup: card list. | — |
+| `get_woori_biz_card_list` | 우리은행 기업 법인카드 목록조회 결과 | Get the result of the Woori Bank corporate card lookup: card list. | `transactionId` |
+| `req_ibk_biz_card_list` | IBK기업은행 법인카드 목록조회 인증 요청 | Request consent for a IBK corporate card lookup: card list. | — |
+| `get_ibk_biz_card_list` | IBK기업은행 법인카드 목록조회 결과 | Get the result of the IBK corporate card lookup: card list. | `transactionId` |
+| `req_ibk_biz_card_limit` | IBK기업은행 법인카드 한도조회 인증 요청 | Request consent for a IBK corporate card lookup: card limit. | — |
+| `get_ibk_biz_card_limit` | IBK기업은행 법인카드 한도조회 결과 | Get the result of the IBK corporate card lookup: card limit. | `transactionId` |
+| `req_ibk_biz_card_transaction_history` | IBK기업은행 법인카드 이용내역조회 인증 요청 | Request consent for a IBK corporate card lookup: card transaction history. | `cardNumber` |
+| `get_ibk_biz_card_transaction_history` | IBK기업은행 법인카드 이용내역조회 결과 | Get the result of the IBK corporate card lookup: card transaction history. | `transactionId` |
+| `req_ibk_biz_card_transaction_detail` | IBK기업은행 법인카드 이용내역상세조회 인증 요청 | Request consent for a IBK corporate card lookup: card transaction detail. | `cardNumber`, `approvalNo` |
+| `get_ibk_biz_card_transaction_detail` | IBK기업은행 법인카드 이용내역상세조회 결과 | Get the result of the IBK corporate card lookup: card transaction detail. | `transactionId` |
+| `req_ibk_biz_monthly_usage` | IBK기업은행 법인카드 월별 결제금액조회 인증 요청 | Request consent for a IBK corporate card lookup: monthly usage. | `cardNumber` |
+| `get_ibk_biz_monthly_usage` | IBK기업은행 법인카드 월별 결제금액조회 결과 | Get the result of the IBK corporate card lookup: monthly usage. | `transactionId` |
+| `req_ibk_biz_next_payment` | IBK기업은행 법인카드 이번 결제예정금액조회 인증 요청 | Request consent for a IBK corporate card lookup: next payment. | — |
+| `get_ibk_biz_next_payment` | IBK기업은행 법인카드 이번 결제예정금액조회 결과 | Get the result of the IBK corporate card lookup: next payment. | `transactionId` |
+| `req_ibk_biz_statement` | IBK기업은행 법인카드 이용대금명세서조회 인증 요청 | Request consent for a IBK corporate card lookup: statement. | — |
+| `get_ibk_biz_statement` | IBK기업은행 법인카드 이용대금명세서조회 결과 | Get the result of the IBK corporate card lookup: statement. | `transactionId` |
+| `req_ibk_biz_overdue` | IBK기업은행 법인카드 연체현황조회 인증 요청 | Request consent for a IBK corporate card lookup: overdue. | — |
+| `get_ibk_biz_overdue` | IBK기업은행 법인카드 연체현황조회 결과 | Get the result of the IBK corporate card lookup: overdue. | `transactionId` |
+| `req_ibk_biz_slip_history` | IBK기업은행 법인카드 매출표매입내역조회 인증 요청 | Request consent for a IBK corporate card lookup: slip history. | `cardNumber` |
+| `get_ibk_biz_slip_history` | IBK기업은행 법인카드 매출표매입내역조회 결과 | Get the result of the IBK corporate card lookup: slip history. | `transactionId` |
+| `req_ibk_biz_transit_history` | IBK기업은행 법인카드 교통·하이패스 이용내역조회 인증 요청 | Request consent for a IBK corporate card lookup: transit history. | `cardNumber` |
+| `get_ibk_biz_transit_history` | IBK기업은행 법인카드 교통·하이패스 이용내역조회 결과 | Get the result of the IBK corporate card lookup: transit history. | `transactionId` |
 
 ### Identity · 신분증 (`/mcp/identity`, 16)
 
@@ -13735,7 +15169,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `loan_interest_rate` | 대출금리 조회 | Daily fixed base rates and yields by loan term for the requested business day. | — |
 | `intl_interest_rate` | 국제금리 조회 | Daily international interest rates (overnight RFRs such as SOFR and ESTR, term rates and CIRR) by currency and term. SOFR·ESTR·TONA 등 국제금리와 통화별 중장기 고시 금리를 일자별로 조회합니다. date(YYYYMMDD)를 생략하면 오늘이고, 영업일 기준이며 비영업일이면 직전 영업일 고시를 돌려주고 as_of_date 로 실제 고시일을 알립니다. | — |
 
-### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 85)
+### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 89)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -13823,6 +15257,10 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `threat_ip_check` | IP 위협 이력 조회 | Check whether an IP address is or was listed as an attack source, botnet command server or anonymity network exit, with a risk score. | `ip` |
 | `threat_wallet_check` | 가상자산 지갑 위협 이력 조회 | Check whether a crypto wallet address is sanctioned or has been frozen by a stablecoin issuer. | `address` |
 | `threat_phone_check` | 해외 발신번호 신고 이력 조회 | Check whether a North American phone number has been repeatedly reported for unwanted calls. | `phone` |
+| `ip_threat` | IP 위협·악성 행위 조회 | Check whether an IP address has malicious-behaviour records, with a 0-99 score and behaviour codes. | `ip` |
+| `ip_threat_bulk` | IP 대량 위협 조회 | Check up to 1,000 IP addresses for malicious-behaviour records in one call. | `ips` |
+| `ip_threat_feed` | IP 위협 피드 | Download the malicious-IP feed as a full snapshot or the changes since a version, for firewall sync. | — |
+| `threat_ip_list` | 악성 해킹 IP 목록 조회 | List malicious IP addresses seen in hacking and attack attempts, with pagination. | — |
 | `ip_geo_batch` | IP 위치·위험 일괄 조회 | Bulk IP geolocation and risk summary for up to 1,000 IP addresses. | `ips` |
 
 ### File Conversion · 파일 변환 (`/mcp/convert`, 63)

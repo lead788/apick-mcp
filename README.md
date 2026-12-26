@@ -1,4 +1,4 @@
-# APICK MCP — 839 Korean Data, AI, Image & Video Tools
+# APICK MCP — 945 Korean Data, AI, Image & Video Tools
 
 <!-- hero-image:start -->
 [![apick-mcp — 에이픽 API](https://raw.githubusercontent.com/lead788/apick-mcp/main/assets/hero.png)](https://apick.app/?utm_source=github&utm_medium=readme&utm_campaign=apick-mcp)
@@ -27,9 +27,9 @@
 
 ## What is this? / 이게 뭔가요?
 
-**EN** — APICK is a Korean data and AI API platform. This MCP server exposes **839 tools** for Korean business data, identity verification, OCR, parcel tracking, image and video generation, file conversion, web intelligence, and LLM calls.
+**EN** — APICK is a Korean data and AI API platform. This MCP server exposes **945 tools** for Korean business data, identity verification, OCR, parcel tracking, image and video generation, file conversion, web intelligence, and LLM calls.
 
-**KO** — 에이픽(APICK)은 대한민국 데이터·AI API 플랫폼입니다. 이 MCP 서버는 **Tool 839개**로 사업자 조회, 신분증 진위확인, 택배 배송조회, OCR, 이미지·영상 생성, 파일 변환, 웹 검색과 LLM 호출을 **인증키 하나로** 제공합니다.
+**KO** — 에이픽(APICK)은 대한민국 데이터·AI API 플랫폼입니다. 이 MCP 서버는 **Tool 945개**로 사업자 조회, 신분증 진위확인, 택배 배송조회, OCR, 이미지·영상 생성, 파일 변환, 웹 검색과 LLM 호출을 **인증키 하나로** 제공합니다.
 
 **The server is hosted by APICK. Nothing to install, build, or keep running.**
 **서버는 에이픽이 운영합니다. 설치할 것도, 띄워둘 것도 없습니다.**
@@ -70,8 +70,8 @@ Sign up at **[apick.app](https://apick.app)** and copy your license key from the
 Paid tools run only on points you top up on apick.app. Check your balance with the free `info` tool and top up at https://apick.app/charge before calling a paid tool. Register a card for automatic top-up and APICK charges it when your balance drops below your threshold; you can cancel any time on the same page.
 유료 Tool은 apick.app에서 충전한 포인트로만 실행됩니다. 무료 `info` Tool으로 잔여 포인트를 확인하고, 유료 Tool을 부르기 전에 https://apick.app/charge 에서 충전하세요. 카드 자동결제를 등록하면 잔여가 기준 포인트 아래로 내려갈 때 자동 충전되며, 같은 페이지에서 언제든 해제할 수 있습니다.
 
-> `tools/list` works **without** a key — a client can connect and discover all 839 tools before you sign up. Only `tools/call` validates the key and allowed IP.
-> `tools/list`는 **인증 없이** 동작합니다. 가입 전에도 클라이언트가 연결해 839개 Tool을 확인할 수 있고, 키와 허용 IP는 `tools/call`부터 검증합니다.
+> `tools/list` works **without** a key — a client can connect and discover all 945 tools before you sign up. Only `tools/call` validates the key and allowed IP.
+> `tools/list`는 **인증 없이** 동작합니다. 가입 전에도 클라이언트가 연결해 945개 Tool을 확인할 수 있고, 키와 허용 IP는 `tools/call`부터 검증합니다.
 
 Leave the allowed-IP list blank for unrestricted access. To restrict access, register the public IPv4 address seen by APICK as an exact address or CIDR such as `/32`. Changes apply immediately with no separate synchronization.
 마이페이지의 허용 IP가 공란이면 제한 없이 사용할 수 있습니다. 제한하려면 APICK에 도착하는 공인 IPv4를 단일 주소 또는 CIDR(`/32` 등)로 등록하세요. 저장 즉시 반영되며 별도 동기화는 필요하지 않습니다.
@@ -181,12 +181,12 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| **All 통합** | `https://apick.app/mcp/all` | **839** | 아래 전부 + `find_tools` |
-| [Business 사업자·커머스](TOOLS.md#business) | `https://apick.app/mcp/business` | 616 | 은행 계좌목록·거래내역·통장사본 조회(국민·기업·하나·농협·신한, 본인 동의), 묶음 조회 8종(거래처·입찰·차량·주소·실거래가·증빙·공시), 사업자·법인 조회, 업종·지역·반경·규모·재무 조건 사업자 검색(27종)·영업 리드·상권 분석 패키지, 법원 경매 사진·문서, 택배 배송조회, 부동산 실거래·입찰 분석, 건축물대장 등본·초본·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 차량 이력·리콜·하이패스 미납·자동차세, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사 |
+| **All 통합** | `https://apick.app/mcp/all` | **945** | 아래 전부 + `find_tools` |
+| [Business 사업자·커머스](TOOLS.md#business) | `https://apick.app/mcp/business` | 718 | 은행 계좌목록·거래내역·통장사본 조회(국민·기업·하나·농협·신한·우리, 본인 동의), 법인카드 카드목록·이용내역·한도 조회(카드사 9곳·은행 발행 법인카드, 본인 동의), 묶음 조회 8종(거래처·입찰·차량·주소·실거래가·증빙·공시), 사업자·법인 조회, 업종·지역·반경·규모·재무 조건 사업자 검색(27종)·영업 리드·상권 분석 패키지, 법원 경매 사진·문서, 택배 배송조회, 부동산 실거래·입찰 분석, 건축물대장 등본·초본·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 차량 이력·리콜·하이패스 미납·자동차세, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사 |
 | [Identity 신분증](TOOLS.md#identity) | `https://apick.app/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹 |
 | [Convert 파일변환](TOOLS.md#convert) | `https://apick.app/mcp/convert` | 63 | 한글·워드·엑셀·PPT·PDF·이미지 파일 변환, 문서 Markdown 변환, 서식 문서 작성·묶음·AI 채우기, STT, 비동기 TTS, 워터마크 |
 | [Web Data 웹 데이터](https://apick.app/mcp/web-data) | `https://apick.app/mcp/web-data` | 28 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집(Jina Reader·Firecrawl 호환) |
-| [Web 웹·검색](TOOLS.md#web) | `https://apick.app/mcp/web` | 85 | 도메인·IP·WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·댓글·자막·영상 정보), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고) |
+| [Web 웹·검색](TOOLS.md#web) | `https://apick.app/mcp/web` | 89 | 도메인·IP·WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·댓글·자막·영상 정보), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고) |
 | [Vision 이미지·영상](TOOLS.md#vision) | `https://apick.app/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출 |
 | [OCR 문자인식](TOOLS.md#ocr) | `https://apick.app/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자등록증·신고증·법인 등기부·인감증명서 판독 |
 | [AI · LLM](TOOLS.md#ai) | `https://apick.app/mcp/ai` | 35 | LLM 챗·대화 세션 관리, 한글 표기 정규화(TTS 전처리), 텍스트 요약·교정, 이미지 생성·편집·대량 작업, 비동기 영상 생성 |
@@ -194,13 +194,13 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 ### Every tool / 전체 Tool
 
-**[→ TOOLS.md](TOOLS.md)** — the current 839-tool inventory and detailed examples for common tools.
-**[→ TOOLS.md](TOOLS.md)** — 현재 839개 목록과 주요 도구의 파라미터·타입·호출 예시를 정리했습니다.
+**[→ TOOLS.md](TOOLS.md)** — the current 945-tool inventory and detailed examples for common tools.
+**[→ TOOLS.md](TOOLS.md)** — 현재 945개 목록과 주요 도구의 파라미터·타입·호출 예시를 정리했습니다.
 
 <details>
 <summary><b>Tool names at a glance / Tool 이름 한눈에 보기</b></summary>
 
-**Business** `biz_detail` `venture_biz_info` `ecommerce_registration` `land_rt_price` `req_pccc` `get_pccc` `get_car_flooding` `get_car_scrap` `vehicle_model_info` `vehicle_catalog` `vehicle_parts` `vehicle_part` `vehicle_vin` `vehicle_maintenance_kit` `vehicle_part_fit` `vehicle_emission` `vehicle_recall` `hipass_unpaid` `vehicle_tax_calc` `parcel_tracking` `parcel_tracking_auto` `check_email_valid` `email_risk_batch` `check_phone_valid` `check_spam_number` `holiday_info` `search_juso` `info` `bid_notice` `bid_award` `debarred_company` `dart_disclosure` `dart_company` `dart_financials` `dart_financial_trend` `dart_ownership` `dart_company_report` `corp_finance` `rtms_trade` `rtms_rent` `public_price` `land_info` `bldrgst` `court_auction` `court_auction_search` `court_auction_changes` `court_auction_address` `court_auction_estimate` `court_auction_stats` `court_auction_market` `court_auction_rights` `court_auction_report` `court_auction_ai` `court_auction_bid_calc` `court_auction_batch` `court_auction_brief` `court_auction_recommend` `court_auction_compare` `court_auction_investment` `court_auction_market_report` `registry_doc_verify` `registry_pdf_parse` `geocode` `tax_cert_verify` `tax_invoice_third_party_check` `std_price_commercial` `building_std_value` `house_market_value` `app_reviews` `geo_standardize` `geo_batch_geocode` `geo_reverse` `geo_address_search` `geo_place_search` `geo_admin_code` `geo_compare_address` `geo_measure` `geo_geojson_analyze` `geo_address_quality` `geo_address_autocomplete` `geo_district_boundary` `geo_neighborhood` `geo_site_score` `geo_address_cleanup` `lease_safety_check` `counterparty_compliance_report` `req_cash_receipt_deduction` `get_cash_receipt_deduction` `req_tax_return_history` `get_tax_return_history` `req_employment` `get_employment` `req_personal_income` `get_personal_income` `req_nps_join_history` `get_nps_join_history` `req_nps_deduction_cert` `get_nps_deduction_cert` `req_nps_career_history` `get_nps_career_history` `req_nps_join_cert` `get_nps_join_cert` `req_nps_career_cert` `get_nps_career_cert` `req_nps_lump_sum_cert` `get_nps_lump_sum_cert` `req_nps_rehabilitation_cert` `get_nps_rehabilitation_cert` `req_nps_pension_tax_cert` `get_nps_pension_tax_cert` `req_nps_pension_payment_cert` `get_nps_pension_payment_cert` `req_nps_member_cert` `get_nps_member_cert` `req_nps_paid_cert` `get_nps_paid_cert` `req_nps_contribution_unpaid_cert` `get_nps_contribution_unpaid_cert` `req_driving_license` `get_driving_license` `req_health_checkup` `get_health_checkup` `req_income_cert_bundle` `get_income_cert_bundle` `req_business_cert_bundle` `get_business_cert_bundle` `req_nps_bundle` `get_nps_bundle` `req_hometax_bundle` `get_hometax_bundle` `req_hometax_biz_bundle` `get_hometax_biz_bundle` `req_efine_bundle` `get_efine_bundle` `req_building_register` `get_building_register` `req_efine_penalty_points` `get_efine_penalty_points` `req_efine_muin_list` `get_efine_muin_list` `req_family_cert_basic` `get_family_cert_basic` `req_family_cert_family` `get_family_cert_family` `req_family_cert_marriage` `get_family_cert_marriage` `req_family_cert_basic_detail` `get_family_cert_basic_detail` `req_family_cert_family_detail` `get_family_cert_family_detail` `req_family_cert_marriage_detail` `get_family_cert_marriage_detail` `req_family_cert_adoption` `get_family_cert_adoption` `req_family_cert_adoption_detail` `get_family_cert_adoption_detail` `req_family_cert_full_adoption` `get_family_cert_full_adoption` `req_family_cert_full_adoption_detail` `get_family_cert_full_adoption_detail` `req_nhis_payment_certificate` `get_nhis_payment_certificate` `req_efine_license_info` `get_efine_license_info` `req_efine_license_suspension` `get_efine_license_suspension` `req_efine_license_incapacity` `get_efine_license_incapacity` `req_efine_international_license` `get_efine_international_license` `req_efine_fine_unpaid` `get_efine_fine_unpaid` `req_efine_fine_paid` `get_efine_fine_paid` `req_efine_penalty_unpaid` `get_efine_penalty_unpaid` `req_efine_penalty_paid` `get_efine_penalty_paid` `req_efine_violation_check` `get_efine_violation_check` `req_efine_accident_confirm` `get_efine_accident_confirm` `req_cash_receipt_issue` `get_cash_receipt_issue` `req_cash_receipt_cancel` `get_cash_receipt_cancel` `req_cash_receipt_amend` `get_cash_receipt_amend` `req_cash_receipt_list` `get_cash_receipt_list` `req_income_by_payer` `get_income_by_payer` `req_income_data_check` `get_income_data_check` `req_withholding_submit_history` `get_withholding_submit_history` `req_wage_income_statement` `get_wage_income_statement` `req_tax_payment_history` `get_tax_payment_history` `req_local_tax_payment` `get_local_tax_payment` `req_police_penalty` `get_police_penalty` `req_mortgage_loan` `get_mortgage_loan` `req_housing_refund_balance` `get_housing_refund_balance` `req_housing_pension_balance` `get_housing_pension_balance` `req_housing_loan_stage` `get_housing_loan_stage` `req_mortgage_application` `get_mortgage_application` `req_parking_fine_target` `get_parking_fine_target` `req_confirm_verify` `get_confirm_verify` `req_power_bill` `get_power_bill` `req_employment_insurance_burden` `get_employment_insurance_burden` `req_gwangju_water_bill` `get_gwangju_water_bill` `req_tech_cert_verify` `get_tech_cert_verify` `req_social_insurance_workplace` `get_social_insurance_workplace` `req_nhis_premium_status` `get_nhis_premium_status` `req_nhis_premium_arrears_check` `get_nhis_premium_arrears_check` `req_accident_free_7y` `get_accident_free_7y` `req_franchise_sales_total` `get_franchise_sales_total` `req_biz_purchase_total` `get_biz_purchase_total` `req_consumer_usage_total` `get_consumer_usage_total` `req_standard_pay_history` `get_standard_pay_history` `req_passport_status` `get_passport_status` `req_passport_history` `get_passport_history` `req_military_service_cert` `get_military_service_cert` `req_vehicle_register_doc` `get_vehicle_register_doc` `req_vehicle_owner_verify` `get_vehicle_owner_verify` `req_driving_license_valid` `get_driving_license_valid` `req_vehicle_status_check` `get_vehicle_status_check` `req_vehicle_commercial_check` `get_vehicle_commercial_check` `req_vehicle_vin_match` `get_vehicle_vin_match` `req_vehicle_inspection_due` `get_vehicle_inspection_due` `req_local_tax_arrears_check` `get_local_tax_arrears_check` `req_building_owner_match` `get_building_owner_match` `req_driver_career_cert` `get_driver_career_cert` `req_local_tax_clearance_cert` `get_local_tax_clearance_cert` `req_immigration_fact_cert` `get_immigration_fact_cert` `req_building_register_cho` `get_building_register_cho` `req_land_register` `get_land_register` `req_cadastral_map` `get_cadastral_map` `req_forest_map` `get_forest_map` `req_tax_return_pdf` `get_tax_return_pdf` `req_income_amount_cert` `get_income_amount_cert` `req_pension_credit_cert` `get_pension_credit_cert` `req_business_registration_cert` `get_business_registration_cert` `req_vat_tax_base_cert` `get_vat_tax_base_cert` `req_financial_statement_cert` `get_financial_statement_cert` `req_fact_cert` `get_fact_cert` `req_tax_clearance_cert` `get_tax_clearance_cert` `req_closure_cert` `get_closure_cert` `req_resident_registration` `get_resident_registration` `req_resident_registration_cho` `get_resident_registration_cho` `req_business_sales` `get_business_sales` `req_business_purchase` `get_business_purchase` `req_etax_sales_list` `get_etax_sales_list` `req_etax_purchase_list` `get_etax_purchase_list` `req_etax_sales_summary` `get_etax_sales_summary` `req_etax_purchase_summary` `get_etax_purchase_summary` `req_etax_stats` `get_etax_stats` `req_etax_client_list` `get_etax_client_list` `req_etax_item_list` `get_etax_item_list` `req_etax_issue` `get_etax_issue` `req_etax_amend` `get_etax_amend` `req_etax_status` `get_etax_status` `req_vehicle_history` `get_vehicle_history` `req_income_bundle` `get_income_bundle` `req_tax_bundle` `get_tax_bundle` `req_housing_bundle` `get_housing_bundle` `req_license_bundle` `get_license_bundle` `req_nhis_bundle` `get_nhis_bundle` `req_family_cert_bundle` `get_family_cert_bundle` `req_nps_cert_bundle` `get_nps_cert_bundle` `req_nps_insolvency_bundle` `get_nps_insolvency_bundle` `req_gov24_bundle` `get_gov24_bundle` `req_pkg_driver_hiring_check` `get_pkg_driver_hiring_check` `req_pkg_career_verification` `get_pkg_career_verification` `req_pkg_year_end_tax_check` `get_pkg_year_end_tax_check` `req_pkg_personal_rehabilitation_check` `get_pkg_personal_rehabilitation_check` `req_pkg_business_loan_check` `get_pkg_business_loan_check` `req_pkg_business_closure_check` `get_pkg_business_closure_check` `req_pkg_rental_eligibility_check` `get_pkg_rental_eligibility_check` `req_pkg_traffic_accident_check` `get_pkg_traffic_accident_check` `req_pkg_healthcare_check` `get_pkg_healthcare_check` `req_pkg_vat_filing_check` `get_pkg_vat_filing_check` `req_pkg_franchise_sales_check` `get_pkg_franchise_sales_check` `req_pkg_counterparty_docs_check` `get_pkg_counterparty_docs_check` `registry_realestate_search` `registry_corporate_search` `registry_realestate_jobs_create` `registry_corporate_jobs_create` `kras_report_jobs_create` `kras_report_jobs_status` `registry_risk` `kras_report_jobs_pdf` `registry_case_status` `sanctions_screening` `registry_ai_analysis` `registry_realestate_ai` `court_auction_rights_ai_request` `court_auction_rights_ai_result` `court_auction_total_ai_request` `court_auction_total_ai_result` `iros_monitor_register` `iros_monitor_status` `iros_monitor_changed` `iros_monitor_list` `biz_search` `biz_search_marketing` `biz_search_mobile` `biz_search_email` `biz_search_seller` `biz_search_fresh` `biz_search_closed` `biz_search_food` `biz_search_cafe` `biz_search_medical` `biz_search_beauty` `biz_search_academy` `biz_search_factory` `biz_search_it` `biz_search_construction` `biz_search_realty` `biz_search_region` `biz_search_nearby` `biz_search_scale` `biz_search_finance` `biz_search_venture` `biz_search_procurement` `biz_search_stats` `biz_package_lead` `biz_package_company` `biz_package_region` `court_auction_photos` `court_auction_docs` `court_auction_appraisal` `court_auction_appraisal_status` `court_auction_docs_status` `court_auction_jobs_status` `geo_intel_population` `geo_intel_household` `geo_intel_company` `geo_intel_boundary` `geo_intel_transcoord` `geo_intel_reverse` `geo_intel_living_pop` `geo_intel_living_pop_district` `geo_intel_est_sales` `geo_intel_subway_flow` `biz_density` `biz_industry_mix` `biz_open_close` `biz_competitors` `biz_vacancy_scan` `biz_status_lookup` `biz_survival_stats` `biz_compare` `biz_heat_grid` `biz_new_stores` `auction_location_brief` `building_use_check` `registry_owner_match` `registry_secured_rights` `registry_restrictions` `vehicle_flood_check` `vehicle_recall_check` `debarred_check` `pkg_used_car_check` `pkg_vehicle_total_check` `pkg_realestate_total_check` `pkg_jeonse_registry_check` `registry_trust_check` `registry_shared_ownership` `building_age_check` `biz_active_check` `biz_ceo_match` `pkg_partner_onboarding` `pkg_sale_registry_check` `building_area_check` `land_zoning_check` `building_seismic_check` `building_parking_elevator_check` `account_holder_match` `building_profile_autofill` `biz_invoice_ready` `biz_registry_summary` `biz_monthly_sales_estimate` `web_page_diff_check` `jeonse_ratio_check` `biz_density_check` `vin_decode_check` `tire_size_match` `webhook_signature_verify` `business_doc_valid` `doc_struct_ready`
+**Business** `biz_detail` `venture_biz_info` `ecommerce_registration` `land_rt_price` `req_pccc` `get_pccc` `get_car_flooding` `get_car_scrap` `vehicle_model_info` `vehicle_catalog` `vehicle_parts` `vehicle_part` `vehicle_vin` `vehicle_maintenance_kit` `vehicle_part_fit` `vehicle_emission` `vehicle_recall` `hipass_unpaid` `vehicle_tax_calc` `parcel_tracking` `parcel_tracking_auto` `check_email_valid` `email_risk_batch` `check_phone_valid` `check_spam_number` `holiday_info` `search_juso` `info` `bid_notice` `bid_award` `debarred_company` `dart_disclosure` `dart_company` `dart_financials` `dart_financial_trend` `dart_ownership` `dart_company_report` `corp_finance` `rtms_trade` `rtms_rent` `public_price` `land_info` `bldrgst` `court_auction` `court_auction_search` `court_auction_changes` `court_auction_address` `court_auction_estimate` `court_auction_stats` `court_auction_market` `court_auction_rights` `court_auction_report` `court_auction_ai` `court_auction_bid_calc` `court_auction_batch` `court_auction_brief` `court_auction_recommend` `court_auction_compare` `court_auction_investment` `court_auction_market_report` `registry_doc_verify` `registry_pdf_parse` `geocode` `tax_cert_verify` `tax_invoice_third_party_check` `std_price_commercial` `building_std_value` `house_market_value` `app_reviews` `geo_standardize` `geo_batch_geocode` `geo_reverse` `geo_address_search` `geo_place_search` `geo_admin_code` `geo_compare_address` `geo_measure` `geo_geojson_analyze` `geo_address_quality` `geo_address_autocomplete` `geo_district_boundary` `geo_neighborhood` `geo_site_score` `geo_address_cleanup` `lease_safety_check` `counterparty_compliance_report` `req_cash_receipt_deduction` `get_cash_receipt_deduction` `req_tax_return_history` `get_tax_return_history` `req_employment` `get_employment` `req_personal_income` `get_personal_income` `req_nps_join_history` `get_nps_join_history` `req_nps_deduction_cert` `get_nps_deduction_cert` `req_nps_career_history` `get_nps_career_history` `req_nps_join_cert` `get_nps_join_cert` `req_nps_career_cert` `get_nps_career_cert` `req_nps_lump_sum_cert` `get_nps_lump_sum_cert` `req_nps_rehabilitation_cert` `get_nps_rehabilitation_cert` `req_nps_pension_tax_cert` `get_nps_pension_tax_cert` `req_nps_pension_payment_cert` `get_nps_pension_payment_cert` `req_nps_member_cert` `get_nps_member_cert` `req_nps_paid_cert` `get_nps_paid_cert` `req_nps_contribution_unpaid_cert` `get_nps_contribution_unpaid_cert` `req_driving_license` `get_driving_license` `req_health_checkup` `get_health_checkup` `req_income_cert_bundle` `get_income_cert_bundle` `req_business_cert_bundle` `get_business_cert_bundle` `req_nps_bundle` `get_nps_bundle` `req_hometax_bundle` `get_hometax_bundle` `req_hometax_biz_bundle` `get_hometax_biz_bundle` `req_efine_bundle` `get_efine_bundle` `req_building_register` `get_building_register` `req_efine_penalty_points` `get_efine_penalty_points` `req_efine_muin_list` `get_efine_muin_list` `req_family_cert_basic` `get_family_cert_basic` `req_family_cert_family` `get_family_cert_family` `req_family_cert_marriage` `get_family_cert_marriage` `req_family_cert_basic_detail` `get_family_cert_basic_detail` `req_family_cert_family_detail` `get_family_cert_family_detail` `req_family_cert_marriage_detail` `get_family_cert_marriage_detail` `req_family_cert_adoption` `get_family_cert_adoption` `req_family_cert_adoption_detail` `get_family_cert_adoption_detail` `req_family_cert_full_adoption` `get_family_cert_full_adoption` `req_family_cert_full_adoption_detail` `get_family_cert_full_adoption_detail` `req_nhis_payment_certificate` `get_nhis_payment_certificate` `req_efine_license_info` `get_efine_license_info` `req_efine_license_suspension` `get_efine_license_suspension` `req_efine_license_incapacity` `get_efine_license_incapacity` `req_efine_international_license` `get_efine_international_license` `req_efine_fine_unpaid` `get_efine_fine_unpaid` `req_efine_fine_paid` `get_efine_fine_paid` `req_efine_penalty_unpaid` `get_efine_penalty_unpaid` `req_efine_penalty_paid` `get_efine_penalty_paid` `req_efine_violation_check` `get_efine_violation_check` `req_efine_accident_confirm` `get_efine_accident_confirm` `req_cash_receipt_issue` `get_cash_receipt_issue` `req_cash_receipt_cancel` `get_cash_receipt_cancel` `req_cash_receipt_amend` `get_cash_receipt_amend` `req_cash_receipt_list` `get_cash_receipt_list` `req_income_by_payer` `get_income_by_payer` `req_income_data_check` `get_income_data_check` `req_withholding_submit_history` `get_withholding_submit_history` `req_wage_income_statement` `get_wage_income_statement` `req_tax_payment_history` `get_tax_payment_history` `req_local_tax_payment` `get_local_tax_payment` `req_police_penalty` `get_police_penalty` `req_mortgage_loan` `get_mortgage_loan` `req_housing_refund_balance` `get_housing_refund_balance` `req_housing_pension_balance` `get_housing_pension_balance` `req_housing_loan_stage` `get_housing_loan_stage` `req_mortgage_application` `get_mortgage_application` `req_parking_fine_target` `get_parking_fine_target` `req_confirm_verify` `get_confirm_verify` `req_power_bill` `get_power_bill` `req_employment_insurance_burden` `get_employment_insurance_burden` `req_gwangju_water_bill` `get_gwangju_water_bill` `req_tech_cert_verify` `get_tech_cert_verify` `req_social_insurance_workplace` `get_social_insurance_workplace` `req_nhis_premium_status` `get_nhis_premium_status` `req_nhis_premium_arrears_check` `get_nhis_premium_arrears_check` `req_accident_free_7y` `get_accident_free_7y` `req_franchise_sales_total` `get_franchise_sales_total` `req_biz_purchase_total` `get_biz_purchase_total` `req_consumer_usage_total` `get_consumer_usage_total` `req_standard_pay_history` `get_standard_pay_history` `req_passport_status` `get_passport_status` `req_passport_history` `get_passport_history` `req_military_service_cert` `get_military_service_cert` `req_vehicle_register_doc` `get_vehicle_register_doc` `req_vehicle_owner_verify` `get_vehicle_owner_verify` `req_driving_license_valid` `get_driving_license_valid` `req_vehicle_status_check` `get_vehicle_status_check` `req_vehicle_commercial_check` `get_vehicle_commercial_check` `req_vehicle_vin_match` `get_vehicle_vin_match` `req_vehicle_inspection_due` `get_vehicle_inspection_due` `req_local_tax_arrears_check` `get_local_tax_arrears_check` `req_building_owner_match` `get_building_owner_match` `req_driver_career_cert` `get_driver_career_cert` `req_local_tax_clearance_cert` `get_local_tax_clearance_cert` `req_immigration_fact_cert` `get_immigration_fact_cert` `req_building_register_cho` `get_building_register_cho` `req_land_register` `get_land_register` `req_cadastral_map` `get_cadastral_map` `req_forest_map` `get_forest_map` `req_tax_return_pdf` `get_tax_return_pdf` `req_income_amount_cert` `get_income_amount_cert` `req_pension_credit_cert` `get_pension_credit_cert` `req_business_registration_cert` `get_business_registration_cert` `req_vat_tax_base_cert` `get_vat_tax_base_cert` `req_financial_statement_cert` `get_financial_statement_cert` `req_fact_cert` `get_fact_cert` `req_tax_clearance_cert` `get_tax_clearance_cert` `req_closure_cert` `get_closure_cert` `req_resident_registration` `get_resident_registration` `req_resident_registration_cho` `get_resident_registration_cho` `req_business_sales` `get_business_sales` `req_business_purchase` `get_business_purchase` `req_etax_sales_list` `get_etax_sales_list` `req_etax_purchase_list` `get_etax_purchase_list` `req_etax_sales_summary` `get_etax_sales_summary` `req_etax_purchase_summary` `get_etax_purchase_summary` `req_etax_stats` `get_etax_stats` `req_etax_client_list` `get_etax_client_list` `req_etax_item_list` `get_etax_item_list` `req_etax_issue` `get_etax_issue` `req_etax_amend` `get_etax_amend` `req_etax_status` `get_etax_status` `req_vehicle_history` `get_vehicle_history` `req_income_bundle` `get_income_bundle` `req_tax_bundle` `get_tax_bundle` `req_housing_bundle` `get_housing_bundle` `req_license_bundle` `get_license_bundle` `req_nhis_bundle` `get_nhis_bundle` `req_family_cert_bundle` `get_family_cert_bundle` `req_nps_cert_bundle` `get_nps_cert_bundle` `req_nps_insolvency_bundle` `get_nps_insolvency_bundle` `req_gov24_bundle` `get_gov24_bundle` `req_pkg_driver_hiring_check` `get_pkg_driver_hiring_check` `req_pkg_career_verification` `get_pkg_career_verification` `req_pkg_year_end_tax_check` `get_pkg_year_end_tax_check` `req_pkg_personal_rehabilitation_check` `get_pkg_personal_rehabilitation_check` `req_pkg_business_loan_check` `get_pkg_business_loan_check` `req_pkg_business_closure_check` `get_pkg_business_closure_check` `req_pkg_rental_eligibility_check` `get_pkg_rental_eligibility_check` `req_pkg_traffic_accident_check` `get_pkg_traffic_accident_check` `req_pkg_healthcare_check` `get_pkg_healthcare_check` `req_pkg_vat_filing_check` `get_pkg_vat_filing_check` `req_pkg_franchise_sales_check` `get_pkg_franchise_sales_check` `req_pkg_counterparty_docs_check` `get_pkg_counterparty_docs_check` `registry_realestate_search` `registry_corporate_search` `registry_realestate_jobs_create` `registry_corporate_jobs_create` `kras_report_jobs_create` `kras_report_jobs_status` `registry_risk` `kras_report_jobs_pdf` `registry_case_status` `sanctions_screening` `registry_ai_analysis` `registry_realestate_ai` `court_auction_rights_ai_request` `court_auction_rights_ai_result` `court_auction_total_ai_request` `court_auction_total_ai_result` `iros_monitor_register` `iros_monitor_status` `iros_monitor_changed` `iros_monitor_list` `biz_search` `biz_search_marketing` `biz_search_mobile` `biz_search_email` `biz_search_seller` `biz_search_fresh` `biz_search_closed` `biz_search_food` `biz_search_cafe` `biz_search_medical` `biz_search_beauty` `biz_search_academy` `biz_search_factory` `biz_search_it` `biz_search_construction` `biz_search_realty` `biz_search_region` `biz_search_nearby` `biz_search_scale` `biz_search_finance` `biz_search_venture` `biz_search_procurement` `biz_search_stats` `biz_package_lead` `biz_package_company` `biz_package_region` `court_auction_photos` `court_auction_docs` `court_auction_appraisal` `court_auction_appraisal_status` `court_auction_docs_status` `court_auction_jobs_status` `geo_intel_population` `geo_intel_household` `geo_intel_company` `geo_intel_boundary` `geo_intel_transcoord` `geo_intel_reverse` `geo_intel_living_pop` `geo_intel_living_pop_district` `geo_intel_est_sales` `geo_intel_subway_flow` `biz_density` `biz_industry_mix` `biz_open_close` `biz_competitors` `biz_vacancy_scan` `biz_status_lookup` `biz_survival_stats` `biz_compare` `biz_heat_grid` `biz_new_stores` `auction_location_brief` `building_use_check` `registry_owner_match` `registry_secured_rights` `registry_restrictions` `vehicle_flood_check` `vehicle_recall_check` `debarred_check` `pkg_used_car_check` `pkg_vehicle_total_check` `pkg_realestate_total_check` `pkg_jeonse_registry_check` `registry_trust_check` `registry_shared_ownership` `building_age_check` `biz_active_check` `biz_ceo_match` `pkg_partner_onboarding` `pkg_sale_registry_check` `building_area_check` `land_zoning_check` `building_seismic_check` `building_parking_elevator_check` `account_holder_match` `building_profile_autofill` `biz_invoice_ready` `biz_registry_summary` `biz_monthly_sales_estimate` `web_page_diff_check` `jeonse_ratio_check` `biz_density_check` `vin_decode_check` `tire_size_match` `webhook_signature_verify` `business_doc_valid` `doc_struct_ready` `req_shinhan_biz_transfer_limit` `get_shinhan_biz_transfer_limit` `req_woori_biz_transfer_limit` `get_woori_biz_transfer_limit` `req_nh_biz_transfer_limit` `get_nh_biz_transfer_limit` `req_bccard_biz_card_limit` `get_bccard_biz_card_limit` `req_shinhancard_biz_card_limit` `get_shinhancard_biz_card_limit` `req_hanacard_biz_card_limit` `get_hanacard_biz_card_limit` `req_hana_biz_card_limit` `get_hana_biz_card_limit` `req_woori_biz_card_limit` `get_woori_biz_card_limit` `req_shinhan_biz_card_limit` `get_shinhan_biz_card_limit` `req_lottecard_biz_card_list` `get_lottecard_biz_card_list` `req_lottecard_biz_transaction_history` `get_lottecard_biz_transaction_history` `req_lottecard_biz_card_limit` `get_lottecard_biz_card_limit` `req_samsungcard_biz_card_list` `get_samsungcard_biz_card_list` `req_samsungcard_biz_transaction_history` `get_samsungcard_biz_transaction_history` `req_samsungcard_biz_card_limit` `get_samsungcard_biz_card_limit` `req_wooricard_biz_card_list` `get_wooricard_biz_card_list` `req_wooricard_biz_transaction_history` `get_wooricard_biz_transaction_history` `req_wooricard_biz_card_limit` `get_wooricard_biz_card_limit` `req_nhcard_biz_card_list` `get_nhcard_biz_card_list` `req_nhcard_biz_transaction_history` `get_nhcard_biz_transaction_history` `req_nhcard_biz_card_limit` `get_nhcard_biz_card_limit` `req_hyundaicard_biz_card_list` `get_hyundaicard_biz_card_list` `req_hyundaicard_biz_transaction_history` `get_hyundaicard_biz_transaction_history` `req_hyundaicard_biz_card_limit` `get_hyundaicard_biz_card_limit` `req_woori_biz_account_list` `get_woori_biz_account_list` `req_woori_biz_transaction_history` `get_woori_biz_transaction_history` `req_woori_biz_account_detail` `get_woori_biz_account_detail` `req_nh_biz_account_list` `get_nh_biz_account_list` `req_nh_biz_transaction_history` `get_nh_biz_transaction_history` `req_kbcard_biz_card_list` `get_kbcard_biz_card_list` `req_kbcard_biz_card_limit` `get_kbcard_biz_card_limit` `req_kbcard_biz_card_detail` `get_kbcard_biz_card_detail` `req_kbcard_biz_transaction_history` `get_kbcard_biz_transaction_history` `req_kbcard_biz_transaction_detail` `get_kbcard_biz_transaction_detail` `req_hana_biz_card_list` `get_hana_biz_card_list` `req_hana_biz_card_transaction_history` `get_hana_biz_card_transaction_history` `req_hanacard_biz_card_list` `get_hanacard_biz_card_list` `req_hanacard_biz_transaction_history` `get_hanacard_biz_transaction_history` `req_shinhan_biz_card_list` `get_shinhan_biz_card_list` `req_shinhan_biz_card_transaction_history` `get_shinhan_biz_card_transaction_history` `req_woori_biz_card_list` `get_woori_biz_card_list` `req_ibk_biz_card_list` `get_ibk_biz_card_list` `req_ibk_biz_card_limit` `get_ibk_biz_card_limit` `req_ibk_biz_card_transaction_history` `get_ibk_biz_card_transaction_history` `req_ibk_biz_card_transaction_detail` `get_ibk_biz_card_transaction_detail` `req_ibk_biz_monthly_usage` `get_ibk_biz_monthly_usage` `req_ibk_biz_next_payment` `get_ibk_biz_next_payment` `req_ibk_biz_statement` `get_ibk_biz_statement` `req_ibk_biz_overdue` `get_ibk_biz_overdue` `req_ibk_biz_slip_history` `get_ibk_biz_slip_history` `req_ibk_biz_transit_history` `get_ibk_biz_transit_history`
 
 **Identity** `identi_card1` `identi_card2` `identi_card3` `identi_card4` `identi_card5` `identi_card_image1` `identi_card_image2` `identi_card_image3` `identi_card_image4` `identi_card_image5` `name_rrn_auth` `hide_rrn` `identity_document_residence_card` `identity_document_passport` `identity_document_id_card` `identity_document_driver_license`
 
@@ -208,7 +208,7 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 **Finance** `transfer_1won` `account_realname` `bank_code` `crypto_market` `exchange_rate` `loan_interest_rate` `intl_interest_rate`
 
-**Web** `nslookup` `reverse_ip` `location` `ip_intel` `ip_history` `whois` `url_html` `url_screenshot` `url_similarity` `google_search` `google_image_search` `google_news_search` `google_shopping_search` `google_maps_search` `google_rank_check` `google_lens_search` `crawl_youtube` `youtube_search` `youtube_playlist` `youtube_channel` `youtube_hashtag` `youtube_comments` `youtube_metadata` `youtube_thumbnail` `youtube_subtitle_list` `youtube_subtitle` `instagram_profile` `instagram_post` `amazon_product` `x_profile` `x_post` `coupang_product` `linkedin_company` `linkedin_job` `url_to_markdown` `web_capture_extract` `web_scrape` `web_reader` `web_map` `web_links` `web_metadata` `web_sitemap` `web_parse_pdf` `web_diff` `web_extract` `web_site_search` `web_search` `web_crawl` `web_batch_scrape` `web_llmstxt` `web_research` `price_watch` `naver_rank` `job_postings` `hiring_signal` `subsidy_program` `company_news` `used_car_price` `car_market_trend` `apt_school` `commercial_zone` `auction_insight` `realestate_news` `threat_ip_check` `threat_wallet_check` `threat_phone_check`
+**Web** `nslookup` `reverse_ip` `location` `ip_intel` `ip_history` `whois` `url_html` `url_screenshot` `url_similarity` `google_search` `google_image_search` `google_news_search` `google_shopping_search` `google_maps_search` `google_rank_check` `google_lens_search` `crawl_youtube` `youtube_search` `youtube_playlist` `youtube_channel` `youtube_hashtag` `youtube_comments` `youtube_metadata` `youtube_thumbnail` `youtube_subtitle_list` `youtube_subtitle` `instagram_profile` `instagram_post` `amazon_product` `x_profile` `x_post` `coupang_product` `linkedin_company` `linkedin_job` `url_to_markdown` `web_capture_extract` `web_scrape` `web_reader` `web_map` `web_links` `web_metadata` `web_sitemap` `web_parse_pdf` `web_diff` `web_extract` `web_site_search` `web_search` `web_crawl` `web_batch_scrape` `web_llmstxt` `web_research` `price_watch` `naver_rank` `job_postings` `hiring_signal` `subsidy_program` `company_news` `used_car_price` `car_market_trend` `apt_school` `commercial_zone` `auction_insight` `realestate_news` `threat_ip_check` `threat_wallet_check` `threat_phone_check` `ip_threat` `ip_threat_bulk` `ip_threat_feed` `threat_ip_list`
 
 **Convert** `stt` `tts_jobs_create` `tts_gemini_create` `tts_gemini_voices` `tts_openai_create` `tts_openai_voices` `tts_options` `tts_quote` `tts_jobs_status` `tts_jobs_cancel` `tts_jobs_result` `tts_jobs_subtitles` `voice_change` `face_blur` `pdf_to_docx` `pdf_to_image` `pdf_merge` `html_to_pdf` `docx_to_pdf` `hwp_to_pdf` `file_convert` `file_to_markdown` `json_to_excel` `base64_to_image` `set_watermark` `get_watermark` `draw_watermark_pdf` `draw_watermark_image` `remove_watermark_image` `remove_watermark_pdf` `remove_watermark_video` `form_document` `form_list` `form_fields` `form_preview` `form_bundle` `form_ai_fill` `document_create` `document_list` `document_get` `document_update` `document_delete` `document_ai_write` `document_quote` `document_download` `document_quota` `document_template` `document_templates` `document_assist` `document_review` `document_attachment_list` `document_attachment_add` `document_attachment_remove` `document_download_bundle` `document_download_pdf` `document_workflow_quote` `document_workflow_start` `document_workflow_get` `document_workflow_answer` `document_workflow_apply` `document_workflow_cancel` `document_verify` `document_finalize`
 
@@ -222,9 +222,9 @@ Connect to `all` for everything, or to one server to keep the tool list short an
 
 ### Find the right tool / 알맞은 Tool 찾기 — `find_tools`
 
-**EN** — The `all` server has 839 tools. `find_tools` recommends the best-matching APICK tools for a task described in natural language (Korean or English). It returns each tool's name, title, description and a relevance label (`high`, `medium`, `low`). It is free, works without an API key, and is available on the `all` server only; domain servers are small enough to choose from `tools/list` directly.
+**EN** — The `all` server has 945 tools. `find_tools` recommends the best-matching APICK tools for a task described in natural language (Korean or English). It returns each tool's name, title, description and a relevance label (`high`, `medium`, `low`). It is free, works without an API key, and is available on the `all` server only; domain servers are small enough to choose from `tools/list` directly.
 
-**KO** — `all` 서버에는 Tool이 839개 있습니다. `find_tools`는 자연어(한국어·영어)로 설명한 작업에 가장 알맞은 에이픽 Tool을 추천하고, Tool 이름·제목·설명과 관련도(`high`·`medium`·`low`)를 돌려줍니다. 무료이며 인증키 없이 호출할 수 있고, `all` 서버에서만 제공합니다. 분야별 서버는 Tool 수가 적어 `tools/list`만으로 고를 수 있습니다.
+**KO** — `all` 서버에는 Tool이 945개 있습니다. `find_tools`는 자연어(한국어·영어)로 설명한 작업에 가장 알맞은 에이픽 Tool을 추천하고, Tool 이름·제목·설명과 관련도(`high`·`medium`·`low`)를 돌려줍니다. 무료이며 인증키 없이 호출할 수 있고, `all` 서버에서만 제공합니다. 분야별 서버는 Tool 수가 적어 `tools/list`만으로 고를 수 있습니다.
 
 | Parameter | Type | Required | Description 설명 |
 | --- | --- | --- | --- |
@@ -358,7 +358,7 @@ Seedance 참조 소재 모드는 지원 버전에서 참조 이미지·영상·�
 | **Transport** | Streamable HTTP — one endpoint per server, JSON-RPC 2.0 over HTTPS POST, stateless | 서버당 단일 엔드포인트, HTTPS POST로 JSON-RPC 2.0, 세션 없이 요청 단위 |
 | **Protocol** | MCP `2026-07-28`, auto-compatible with earlier client versions | MCP `2026-07-28` 기본, 이전 규격 클라이언트 자동 호환 |
 | **Discovery** | `tools/list` returns every tool with JSON Schema, description and live price — no key needed | `tools/list`가 스키마·설명·실시간 단가를 반환, 인증 불필요 |
-| **Annotations** | Every tool declares `title`, `readOnlyHint`, `openWorldHint`. 445 of 839 are not read-only | 전 Tool이 `title`·`readOnlyHint`·`openWorldHint` 선언. 839개 중 상태 변경 Tool은 445개 |
+| **Annotations** | Every tool declares `title`, `readOnlyHint`, `openWorldHint`. 547 of 945 are not read-only | 전 Tool이 `title`·`readOnlyHint`·`openWorldHint` 선언. 945개 중 상태 변경 Tool은 547개 |
 | **Results** | Text (JSON) + `structuredContent`. Images as image content; files up to 8MB as base64 | 텍스트(JSON)와 `structuredContent` 동시 반환. 이미지는 이미지 콘텐츠, 8MB 이하 파일은 base64 |
 | **File input** | File-taking tools accept a public `https` URL (`image_url`, `pdf_url`, …) — APICK downloads and processes it | 파일 Tool은 공개 `https` URL을 받습니다. 에이픽 서버가 내려받아 처리합니다 |
 | **Errors** | Delivered via `isError`; identity masking also preserves `structuredContent.error_code` | `isError`로 전달되며 신분증 마스킹은 `structuredContent.error_code`도 보존합니다 |
@@ -396,23 +396,23 @@ Call the request tool on Business or All, ask the user to approve on their phone
 | 개인 국세 통합조회 (소득·신고·납부·증명 중 고른 조회) | `requestHometaxBundle` / `getHometaxBundle` | `req_hometax_bundle` / `get_hometax_bundle` |
 | 사업자 국세 통합조회 (매출·매입·증명·전자세금계산서 중 고른 조회) | `requestHometaxBizBundle` / `getHometaxBizBundle` | `req_hometax_biz_bundle` / `get_hometax_biz_bundle` |
 
-공통 입력은 SDK와 같은 `name`, `birthDate`(YYYYMMDD), `phone`, `authProvider`입니다. 상품별 기간 옵션과 응답 상태·오류는 [Tool 계약](TOOLS.md#simple-auth-data)을 확인하세요. 요금은 접수할 때 조회 범위에 따라 한 번에 모두 결제되고, 대기 중 조회는 무료입니다. 결과는 1회 무료, 2회부터 회당 20P입니다.
+공통 입력은 SDK와 같은 `name`, `birthDate`(YYYYMMDD), `phone`, `authProvider`입니다. 상품별 기간 옵션과 응답 상태·오류는 [Tool 계약](TOOLS.md#simple-auth-data)을 확인하세요. 요금은 접수할 때 조회 범위에 따라 한 번에 모두 결제되고, 대기 중 조회는 무료입니다. 결과는 1회 무료, 2회부터 회당 30P입니다.
 
 Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. The full price for the query scope is paid once at submission and waiting polls are free. The first result delivery is free; each delivery from the second costs 20P. See the [tool contract](TOOLS.md#simple-auth-data) for options and response fields.
 
-**증빙서류 묶음:** 승인 한 번으로 증명 여러 장을 발급합니다. 공통 입력에 더해 `year`·`use_purpose`·`submit_to`·`delivery`가 필요하고, 사업자 묶음은 `business_no`와 대표자 확인(`agreed: true` 또는 이전 응답의 `bind_id`)이 필요합니다. 결과는 증명마다 섹션이 따로 오며, 대화형 사용은 `format: "json"`으로 PDF 원본 없이 받는 것을 권장합니다. 요금은 접수할 때 소득 묶음 104P, 사업자 묶음 146P를 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 20P입니다. 자세한 입력은 [발급 입력](TOOLS.md#cert-bundle-inputs)을 확인하세요.
+**증빙서류 묶음:** 승인 한 번으로 증명 여러 장을 발급합니다. 공통 입력에 더해 `year`·`use_purpose`·`submit_to`·`delivery`가 필요하고, 사업자 묶음은 `business_no`와 대표자 확인(`agreed: true` 또는 이전 응답의 `bind_id`)이 필요합니다. 결과는 증명마다 섹션이 따로 오며, 대화형 사용은 `format: "json"`으로 PDF 원본 없이 받는 것을 권장합니다. 요금은 접수할 때 소득 묶음 104P, 사업자 묶음 146P를 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 30P입니다. 자세한 입력은 [발급 입력](TOOLS.md#cert-bundle-inputs)을 확인하세요.
 
-**Certificate bundles:** one approval issues several certificates. Besides the common inputs they need `year`, `use_purpose`, `submit_to` and `delivery`; the business bundle also needs `business_no` and representative consent (`agreed: true` or a previous `bind_id`). Each certificate has its own result section; use `format: "json"` in chat clients to skip the PDF payload. The full 104P (income) or 146P (business) is paid at submission; the first result delivery is free, then 20P each.
+**Certificate bundles:** one approval issues several certificates. Besides the common inputs they need `year`, `use_purpose`, `submit_to` and `delivery`; the business bundle also needs `business_no` and representative consent (`agreed: true` or a previous `bind_id`). Each certificate has its own result section; use `format: "json"` in chat clients to skip the PDF payload. The full 104P (income) or 146P (business) is paid at submission; the first result delivery is free, then 30P each.
 
-**국민연금 증명서 발급 9종:** `req_nps_*_cert`는 공통으로 `purpose`(01~04, 기본 01 개인 확인용)·`pdf`(boolean)·`format`(json·pdf·both, 기본 json)을 받고, 가입증명·연금산정용·일시금·수급증명은 `lang`(K·E), 원천징수영수증은 `year`, 가입자증명서는 `maskRrn`, 납부확인서는 `workplaceNo`·`fromYear`·`toYear`를 더 받습니다. 기본은 조회값만 받고, PDF를 요청하면 `result.<상품>.발급`에 발급번호와 `발급문서`(PDF base64, format이 pdf·both일 때)가 옵니다. 요금 80P(PDF 포함 같은 금액)는 접수할 때 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 20P입니다.
+**국민연금 증명서 발급 9종:** `req_nps_*_cert`는 공통으로 `purpose`(01~04, 기본 01 개인 확인용)·`pdf`(boolean)·`format`(json·pdf·both, 기본 json)을 받고, 가입증명·연금산정용·일시금·수급증명은 `lang`(K·E), 원천징수영수증은 `year`, 가입자증명서는 `maskRrn`, 납부확인서는 `workplaceNo`·`fromYear`·`toYear`를 더 받습니다. 기본은 조회값만 받고, PDF를 요청하면 `result.<상품>.발급`에 발급번호와 `발급문서`(PDF base64, format이 pdf·both일 때)가 옵니다. 요금 80P(PDF 포함 같은 금액)는 접수할 때 한 번에 결제하고, 결과는 1회 무료, 2회부터 회당 30P입니다.
 
-**National Pension certificates (9):** `req_nps_*_cert` share `purpose` (01-04, default 01 personal use), `pdf` (boolean) and `format` (json, pdf or both; default json); the enrollment, pension-calculation, lump-sum and recipient certificates also take `lang` (K or E), the withholding receipt takes `year`, the subscriber certificate takes `maskRrn`, and the payment confirmation takes `workplaceNo`, `fromYear` and `toYear`. By default only the looked-up values are returned; when a PDF is requested, `result.<product>.발급` carries the issue number and `발급문서` (PDF as base64, when format is pdf or both). The full 80P (same with a PDF) is paid at submission; the first result delivery is free, then 20P each.
+**National Pension certificates (9):** `req_nps_*_cert` share `purpose` (01-04, default 01 personal use), `pdf` (boolean) and `format` (json, pdf or both; default json); the enrollment, pension-calculation, lump-sum and recipient certificates also take `lang` (K or E), the withholding receipt takes `year`, the subscriber certificate takes `maskRrn`, and the payment confirmation takes `workplaceNo`, `fromYear` and `toYear`. By default only the looked-up values are returned; when a PDF is requested, `result.<product>.발급` carries the issue number and `발급문서` (PDF as base64, when format is pdf or both). The full 80P (same with a PDF) is paid at submission; the first result delivery is free, then 30P each.
 
 **통합 조회 묶음:** 승인 한 번으로 여러 조회를 처리합니다. `req_nps_bundle`은 국민연금 3종을 항상 함께 조회하고, `req_hometax_bundle`·`req_hometax_biz_bundle`·`req_efine_bundle`(경찰청 교통민원 12종, 본인 주민등록번호 `rrn` 필요)은 `products`로 고른 조회만 실행합니다. 과금은 고른 상품 단가의 합(국민연금은 묶음 126P)이고 모두 실패하면 과금되지 않습니다. 사업자 묶음은 `business_no`와 대표자 확인(`agreed: true` 또는 이전 응답의 `bind_id`)이 필요합니다. 고를 수 있는 키는 [TOOLS.md](TOOLS.md#req-hometax-bundle)에 있습니다.
 
 **Lookup bundles:** one approval runs several lookups. `req_nps_bundle` always runs the three pension lookups; `req_hometax_bundle`, `req_hometax_biz_bundle` and `req_efine_bundle` (12 police traffic civil-service lookups; needs your resident registration number `rrn`) run only the products named in `products`. Billing is the sum of the selected products (126P fixed for the pension bundle) and nothing is charged when every lookup fails. The business bundle also needs `business_no` and representative consent (`agreed: true` or a previous `bind_id`).
 
-**PCCC 비교:** 승인 흐름은 같지만 `req_pccc`는 `birthday`·`provider`, `get_pccc`는 `tx_id`를 사용합니다. 요금 방식은 같아서 접수할 때 60P를 결제하고 결과는 1회 무료, 2회부터 회당 20P입니다. 간편인증 데이터 조회 상품의 입력 이름을 PCCC에 적용하지 마세요.
+**PCCC 비교:** 승인 흐름은 같지만 `req_pccc`는 `birthday`·`provider`, `get_pccc`는 `tx_id`를 사용합니다. 요금 방식은 같아서 접수할 때 60P를 결제하고 결과는 1회 무료, 2회부터 회당 30P입니다. 간편인증 데이터 조회 상품의 입력 이름을 PCCC에 적용하지 마세요.
 
 **PCCC comparison:** The approval flow is the same, but PCCC retains `birthday`/`provider` and `tx_id`, and charges for repeated result reads. Its contract is unchanged.
 
@@ -420,8 +420,8 @@ Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. T
 
 ### Tools with side effects / 부작용이 있는 Tool
 
-394 of 839 tools are read-only. The other 445 change state, charge points, cancel work, or consume a result and carry `readOnlyHint: false` so your client can require approval:
-839개 중 394개는 조회입니다. 나머지 445개는 과금·취소·결과 생성 등 상태를 바꾸므로 `readOnlyHint: false`가 붙습니다.
+398 of 945 tools are read-only. The other 547 change state, charge points, cancel work, or consume a result and carry `readOnlyHint: false` so your client can require approval:
+945개 중 398개는 조회입니다. 나머지 547개는 과금·취소·결과 생성 등 상태를 바꾸므로 `readOnlyHint: false`가 붙습니다.
 
 | Tool | What it does / 하는 일 |
 | --- | --- |
@@ -430,59 +430,59 @@ Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. T
 | `court_auction_appraisal` | Returns the auction appraisal report and charges points; not charged when not ready yet · 경매 감정평가서 조회·과금(아직 준비되지 않았으면 과금 없음) |
 | `llm_sessions` | Creates, resets or deletes stored conversations · 대화 세션 생성·초기화·삭제 |
 | `req_employment` | Requests phone approval and charges the full price · 재직·보험료 확인 인증 요청·전액 결제 |
-| `get_employment` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_employment` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_personal_income` | Requests phone approval and charges the full price · 금융소득(이자·배당) 조회 인증 요청·전액 결제 |
-| `get_personal_income` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_personal_income` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_join_history` | Requests phone approval and charges the full price · 국민연금 가입내역 인증 요청·전액 결제 |
-| `get_nps_join_history` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_join_history` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_deduction_cert` | Requests phone approval and charges the full price · 국민연금 소득공제용 납부확인서 인증 요청·전액 결제 |
-| `get_nps_deduction_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_deduction_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_career_history` | Requests phone approval and charges the full price · 국민연금 경력 이력 인증 요청·전액 결제 |
-| `get_nps_career_history` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_career_history` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_join_cert` | Requests phone approval and charges the full price · 국민연금 가입자 가입증명 발급 인증 요청·전액 결제 |
-| `get_nps_join_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_join_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_career_cert` | Requests phone approval and charges the full price · 국민연금 연금산정용 가입내역 확인서 발급 인증 요청·전액 결제 |
-| `get_nps_career_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_career_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_lump_sum_cert` | Requests phone approval and charges the full price · 국민연금 일시금 지급내역 발급 인증 요청·전액 결제 |
-| `get_nps_lump_sum_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_lump_sum_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_rehabilitation_cert` | Requests phone approval and charges the full price · 국민연금 개인회생 신청용 확인서 발급 인증 요청·전액 결제 |
-| `get_nps_rehabilitation_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_rehabilitation_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_pension_tax_cert` | Requests phone approval and charges the full price · 국민연금 연금소득 원천징수영수증 발급 인증 요청·전액 결제 |
-| `get_nps_pension_tax_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_pension_tax_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_pension_payment_cert` | Requests phone approval and charges the full price · 국민연금 수급증명서 재발급 인증 요청·전액 결제 |
-| `get_nps_pension_payment_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_pension_payment_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_member_cert` | Requests phone approval and charges the full price · 국민연금 가입자증명서 발급 인증 요청·전액 결제 |
-| `get_nps_member_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_member_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_paid_cert` | Requests phone approval and charges the full price · 국민연금보험료 납부확인서 발급 인증 요청·전액 결제 |
-| `get_nps_paid_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_paid_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_nps_contribution_unpaid_cert` | Requests phone approval and charges the full price · 국민연금보험료 미납증명 발급 인증 요청·전액 결제 |
-| `get_nps_contribution_unpaid_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_nps_contribution_unpaid_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_driving_license` | Requests phone approval and charges the full price · 운전면허 조회 인증 요청·전액 결제 |
-| `get_driving_license` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_driving_license` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_health_checkup` | Requests phone approval and charges the full price · 국가 건강검진 결과 인증 요청·전액 결제 |
-| `get_health_checkup` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_health_checkup` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_cash_receipt_deduction` | Requests phone approval and charges the full price · 현금영수증 소득공제 내역 인증 요청·전액 결제 |
-| `get_cash_receipt_deduction` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_cash_receipt_deduction` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_tax_return_history` | Requests phone approval and charges the full price · 국세 신고내역 조회 인증 요청·전액 결제 |
-| `get_tax_return_history` | Returns the prepaid result; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_tax_return_history` | Returns the prepaid result; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_income_cert_bundle` | Requests phone approval and charges the full price · 소득 증빙서류 통합발급 인증 요청·전액 결제 |
-| `get_income_cert_bundle` | Returns the prepaid certificates; first delivery free, 20P each from the second · 증명 결과 1회 무료, 2회부터 20P |
+| `get_income_cert_bundle` | Returns the prepaid certificates; first delivery free, 30P each from the second · 증명 결과 1회 무료, 2회부터 20P |
 | `req_business_cert_bundle` | Requests phone approval and charges the full price · 사업자 증빙서류 통합발급 인증 요청·전액 결제 |
-| `get_business_cert_bundle` | Returns the prepaid certificates; first delivery free, 20P each from the second · 증명 결과 1회 무료, 2회부터 20P |
+| `get_business_cert_bundle` | Returns the prepaid certificates; first delivery free, 30P each from the second · 증명 결과 1회 무료, 2회부터 20P |
 | `req_nps_bundle` | Requests phone approval and charges the full price once for all three lookups · 국민연금 3종 인증 요청·전액 결제 |
-| `get_nps_bundle` | Returns all three prepaid lookups; first delivery free, 20P each from the second · 3종 결과 1회 무료, 2회부터 20P |
+| `get_nps_bundle` | Returns all three prepaid lookups; first delivery free, 30P each from the second · 3종 결과 1회 무료, 2회부터 20P |
 | `req_hometax_bundle` | Requests phone approval for the selected personal tax products · 개인 국세 고른 조회 인증 요청·전액 결제 |
-| `get_hometax_bundle` | Returns the selected prepaid lookups; first delivery free, 20P each from the second · 고른 조회 결과 1회 무료, 2회부터 20P |
+| `get_hometax_bundle` | Returns the selected prepaid lookups; first delivery free, 30P each from the second · 고른 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_bundle` | Requests phone approval for the selected traffic civil-service products · 교통민원 고른 조회 인증 요청·전액 결제 |
-| `get_efine_bundle` | Returns the selected prepaid lookups; first delivery free, 20P each from the second · 고른 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_bundle` | Returns the selected prepaid lookups; first delivery free, 30P each from the second · 고른 조회 결과 1회 무료, 2회부터 20P |
 | `req_building_register` | Requests a building register copy without end-user authentication and charges the full price · 건축물대장 등본 발급 접수·전액 결제 |
-| `get_building_register` | Returns the issued copy; first delivery free, 20P each from the second · 결과 1회 무료, 2회부터 20P |
+| `get_building_register` | Returns the issued copy; first delivery free, 30P each from the second · 결과 1회 무료, 2회부터 20P |
 | `req_hometax_biz_bundle` | Requests phone approval for the selected business tax products · 사업자 국세 고른 조회 인증 요청·전액 결제 |
-| `get_hometax_biz_bundle` | Returns the selected prepaid lookups; first delivery free, 20P each from the second · 고른 조회 결과 1회 무료, 2회부터 20P |
+| `get_hometax_biz_bundle` | Returns the selected prepaid lookups; first delivery free, 30P each from the second · 고른 조회 결과 1회 무료, 2회부터 20P |
 | `image_generate` / `image_edit` / `image_batch_create` | Creates images and charges points · 이미지 생성·편집·작업 접수 과금 |
 | `transfer_1won` | Deposits 1 KRW into a bank account · 실제로 1원을 입금합니다 |
 | `req_pccc` | Sends a simple-authentication request to the person's phone and charges the full 60P · 본인 휴대폰으로 간편인증 요청을 발송하고 60P를 결제합니다 |
-| `get_pccc` | Reads the approval result by tx_id; first delivery free, 20P each from the second · tx_id 로 승인 결과를 조회합니다(1회 무료, 2회부터 20P) |
+| `get_pccc` | Reads the approval result by tx_id; first delivery free, 30P each from the second · tx_id 로 승인 결과를 조회합니다(1회 무료, 2회부터 20P) |
 | `tts_jobs_create` / `tts_gemini_create` / `tts_openai_create` | Reserves the maximum, then settles actual usage · 상한 예약 후 실제 요금 확정 |
 | `tts_jobs_cancel` | Requests cancellation of a waiting or processing job; already performed paid work is settled · 대기·생성 중 취소를 요청하며 이미 수행한 유료 처리분만 정산합니다 |
 | `tts_jobs_result` | Permanently consumes the one-time result · 1회용 결과 원본을 영구 소모합니다 |
@@ -491,223 +491,223 @@ Common inputs match the SDK: `name`, `birthDate`, `phone`, and `authProvider`. T
 | `veo_jobs_create` | Submits and charges an async Veo video job · Veo 영상 작업을 접수하고 과금합니다 |
 | `kling_jobs_create` | Submits and charges an async Kling video job · Kling 영상 작업을 접수하고 과금합니다 |
 | `req_efine_penalty_points` | Sends an approval request or issues a document and charges the full price · 운전면허 벌점 조회 인증 요청·전액 결제 |
-| `get_efine_penalty_points` | Returns the prepaid result; first delivery free, 20P each from the second · 운전면허 벌점 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_penalty_points` | Returns the prepaid result; first delivery free, 30P each from the second · 운전면허 벌점 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_muin_list` | Sends an approval request or issues a document and charges the full price · 무인단속내역 조회 인증 요청·전액 결제 |
-| `get_efine_muin_list` | Returns the prepaid result; first delivery free, 20P each from the second · 무인단속내역 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_muin_list` | Returns the prepaid result; first delivery free, 30P each from the second · 무인단속내역 조회 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_basic` | Sends an approval request or issues a document and charges the full price · 기본증명서 발급 인증 요청·전액 결제 |
-| `get_family_cert_basic` | Returns the prepaid result; first delivery free, 20P each from the second · 기본증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_basic` | Returns the prepaid result; first delivery free, 30P each from the second · 기본증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_family` | Sends an approval request or issues a document and charges the full price · 가족관계증명서 발급 인증 요청·전액 결제 |
-| `get_family_cert_family` | Returns the prepaid result; first delivery free, 20P each from the second · 가족관계증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_family` | Returns the prepaid result; first delivery free, 30P each from the second · 가족관계증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_marriage` | Sends an approval request or issues a document and charges the full price · 혼인관계증명서 발급 인증 요청·전액 결제 |
-| `get_family_cert_marriage` | Returns the prepaid result; first delivery free, 20P each from the second · 혼인관계증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_marriage` | Returns the prepaid result; first delivery free, 30P each from the second · 혼인관계증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_basic_detail` | Sends an approval request or issues a document and charges the full price · 기본증명서 상세 발급 인증 요청·전액 결제 |
-| `get_family_cert_basic_detail` | Returns the prepaid result; first delivery free, 20P each from the second · 기본증명서 상세 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_basic_detail` | Returns the prepaid result; first delivery free, 30P each from the second · 기본증명서 상세 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_family_detail` | Sends an approval request or issues a document and charges the full price · 가족관계증명서 상세 발급 인증 요청·전액 결제 |
-| `get_family_cert_family_detail` | Returns the prepaid result; first delivery free, 20P each from the second · 가족관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_family_detail` | Returns the prepaid result; first delivery free, 30P each from the second · 가족관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_marriage_detail` | Sends an approval request or issues a document and charges the full price · 혼인관계증명서 상세 발급 인증 요청·전액 결제 |
-| `get_family_cert_marriage_detail` | Returns the prepaid result; first delivery free, 20P each from the second · 혼인관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_marriage_detail` | Returns the prepaid result; first delivery free, 30P each from the second · 혼인관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_adoption` | Sends an approval request or issues a document and charges the full price · 입양관계증명서 발급 인증 요청·전액 결제 |
-| `get_family_cert_adoption` | Returns the prepaid result; first delivery free, 20P each from the second · 입양관계증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_adoption` | Returns the prepaid result; first delivery free, 30P each from the second · 입양관계증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_adoption_detail` | Sends an approval request or issues a document and charges the full price · 입양관계증명서 상세 발급 인증 요청·전액 결제 |
-| `get_family_cert_adoption_detail` | Returns the prepaid result; first delivery free, 20P each from the second · 입양관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_adoption_detail` | Returns the prepaid result; first delivery free, 30P each from the second · 입양관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_full_adoption` | Sends an approval request or issues a document and charges the full price · 친양자입양관계증명서 발급 인증 요청·전액 결제 |
-| `get_family_cert_full_adoption` | Returns the prepaid result; first delivery free, 20P each from the second · 친양자입양관계증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_full_adoption` | Returns the prepaid result; first delivery free, 30P each from the second · 친양자입양관계증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_full_adoption_detail` | Sends an approval request or issues a document and charges the full price · 친양자입양관계증명서 상세 발급 인증 요청·전액 결제 |
-| `get_family_cert_full_adoption_detail` | Returns the prepaid result; first delivery free, 20P each from the second · 친양자입양관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_full_adoption_detail` | Returns the prepaid result; first delivery free, 30P each from the second · 친양자입양관계증명서 상세 발급 결과 1회 무료, 2회부터 20P |
 | `req_nhis_payment_certificate` | Sends an approval request or issues a document and charges the full price · 건강보험료 납부확인서 발급 인증 요청·전액 결제 |
-| `get_nhis_payment_certificate` | Returns the prepaid result; first delivery free, 20P each from the second · 건강보험료 납부확인서 발급 결과 1회 무료, 2회부터 20P |
+| `get_nhis_payment_certificate` | Returns the prepaid result; first delivery free, 30P each from the second · 건강보험료 납부확인서 발급 결과 1회 무료, 2회부터 20P |
 | `req_efine_license_info` | Sends an approval request or issues a document and charges the full price · 운전면허 보유·상태 조회 인증 요청·전액 결제 |
-| `get_efine_license_info` | Returns the prepaid result; first delivery free, 20P each from the second · 운전면허 보유·상태 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_license_info` | Returns the prepaid result; first delivery free, 30P each from the second · 운전면허 보유·상태 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_license_suspension` | Sends an approval request or issues a document and charges the full price · 운전면허 정지기간 조회 인증 요청·전액 결제 |
-| `get_efine_license_suspension` | Returns the prepaid result; first delivery free, 20P each from the second · 운전면허 정지기간 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_license_suspension` | Returns the prepaid result; first delivery free, 30P each from the second · 운전면허 정지기간 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_license_incapacity` | Sends an approval request or issues a document and charges the full price · 운전면허 결격기간 조회 인증 요청·전액 결제 |
-| `get_efine_license_incapacity` | Returns the prepaid result; first delivery free, 20P each from the second · 운전면허 결격기간 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_license_incapacity` | Returns the prepaid result; first delivery free, 30P each from the second · 운전면허 결격기간 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_international_license` | Sends an approval request or issues a document and charges the full price · 국제운전면허 발급 조회 인증 요청·전액 결제 |
-| `get_efine_international_license` | Returns the prepaid result; first delivery free, 20P each from the second · 국제운전면허 발급 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_international_license` | Returns the prepaid result; first delivery free, 30P each from the second · 국제운전면허 발급 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_fine_unpaid` | Sends an approval request or issues a document and charges the full price · 교통 미납과태료 조회 인증 요청·전액 결제 |
-| `get_efine_fine_unpaid` | Returns the prepaid result; first delivery free, 20P each from the second · 교통 미납과태료 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_fine_unpaid` | Returns the prepaid result; first delivery free, 30P each from the second · 교통 미납과태료 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_fine_paid` | Sends an approval request or issues a document and charges the full price · 교통 기납과태료 조회 인증 요청·전액 결제 |
-| `get_efine_fine_paid` | Returns the prepaid result; first delivery free, 20P each from the second · 교통 기납과태료 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_fine_paid` | Returns the prepaid result; first delivery free, 30P each from the second · 교통 기납과태료 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_penalty_unpaid` | Sends an approval request or issues a document and charges the full price · 교통 미납범칙금 조회 인증 요청·전액 결제 |
-| `get_efine_penalty_unpaid` | Returns the prepaid result; first delivery free, 20P each from the second · 교통 미납범칙금 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_penalty_unpaid` | Returns the prepaid result; first delivery free, 30P each from the second · 교통 미납범칙금 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_penalty_paid` | Sends an approval request or issues a document and charges the full price · 교통 기납범칙금 조회 인증 요청·전액 결제 |
-| `get_efine_penalty_paid` | Returns the prepaid result; first delivery free, 20P each from the second · 교통 기납범칙금 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_penalty_paid` | Returns the prepaid result; first delivery free, 30P each from the second · 교통 기납범칙금 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_violation_check` | Sends an approval request or issues a document and charges the full price · 교통법규 위반 사실확인 요청 조회 인증 요청·전액 결제 |
-| `get_efine_violation_check` | Returns the prepaid result; first delivery free, 20P each from the second · 교통법규 위반 사실확인 요청 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_violation_check` | Returns the prepaid result; first delivery free, 30P each from the second · 교통법규 위반 사실확인 요청 조회 결과 1회 무료, 2회부터 20P |
 | `req_efine_accident_confirm` | Sends an approval request or issues a document and charges the full price · 교통사고 사실확인원 대상 조회 인증 요청·전액 결제 |
-| `get_efine_accident_confirm` | Returns the prepaid result; first delivery free, 20P each from the second · 교통사고 사실확인원 대상 조회 결과 1회 무료, 2회부터 20P |
+| `get_efine_accident_confirm` | Returns the prepaid result; first delivery free, 30P each from the second · 교통사고 사실확인원 대상 조회 결과 1회 무료, 2회부터 20P |
 | `req_cash_receipt_issue` | Sends an approval request or issues a document and charges the full price · 현금영수증 발급 인증 요청·전액 결제 |
-| `get_cash_receipt_issue` | Returns the prepaid result; first delivery free, 20P each from the second · 현금영수증 발급 결과 1회 무료, 2회부터 20P |
+| `get_cash_receipt_issue` | Returns the prepaid result; first delivery free, 30P each from the second · 현금영수증 발급 결과 1회 무료, 2회부터 20P |
 | `req_cash_receipt_cancel` | Sends an approval request or issues a document and charges the full price · 현금영수증 취소 인증 요청·전액 결제 |
-| `get_cash_receipt_cancel` | Returns the prepaid result; first delivery free, 20P each from the second · 현금영수증 취소 결과 1회 무료, 2회부터 20P |
+| `get_cash_receipt_cancel` | Returns the prepaid result; first delivery free, 30P each from the second · 현금영수증 취소 결과 1회 무료, 2회부터 20P |
 | `req_cash_receipt_amend` | Sends an approval request or issues a document and charges the full price · 현금영수증 정정 인증 요청·전액 결제 |
-| `get_cash_receipt_amend` | Returns the prepaid result; first delivery free, 20P each from the second · 현금영수증 정정 결과 1회 무료, 2회부터 20P |
+| `get_cash_receipt_amend` | Returns the prepaid result; first delivery free, 30P each from the second · 현금영수증 정정 결과 1회 무료, 2회부터 20P |
 | `req_cash_receipt_list` | Sends an approval request or issues a document and charges the full price · 현금영수증 발급내역 조회 인증 요청·전액 결제 |
-| `get_cash_receipt_list` | Returns the prepaid result; first delivery free, 20P each from the second · 현금영수증 발급내역 조회 결과 1회 무료, 2회부터 20P |
+| `get_cash_receipt_list` | Returns the prepaid result; first delivery free, 30P each from the second · 현금영수증 발급내역 조회 결과 1회 무료, 2회부터 20P |
 | `req_income_by_payer` | Sends an approval request or issues a document and charges the full price · 일용·간이·용역 소득내역 인증 요청·전액 결제 |
-| `get_income_by_payer` | Returns the prepaid result; first delivery free, 20P each from the second · 일용·간이·용역 소득내역 결과 1회 무료, 2회부터 20P |
+| `get_income_by_payer` | Returns the prepaid result; first delivery free, 30P each from the second · 일용·간이·용역 소득내역 결과 1회 무료, 2회부터 20P |
 | `req_income_data_check` | Sends an approval request or issues a document and charges the full price · 소득자료 확인 인증 요청·전액 결제 |
-| `get_income_data_check` | Returns the prepaid result; first delivery free, 20P each from the second · 소득자료 확인 결과 1회 무료, 2회부터 20P |
+| `get_income_data_check` | Returns the prepaid result; first delivery free, 30P each from the second · 소득자료 확인 결과 1회 무료, 2회부터 20P |
 | `req_withholding_submit_history` | Sends an approval request or issues a document and charges the full price · 지급명세서 제출내역조회 인증 요청·전액 결제 |
-| `get_withholding_submit_history` | Returns the prepaid result; first delivery free, 20P each from the second · 지급명세서 제출내역조회 결과 1회 무료, 2회부터 20P |
+| `get_withholding_submit_history` | Returns the prepaid result; first delivery free, 30P each from the second · 지급명세서 제출내역조회 결과 1회 무료, 2회부터 20P |
 | `req_wage_income_statement` | Sends an approval request or issues a document and charges the full price · 근로소득지급명세서 조회 인증 요청·전액 결제 |
-| `get_wage_income_statement` | Returns the prepaid result; first delivery free, 20P each from the second · 근로소득지급명세서 조회 결과 1회 무료, 2회부터 20P |
+| `get_wage_income_statement` | Returns the prepaid result; first delivery free, 30P each from the second · 근로소득지급명세서 조회 결과 1회 무료, 2회부터 20P |
 | `req_tax_payment_history` | Sends an approval request or issues a document and charges the full price · 국세 납부·환급·체납조회 인증 요청·전액 결제 |
-| `get_tax_payment_history` | Returns the prepaid result; first delivery free, 20P each from the second · 국세 납부·환급·체납조회 결과 1회 무료, 2회부터 20P |
+| `get_tax_payment_history` | Returns the prepaid result; first delivery free, 30P each from the second · 국세 납부·환급·체납조회 결과 1회 무료, 2회부터 20P |
 | `req_local_tax_payment` | Sends an approval request or issues a document and charges the full price · 지방세 납부·환급조회 인증 요청·전액 결제 |
-| `get_local_tax_payment` | Returns the prepaid result; first delivery free, 20P each from the second · 지방세 납부·환급조회 결과 1회 무료, 2회부터 20P |
+| `get_local_tax_payment` | Returns the prepaid result; first delivery free, 30P each from the second · 지방세 납부·환급조회 결과 1회 무료, 2회부터 20P |
 | `req_police_penalty` | Sends an approval request or issues a document and charges the full price · 기납 과태료·범칙금 조회 인증 요청·전액 결제 |
-| `get_police_penalty` | Returns the prepaid result; first delivery free, 20P each from the second · 기납 과태료·범칙금 조회 결과 1회 무료, 2회부터 20P |
+| `get_police_penalty` | Returns the prepaid result; first delivery free, 30P each from the second · 기납 과태료·범칙금 조회 결과 1회 무료, 2회부터 20P |
 | `req_mortgage_loan` | Sends an approval request or issues a document and charges the full price · 주택담보대출 조회 인증 요청·전액 결제 |
-| `get_mortgage_loan` | Returns the prepaid result; first delivery free, 20P each from the second · 주택담보대출 조회 결과 1회 무료, 2회부터 20P |
+| `get_mortgage_loan` | Returns the prepaid result; first delivery free, 30P each from the second · 주택담보대출 조회 결과 1회 무료, 2회부터 20P |
 | `req_housing_refund_balance` | Sends an approval request or issues a document and charges the full price · 주택자금대출 보증료 미환급금 조회 인증 요청·전액 결제 |
-| `get_housing_refund_balance` | Returns the prepaid result; first delivery free, 20P each from the second · 주택자금대출 보증료 미환급금 조회 결과 1회 무료, 2회부터 20P |
+| `get_housing_refund_balance` | Returns the prepaid result; first delivery free, 30P each from the second · 주택자금대출 보증료 미환급금 조회 결과 1회 무료, 2회부터 20P |
 | `req_housing_pension_balance` | Sends an approval request or issues a document and charges the full price · 주택연금 보증잔액 조회 인증 요청·전액 결제 |
-| `get_housing_pension_balance` | Returns the prepaid result; first delivery free, 20P each from the second · 주택연금 보증잔액 조회 결과 1회 무료, 2회부터 20P |
+| `get_housing_pension_balance` | Returns the prepaid result; first delivery free, 30P each from the second · 주택연금 보증잔액 조회 결과 1회 무료, 2회부터 20P |
 | `req_housing_loan_stage` | Sends an approval request or issues a document and charges the full price · 주택금융 대출진행단계 조회 인증 요청·전액 결제 |
-| `get_housing_loan_stage` | Returns the prepaid result; first delivery free, 20P each from the second · 주택금융 대출진행단계 조회 결과 1회 무료, 2회부터 20P |
+| `get_housing_loan_stage` | Returns the prepaid result; first delivery free, 30P each from the second · 주택금융 대출진행단계 조회 결과 1회 무료, 2회부터 20P |
 | `req_mortgage_application` | Sends an approval request or issues a document and charges the full price · 모기지론 신청결과 조회 인증 요청·전액 결제 |
-| `get_mortgage_application` | Returns the prepaid result; first delivery free, 20P each from the second · 모기지론 신청결과 조회 결과 1회 무료, 2회부터 20P |
+| `get_mortgage_application` | Returns the prepaid result; first delivery free, 30P each from the second · 모기지론 신청결과 조회 결과 1회 무료, 2회부터 20P |
 | `req_parking_fine_target` | Sends an approval request or issues a document and charges the full price · 주정차 과태료 납부 대상 확인 인증 요청·전액 결제 |
-| `get_parking_fine_target` | Returns the prepaid result; first delivery free, 20P each from the second · 주정차 과태료 납부 대상 확인 결과 1회 무료, 2회부터 20P |
+| `get_parking_fine_target` | Returns the prepaid result; first delivery free, 30P each from the second · 주정차 과태료 납부 대상 확인 결과 1회 무료, 2회부터 20P |
 | `req_confirm_verify` | Sends an approval request or issues a document and charges the full price · 자격 확인서 진위확인 인증 요청·전액 결제 |
-| `get_confirm_verify` | Returns the prepaid result; first delivery free, 20P each from the second · 자격 확인서 진위확인 결과 1회 무료, 2회부터 20P |
+| `get_confirm_verify` | Returns the prepaid result; first delivery free, 30P each from the second · 자격 확인서 진위확인 결과 1회 무료, 2회부터 20P |
 | `req_power_bill` | Sends an approval request or issues a document and charges the full price · 전기요금 납부내역 조회 인증 요청·전액 결제 |
-| `get_power_bill` | Returns the prepaid result; first delivery free, 20P each from the second · 전기요금 납부내역 조회 결과 1회 무료, 2회부터 20P |
+| `get_power_bill` | Returns the prepaid result; first delivery free, 30P each from the second · 전기요금 납부내역 조회 결과 1회 무료, 2회부터 20P |
 | `req_employment_insurance_burden` | Sends an approval request or issues a document and charges the full price · 고용·산재보험 사업장 부과내역 조회 인증 요청·전액 결제 |
-| `get_employment_insurance_burden` | Returns the prepaid result; first delivery free, 20P each from the second · 고용·산재보험 사업장 부과내역 조회 결과 1회 무료, 2회부터 20P |
+| `get_employment_insurance_burden` | Returns the prepaid result; first delivery free, 30P each from the second · 고용·산재보험 사업장 부과내역 조회 결과 1회 무료, 2회부터 20P |
 | `req_gwangju_water_bill` | Sends an approval request or issues a document and charges the full price · 광주 상수도요금 전자고지 신청 결과 조회 인증 요청·전액 결제 |
-| `get_gwangju_water_bill` | Returns the prepaid result; first delivery free, 20P each from the second · 광주 상수도요금 전자고지 신청 결과 조회 결과 1회 무료, 2회부터 20P |
+| `get_gwangju_water_bill` | Returns the prepaid result; first delivery free, 30P each from the second · 광주 상수도요금 전자고지 신청 결과 조회 결과 1회 무료, 2회부터 20P |
 | `req_tech_cert_verify` | Sends an approval request or issues a document and charges the full price · 국가기술자격증 진위확인 인증 요청·전액 결제 |
-| `get_tech_cert_verify` | Returns the prepaid result; first delivery free, 20P each from the second · 국가기술자격증 진위확인 결과 1회 무료, 2회부터 20P |
+| `get_tech_cert_verify` | Returns the prepaid result; first delivery free, 30P each from the second · 국가기술자격증 진위확인 결과 1회 무료, 2회부터 20P |
 | `req_social_insurance_workplace` | Sends an approval request or issues a document and charges the full price · 사업장 4대 사회보험료 조회 인증 요청·전액 결제 |
-| `get_social_insurance_workplace` | Returns the prepaid result; first delivery free, 20P each from the second · 사업장 4대 사회보험료 조회 결과 1회 무료, 2회부터 20P |
+| `get_social_insurance_workplace` | Returns the prepaid result; first delivery free, 30P each from the second · 사업장 4대 사회보험료 조회 결과 1회 무료, 2회부터 20P |
 | `req_nhis_premium_status` | Sends an approval request or issues a document and charges the full price · 건강·연금보험료 납부 현황 조회 인증 요청·전액 결제 |
-| `get_nhis_premium_status` | Returns the prepaid result; first delivery free, 20P each from the second · 건강·연금보험료 납부 현황 조회 결과 1회 무료, 2회부터 20P |
+| `get_nhis_premium_status` | Returns the prepaid result; first delivery free, 30P each from the second · 건강·연금보험료 납부 현황 조회 결과 1회 무료, 2회부터 20P |
 | `req_accident_free_7y` | Sends an approval request or issues a document and charges the full price · 7년 무사고 조회 인증 요청·전액 결제 |
-| `get_accident_free_7y` | Returns the prepaid result; first delivery free, 20P each from the second · 7년 무사고 조회 결과 1회 무료, 2회부터 20P |
+| `get_accident_free_7y` | Returns the prepaid result; first delivery free, 30P each from the second · 7년 무사고 조회 결과 1회 무료, 2회부터 20P |
 | `req_franchise_sales_total` | Sends an approval request or issues a document and charges the full price · 가맹점 매출내역 누계 조회 인증 요청·전액 결제 |
-| `get_franchise_sales_total` | Returns the prepaid result; first delivery free, 20P each from the second · 가맹점 매출내역 누계 조회 결과 1회 무료, 2회부터 20P |
+| `get_franchise_sales_total` | Returns the prepaid result; first delivery free, 30P each from the second · 가맹점 매출내역 누계 조회 결과 1회 무료, 2회부터 20P |
 | `req_biz_purchase_total` | Sends an approval request or issues a document and charges the full price · 사업자 매입내역 누계 조회 인증 요청·전액 결제 |
-| `get_biz_purchase_total` | Returns the prepaid result; first delivery free, 20P each from the second · 사업자 매입내역 누계 조회 결과 1회 무료, 2회부터 20P |
+| `get_biz_purchase_total` | Returns the prepaid result; first delivery free, 30P each from the second · 사업자 매입내역 누계 조회 결과 1회 무료, 2회부터 20P |
 | `req_consumer_usage_total` | Sends an approval request or issues a document and charges the full price · 소비자 사용내역 누계 조회 인증 요청·전액 결제 |
-| `get_consumer_usage_total` | Returns the prepaid result; first delivery free, 20P each from the second · 소비자 사용내역 누계 조회 결과 1회 무료, 2회부터 20P |
+| `get_consumer_usage_total` | Returns the prepaid result; first delivery free, 30P each from the second · 소비자 사용내역 누계 조회 결과 1회 무료, 2회부터 20P |
 | `req_standard_pay_history` | Sends an approval request or issues a document and charges the full price · 중소기업사업주 기준보수이력 조회 인증 요청·전액 결제 |
-| `get_standard_pay_history` | Returns the prepaid result; first delivery free, 20P each from the second · 중소기업사업주 기준보수이력 조회 결과 1회 무료, 2회부터 20P |
+| `get_standard_pay_history` | Returns the prepaid result; first delivery free, 30P each from the second · 중소기업사업주 기준보수이력 조회 결과 1회 무료, 2회부터 20P |
 | `req_passport_status` | Sends an approval request or issues a document and charges the full price · 여권 발급 상태 조회 인증 요청·전액 결제 |
-| `get_passport_status` | Returns the prepaid result; first delivery free, 20P each from the second · 여권 발급 상태 조회 결과 1회 무료, 2회부터 20P |
+| `get_passport_status` | Returns the prepaid result; first delivery free, 30P each from the second · 여권 발급 상태 조회 결과 1회 무료, 2회부터 20P |
 | `req_passport_history` | Sends an approval request or issues a document and charges the full price · 여권 발급 이력 조회 인증 요청·전액 결제 |
-| `get_passport_history` | Returns the prepaid result; first delivery free, 20P each from the second · 여권 발급 이력 조회 결과 1회 무료, 2회부터 20P |
+| `get_passport_history` | Returns the prepaid result; first delivery free, 30P each from the second · 여권 발급 이력 조회 결과 1회 무료, 2회부터 20P |
 | `req_military_service_cert` | Sends an approval request or issues a document and charges the full price · 병적증명서 발급 인증 요청·전액 결제 |
-| `get_military_service_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 병적증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_military_service_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 병적증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_vehicle_register_doc` | Sends an approval request or issues a document and charges the full price · 자동차등록원부 조회 접수·전액 결제 |
-| `get_vehicle_register_doc` | Returns the prepaid result; first delivery free, 20P each from the second · 자동차등록원부 조회 결과 1회 무료, 2회부터 20P |
+| `get_vehicle_register_doc` | Returns the prepaid result; first delivery free, 30P each from the second · 자동차등록원부 조회 결과 1회 무료, 2회부터 20P |
 | `req_vehicle_owner_verify` | Sends an approval request or issues a document and charges the full price · 차량 소유자 확인 접수·전액 결제 |
-| `get_vehicle_owner_verify` | Returns the prepaid result; first delivery free, 20P each from the second · 차량 소유자 확인 결과 1회 무료, 2회부터 20P |
+| `get_vehicle_owner_verify` | Returns the prepaid result; first delivery free, 30P each from the second · 차량 소유자 확인 결과 1회 무료, 2회부터 20P |
 | `req_driver_career_cert` | Sends an approval request or issues a document and charges the full price · 운전경력증명서 발급 인증 요청·전액 결제 |
-| `get_driver_career_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 운전경력증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_driver_career_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 운전경력증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_local_tax_clearance_cert` | Sends an approval request or issues a document and charges the full price · 지방세 납세증명서 발급 인증 요청·전액 결제 |
-| `get_local_tax_clearance_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 지방세 납세증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_local_tax_clearance_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 지방세 납세증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_immigration_fact_cert` | Sends an approval request or issues a document and charges the full price · 출입국에 관한 사실증명 발급 인증 요청·전액 결제 |
-| `get_immigration_fact_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 출입국에 관한 사실증명 발급 결과 1회 무료, 2회부터 20P |
+| `get_immigration_fact_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 출입국에 관한 사실증명 발급 결과 1회 무료, 2회부터 20P |
 | `req_building_register_cho` | Sends an approval request or issues a document and charges the full price · 건축물대장 초본 발급 접수·전액 결제 |
-| `get_building_register_cho` | Returns the prepaid result; first delivery free, 20P each from the second · 건축물대장 초본 발급 결과 1회 무료, 2회부터 20P |
+| `get_building_register_cho` | Returns the prepaid result; first delivery free, 30P each from the second · 건축물대장 초본 발급 결과 1회 무료, 2회부터 20P |
 | `req_land_register` | Sends an approval request or issues a document and charges the full price · 토지(임야)대장 등본 발급 접수·전액 결제 |
-| `get_land_register` | Returns the prepaid result; first delivery free, 20P each from the second · 토지(임야)대장 등본 발급 결과 1회 무료, 2회부터 20P |
+| `get_land_register` | Returns the prepaid result; first delivery free, 30P each from the second · 토지(임야)대장 등본 발급 결과 1회 무료, 2회부터 20P |
 | `req_cadastral_map` | Sends an approval request or issues a document and charges the full price · 지적도 등본 발급 접수·전액 결제 |
-| `get_cadastral_map` | Returns the prepaid result; first delivery free, 20P each from the second · 지적도 등본 발급 결과 1회 무료, 2회부터 20P |
+| `get_cadastral_map` | Returns the prepaid result; first delivery free, 30P each from the second · 지적도 등본 발급 결과 1회 무료, 2회부터 20P |
 | `req_forest_map` | Sends an approval request or issues a document and charges the full price · 임야도 등본 발급 접수·전액 결제 |
-| `get_forest_map` | Returns the prepaid result; first delivery free, 20P each from the second · 임야도 등본 발급 결과 1회 무료, 2회부터 20P |
+| `get_forest_map` | Returns the prepaid result; first delivery free, 30P each from the second · 임야도 등본 발급 결과 1회 무료, 2회부터 20P |
 | `req_tax_return_pdf` | Sends an approval request or issues a document and charges the full price · 국세 신고서 원본 PDF 인증 요청·전액 결제 |
-| `get_tax_return_pdf` | Returns the prepaid result; first delivery free, 20P each from the second · 국세 신고서 원본 PDF 결과 1회 무료, 2회부터 20P |
+| `get_tax_return_pdf` | Returns the prepaid result; first delivery free, 30P each from the second · 국세 신고서 원본 PDF 결과 1회 무료, 2회부터 20P |
 | `req_income_amount_cert` | Sends an approval request or issues a document and charges the full price · 소득금액증명 발급 인증 요청·전액 결제 |
-| `get_income_amount_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 소득금액증명 발급 결과 1회 무료, 2회부터 20P |
+| `get_income_amount_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 소득금액증명 발급 결과 1회 무료, 2회부터 20P |
 | `req_pension_credit_cert` | Sends an approval request or issues a document and charges the full price · 연금보험료등 소득세액 공제확인서 발급 인증 요청·전액 결제 |
-| `get_pension_credit_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 연금보험료등 소득세액 공제확인서 발급 결과 1회 무료, 2회부터 20P |
+| `get_pension_credit_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 연금보험료등 소득세액 공제확인서 발급 결과 1회 무료, 2회부터 20P |
 | `req_business_registration_cert` | Sends an approval request or issues a document and charges the full price · 사업자등록증명 발급 인증 요청·전액 결제 |
-| `get_business_registration_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 사업자등록증명 발급 결과 1회 무료, 2회부터 20P |
+| `get_business_registration_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 사업자등록증명 발급 결과 1회 무료, 2회부터 20P |
 | `req_vat_tax_base_cert` | Sends an approval request or issues a document and charges the full price · 부가가치세 과세표준증명 발급 인증 요청·전액 결제 |
-| `get_vat_tax_base_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 부가가치세 과세표준증명 발급 결과 1회 무료, 2회부터 20P |
+| `get_vat_tax_base_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 부가가치세 과세표준증명 발급 결과 1회 무료, 2회부터 20P |
 | `req_financial_statement_cert` | Sends an approval request or issues a document and charges the full price · 표준재무제표증명 발급 인증 요청·전액 결제 |
-| `get_financial_statement_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 표준재무제표증명 발급 결과 1회 무료, 2회부터 20P |
+| `get_financial_statement_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 표준재무제표증명 발급 결과 1회 무료, 2회부터 20P |
 | `req_fact_cert` | Sends an approval request or issues a document and charges the full price · 납부내역증명(납세사실증명) 발급 인증 요청·전액 결제 |
-| `get_fact_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 납부내역증명(납세사실증명) 발급 결과 1회 무료, 2회부터 20P |
+| `get_fact_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 납부내역증명(납세사실증명) 발급 결과 1회 무료, 2회부터 20P |
 | `req_tax_clearance_cert` | Sends an approval request or issues a document and charges the full price · 납세증명서 발급 인증 요청·전액 결제 |
-| `get_tax_clearance_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 납세증명서 발급 결과 1회 무료, 2회부터 20P |
+| `get_tax_clearance_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 납세증명서 발급 결과 1회 무료, 2회부터 20P |
 | `req_closure_cert` | Sends an approval request or issues a document and charges the full price · 폐업사실증명 발급 인증 요청·전액 결제 |
-| `get_closure_cert` | Returns the prepaid result; first delivery free, 20P each from the second · 폐업사실증명 발급 결과 1회 무료, 2회부터 20P |
+| `get_closure_cert` | Returns the prepaid result; first delivery free, 30P each from the second · 폐업사실증명 발급 결과 1회 무료, 2회부터 20P |
 | `req_resident_registration` | Sends an approval request or issues a document and charges the full price · 주민등록표등본 발급 인증 요청·전액 결제 |
-| `get_resident_registration` | Returns the prepaid result; first delivery free, 20P each from the second · 주민등록표등본 발급 결과 1회 무료, 2회부터 20P |
+| `get_resident_registration` | Returns the prepaid result; first delivery free, 30P each from the second · 주민등록표등본 발급 결과 1회 무료, 2회부터 20P |
 | `req_resident_registration_cho` | Sends an approval request or issues a document and charges the full price · 주민등록표초본 발급 인증 요청·전액 결제 |
-| `get_resident_registration_cho` | Returns the prepaid result; first delivery free, 20P each from the second · 주민등록표초본 발급 결과 1회 무료, 2회부터 20P |
+| `get_resident_registration_cho` | Returns the prepaid result; first delivery free, 30P each from the second · 주민등록표초본 발급 결과 1회 무료, 2회부터 20P |
 | `req_business_sales` | Sends an approval request or issues a document and charges the full price · 사업자 매출조회 인증 요청·전액 결제 |
-| `get_business_sales` | Returns the prepaid result; first delivery free, 20P each from the second · 사업자 매출조회 결과 1회 무료, 2회부터 20P |
+| `get_business_sales` | Returns the prepaid result; first delivery free, 30P each from the second · 사업자 매출조회 결과 1회 무료, 2회부터 20P |
 | `req_business_purchase` | Sends an approval request or issues a document and charges the full price · 사업자 매입조회 인증 요청·전액 결제 |
-| `get_business_purchase` | Returns the prepaid result; first delivery free, 20P each from the second · 사업자 매입조회 결과 1회 무료, 2회부터 20P |
+| `get_business_purchase` | Returns the prepaid result; first delivery free, 30P each from the second · 사업자 매입조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_sales_list` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 매출내역 조회 인증 요청·전액 결제 |
-| `get_etax_sales_list` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 매출내역 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_sales_list` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 매출내역 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_purchase_list` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 매입내역 조회 인증 요청·전액 결제 |
-| `get_etax_purchase_list` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 매입내역 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_purchase_list` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 매입내역 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_sales_summary` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 매출 합계표 조회 인증 요청·전액 결제 |
-| `get_etax_sales_summary` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 매출 합계표 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_sales_summary` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 매출 합계표 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_purchase_summary` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 매입 합계표 조회 인증 요청·전액 결제 |
-| `get_etax_purchase_summary` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 매입 합계표 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_purchase_summary` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 매입 합계표 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_stats` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 매입·매출 통계 조회 인증 요청·전액 결제 |
-| `get_etax_stats` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 매입·매출 통계 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_stats` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 매입·매출 통계 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_client_list` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 거래처 목록 조회 인증 요청·전액 결제 |
-| `get_etax_client_list` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 거래처 목록 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_client_list` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 거래처 목록 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_item_list` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 내품목 목록 조회 인증 요청·전액 결제 |
-| `get_etax_item_list` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 내품목 목록 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_item_list` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 내품목 목록 조회 결과 1회 무료, 2회부터 20P |
 | `req_etax_issue` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 발급 인증 요청·전액 결제 |
-| `get_etax_issue` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 발급 결과 1회 무료, 2회부터 20P |
+| `get_etax_issue` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 발급 결과 1회 무료, 2회부터 20P |
 | `req_etax_amend` | Sends an approval request or issues a document and charges the full price · 수정세금계산서 발급 인증 요청·전액 결제 |
-| `get_etax_amend` | Returns the prepaid result; first delivery free, 20P each from the second · 수정세금계산서 발급 결과 1회 무료, 2회부터 20P |
+| `get_etax_amend` | Returns the prepaid result; first delivery free, 30P each from the second · 수정세금계산서 발급 결과 1회 무료, 2회부터 20P |
 | `req_etax_status` | Sends an approval request or issues a document and charges the full price · 전자세금계산서 전송 상태 조회 인증 요청·전액 결제 |
-| `get_etax_status` | Returns the prepaid result; first delivery free, 20P each from the second · 전자세금계산서 전송 상태 조회 결과 1회 무료, 2회부터 20P |
+| `get_etax_status` | Returns the prepaid result; first delivery free, 30P each from the second · 전자세금계산서 전송 상태 조회 결과 1회 무료, 2회부터 20P |
 | `req_vehicle_history` | Sends an approval request or issues a document and charges the full price · 차량 통합이력조회 인증 요청·전액 결제 |
-| `get_vehicle_history` | Returns the prepaid result; first delivery free, 20P each from the second · 차량 통합이력조회 결과 1회 무료, 2회부터 20P |
+| `get_vehicle_history` | Returns the prepaid result; first delivery free, 30P each from the second · 차량 통합이력조회 결과 1회 무료, 2회부터 20P |
 | `req_income_bundle` | Sends an approval request or issues a document and charges the full price · 소득 통합조회 인증 요청·전액 결제 |
-| `get_income_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 소득 통합조회 결과 1회 무료, 2회부터 20P |
+| `get_income_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 소득 통합조회 결과 1회 무료, 2회부터 20P |
 | `req_tax_bundle` | Sends an approval request or issues a document and charges the full price · 국세 신고·납부 통합조회 인증 요청·전액 결제 |
-| `get_tax_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 국세 신고·납부 통합조회 결과 1회 무료, 2회부터 20P |
+| `get_tax_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 국세 신고·납부 통합조회 결과 1회 무료, 2회부터 20P |
 | `req_housing_bundle` | Sends an approval request or issues a document and charges the full price · 주택금융 통합조회 인증 요청·전액 결제 |
-| `get_housing_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 주택금융 통합조회 결과 1회 무료, 2회부터 20P |
+| `get_housing_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 주택금융 통합조회 결과 1회 무료, 2회부터 20P |
 | `req_license_bundle` | Sends an approval request or issues a document and charges the full price · 운전·차량 행정 통합조회 인증 요청·전액 결제 |
-| `get_license_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 운전·차량 행정 통합조회 결과 1회 무료, 2회부터 20P |
+| `get_license_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 운전·차량 행정 통합조회 결과 1회 무료, 2회부터 20P |
 | `req_nhis_bundle` | Sends an approval request or issues a document and charges the full price · 건강보험 통합조회·발급 인증 요청·전액 결제 |
-| `get_nhis_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 건강보험 통합조회·발급 결과 1회 무료, 2회부터 20P |
+| `get_nhis_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 건강보험 통합조회·발급 결과 1회 무료, 2회부터 20P |
 | `req_family_cert_bundle` | Sends an approval request or issues a document and charges the full price · 가족관계 증명서 통합발급 인증 요청·전액 결제 |
-| `get_family_cert_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 가족관계 증명서 통합발급 결과 1회 무료, 2회부터 20P |
+| `get_family_cert_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 가족관계 증명서 통합발급 결과 1회 무료, 2회부터 20P |
 | `req_nps_cert_bundle` | Sends an approval request or issues a document and charges the full price · 국민연금 증명서 통합발급 인증 요청·전액 결제 |
-| `get_nps_cert_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 국민연금 증명서 통합발급 결과 1회 무료, 2회부터 20P |
+| `get_nps_cert_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 국민연금 증명서 통합발급 결과 1회 무료, 2회부터 20P |
 | `req_nps_insolvency_bundle` | Sends an approval request or issues a document and charges the full price · 개인회생 국민연금 증빙 통합발급 인증 요청·전액 결제 |
-| `get_nps_insolvency_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 개인회생 국민연금 증빙 통합발급 결과 1회 무료, 2회부터 20P |
+| `get_nps_insolvency_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 개인회생 국민연금 증빙 통합발급 결과 1회 무료, 2회부터 20P |
 | `req_gov24_bundle` | Sends an approval request or issues a document and charges the full price · 민원서류 통합조회 인증 요청·전액 결제 |
-| `get_gov24_bundle` | Returns the prepaid result; first delivery free, 20P each from the second · 민원서류 통합조회 결과 1회 무료, 2회부터 20P |
+| `get_gov24_bundle` | Returns the prepaid result; first delivery free, 30P each from the second · 민원서류 통합조회 결과 1회 무료, 2회부터 20P |
 | `req_pkg_driver_hiring_check` | Sends an approval request or issues a document and charges the full price · 운전직 채용 패키지 인증 요청·전액 결제 |
-| `get_pkg_driver_hiring_check` | Returns the prepaid result; first delivery free, 20P each from the second · 운전직 채용 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_driver_hiring_check` | Returns the prepaid result; first delivery free, 30P each from the second · 운전직 채용 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_career_verification` | Sends an approval request or issues a document and charges the full price · 경력 검증 패키지 인증 요청·전액 결제 |
-| `get_pkg_career_verification` | Returns the prepaid result; first delivery free, 20P each from the second · 경력 검증 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_career_verification` | Returns the prepaid result; first delivery free, 30P each from the second · 경력 검증 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_year_end_tax_check` | Sends an approval request or issues a document and charges the full price · 연말정산·종소세 패키지 인증 요청·전액 결제 |
-| `get_pkg_year_end_tax_check` | Returns the prepaid result; first delivery free, 20P each from the second · 연말정산·종소세 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_year_end_tax_check` | Returns the prepaid result; first delivery free, 30P each from the second · 연말정산·종소세 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_personal_rehabilitation_check` | Sends an approval request or issues a document and charges the full price · 개인회생·파산 신청 패키지 인증 요청·전액 결제 |
-| `get_pkg_personal_rehabilitation_check` | Returns the prepaid result; first delivery free, 20P each from the second · 개인회생·파산 신청 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_personal_rehabilitation_check` | Returns the prepaid result; first delivery free, 30P each from the second · 개인회생·파산 신청 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_business_loan_check` | Sends an approval request or issues a document and charges the full price · 사업자 대출·정책자금 패키지 인증 요청·전액 결제 |
-| `get_pkg_business_loan_check` | Returns the prepaid result; first delivery free, 20P each from the second · 사업자 대출·정책자금 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_business_loan_check` | Returns the prepaid result; first delivery free, 30P each from the second · 사업자 대출·정책자금 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_business_closure_check` | Sends an approval request or issues a document and charges the full price · 폐업 정리 패키지 인증 요청·전액 결제 |
-| `get_pkg_business_closure_check` | Returns the prepaid result; first delivery free, 20P each from the second · 폐업 정리 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_business_closure_check` | Returns the prepaid result; first delivery free, 30P each from the second · 폐업 정리 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_rental_eligibility_check` | Sends an approval request or issues a document and charges the full price · 대여 자격 확인 패키지 인증 요청·전액 결제 |
-| `get_pkg_rental_eligibility_check` | Returns the prepaid result; first delivery free, 20P each from the second · 대여 자격 확인 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_rental_eligibility_check` | Returns the prepaid result; first delivery free, 30P each from the second · 대여 자격 확인 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_traffic_accident_check` | Sends an approval request or issues a document and charges the full price · 교통사고 처리 패키지 인증 요청·전액 결제 |
-| `get_pkg_traffic_accident_check` | Returns the prepaid result; first delivery free, 20P each from the second · 교통사고 처리 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_traffic_accident_check` | Returns the prepaid result; first delivery free, 30P each from the second · 교통사고 처리 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_healthcare_check` | Sends an approval request or issues a document and charges the full price · 헬스케어 조회 패키지 인증 요청·전액 결제 |
-| `get_pkg_healthcare_check` | Returns the prepaid result; first delivery free, 20P each from the second · 헬스케어 조회 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_healthcare_check` | Returns the prepaid result; first delivery free, 30P each from the second · 헬스케어 조회 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_vat_filing_check` | Sends an approval request or issues a document and charges the full price · 부가가치세 통합 조회 패키지 인증 요청·전액 결제 |
-| `get_pkg_vat_filing_check` | Returns the prepaid result; first delivery free, 20P each from the second · 부가가치세 통합 조회 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_vat_filing_check` | Returns the prepaid result; first delivery free, 30P each from the second · 부가가치세 통합 조회 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_franchise_sales_check` | Sends an approval request or issues a document and charges the full price · 가맹점 매출 정산 패키지 인증 요청·전액 결제 |
-| `get_pkg_franchise_sales_check` | Returns the prepaid result; first delivery free, 20P each from the second · 가맹점 매출 정산 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_franchise_sales_check` | Returns the prepaid result; first delivery free, 30P each from the second · 가맹점 매출 정산 패키지 결과 1회 무료, 2회부터 20P |
 | `req_pkg_counterparty_docs_check` | Sends an approval request or issues a document and charges the full price · 거래처 검증 서류 패키지 인증 요청·전액 결제 |
-| `get_pkg_counterparty_docs_check` | Returns the prepaid result; first delivery free, 20P each from the second · 거래처 검증 서류 패키지 결과 1회 무료, 2회부터 20P |
+| `get_pkg_counterparty_docs_check` | Returns the prepaid result; first delivery free, 30P each from the second · 거래처 검증 서류 패키지 결과 1회 무료, 2회부터 20P |
 | `registry_ai_analysis` | Charges points on success · 등기부등본 AI 권리분석·성공 시 과금 |
 | `court_auction_rights_ai_request` | Starts an auction rights analysis from your own registry certificates and charges the analysis fee · 경매 물건 권리분석 접수(등기 직접 입력)·분석료 결제 |
 | `court_auction_rights_ai_result` | Returns the prepaid analysis; first delivery free, 30P each from the second · 분석 결과 1회 무료, 2회부터 30P |

@@ -1,3 +1,10 @@
+## 5.44.0 (2026-12-27)
+
+- 카드사 법인카드 조회 20종(Tool 40개)의 제공을 중단해 문서와 목록에서 뺐습니다: BC카드·신한카드 한도, 하나카드·현대카드·롯데카드·NH농협카드·삼성카드·우리카드의 카드목록·이용내역·한도. 전체 목록은 916개입니다.
+- KB국민카드와 은행(IBK기업은행·하나은행·신한은행·우리은행)의 법인카드 Tool 은 그대로입니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Removed 40 tools for 20 corporate card lookups that are no longer available (BC, Shinhan Card, Hana Card, Hyundai, Lotte, NH, Samsung and Woori Card). The catalog now has 916 tools. No bridge changes.
+
 ## 5.43.0 (2026-12-27)
 
 - 부동산 거래사례 조회 Tool `property_trade_cases` 를 추가했습니다. 주소 또는 PNU와 부동산 유형으로 기준일자 주변의 매매 거래를 같은 필지와 같은 법정동으로 나눠 돌려줍니다. 거래가 없으면 `found=false` 이고 과금하지 않습니다. 전체 목록은 956개입니다.

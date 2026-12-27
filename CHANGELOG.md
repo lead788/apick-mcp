@@ -1,3 +1,9 @@
+## 5.44.1 (2026-12-27)
+
+- `building_std_value` 설명에 금액 항목을 추가했습니다. 줄마다 `original_std_value`(원래 금액)와 `calculated_std_value`(계산된 금액, 계산하지 않은 줄은 `null`)를 나눠 돌려줍니다. 고시된 금액에는 가감산율이 이미 들어 있어 층별 감산을 다시 적용하면 안 됩니다.
+- Tool 목록과 브리지 동작은 바뀌지 않았습니다.
+- Documented the amount fields of `building_std_value`: `original_std_value` and `calculated_std_value`. Announced amounts already include floor and use adjustments. No tool or bridge changes.
+
 ## 5.44.0 (2026-12-27)
 
 - 카드사 법인카드 조회 20종(Tool 40개)의 제공을 중단해 문서와 목록에서 뺐습니다: BC카드·신한카드 한도, 하나카드·현대카드·롯데카드·NH농협카드·삼성카드·우리카드의 카드목록·이용내역·한도. 전체 목록은 916개입니다.

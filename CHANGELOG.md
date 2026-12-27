@@ -1,3 +1,9 @@
+## 5.43.0 (2026-12-27)
+
+- 부동산 거래사례 조회 Tool `property_trade_cases` 를 추가했습니다. 주소 또는 PNU와 부동산 유형으로 기준일자 주변의 매매 거래를 같은 필지와 같은 법정동으로 나눠 돌려줍니다. 거래가 없으면 `found=false` 이고 과금하지 않습니다. 전체 목록은 956개입니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Added `property_trade_cases`: real-estate sale cases by address or PNU and property type. The catalog now has 956 tools. No bridge changes.
+
 ## 5.42.0 (2026-12-27)
 
 - KB국민카드 법인카드 조회 5종의 요청·결과 Tool 10개를 추가했습니다: `req_kbcard_biz_statement`(이용대금 명세서), `req_kbcard_biz_next_payment`(결제 예정내역), `req_kbcard_biz_overdue`(연체현황), `req_kbcard_biz_monthly_usage`(월별 사용액), `req_kbcard_biz_slip_history`(매입전표)와 각각의 `get_` Tool. 전체 목록은 955개입니다.

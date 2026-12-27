@@ -8693,16 +8693,18 @@ View a Korean real estate registry and analyze its rights in two steps. 1단계:
 
 REST: `POST /rest/iros_monitor` · 요금: 등록 50P + 60P × duration_days 를 등록 때 한 번에 차감 (중도 해지·환불 없음)
 
-Register a Korean real estate or corporate registry for daily change monitoring. 부동산(target_type=realestate: lot_no 부동산고유번호 + owner_name 소유자명) 또는 법인(target_type=corporation: corp_reg_no 법인등록번호 또는 corp_biz_no 사업자등록번호)을 등록하면 매일 등기 변동을 확인하고 변동 시 알립니다. 기간(duration_days, 2~1000일) 이용료를 등록 때 한 번에 결제하며 중도에 멈출 수 없으므로 반드시 사용자에게 기간과 금액을 확인한 뒤 호출하세요. 결과는 iros_monitor_status·iros_monitor_changed 로 확인합니다.
+Register a Korean real estate or corporate registry for daily change monitoring. 부동산(target_type=realestate: lot_no 부동산고유번호 + owner_name 소유자명 + 사용자 본인의 등기소 회원 계정 login_id·login_pw) 또는 법인(target_type=corporation: corp_reg_no 법인등록번호 또는 corp_biz_no 사업자등록번호)을 등록하면 매일 등기 변동을 확인하고 변동 시 알립니다. 기간(duration_days, 2~1000일) 이용료를 등록 때 한 번에 결제하며 중도에 멈출 수 없으므로 반드시 사용자에게 기간과 금액을 확인한 뒤 호출하세요. 결과는 iros_monitor_status·iros_monitor_changed 로 확인합니다.
 
 > **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
 
 | Parameter | Type | Required | Description 설명 |
 | --- | --- | --- | --- |
 | `target_type` | `string` (realestate / corporation) | **필수 / required** | 대상 종류. realestate(부동산) 또는 corporation(법인) |
-| `lot_no` | `string` | 선택 / optional | 등기 부동산 고유번호 19자리(하이픈 허용, realestate 필수) |
+| `lot_no` | `string` | 선택 / optional | 등기사항증명서의 부동산 고유번호 14자리(하이픈 허용, realestate 필수). 필지번호(PNU) 불가 |
 | `owner_name` | `string` | 선택 / optional | 등기상 소유자(또는 신청인) 이름 (realestate 필수) |
 | `name_type` | `string` (owner / applicant) | 선택 / optional | owner_name 이 소유자(owner, 기본)인지 신청인(applicant)인지 |
+| `login_id` | `string` | 선택 / optional | 사용자 본인의 등기소 회원 아이디 (realestate 필수) |
+| `login_pw` | `string` | 선택 / optional | 등기소 회원 비밀번호 (realestate 필수). 사용자가 직접 준 값만 쓴다. 감시하는 동안 암호화 보관 |
 | `corp_reg_no` | `string` | 선택 / optional | 법인등록번호 13자리(예: 110111-1234567, corporation, corp_biz_no 와 둘 중 하나) |
 | `corp_biz_no` | `string` | 선택 / optional | 사업자등록번호 10자리 (corporation, corp_reg_no 와 둘 중 하나) |
 | `duration_days` | `integer` | 선택 / optional | 모니터링 기간(일, 2~1000, 생략 시 30). 기간 이용료를 한 번에 차감 |

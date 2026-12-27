@@ -45,8 +45,10 @@ curl -X POST https://apick.app/rest/registry_watch/status \
 | --- | --- | --- | --- | --- |
 | `target_type` | string | 필수 / Required | realestate(부동산) 또는 corporation(법인) | realestate (real estate) or corporation (corporation) |
 | `duration_days` | number | 선택 / Optional | 감시 일수(기본 30, 최소 2) | Monitoring days (default 30, minimum 2) |
-| `lot_no` | string | 선택 / Optional | 부동산 고유번호 19자리(부동산일 때 필수) | Real estate unique number, 19 digits (required for real estate) |
+| `lot_no` | string | 선택 / Optional | 등기사항증명서에 적힌 부동산 고유번호 14자리(부동산일 때 필수). 필지번호는 쓸 수 없음 | 14-digit property number printed on the registry certificate (required for real estate). Parcel numbers are not accepted |
 | `owner_name` | string | 선택 / Optional | 소유자 성명(부동산일 때 필수) | Owner name (required for real estate) |
+| `login_id` | string | 선택 / Optional | 본인의 등기소 회원 아이디(부동산일 때 필수) | Your own registry office member ID (required for real estate) |
+| `login_pw` | string | 선택 / Optional | 등기소 회원 비밀번호(부동산일 때 필수). 감시하는 동안만 암호화해 보관 | Registry office member password (required for real estate). Stored encrypted only while the watch is active |
 | `corp_biz_no` | string | 선택 / Optional | 법인 사업자등록번호 10자리(법인일 때 둘 중 하나 필수) | Corporate business registration number, 10 digits (one of the two required for corporations) |
 | `corp_reg_no` | string | 선택 / Optional | 법인등록번호 13자리(법인일 때 둘 중 하나 필수) | Corporate registration number, 13 digits (one of the two required for corporations) |
 | `notify_channel` | string | 선택 / Optional | 알림 채널(등록 후 변경 불가, 끄기만 가능) | Notification channel (cannot be changed after registration; can only be turned off) |

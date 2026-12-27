@@ -1,3 +1,10 @@
+## 5.42.0 (2026-12-27)
+
+- KB국민카드 법인카드 조회 5종의 요청·결과 Tool 10개를 추가했습니다: `req_kbcard_biz_statement`(이용대금 명세서), `req_kbcard_biz_next_payment`(결제 예정내역), `req_kbcard_biz_overdue`(연체현황), `req_kbcard_biz_monthly_usage`(월별 사용액), `req_kbcard_biz_slip_history`(매입전표)와 각각의 `get_` Tool. 전체 목록은 955개입니다.
+- 월별 사용액과 매입전표는 `cardNumber` 가 필요합니다.
+- 브리지 동작은 바뀌지 않았습니다.
+- Added 10 tools for five KB Kookmin Card corporate card lookups: statement, upcoming payment, overdue status, monthly usage and slip history. The catalog now has 955 tools. No bridge changes.
+
 ## 5.41.3 (2026-12-26)
 
 - `registry_corporate_search` 에 상호 검색을 추가했습니다: `corp_name`(상호)·`registry_office`(관할 등기소, 생략하면 전국). 번호 검색은 그대로 동작합니다.

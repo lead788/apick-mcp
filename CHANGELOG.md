@@ -1,3 +1,10 @@
+## 5.44.3 (2026-12-30)
+
+- `registry_case_status` 에 `no_cache` 입력이 생겼습니다. `true` 면 3시간 저장 결과를 쓰지 않고 새로 조회합니다(기본 `false`, 5초 제한과 이용료는 같습니다).
+- 등기 열람·발급의 `publish_resident_no` 는 `false` 만 가능합니다. `true` 는 400 으로 거절되며 차감되지 않습니다.
+- Tool 목록과 브리지 동작은 바뀌지 않았습니다.
+- `registry_case_status` accepts `no_cache: true` to skip the 3-hour stored result. `publish_resident_no: true` is now rejected with HTTP 400 and no charge. No tool or bridge changes.
+
 ## 5.44.2 (2026-12-27)
 
 - `iros_monitor_register`·`registry_case_status` 의 입력 설명을 갱신했습니다. 부동산은 본인의 등기소 회원 계정(`login_id`·`login_pw`)이 필요하고, `lot_no` 는 등기사항증명서에 적힌 고유번호 14자리입니다. 필지번호는 쓸 수 없습니다. 법인은 그대로입니다.

@@ -2890,7 +2890,7 @@ View and issue a real estate registry certificate in one call.
 | `usage` | `string` (view / issue / transfer-gov24 / transfer-court) | 선택 / optional | 열람(view)·발급(issue) 등, 기본 view |
 | `record_scope` | `string` (all / part) | 선택 / optional | 전부(all)·일부(part), 기본 all |
 | `include_cancelled` | `boolean` | 선택 / optional | 말소사항 포함 여부, 기본 true. false면 현재 유효사항만 |
-| `publish_resident_no` | `boolean` | 선택 / optional | 주민등록번호 공개 여부, 기본 false |
+| `publish_resident_no` | `boolean` | 선택 / optional | 항상 false 만 가능합니다(주민등록번호 비공개 발급). true 는 400 으로 거절됩니다 |
 | `extras` | `object` | 선택 / optional | { joint_collateral: false }를 보내면 공동담보목록이 온라인 발급 한도를 넘을 때만 빼고 발급. 기본은 포함 |
 | `idempotency_key` | `string` | 선택 / optional | 중복 결제 방지 키. 같은 키로 다시 호출하면 기존 작업의 PDF를 받습니다 |
 

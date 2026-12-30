@@ -22,15 +22,15 @@ test('신분증 structuredContent 오류 코드를 변경 없이 전달한다', 
 	assert.deepEqual(output, [serverMessage]);
 });
 
-test('공개 메타데이터는 대상 916개·Convert 63개·AI 35개와 이미지 작업 계약에 일치한다', () => {
+test('공개 메타데이터는 대상 922개·Convert 63개·AI 35개와 이미지 작업 계약에 일치한다', () => {
 	const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 	const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 	const tools = readFileSync(new URL('../TOOLS.md', import.meta.url), 'utf8');
-	assert.equal(pkg.version, '5.44.3');
-	assert.match(pkg.description, /915 Korean data, AI, image & video tools/);
+	assert.equal(pkg.version, '5.45.0');
+	assert.match(pkg.description, /921 Korean data, AI, image & video tools/);
 	assert.match(readme, /\| \[AI · LLM\]\(TOOLS\.md#ai\) \| `https:\/\/apick\.app\/mcp\/ai` \| 35 \|/);
-	assert.match(tools, /\| \*\*All 통합\*\* \| `\/mcp\/all` \| \*\*916\*\* \|/);
-	assert.match(tools, /`https:\/\/apick\.app\/mcp\/business` — 689 tools/);
+	assert.match(tools, /\| \*\*All 통합\*\* \| `\/mcp\/all` \| \*\*922\*\* \|/);
+	assert.match(tools, /`https:\/\/apick\.app\/mcp\/business` — 695 tools/);
 	assert.match(tools, /`https:\/\/apick\.app\/mcp\/web` — 89 tools/);
 	assert.doesNotMatch(tools, /`check_pccc`/);
 	assert.doesNotMatch(readme, /`check_pccc`/);

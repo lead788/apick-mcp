@@ -1,3 +1,9 @@
+## 5.45.0 (2026-12-30)
+
+- 사업자 데이터 Tool 6개를 추가했습니다: `biz_bulk_match`(거래처 목록 일괄 정제), `biz_address_history`(주소 영업 이력), `biz_workforce`(사업장 인원 지표), `biz_bid_profile`(조달 실적 프로필), `biz_change_feed`(개업·폐업 업체 조회), `biz_data_file`(사업자 데이터 파일).
+- 전화번호·이메일은 `include_contact` 를 켠 경우에만 담기며 담긴 건은 단가가 높습니다. 브리지 동작은 바뀌지 않았습니다.
+- Added 6 Korean business data tools: `biz_bulk_match`, `biz_address_history`, `biz_workforce`, `biz_bid_profile`, `biz_change_feed`, `biz_data_file`. No bridge changes.
+
 ## 5.44.3 (2026-12-30)
 
 - `registry_case_status` 에 `no_cache` 입력이 생겼습니다. `true` 면 3시간 저장 결과를 쓰지 않고 새로 조회합니다(기본 `false`, 5초 제한과 이용료는 같습니다).

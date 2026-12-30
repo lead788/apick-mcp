@@ -12,8 +12,8 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 건축물대장 등본 발급 접수 | `req_building_register` | Request a certified copy of a Korean building register by address, without end-user authentication. 이용자 본인인증 없이 주소·대장 구분으로 등본 발급을 접수하고 `transactionId` 를 돌려줍니다(접수 성공 시 20P). |
-| 건축물대장 등본 발급 결과 | `get_building_register` | Get the issued copy by transaction ID. `result.buildingRegisterDoc` 에 문서확인번호·발급일자·소유자정보·발급문서(PDF base64)가 담깁니다(최초 결과 80P, 재조회 무료). |
+| 건축물대장 조회 요청 | `req_building_register` | 건축물대장 등본 발급을 접수합니다. 건물 소유자·면적·용도·사용승인일과 위반건축물 표기 여부를 등본 원문으로 확인할 때 씁니다. 이용자 본인인증 없이 발급 대상 주소로만 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 주소와 대장 구분을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고, 문서가 준비되는 1~2분 뒤 get_build |
+| 건축물대장 결과 조회 | `get_building_register` | req_building_register의 transactionId 로 건축물대장 등본 발급 결과를 조회합니다. COLLECTING 이면 문서를 준비 중이니 잠시 뒤 같은 ID 로 다시 조회하세요(5초→10초→20초→30초 간격). 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable 과 status |
 | 건축물대장 즉시 조회 | `bldrgst` | Look up a Korean building register by parcel number or lot address. PNU 또는 시군구·법정동·번지로 표제부·총괄표제부·기본개요·층별개요·전유부·전유공용면적·주택가격·오수정화시설·부속지번·지역지구구역을 조회합니다. PNU(19자리) 또는 sigunguCd·bjdongCd 중 하나가 필요합니다. |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
@@ -22,9 +22,9 @@
 
 함수마다 호출 방법, 입력값(한국어·영어 설명), 응답 샘플, 응답 필드, 오류를 정리했습니다. / For each function: how to call it, inputs (Korean and English descriptions), a sample response, response fields and errors.
 
-### 건축물대장 등본 발급 접수 / Building register copy request
+### 건축물대장 조회 요청 / Building register lookup request
 
-- **하는 일 / Purpose**: 건축물대장 조회 요청 / Building register lookup request. REST `POST /rest/req_building_register`, 100P / 100 P.
+- **하는 일 / Purpose**: 건축물대장 조회 요청 / Building register lookup request. REST `POST /rest/req_building_register`, 80P / 80 P.
 - **필수 입력 / Required input**: `address`, `ledgerSe`.
 
 **REST 호출 예 / REST example**
@@ -71,7 +71,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 100,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -102,8 +102,32 @@ _결과 도착 / When the result is ready_
       "buildingRegisterDoc": {
         "문서확인번호": "ABCD-EFGH-IJKL",
         "발급일자": "20250314",
-        "성명": "홍길동",
         "발급문서": "JVBERi0xLjQK...",
+        "PDF데이터": {
+          "사용가능": true,
+          "페이지수": 1,
+          "문서제목": "증명서",
+          "항목": {
+            "성명": "홍길동",
+            "발급일": "2026년 1월 2일"
+          },
+          "표": [
+            {
+              "쪽": 1,
+              "열": [
+                "구분",
+                "내용"
+              ],
+              "행": [
+                {
+                  "구분": "1",
+                  "내용": "예시"
+                }
+              ]
+            }
+          ],
+          "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+        },
         "문서파일명": "건축물대장(등본).pdf"
       }
     },
@@ -148,18 +172,18 @@ _결과 도착 / When the result is ready_
 | `data.sources` | array | 항상 포함됩니다. 값이 없으면 빈 배열 [] 입니다. 항목이 여러 개인 상품에서 어느 것이 성공·실패했는지 알려줍니다. 각 항목은 source(자료 이름), type(데이터 종류), status(SUCCESS/FAILED). 결과 준비가 끝나기 ... | Always included. An empty array [] if there are no values. For products with multiple items, it tells you which succeeded or failed. Each item has source (data name), type (data kind), and status (SUCCESS/FAILED). Until the result is ready ... |
 | `data.progress` | object | 진행률(COLLECTING 일 때). total(전체 항목), completed(완료 항목) | Progress (when COLLECTING). total (all items), completed (completed items) |
 
-### 건축물대장 등본 발급 결과 / Building register copy result
+### 건축물대장 결과 조회 / Building register lookup result
 
-- **하는 일 / Purpose**: 건축물대장 결과 조회 / Building register lookup result. REST `POST /rest/get_building_register`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 건축물대장 결과 조회 / Building register lookup result. REST `POST /rest/get_building_register`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
 
 ```bash
-curl -X POST https://apick.app/rest/get_building_register \
+curl -X POST https://apick.app/rest/bldrgst \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"transactionId":"0123456789abcdef0123456789abcdef"}'
+  -d '{"pnu":"sample-pnu"}'
 ```
 
 **입력값 / Parameters**

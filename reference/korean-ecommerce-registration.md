@@ -22,7 +22,7 @@
 
 ### 통신판매업 신고 조회 / Mail-order business registration lookup
 
-- **하는 일 / Purpose**: 통신판매업 신고 조회 / Mail-order business registration lookup. REST `POST /rest/ecommerce_registration`, 10P / 10 P.
+- **하는 일 / Purpose**: 통신판매업 신고 조회 / Mail-order business registration lookup. REST `POST /rest/ecommerce_registration`, 15P / 15 P.
 - **필수 입력 / Required input**: `biz_no`.
 
 **입력값 / Parameters**
@@ -46,7 +46,7 @@
       "대표자명": "홍길동",
       "운영상태": "정상영업",
       "신고일자": "2024-03-15",
-      "신고기관": "서울특별시 강남구",
+      "신고기관": "(기관명)",
       "시도": "서울특별시",
       "소재지주소": "서울특별시 강남구 역삼동 123 번지",
       "도로명주소": "서울특별시 강남구 테헤란로",
@@ -75,7 +75,7 @@
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 812,
     "pl_id": 1252133
   }

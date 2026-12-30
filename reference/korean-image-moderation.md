@@ -23,7 +23,7 @@
 
 ### 선정적 이미지 탐지 / Explicit image detection
 
-- **하는 일 / Purpose**: 선정적 이미지 탐지 / Explicit image detection. REST `POST /rest/nsfw_detection`, 10P / 10 P.
+- **하는 일 / Purpose**: 선정적 이미지 탐지 / Explicit image detection. REST `POST /rest/nsfw_detection`, 15P / 15 P.
 - **필수 입력 / Required input**: `image`.
 
 **REST 호출 예 / REST example**
@@ -52,7 +52,7 @@ curl -X POST https://apick.app/rest/image_similarity \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 60,
     "pl_id": 25759686
   }
@@ -84,7 +84,7 @@ curl -X POST https://apick.app/rest/image_similarity \
 
 ### 이미지 유사도 비교 / Image similarity comparison
 
-- **하는 일 / Purpose**: 이미지 유사도 비교 / Image similarity comparison. REST `POST /rest/image_similarity`, 10P / 10 P.
+- **하는 일 / Purpose**: 이미지 유사도 비교 / Image similarity comparison. REST `POST /rest/image_similarity`, 15P / 15 P.
 - **필수 입력 / Required input**: `image`, `compare_image1`.
 
 **입력값 / Parameters**

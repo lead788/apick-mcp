@@ -13,19 +13,19 @@
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
 | 운전면허 조회 요청 | `req_driving_license` | 운전면허 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_driving_license에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 운전면허 결과 조회 | `get_driving_license` | req_driving_license의 transactionId로 승인 상태와 운전면허 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result.drivingLi |
-| 운전·차량 행정 통합 조회 요청 | (REST 전용 / REST only) | - |
-| 운전·차량 행정 통합 결과 조회 | (REST 전용 / REST only) | - |
-| 7년 무사고 조회 요청 | (REST 전용 / REST only) | - |
-| 7년 무사고 결과 조회 | (REST 전용 / REST only) | - |
-| 기납 과태료·범칙금 조회 요청 | (REST 전용 / REST only) | - |
-| 기납 과태료·범칙금 결과 조회 | (REST 전용 / REST only) | - |
-| 운전경력증명서 조회 요청 | (REST 전용 / REST only) | - |
-| 운전경력증명서 결과 조회 | (REST 전용 / REST only) | - |
-| 교통사고 처리 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 교통사고 처리 패키지 결과 조회 | (REST 전용 / REST only) | - |
-| 대여 자격 확인 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 대여 자격 확인 패키지 결과 조회 | (REST 전용 / REST only) | - |
+| 운전면허 결과 조회 | `get_driving_license` | req_driving_license의 transactionId로 승인 상태와 운전면허 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorC |
+| 운전·차량 행정 통합 조회 요청 | `req_license_bundle` | 운전·차량 행정 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_license_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세 |
+| 운전·차량 행정 통합 결과 조회 | `get_license_bundle` | req_license_bundle의 transactionId로 승인 상태와 운전·차량 행정 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultA |
+| 7년 무사고 조회 요청 | `req_accident_free_7y` | 7년 무사고 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_accident_free_7y에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 7년 무사고 결과 조회 | `get_accident_free_7y` | req_accident_free_7y의 transactionId로 승인 상태와 7년 무사고 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAva |
+| 기납 과태료·범칙금 조회 요청 | `req_police_penalty` | 기납 과태료·범칙금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_police_penalty에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 기납 과태료·범칙금 결과 조회 | `get_police_penalty` | req_police_penalty의 transactionId로 승인 상태와 기납 과태료·범칙금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultA |
+| 운전경력증명서 조회 요청 | `req_driver_career_cert` | 운전경력증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_driver_career_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 운전경력증명서 결과 조회 | `get_driver_career_cert` | req_driver_career_cert의 transactionId로 승인 상태와 운전경력증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. result |
+| 교통사고 처리 패키지 조회 요청 | `req_pkg_traffic_accident_check` | 교통사고 처리 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_traffic_accident_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 |
+| 교통사고 처리 패키지 결과 조회 | `get_pkg_traffic_accident_check` | req_pkg_traffic_accident_check의 transactionId로 승인 상태와 교통사고 처리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세 |
+| 대여 자격 확인 패키지 조회 요청 | `req_pkg_rental_eligibility_check` | 대여 자격 확인 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_rental_eligibility_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하 |
+| 대여 자격 확인 패키지 결과 조회 | `get_pkg_rental_eligibility_check` | req_pkg_rental_eligibility_check의 transactionId로 승인 상태와 대여 자격 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -115,7 +115,7 @@ _결과 도착 / When the result is ready_
         "면허상태": "적성검사 만료",
         "취소일자": "",
         "적성검사일자": "20240904",
-        "적성검사기관": "강남운전면허시험장",
+        "적성검사기관": "(기관명)",
         "적성검사유효기간": "20240905~20340904",
         "적성검사시작": "20250101",
         "적성검사종료": "20251231",
@@ -157,11 +157,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -184,7 +184,7 @@ _결과 도착 / When the result is ready_
 
 ### 운전면허 결과 조회 / Driver's license lookup result
 
-- **하는 일 / Purpose**: 운전면허 결과 조회 / Driver's license lookup result. REST `POST /rest/get_driving_license`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 운전면허 결과 조회 / Driver's license lookup result. REST `POST /rest/get_driving_license`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -291,7 +291,7 @@ _결과 도착 / When the result is ready_
         "면허상태": "적성검사 만료",
         "취소일자": "",
         "적성검사일자": "20240904",
-        "적성검사기관": "강남운전면허시험장",
+        "적성검사기관": "(기관명)",
         "적성검사유효기간": "20240905~20340904",
         "적성검사시작": "20250101",
         "적성검사종료": "20251231",
@@ -359,11 +359,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -386,7 +386,7 @@ _결과 도착 / When the result is ready_
 
 ### 운전·차량 행정 통합 결과 조회 / Driving and vehicle administration combined lookup result
 
-- **하는 일 / Purpose**: 운전·차량 행정 통합 결과 조회 / Driving and vehicle administration combined lookup result. REST `POST /rest/get_license_bundle`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 운전·차량 행정 통합 결과 조회 / Driving and vehicle administration combined lookup result. REST `POST /rest/get_license_bundle`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -499,11 +499,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -526,7 +526,7 @@ _결과 도착 / When the result is ready_
 
 ### 7년 무사고 결과 조회 / Seven-year accident-free lookup result
 
-- **하는 일 / Purpose**: 7년 무사고 결과 조회 / Seven-year accident-free lookup result. REST `POST /rest/get_accident_free_7y`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 7년 무사고 결과 조회 / Seven-year accident-free lookup result. REST `POST /rest/get_accident_free_7y`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -648,11 +648,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -675,7 +675,7 @@ _결과 도착 / When the result is ready_
 
 ### 기납 과태료·범칙금 결과 조회 / Paid fines and penalties lookup result
 
-- **하는 일 / Purpose**: 기납 과태료·범칙금 결과 조회 / Paid fines and penalties lookup result. REST `POST /rest/get_police_penalty`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 기납 과태료·범칙금 결과 조회 / Paid fines and penalties lookup result. REST `POST /rest/get_police_penalty`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -775,6 +775,31 @@ _결과 도착 / When the result is ready_
         "발급일자": "20250314",
         "성명": "홍길동",
         "발급문서": "JVBERi0xLjQK...",
+        "PDF데이터": {
+          "사용가능": true,
+          "페이지수": 1,
+          "문서제목": "증명서",
+          "항목": {
+            "성명": "홍길동",
+            "발급일": "2026년 1월 2일"
+          },
+          "표": [
+            {
+              "쪽": 1,
+              "열": [
+                "구분",
+                "내용"
+              ],
+              "행": [
+                {
+                  "구분": "1",
+                  "내용": "예시"
+                }
+              ]
+            }
+          ],
+          "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+        },
         "문서파일명": "운전경력증명서.pdf"
       }
     },
@@ -794,11 +819,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -821,7 +846,7 @@ _결과 도착 / When the result is ready_
 
 ### 운전경력증명서 결과 조회 / Driving record certificate lookup result
 
-- **하는 일 / Purpose**: 운전경력증명서 결과 조회 / Driving record certificate lookup result. REST `POST /rest/get_driver_career_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 운전경력증명서 결과 조회 / Driving record certificate lookup result. REST `POST /rest/get_driver_career_cert`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -876,8 +901,6 @@ curl -X POST https://apick.app/rest/get_pkg_traffic_accident_check \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
-
 ```json
 {
   "data": {
@@ -902,119 +925,15 @@ _접수 직후 / Right after the request_
 }
 ```
 
-_결과 도착 / When the result is ready_
-
-```json
-{
-  "data": {
-    "schemaVersion": "1.0",
-    "transactionId": "9f2c4a7b1d8e35c60a4f7b2d1e9c803a",
-    "product": "pkg_traffic_accident_check",
-    "status": "SUCCESS",
-    "resultAvailable": true,
-    "charged": true,
-    "sources": [
-      {
-        "source": "교통사고 사실확인원 대상 조회",
-        "type": "EFINE_ACCIDENT_CONFIRM",
-        "status": "SUCCESS"
-      },
-      {
-        "source": "자동차등록원부 등본 발급",
-        "type": "VEHICLE_REGISTER_DOC",
-        "status": "SUCCESS"
-      }
-    ],
-    "checkedAt": "2026-09-20T04:47:33+09:00",
-    "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
-    "result": {
-      "accidentConfirm": {
-        "총건수": 1,
-        "내역": [
-          {
-            "발생일자": "2026-10-15",
-            "접수번호": "2026-000001",
-            "사건죄명": "교통사고처리특례법위반",
-            "수사단서": "112신고",
-            "접수방법": "현장접수",
-            "구분": "가해"
-          }
-        ]
-      },
-      "vehicleRegisterDoc": {
-        "문서확인번호": "ABCD-EFGH-IJKL",
-        "발급일자": "20250314",
-        "성명": "홍길동"
-      },
-      "driverCareerCert": {
-        "문서확인번호": "ABCD-EFGH-IJKL",
-        "발급일자": "20250314",
-        "성명": "홍길동",
-        "발급문서": "JVBERi0xLjQK...",
-        "문서파일명": "운전경력증명서.pdf"
-      },
-      "licenseInfo": {
-        "면허보유": true,
-        "면허번호": "11-00-000000-00",
-        "주소지관서": "서울강남",
-        "소지종별": "1종보통",
-        "면허상태": "정상",
-        "취소내용": "",
-        "취소일자": "",
-        "면허조건": "",
-        "적성검사일자": "2024-09-04",
-        "적성검사지": "강남운전면허시험장",
-        "적성검사기간": "2034-01-01 ~ 2034-12-31",
-        "연기일자": "",
-        "연기사유": "",
-        "재발급일자": "",
-        "재발급사유": "",
-        "면허증제작일자": "2024-09-10",
-        "종별내역": [
-          {
-            "종별": "1종보통",
-            "발급일자": "2014-09-04",
-            "합격일자": "2014-09-03",
-            "발급지역": "서울",
-            "발급일련번호": "000000",
-            "학원명": "",
-            "졸업일자": "",
-            "발행시험장": "강남운전면허시험장",
-            "등록일자": "2014-09-04",
-            "면허조건": "",
-            "취소구분": "",
-            "취소일자": ""
-          }
-        ]
-      },
-      "licenseSuspension": {
-        "정지여부": false,
-        "면허번호": "",
-        "정지내역": [],
-        "추가항목": {}
-      }
-    },
-    "message": "인증이 완료되었습니다.",
-    "success": 1
-  },
-  "api": {
-    "success": true,
-    "cost": 224,
-    "ms": 318,
-    "pl_id": 4903
-  }
-}
-```
-
 **응답 필드 / Response fields** (주요 항목 / main fields)
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1037,7 +956,7 @@ _결과 도착 / When the result is ready_
 
 ### 교통사고 처리 패키지 결과 조회 / Traffic accident handling package lookup result
 
-- **하는 일 / Purpose**: 교통사고 처리 패키지 결과 조회 / Traffic accident handling package lookup result. REST `POST /rest/get_pkg_traffic_accident_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 교통사고 처리 패키지 결과 조회 / Traffic accident handling package lookup result. REST `POST /rest/get_pkg_traffic_accident_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -1084,8 +1003,6 @@ curl -X POST https://apick.app/rest/get_pkg_rental_eligibility_check \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
-
 ```json
 {
   "data": {
@@ -1110,133 +1027,15 @@ _접수 직후 / Right after the request_
 }
 ```
 
-_결과 도착 / When the result is ready_
-
-```json
-{
-  "data": {
-    "schemaVersion": "1.0",
-    "transactionId": "9f2c4a7b1d8e35c60a4f7b2d1e9c803a",
-    "product": "pkg_rental_eligibility_check",
-    "status": "SUCCESS",
-    "resultAvailable": true,
-    "charged": true,
-    "sources": [
-      {
-        "source": "운전면허 보유·상태 조회",
-        "type": "EFINE_LICENSE_INFO",
-        "status": "SUCCESS"
-      },
-      {
-        "source": "운전면허 정지기간 조회",
-        "type": "EFINE_LICENSE_SUSPENSION",
-        "status": "SUCCESS"
-      }
-    ],
-    "checkedAt": "2026-09-20T04:47:33+09:00",
-    "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
-    "result": {
-      "licenseInfo": {
-        "면허보유": true,
-        "면허번호": "11-00-000000-00",
-        "주소지관서": "서울강남",
-        "소지종별": "1종보통",
-        "면허상태": "정상",
-        "취소내용": "",
-        "취소일자": "",
-        "면허조건": "",
-        "적성검사일자": "2024-09-04",
-        "적성검사지": "강남운전면허시험장",
-        "적성검사기간": "2034-01-01 ~ 2034-12-31",
-        "연기일자": "",
-        "연기사유": "",
-        "재발급일자": "",
-        "재발급사유": "",
-        "면허증제작일자": "2024-09-10",
-        "종별내역": [
-          {
-            "종별": "1종보통",
-            "발급일자": "2014-09-04",
-            "합격일자": "2014-09-03",
-            "발급지역": "서울",
-            "발급일련번호": "000000",
-            "학원명": "",
-            "졸업일자": "",
-            "발행시험장": "강남운전면허시험장",
-            "등록일자": "2014-09-04",
-            "면허조건": "",
-            "취소구분": "",
-            "취소일자": ""
-          }
-        ]
-      },
-      "licenseSuspension": {
-        "정지여부": false,
-        "면허번호": "",
-        "정지내역": [],
-        "추가항목": {}
-      },
-      "licenseIncapacity": {
-        "총건수": 0,
-        "내역": [
-          {
-            "면허번호": "11-00-000000-00",
-            "결격시작일": "2026-01-01",
-            "결격종료일": "2027-01-01",
-            "결격상태": "결격중"
-          }
-        ]
-      },
-      "penaltyPoints": {
-        "처분벌점": 10,
-        "1년누산점수": {
-          "점수": 10,
-          "누산시작일": "2026-01-01",
-          "최종위반일": "2026-05-01",
-          "누산종료일": "2026-12-31",
-          "내역여부": false,
-          "안내문구": "조회된 벌점내역이 없습니다"
-        },
-        "2년누산점수": {
-          "점수": 10,
-          "누산시작일": "2026-01-01",
-          "최종위반일": "2026-05-01",
-          "누산종료일": "2026-12-31",
-          "내역여부": false,
-          "안내문구": "조회된 벌점내역이 없습니다"
-        },
-        "3년누산점수": {
-          "점수": 10,
-          "누산시작일": "2026-01-01",
-          "최종위반일": "2026-05-01",
-          "누산종료일": "2026-12-31",
-          "내역여부": false,
-          "안내문구": "조회된 벌점내역이 없습니다"
-        },
-        "벌점내역여부": true
-      }
-    },
-    "message": "인증이 완료되었습니다.",
-    "success": 1
-  },
-  "api": {
-    "success": true,
-    "cost": 168,
-    "ms": 318,
-    "pl_id": 4903
-  }
-}
-```
-
 **응답 필드 / Response fields** (주요 항목 / main fields)
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1259,7 +1058,7 @@ _결과 도착 / When the result is ready_
 
 ### 대여 자격 확인 패키지 결과 조회 / Rental eligibility check package lookup result
 
-- **하는 일 / Purpose**: 대여 자격 확인 패키지 결과 조회 / Rental eligibility check package lookup result. REST `POST /rest/get_pkg_rental_eligibility_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 대여 자격 확인 패키지 결과 조회 / Rental eligibility check package lookup result. REST `POST /rest/get_pkg_rental_eligibility_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

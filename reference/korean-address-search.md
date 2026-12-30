@@ -22,7 +22,7 @@
 
 ### 도로명주소 조회 / Road name address lookup
 
-- **하는 일 / Purpose**: 도로명주소 조회 / Road name address lookup. REST `POST /rest/search_juso`, 10P / 10 P.
+- **하는 일 / Purpose**: 도로명주소 조회 / Road name address lookup. REST `POST /rest/search_juso`, 15P / 15 P.
 - **필수 입력 / Required input**: `juso`.
 
 **입력값 / Parameters**
@@ -96,7 +96,7 @@
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 104,
     "pl_id": 343
   }

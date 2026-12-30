@@ -22,7 +22,7 @@
 
 ### 여권 텍스트 추출 / Passport text extraction
 
-- **하는 일 / Purpose**: 여권 텍스트 추출 / Passport text extraction. REST `POST /rest/ocr_identi3`, 12P / 12 P.
+- **하는 일 / Purpose**: 여권 텍스트 추출 / Passport text extraction. REST `POST /rest/ocr_identi3`, 20P / 20 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -49,7 +49,7 @@
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 717,
     "pl_id": 330
   }

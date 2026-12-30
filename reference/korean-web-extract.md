@@ -12,8 +12,8 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 선택자·프롬프트로 값 추출 | `web_extract` | 선택자(schema) 또는 프롬프트·스키마 설명으로 페이지에서 원하는 값만 뽑습니다. 프롬프트 모드는 게이트웨이 모델을 쓰고, JSON-LD·표·OG도 함께 돌려줍니다. 구조화 추출, 선택자, 프롬프트 추출, JSON-LD, 웹 데이터 API. |
-| 페이지 변경 비교 | `web_diff` | 이전 스냅샷 텍스트와 현재 URL(또는 현재 텍스트)을 비교해 바뀐 줄을 돌려줍니다. 변경 감지, diff, 모니터링, 웹 데이터 API. |
+| 선택자·프롬프트로 값 추출 | `web_extract` | 선택자(schema) 또는 프롬프트·스키마 설명으로 페이지에서 원하는 값만 뽑습니다. URLs 여러 개와 웹검색 기반 추출도 요청 안에서 처리합니다. 구조화 추출, 선택자, 프롬프트 추출, JSON-LD, 웹 데이터 API. |
+| 페이지 변경 비교 | `web_diff` | 이전 스냅샷과 현재 페이지를 비교해 바뀐 줄·섹션·이미지·링크를 돌려줍니다. 변경 감지, diff, 모니터링, 웹 데이터 API. |
 | 상품 가격 변동 | `price_watch` | 상품 페이지에서 가격을 뽑아 이전 값과 비교합니다. 셀렉터를 주면 그 값을, 없으면 JSON-LD·본문 패턴을 씁니다. 가격 추적, 경쟁사, 셀러. |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
@@ -54,8 +54,41 @@ curl -X POST https://apick.app/rest/web_diff \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 40,
@@ -98,8 +131,41 @@ curl -X POST https://apick.app/rest/price_watch \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,
@@ -118,9 +184,9 @@ curl -X POST https://apick.app/rest/price_watch \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `url` | string | 필수 / Required | 상품 페이지 주소. | - |
-| `selector` | string | 선택 / Optional | 가격 요소 선택자. 없으면 JSON-LD·본문 패턴을 씁니다. | - |
-| `previous_price` | number | 선택 / Optional | 이전 가격(숫자). | - |
+| `url` | string | 필수 / Required | 상품 페이지 주소. | Product page URL. |
+| `selector` | string | 선택 / Optional | 가격 요소 선택자. 없으면 JSON-LD·본문 패턴을 씁니다. | CSS selector of the price element. If omitted, JSON-LD and page text patterns are used. |
+| `previous_price` | number | 선택 / Optional | 이전 가격(숫자). | Previous price (number). |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -132,8 +198,41 @@ curl -X POST https://apick.app/rest/price_watch \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,

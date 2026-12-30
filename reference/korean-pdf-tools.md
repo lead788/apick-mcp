@@ -13,7 +13,7 @@
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
 | HTML을 PDF로 변환 | `html_to_pdf` | Render HTML code into a PDF file. HTML 코드를 렌더링해 PDF 파일로 변환합니다. HTML 문자열을 입력하면 변환된 PDF 파일을 반환합니다. |
-| DOCX를 PDF로 변환 | `docx_to_pdf` | Convert a DOCX (Word) file to a PDF file. DOCX 파일을 PDF 파일로 변환해 반환합니다. DOCX 형식의 파일만 허용됩니다. |
+| DOCX를 PDF로 변환 | `docx_to_pdf` | Convert a DOCX (Word) file to a PDF file. DOCX 파일을 PDF 파일로 변환해 반환합니다. DOC, XLSX, PPTX, HWP, HWPX 파일도 주소의 확장자가 맞으면 받습니다. |
 | PDF를 DOCX로 변환 | `pdf_to_docx` | Convert a PDF file to a DOCX (Word) file. PDF 파일을 DOCX 파일로 변환해 반환합니다. PDF 형식의 파일만 허용됩니다. |
 | PDF를 이미지로 변환 | `pdf_to_image` | Convert each page of a PDF file to PNG images, returned as a ZIP archive. PDF 파일의 각 페이지를 PNG 이미지로 변환하고 ZIP 파일로 묶어 반환합니다. PDF 형식의 파일만 허용됩니다. |
 | PDF 합치기 | `pdf_merge` | Merge two PDF files into one. 두 개의 PDF 파일을 순서대로 하나의 PDF 파일로 합쳐 반환합니다. PDF 형식의 파일만 허용됩니다. |
@@ -79,7 +79,7 @@ curl -X POST https://apick.app/rest/pdf_to_docx \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `docx` | file | 필수 / Required | 변환할 DOCX 파일 한 개입니다. | A single DOCX file to convert. |
+| `docx` | file | 필수 / Required | 변환할 문서 파일 한 개입니다. DOCX가 아닌 형식은 50MB까지 받습니다. | - |
 
 **응답 / Response** — 이 함수는 JSON 본문 또는 파일(PDF·이미지 등)을 돌려줍니다. 항목별 응답 예시는 개발가이드를 참고하세요. / This function returns a JSON body or a file (PDF, image, etc.). See the developer guide for response examples.
 
@@ -123,7 +123,7 @@ curl -X POST https://apick.app/rest/pdf_to_image \
 
 ### PDF를 이미지로 변환 / Convert PDF to images
 
-- **하는 일 / Purpose**: PDF를 이미지로 변환 / Convert PDF to images. REST `POST /rest/pdf_to_image`, 10P / 10 P.
+- **하는 일 / Purpose**: PDF를 이미지로 변환 / Convert PDF to images. REST `POST /rest/pdf_to_image`, 15P / 15 P.
 - **필수 입력 / Required input**: `pdf`.
 
 **REST 호출 예 / REST example**
@@ -161,7 +161,7 @@ curl -X POST https://apick.app/rest/pdf_merge \
 
 ### PDF 합치기 / Merge PDF files
 
-- **하는 일 / Purpose**: PDF 합치기 / Merge PDF files. REST `POST /rest/pdf_merge`, 10P / 10 P.
+- **하는 일 / Purpose**: PDF 합치기 / Merge PDF files. REST `POST /rest/pdf_merge`, 15P / 15 P.
 - **필수 입력 / Required input**: `pdf1`, `pdf2`.
 
 **입력값 / Parameters**

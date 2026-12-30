@@ -12,18 +12,18 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 주택금융 통합 조회 요청 | (REST 전용 / REST only) | - |
-| 주택금융 통합 결과 조회 | (REST 전용 / REST only) | - |
-| 주택금융 대출진행단계 조회 요청 | (REST 전용 / REST only) | - |
-| 주택금융 대출진행단계 결과 조회 | (REST 전용 / REST only) | - |
-| 주택연금 보증잔액 조회 요청 | (REST 전용 / REST only) | - |
-| 주택연금 보증잔액 결과 조회 | (REST 전용 / REST only) | - |
-| 주택자금대출 보증료 미환급금 조회 요청 | (REST 전용 / REST only) | - |
-| 주택자금대출 보증료 미환급금 결과 조회 | (REST 전용 / REST only) | - |
-| 모기지론 신청결과 조회 요청 | (REST 전용 / REST only) | - |
-| 모기지론 신청결과 결과 조회 | (REST 전용 / REST only) | - |
-| 주택담보대출 조회 요청 | (REST 전용 / REST only) | - |
-| 주택담보대출 결과 조회 | (REST 전용 / REST only) | - |
+| 주택금융 통합 조회 요청 | `req_housing_bundle` | 주택금융 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 주택금융 통합 결과 조회 | `get_housing_bundle` | req_housing_bundle의 transactionId로 승인 상태와 주택금융 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvail |
+| 주택금융 대출진행단계 조회 요청 | `req_housing_loan_stage` | 주택금융 대출진행단계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_loan_stage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 주택금융 대출진행단계 결과 조회 | `get_housing_loan_stage` | req_housing_loan_stage의 transactionId로 승인 상태와 주택금융 대출진행단계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. re |
+| 주택연금 보증잔액 조회 요청 | `req_housing_pension_balance` | 주택연금 보증잔액 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_pension_balance에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 주택연금 보증잔액 결과 조회 | `get_housing_pension_balance` | req_housing_pension_balance의 transactionId로 승인 상태와 주택연금 보증잔액 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. |
+| 주택자금대출 보증료 미환급금 조회 요청 | `req_housing_refund_balance` | 주택자금대출 보증료 미환급금 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_housing_refund_balance에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 주택자금대출 보증료 미환급금 결과 조회 | `get_housing_refund_balance` | req_housing_refund_balance의 transactionId로 승인 상태와 주택자금대출 보증료 미환급금 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 |
+| 모기지론 신청결과 조회 요청 | `req_mortgage_application` | 모기지론 신청결과 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_mortgage_application에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 모기지론 신청결과 결과 조회 | `get_mortgage_application` | req_mortgage_application의 transactionId로 승인 상태와 모기지론 신청결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. re |
+| 주택담보대출 조회 요청 | `req_mortgage_loan` | 주택담보대출 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_mortgage_loan에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 주택담보대출 결과 조회 | `get_mortgage_loan` | req_mortgage_loan의 transactionId로 승인 상태와 주택담보대출 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvaila |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -165,11 +165,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -192,7 +192,7 @@ _결과 도착 / When the result is ready_
 
 ### 주택금융 통합 결과 조회 / Housing finance combined lookup result
 
-- **하는 일 / Purpose**: 주택금융 통합 결과 조회 / Housing finance combined lookup result. REST `POST /rest/get_housing_bundle`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 주택금융 통합 결과 조회 / Housing finance combined lookup result. REST `POST /rest/get_housing_bundle`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -305,11 +305,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -332,7 +332,7 @@ _결과 도착 / When the result is ready_
 
 ### 주택금융 대출진행단계 결과 조회 / Housing finance loan progress stage lookup result
 
-- **하는 일 / Purpose**: 주택금융 대출진행단계 결과 조회 / Housing finance loan progress stage lookup result. REST `POST /rest/get_housing_loan_stage`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 주택금융 대출진행단계 결과 조회 / Housing finance loan progress stage lookup result. REST `POST /rest/get_housing_loan_stage`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -469,11 +469,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -496,7 +496,7 @@ _결과 도착 / When the result is ready_
 
 ### 주택연금 보증잔액 결과 조회 / Reverse mortgage guarantee balance lookup result
 
-- **하는 일 / Purpose**: 주택연금 보증잔액 결과 조회 / Reverse mortgage guarantee balance lookup result. REST `POST /rest/get_housing_pension_balance`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 주택연금 보증잔액 결과 조회 / Reverse mortgage guarantee balance lookup result. REST `POST /rest/get_housing_pension_balance`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -609,11 +609,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -636,7 +636,7 @@ _결과 도착 / When the result is ready_
 
 ### 주택자금대출 보증료 미환급금 결과 조회 / Housing loan guarantee fee unrefunded amount lookup result
 
-- **하는 일 / Purpose**: 주택자금대출 보증료 미환급금 결과 조회 / Housing loan guarantee fee unrefunded amount lookup result. REST `POST /rest/get_housing_refund_balance`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 주택자금대출 보증료 미환급금 결과 조회 / Housing loan guarantee fee unrefunded amount lookup result. REST `POST /rest/get_housing_refund_balance`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -749,11 +749,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -776,7 +776,7 @@ _결과 도착 / When the result is ready_
 
 ### 모기지론 신청결과 결과 조회 / Mortgage loan application lookup result
 
-- **하는 일 / Purpose**: 모기지론 신청결과 결과 조회 / Mortgage loan application lookup result. REST `POST /rest/get_mortgage_application`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 모기지론 신청결과 결과 조회 / Mortgage loan application lookup result. REST `POST /rest/get_mortgage_application`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -889,11 +889,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -916,7 +916,7 @@ _결과 도착 / When the result is ready_
 
 ### 주택담보대출 결과 조회 / Home mortgage loan lookup result
 
-- **하는 일 / Purpose**: 주택담보대출 결과 조회 / Home mortgage loan lookup result. REST `POST /rest/get_mortgage_loan`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 주택담보대출 결과 조회 / Home mortgage loan lookup result. REST `POST /rest/get_mortgage_loan`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

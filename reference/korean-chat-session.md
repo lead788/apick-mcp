@@ -12,7 +12,7 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| LLM 대화 세션 만들기 | (REST 전용 / REST only) | - |
+| LLM 대화 세션 만들기 | `llm_sessions` | Manage server-side LLM conversation sessions (create, list, get, reset, delete) so llm_chat can continue a conversation with only session_id and the new question. 대화 기록을 서버에 맡기는 세션을 만들고 목록·조회·초기화·삭제합니다. 세션을 만든 뒤 llm_chat |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 

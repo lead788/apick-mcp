@@ -72,7 +72,7 @@ curl -X POST https://apick.app/rest/nslookup \
 
 ### 도메인으로 IP 조회 / IP lookup by domain
 
-- **하는 일 / Purpose**: 도메인으로 IP 조회 / IP lookup by domain. REST `POST /rest/nslookup`, 10P / 10 P.
+- **하는 일 / Purpose**: 도메인으로 IP 조회 / IP lookup by domain. REST `POST /rest/nslookup`, 15P / 15 P.
 - **필수 입력 / Required input**: `domain`.
 
 **REST 호출 예 / REST example**
@@ -102,7 +102,7 @@ curl -X POST https://apick.app/rest/reverse_ip \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 63,
     "pl_id": 1595635
   }

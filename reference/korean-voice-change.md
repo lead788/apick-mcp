@@ -22,7 +22,7 @@
 
 ### 음성 변조 / Voice modulation processing
 
-- **하는 일 / Purpose**: 음성 변조 / Voice modulation processing. REST `POST /rest/voice_change`, 10P / 10 P.
+- **하는 일 / Purpose**: 음성 변조 / Voice modulation processing. REST `POST /rest/voice_change`, 15P / 15 P.
 - **필수 입력 / Required input**: `type`.
 
 **입력값 / Parameters**

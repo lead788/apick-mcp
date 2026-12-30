@@ -22,7 +22,7 @@
 
 ### 택배 배송조회 / Parcel tracking lookup
 
-- **하는 일 / Purpose**: 택배 배송조회 / Parcel tracking lookup. REST `POST /rest/parcel_tracking`, 10P / 10 P.
+- **하는 일 / Purpose**: 택배 배송조회 / Parcel tracking lookup. REST `POST /rest/parcel_tracking`, 15P / 15 P.
 - **필수 입력 / Required input**: `carrier`, `trackingNumber`.
 
 **입력값 / Parameters**
@@ -72,7 +72,7 @@
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 1820,
     "pl_id": 1595644
   }

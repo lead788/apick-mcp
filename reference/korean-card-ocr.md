@@ -23,7 +23,7 @@
 
 ### 결제카드 판독 / Payment card reading
 
-- **하는 일 / Purpose**: 결제카드 판독 / Payment card reading. REST `POST /rest/payment_card_ocr`, 15P / 15 P.
+- **하는 일 / Purpose**: 결제카드 판독 / Payment card reading. REST `POST /rest/payment_card_ocr`, 25P / 25 P.
 - **필수 입력 / Required input**: `image`.
 
 **REST 호출 예 / REST example**
@@ -60,7 +60,7 @@ curl -X POST https://apick.app/rest/business_doc_ocr \
   },
   "api": {
     "success": true,
-    "cost": 15,
+    "cost": 25,
     "ms": 1820,
     "pl_id": 108611
   }
@@ -101,7 +101,7 @@ curl -X POST https://apick.app/rest/business_doc_ocr \
 
 ### 사업자 서류 판독 / Business document reading
 
-- **하는 일 / Purpose**: 사업자 서류 판독 / Business document reading. REST `POST /rest/business_doc_ocr`, 20P / 20 P.
+- **하는 일 / Purpose**: 사업자 서류 판독 / Business document reading. REST `POST /rest/business_doc_ocr`, 30P / 30 P.
 - **필수 입력 / Required input**: `image`.
 
 **입력값 / Parameters**
@@ -136,7 +136,7 @@ curl -X POST https://apick.app/rest/business_doc_ocr \
       "공동사업자": "",
       "전자세금계산서전자우편": "user@example.com",
       "발급일자": "2021-06-03",
-      "발급기관": "강남세무서장"
+      "발급기관": "(기관명)"
     },
     "checks": {
       "사업자등록번호_형식": true,
@@ -155,7 +155,7 @@ curl -X POST https://apick.app/rest/business_doc_ocr \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 2310,
     "pl_id": 108611
   }

@@ -27,7 +27,7 @@
 
 ### 경매 주소 역조회 / Court auction lookup by address
 
-- **하는 일 / Purpose**: 경매 주소 역조회 / Court auction lookup by address. REST `POST /rest/court_auction_address`, 30P / 30 P.
+- **하는 일 / Purpose**: 경매 주소 역조회 / Court auction lookup by address. REST `POST /rest/court_auction_address`, 40P / 40 P.
 - **필수 입력 / Required input**: `address`.
 
 **REST 호출 예 / REST example**
@@ -79,7 +79,7 @@ curl -X POST https://apick.app/rest/court_auction_estimate \
   },
   "api": {
     "success": true,
-    "cost": 30,
+    "cost": 40,
     "ms": 180,
     "pl_id": 1000003
   }

@@ -94,7 +94,7 @@ curl -X POST https://apick.app/rest/google_news_search \
 
 ### 뉴스 검색 / News article search
 
-- **하는 일 / Purpose**: 뉴스 검색 / News article search. REST `POST /rest/google_news_search`, 20P / 20 P.
+- **하는 일 / Purpose**: 뉴스 검색 / News article search. REST `POST /rest/google_news_search`, 30P / 30 P.
 - **필수 입력 / Required input**: `keyword`.
 
 **REST 호출 예 / REST example**
@@ -145,7 +145,7 @@ curl -X POST https://apick.app/rest/google_shopping_search \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 6120,
     "pl_id": 1595635
   }
@@ -192,6 +192,7 @@ curl -X POST https://apick.app/rest/google_maps_search \
 | --- | --- | --- | --- | --- |
 | `keyword` | string | 필수 / Required | 검색어 1~200자입니다. 상품명·모델명을 구체적으로 넣을수록 결과가 정확합니다. 예: `무선 이어폰`, `노이즈캔슬링 블루투스 이어폰` | Search query, 1 to 200 characters. The more specific the product or model name, the more accurate the results. Example: `무선 이어폰`, `노이즈캔슬링 블루투스 이어폰` |
 | `page` | integer | 선택 / Optional | 결과 페이지 번호 1~10입니다. 생략하거나 숫자가 아니면 1, 10보다 크면 10으로 조회합니다. 페이지마다 약 20건씩 이어집니다. | Result page number, 1 to 10. If omitted or not a number, 1; above 10 is treated as 10. Each page holds about 20 results in sequence. |
+| `domain` | string | 선택 / Optional | 특정 쇼핑몰 상품만 받으려면 판매처 도메인을 넣습니다. 예: `coupang.com`, `gmarket.co.kr`, `ohou.se`, `musinsa.com`, `kurly.com`. 생략하면 전체 쇼핑몰 결과를 받습니다. 검색 결과에 그 쇼핑몰 상품이 없으면 빈 `items`로 답하며 요금이 차감됩니다. | - |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -243,8 +244,9 @@ curl -X POST https://apick.app/rest/google_maps_search \
 | `data.keyword` | string | 검색에 쓴 검색어입니다(앞뒤 공백 제거). | Search term used (leading and trailing whitespace removed). |
 | `data.last_verified_at` | string | 일시적으로 새 상품을 조회할 수 없어 같은 검색어·페이지의 최근 1시간 이내 상품을 제공할 때만 표시합니다. 가격·순위는 표시된 확인 시각 기준이며 정상 조회 요금이 적용됩니다. | Shown only when new products could not be retrieved temporarily and products from the last hour for the same search term and page are provided. Prices and rankings are as of the displayed check time, and the normal lookup rate applies. |
 | `data.page` | integer | 실제로 조회한 페이지 번호입니다. | Page number actually queried. |
+| `data.domain` | string | domain 필터로 조회했을 때만 표시합니다. 실제로 거른 도메인입니다. | - |
 | `data.count` | integer | items의 개수입니다. | Number of items. |
-| `data.items[]` | array | 상품 목록입니다(최대 40건). 결과가 비어 있으면 빈 배열입니다. | List of products (up to 40). Empty array if there are no results. |
+| `data.items[]` | array | 상품 목록입니다(최대 40건). 결과가 0건이면 빈 배열입니다. | - |
 | `data.items[].rank` | integer | 이 페이지 안에서의 순서(1부터)입니다. | Order within this page (from 1). |
 | `data.items[].title` | string | 상품명입니다(최대 300자). | Product name (up to 300 characters). |
 | `data.items[].price` | string | 표시 가격 문자열입니다. 예: ₩129,000. 숫자로 쓰려면 통화 기호와 쉼표를 지우고 변환하세요. | Displayed price string. e.g. ₩129,000. To use it as a number, strip the currency symbol and commas before converting. |
@@ -365,7 +367,7 @@ curl -X POST https://apick.app/rest/google_rank_check \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {

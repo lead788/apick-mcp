@@ -22,7 +22,7 @@
 
 ### 부정당제재 업체 조회 / Debarred company lookup
 
-- **하는 일 / Purpose**: 부정당제재 업체 조회 / Debarred company lookup. REST `POST /rest/debarred_company`, 10P / 10 P.
+- **하는 일 / Purpose**: 부정당제재 업체 조회 / Debarred company lookup. REST `POST /rest/debarred_company`, 15P / 15 P.
 - **필수 입력 / Required input**: `bizno`.
 
 **입력값 / Parameters**
@@ -45,7 +45,7 @@
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 402,
     "pl_id": 1252137
   }

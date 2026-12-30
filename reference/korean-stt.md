@@ -30,7 +30,7 @@
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
 | `audio` | file | 필수 / Required | 텍스트로 바꿀 음성 파일 한 개입니다(mp3, wmv, wav). | A single audio file to convert to text (mp3, wmv, wav). |
-| `language` | string | 선택 / Optional | 음성의 언어 코드입니다. 생략하면 `ko`입니다. 실제 언어와 다르게 지정하면 결과가 부정확해집니다. | Language code of the audio. Defaults to `ko` if omitted. Specifying a language different from the actual one makes the result inaccurate. |
+| `language` | string | 선택 / Optional | 음성의 언어 코드입니다. 생략하면 `ko`입니다. `auto`는 자동 감지이며, 실제 언어와 다르게 지정하면 결과가 부정확해집니다. | - |
 | `artifact_filter` | string | 선택 / Optional | 무음·음악·잡음 구간에 실제로 말하지 않은 문구가 섞였을 때의 처리입니다. `flag`: 의심 구간에 `suspect: true` 표시, `remove`: 의심 구간을 결과에서 빼고 `text`를 다시 구성. 생략하면 처리하지 않습니다. | Handling of phrases that were not actually spoken but appear in silent, music, or noisy segments. `flag`: mark suspect segments with `suspect: true`; `remove`: drop suspect segments from the result and rebuild `text`. No handling if omitted. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.

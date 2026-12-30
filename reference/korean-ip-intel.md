@@ -68,13 +68,6 @@
     "basis": [
       "traits_clean"
     ],
-    "sources": {
-      "geo": "maxmind",
-      "maxmind": "insights",
-      "privacy": "maxmind_insights",
-      "tor_list": "fresh",
-      "tor_list_fetched_at": "2026-12-03T09:00:00.000Z"
-    },
     "checked_at": "2026-12-03T10:00:00.000Z",
     "cached": false,
     "success": 1
@@ -100,8 +93,8 @@
 | `data.privacy` | object | is_tor·is_vpn·is_proxy·is_hosting·is_relay 불리언입니다. | Booleans is_tor, is_vpn, is_proxy, is_hosting, and is_relay. |
 | `data.confidence` | integer | 판정 근거의 강도(0~100)입니다. 위험도가 아니라 "얼마나 확실한가"입니다. | Strength of the evidence behind the verdict (0 to 100). It is not a risk level but "how certain it is". |
 | `data.basis` | array | 근거 목록입니다. tor_exit_list·traits_vpn·traits_proxy·hosting_network·traits_clean 등입니다. | List of evidence. Such as tor_exit_list, traits_vpn, traits_proxy, hosting_network, and traits_clean. |
-| `data.sources` | object | 판정에 쓴 자료의 상태를 알려 줍니다. tor_list는 fresh·stale·missing 중 하나이고, tor_list_fetched_at은 Tor 출구 목록을 마지막으로 받은 시각(ISO 8601)입니다. 목록이 없으면 null입니다. | Reports the status of the data used for the verdict. tor_list is one of fresh, stale, and missing, and tor_list_fetched_at is the time the Tor exit list was last fetched (ISO 8601). null if there is no list. |
 | `data.checked_at` | string | 조회 시각(ISO 8601)입니다. | Lookup time (ISO 8601). |
+| `data.threat` | object | 위협 이력 요약입니다. listed(현재 등재)·listed_before(과거 포함)·level(위험 등급)·categories(등재 사유 코드)를 줍니다. 이력을 확인하지 못했으면 null이며, 이력이 없다는 뜻이 아닙니다. 자세한 이력은 IP... | - |
 | `data.cached` | boolean | 3일 캐시에서 돌려줬으면 true입니다. | true if the response was served from the 3-day cache. |
 | `data.success` | integer | 1이면 정상 처리되어 과금된 응답입니다. | 1 means a normally processed, charged response. |
 | `data.error` | string | 실패 사유입니다. 이 필드가 있으면 요금 차감 없음. | Failure reason. If this field is present, no charge. |

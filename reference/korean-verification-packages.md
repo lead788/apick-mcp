@@ -12,18 +12,18 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 경력 검증 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 경력 검증 패키지 결과 조회 | (REST 전용 / REST only) | - |
-| 운전직 채용 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 운전직 채용 패키지 결과 조회 | (REST 전용 / REST only) | - |
-| 사업자 대출·정책자금 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 사업자 대출·정책자금 패키지 결과 조회 | (REST 전용 / REST only) | - |
-| 개인회생·파산 신청 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 개인회생·파산 신청 패키지 결과 조회 | (REST 전용 / REST only) | - |
-| 연말정산·종소세 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 연말정산·종소세 패키지 결과 조회 | (REST 전용 / REST only) | - |
-| 폐업 정리 패키지 조회 요청 | (REST 전용 / REST only) | - |
-| 폐업 정리 패키지 결과 조회 | (REST 전용 / REST only) | - |
+| 경력 검증 패키지 조회 요청 | `req_pkg_career_verification` | 경력 검증 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_career_verification에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인 |
+| 경력 검증 패키지 결과 조회 | `get_pkg_career_verification` | req_pkg_career_verification의 transactionId로 승인 상태와 경력 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. re |
+| 운전직 채용 패키지 조회 요청 | `req_pkg_driver_hiring_check` | 운전직 채용 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_driver_hiring_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승 |
+| 운전직 채용 패키지 결과 조회 | `get_pkg_driver_hiring_check` | req_pkg_driver_hiring_check의 transactionId로 승인 상태와 운전직 채용 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. r |
+| 사업자 대출·정책자금 패키지 조회 요청 | `req_pkg_business_loan_check` | 사업자 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_business_loan_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 |
+| 사업자 대출·정책자금 패키지 결과 조회 | `get_pkg_business_loan_check` | req_pkg_business_loan_check의 transactionId로 승인 상태와 사업자 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마 |
+| 개인회생·파산 신청 패키지 조회 요청 | `req_pkg_personal_rehabilitation_check` | 개인회생·파산 신청 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_personal_rehabilitation_check에 transactionId를 전달하세요. 승인 대기 중 인증 |
+| 개인회생·파산 신청 패키지 결과 조회 | `get_pkg_personal_rehabilitation_check` | req_pkg_personal_rehabilitation_check의 transactionId로 승인 상태와 개인회생·파산 신청 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 |
+| 연말정산·종소세 패키지 조회 요청 | `req_pkg_year_end_tax_check` | 연말정산·종소세 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_year_end_tax_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 |
+| 연말정산·종소세 패키지 결과 조회 | `get_pkg_year_end_tax_check` | req_pkg_year_end_tax_check의 transactionId로 승인 상태와 연말정산·종소세 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. |
+| 폐업 정리 패키지 조회 요청 | `req_pkg_business_closure_check` | 폐업 정리 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_business_closure_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 |
+| 폐업 정리 패키지 결과 조회 | `get_pkg_business_closure_check` | req_pkg_business_closure_check의 transactionId로 승인 상태와 폐업 정리 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -60,7 +60,7 @@ curl -X POST https://apick.app/rest/get_pkg_career_verification \
 | `se` | string | 선택 / Optional | 구분 코드. 기본 01. 실측에서 확정한다. | Category code. Default 01. To be confirmed through real measurement. |
 | `fromYm` | string | 선택 / Optional | 조회시작년월 YYYYMM. 기본 올해 1월 | Lookup start year-month YYYYMM. Default January of this year |
 | `toYm` | string | 선택 / Optional | 조회종료년월 YYYYMM. 기본 이번 달 | Lookup end year-month YYYYMM. Default this month |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |
 | `submit_to` | string | 필수 / Required | 제출처 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit submission destination code. If unknown, send 99 (other). |
@@ -217,11 +217,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -244,7 +244,7 @@ _결과 도착 / When the result is ready_
 
 ### 경력 검증 패키지 결과 조회 / Career verification package lookup result
 
-- **하는 일 / Purpose**: 경력 검증 패키지 결과 조회 / Career verification package lookup result. REST `POST /rest/get_pkg_career_verification`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 경력 검증 패키지 결과 조회 / Career verification package lookup result. REST `POST /rest/get_pkg_career_verification`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -321,11 +321,11 @@ curl -X POST https://apick.app/rest/get_pkg_driver_hiring_check \
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -348,7 +348,7 @@ curl -X POST https://apick.app/rest/get_pkg_driver_hiring_check \
 
 ### 운전직 채용 패키지 결과 조회 / Driver hiring package lookup result
 
-- **하는 일 / Purpose**: 운전직 채용 패키지 결과 조회 / Driver hiring package lookup result. REST `POST /rest/get_pkg_driver_hiring_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 운전직 채용 패키지 결과 조회 / Driver hiring package lookup result. REST `POST /rest/get_pkg_driver_hiring_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -391,7 +391,7 @@ curl -X POST https://apick.app/rest/get_pkg_business_loan_check \
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `business_no` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `engl_yn` | string | 선택 / Optional | 영문 증명 여부 Y/N(기본 N) | Whether to issue an English certificate, Y/N (default N) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |
@@ -403,7 +403,7 @@ curl -X POST https://apick.app/rest/get_pkg_business_loan_check \
 | `format` | string | 선택 / Optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) | Response format (pdf=PDF only, json=PDF parsed into JSON, both=both, default both) |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `period` | string | 선택 / Optional | 과세기간(1=1기, 2=2기, all=연간) | Tax period (1=first half, 2=second half, all=full year) |
-| `cert_type` | string | 필수 / Required | 증명 종류(B0006 납세증명서·B0010 해외이주용). 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (B0006 tax payment certificate · B0010 for overseas emigration). For overseas emigration, send submit_to as 06. |
+| `cert_type` | string | 필수 / Required | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (optional; B0006 tax payment certificate, B0010 emigration). Defaults to B0006. For emigration, send submit_to as 06. |
 | `start_month` | string | 선택 / Optional | 수납기간 시작월 2자리(01~12, 생략 시 01) | Payment period start month, 2 digits (01~12, 01 if omitted) |
 | `end_month` | string | 선택 / Optional | 수납기간 종료월 2자리(01~12, 생략 시 12) | Payment period end month, 2 digits (01~12, 12 if omitted) |
 | `itrf_cd` | string | 필수 / Required | 세목 코드 2자리(10 종합소득세·41 부가가치세·99 기타) | 2-digit tax item code (10 comprehensive income tax · 41 value-added tax · 99 other) |
@@ -494,6 +494,31 @@ _결과 도착 / When the result is ready_
         "발급일자": "20250314",
         "성명": "홍길동",
         "발급문서": "JVBERi0xLjQK...",
+        "PDF데이터": {
+          "사용가능": true,
+          "페이지수": 1,
+          "문서제목": "증명서",
+          "항목": {
+            "성명": "홍길동",
+            "발급일": "2026년 1월 2일"
+          },
+          "표": [
+            {
+              "쪽": 1,
+              "열": [
+                "구분",
+                "내용"
+              ],
+              "행": [
+                {
+                  "구분": "1",
+                  "내용": "예시"
+                }
+              ]
+            }
+          ],
+          "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+        },
         "문서파일명": "지방세납세증명서.pdf"
       },
       "socialInsuranceWorkplace": {
@@ -586,11 +611,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -613,7 +638,7 @@ _결과 도착 / When the result is ready_
 
 ### 사업자 대출·정책자금 패키지 결과 조회 / Business loan and policy fund package lookup result
 
-- **하는 일 / Purpose**: 사업자 대출·정책자금 패키지 결과 조회 / Business loan and policy fund package lookup result. REST `POST /rest/get_pkg_business_loan_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 사업자 대출·정책자금 패키지 결과 조회 / Business loan and policy fund package lookup result. REST `POST /rest/get_pkg_business_loan_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -656,7 +681,7 @@ curl -X POST https://apick.app/rest/get_pkg_personal_rehabilitation_check \
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |
 | `submit_to` | string | 필수 / Required | 제출처 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit submission destination code. If unknown, send 99 (other). |
@@ -670,7 +695,7 @@ curl -X POST https://apick.app/rest/get_pkg_personal_rehabilitation_check \
 | `email` | string | 선택 / Optional | 이메일(미입력 시 회원정보) | Email (member information if not entered) |
 | `fax_no` | string | 선택 / Optional | 팩스번호(팩스 발송 시 필수) | Fax number (required when sending by fax) |
 | `format` | string | 선택 / Optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) | Response format (pdf=PDF only, json=PDF parsed into JSON, both=both, default both) |
-| `cert_type` | string | 필수 / Required | 증명 종류(B0006 납세증명서·B0010 해외이주용). 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (B0006 tax payment certificate · B0010 for overseas emigration). For overseas emigration, send submit_to as 06. |
+| `cert_type` | string | 필수 / Required | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (optional; B0006 tax payment certificate, B0010 emigration). Defaults to B0006. For emigration, send submit_to as 06. |
 | `start_month` | string | 선택 / Optional | 수납기간 시작월 2자리(01~12, 생략 시 01) | Payment period start month, 2 digits (01~12, 01 if omitted) |
 | `end_month` | string | 선택 / Optional | 수납기간 종료월 2자리(01~12, 생략 시 12) | Payment period end month, 2 digits (01~12, 12 if omitted) |
 | `itrf_cd` | string | 필수 / Required | 세목 코드 2자리(10 종합소득세·41 부가가치세·99 기타) | 2-digit tax item code (10 comprehensive income tax · 41 value-added tax · 99 other) |
@@ -732,11 +757,11 @@ curl -X POST https://apick.app/rest/get_pkg_personal_rehabilitation_check \
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -759,7 +784,7 @@ curl -X POST https://apick.app/rest/get_pkg_personal_rehabilitation_check \
 
 ### 개인회생·파산 신청 패키지 결과 조회 / Personal rehabilitation and bankruptcy filing package lookup result
 
-- **하는 일 / Purpose**: 개인회생·파산 신청 패키지 결과 조회 / Personal rehabilitation and bankruptcy filing package lookup result. REST `POST /rest/get_pkg_personal_rehabilitation_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 개인회생·파산 신청 패키지 결과 조회 / Personal rehabilitation and bankruptcy filing package lookup result. REST `POST /rest/get_pkg_personal_rehabilitation_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -803,7 +828,7 @@ curl -X POST https://apick.app/rest/get_pkg_year_end_tax_check \
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
 | `incomeYears` | string | 선택 / Optional | 조회 연수(1~5). 기본 1 | Number of years to look up (1~5). Default 1 |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `years` | string | 선택 / Optional | 조회 연수(1~5). 기본 1 | Number of years to look up (1~5). Default 1 |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |
@@ -852,11 +877,11 @@ curl -X POST https://apick.app/rest/get_pkg_year_end_tax_check \
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -879,7 +904,7 @@ curl -X POST https://apick.app/rest/get_pkg_year_end_tax_check \
 
 ### 연말정산·종소세 패키지 결과 조회 / Year-end tax settlement and income tax package lookup result
 
-- **하는 일 / Purpose**: 연말정산·종소세 패키지 결과 조회 / Year-end tax settlement and income tax package lookup result. REST `POST /rest/get_pkg_year_end_tax_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연말정산·종소세 패키지 결과 조회 / Year-end tax settlement and income tax package lookup result. REST `POST /rest/get_pkg_year_end_tax_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -922,7 +947,7 @@ curl -X POST https://apick.app/rest/get_pkg_business_closure_check \
 | `phone` | string | 필수 / Required | 본인 명의 휴대폰 번호(숫자만) | Mobile phone number in the user's own name (digits only) |
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `business_no` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `engl_yn` | string | 선택 / Optional | 영문 증명 여부 Y/N(기본 N) | Whether to issue an English certificate, Y/N (default N) |
 | `use_purpose` | string | 필수 / Required | 사용용도 코드 2자리. 모르면 99(기타)를 보냅니다. | 2-digit purpose-of-use code. If unknown, send 99 (other). |
@@ -935,7 +960,7 @@ curl -X POST https://apick.app/rest/get_pkg_business_closure_check \
 | `years` | string | 선택 / Optional | 조회 연수(1~10). 기본 1 | Number of years to query (1 to 10). Default 1 |
 | `year` | string | 필수 / Required | 귀속연도 4자리(최근 5년) | Attribution year, 4 digits (last 5 years) |
 | `period` | string | 선택 / Optional | 과세기간(1=1기, 2=2기, all=연간) | Tax period (1=first half, 2=second half, all=full year) |
-| `cert_type` | string | 필수 / Required | 증명 종류(B0006 납세증명서·B0010 해외이주용). 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (B0006 tax payment certificate · B0010 for overseas emigration). For overseas emigration, send submit_to as 06. |
+| `cert_type` | string | 필수 / Required | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. | Certificate type (optional; B0006 tax payment certificate, B0010 emigration). Defaults to B0006. For emigration, send submit_to as 06. |
 | `start_month` | string | 선택 / Optional | 수납기간 시작월 2자리(01~12, 생략 시 01) | Payment period start month, 2 digits (01~12, 01 if omitted) |
 | `end_month` | string | 선택 / Optional | 수납기간 종료월 2자리(01~12, 생략 시 12) | Payment period end month, 2 digits (01~12, 12 if omitted) |
 | `itrf_cd` | string | 필수 / Required | 세목 코드 2자리(10 종합소득세·41 부가가치세·99 기타) | 2-digit tax item code (10 comprehensive income tax · 41 value-added tax · 99 other) |
@@ -1107,11 +1132,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1134,7 +1159,7 @@ _결과 도착 / When the result is ready_
 
 ### 폐업 정리 패키지 결과 조회 / Business closure cleanup package lookup result
 
-- **하는 일 / Purpose**: 폐업 정리 패키지 결과 조회 / Business closure cleanup package lookup result. REST `POST /rest/get_pkg_business_closure_check`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 폐업 정리 패키지 결과 조회 / Business closure cleanup package lookup result. REST `POST /rest/get_pkg_business_closure_check`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

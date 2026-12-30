@@ -23,7 +23,7 @@
 
 ### 주민등록증 항목 추출 / ID card field extraction
 
-- **하는 일 / Purpose**: 주민등록증 항목 추출 / ID card field extraction. REST `POST /rest/ocr_identi1`, 12P / 12 P.
+- **하는 일 / Purpose**: 주민등록증 항목 추출 / ID card field extraction. REST `POST /rest/ocr_identi1`, 20P / 20 P.
 - **필수 입력 / Required input**: `image`.
 
 **REST 호출 예 / REST example**
@@ -49,14 +49,15 @@ curl -X POST https://apick.app/rest/ocr_identi2 \
       "name": "홍길동",
       "rrn1": "900101",
       "rrn2": "1234567",
-      "date": "20230101"
+      "date": "20230101",
+      "address": "서울특별시 중구 세종대로 110"
     },
     "raw_text": "주민등록증\n홍길동(洪吉洞)\n******-*******\n서울특별시 중구 세종대로 110\n2023.1.1.\n서울특별시 중구청장",
     "success": 1
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 568,
     "pl_id": 328
   }
@@ -71,6 +72,7 @@ curl -X POST https://apick.app/rest/ocr_identi2 \
 | `data.result.rrn1` | string | 주민등록번호 앞 6자리입니다. | First 6 digits of the resident registration number. |
 | `data.result.rrn2` | string | 주민등록번호 뒤 7자리입니다. | Last 7 digits of the resident registration number. |
 | `data.result.date` | string | 발급일자 YYYYMMDD입니다. | Issue date YYYYMMDD. |
+| `data.result.address` | string | 신분증에 찍힌 주소입니다. 예: 서울특별시 중구 세종대로 110. 주소가 나오지 않으면(앞면만 촬영) null입니다. | Address printed on the ID. Example: 서울특별시 중구 세종대로 110. null if no address appears (only the front was photographed). |
 | `data.raw_text` | string | 이미지에서 읽은 전체 텍스트입니다. 항목이 null일 때 직접 확인하는 용도로 씁니다. | Full text read from the image. Use it to check directly when an item is null. |
 | `data.success` | integer | 1이면 판독 성공(과금)입니다. | 1 means reading succeeded (charged). |
 | `api.cost` | integer | 차감된 포인트입니다. 실패하면 0입니다. | Points charged. 0 on failure. |
@@ -78,7 +80,7 @@ curl -X POST https://apick.app/rest/ocr_identi2 \
 
 ### 운전면허증 항목 추출 / Driver's license field extraction
 
-- **하는 일 / Purpose**: 운전면허증 항목 추출 / Driver's license field extraction. REST `POST /rest/ocr_identi2`, 12P / 12 P.
+- **하는 일 / Purpose**: 운전면허증 항목 추출 / Driver's license field extraction. REST `POST /rest/ocr_identi2`, 20P / 20 P.
 - **필수 입력 / Required input**: `image`.
 
 **입력값 / Parameters**
@@ -103,14 +105,15 @@ curl -X POST https://apick.app/rest/ocr_identi2 \
       "licen_no1": "23",
       "licen_no2": "123456",
       "licen_no3": "01",
-      "ghost_num": "A1B2C3"
+      "ghost_num": "A1B2C3",
+      "address": "제주특별자치도 제주시 애월읍 소길남길 132-1"
     },
     "raw_text": "자동차운전면허증\n11-23-123456-01\n홍길동\n******-*******\n…",
     "success": 1
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 729,
     "pl_id": 329
   }
@@ -132,6 +135,7 @@ curl -X POST https://apick.app/rest/ocr_identi2 \
 | `data.result.licen_no2` | string | 면허번호 셋째 묶음(6자리)입니다. | Third group of the license number (6 digits). |
 | `data.result.licen_no3` | string | 면허번호 넷째 묶음(2자리)입니다. | Fourth group of the license number (2 digits). |
 | `data.result.ghost_num` | string | 면허증 사진 아래의 암호일련번호(영문·숫자 6자리 내외)입니다. 운전면허 진위확인에 함께 씁니다. | Encrypted serial number below the license photo (about 6 letters/digits). Used together for driver's license verification. |
+| `data.result.address` | string | 운전면허증에 찍힌 주소입니다. 예: 제주특별자치도 제주시 애월읍 소길남길 132-1. 주소가 나오지 않으면 null입니다. | Address printed on the driver's license. Example: 제주특별자치도 제주시 애월읍 소길남길 132-1. null if no address appears. |
 | `data.raw_text` | string | 이미지에서 읽은 전체 텍스트입니다. 항목이 null일 때 직접 확인하는 용도로 씁니다. | Full text read from the image. Use it to check directly when an item is null. |
 | `data.success` | integer | 1이면 판독 성공(과금)입니다. | 1 means reading succeeded (charged). |
 | `api.cost` | integer | 차감된 포인트입니다. 실패하면 0입니다. | Points charged. 0 on failure. |

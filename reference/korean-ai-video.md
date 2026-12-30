@@ -69,7 +69,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "7f7e43f578cd459db04696416435c789",
     "status": "waiting",
-    "model": "seedance",
+    "model": "MODEL_ID",
     "mode": "text",
     "version": "2.5",
     "tier": "standard",
@@ -94,7 +94,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "7f7e43f578cd459db04696416435c789",
-    "model": "seedance",
+    "model": "MODEL_ID",
     "version": "2.5",
     "mode": "text",
     "tier": "standard",
@@ -195,7 +195,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
     "status": "waiting",
-    "model": "veo",
+    "model": "MODEL_ID",
     "mode": "text",
     "version": "3.1",
     "tier": "standard",
@@ -220,7 +220,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
-    "model": "veo",
+    "model": "MODEL_ID",
     "version": "3.1",
     "mode": "text",
     "tier": "standard",
@@ -322,7 +322,7 @@ _접수 직후 / Right after the request_
   "data": {
     "job_id": "9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f",
     "status": "waiting",
-    "model": "kling",
+    "model": "MODEL_ID",
     "mode": "image",
     "version": "3.0",
     "tier": "std",
@@ -347,7 +347,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f",
-    "model": "kling",
+    "model": "MODEL_ID",
     "version": "3.0",
     "mode": "image",
     "tier": "std",
@@ -420,14 +420,14 @@ curl "https://apick.app/rest/MODEL/jobs/JOB_ID/result" \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
     "status": "waiting",
-    "model": "veo",
+    "model": "MODEL_ID",
     "mode": "text",
     "version": "3.1",
     "tier": "standard",
@@ -452,7 +452,7 @@ _다른 경우 / Another case_
 {
   "data": {
     "job_id": "a1b2c3d4e5f647a8b9c0d1e2f3a4b5c6",
-    "model": "veo",
+    "model": "MODEL_ID",
     "version": "3.1",
     "mode": "text",
     "tier": "standard",

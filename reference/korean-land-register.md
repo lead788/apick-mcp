@@ -12,8 +12,8 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 토지대장 조회 요청 | (REST 전용 / REST only) | - |
-| 토지대장 결과 조회 | (REST 전용 / REST only) | - |
+| 토지대장 조회 요청 | `req_land_register` | 토지(임야)대장 등본 발급을 접수합니다. 이용자 본인인증 없이 접수하므로 이름·생년월일·휴대전화번호는 받지 않습니다. 접수 과금이 발생하므로 입력값을 사용자에게 확인한 뒤 호출하세요. 응답의 transactionId 를 저장하고 1~2분 뒤 get_land_register에 전달하세요. 같은 대상을 반복 접수하지 마세요. |
+| 토지대장 결과 조회 | `get_land_register` | req_land_register의 transactionId로 토지(임야)대장 등본 발급 결과를 조회합니다. COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -23,7 +23,7 @@
 
 ### 토지대장 조회 요청 / Land register lookup request
 
-- **하는 일 / Purpose**: 토지대장 조회 요청 / Land register lookup request. REST `POST /rest/req_land_register`, 100P / 100 P.
+- **하는 일 / Purpose**: 토지대장 조회 요청 / Land register lookup request. REST `POST /rest/req_land_register`, 80P / 80 P.
 - **필수 입력 / Required input**: `address`.
 
 **REST 호출 예 / REST example**
@@ -66,7 +66,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 100,
+    "cost": 80,
     "ms": 1284,
     "pl_id": 4902
   }
@@ -97,8 +97,32 @@ _결과 도착 / When the result is ready_
       "landRegisterDoc": {
         "문서확인번호": "ABCD-EFGH-IJKL",
         "발급일자": "20250314",
-        "성명": "홍길동",
         "발급문서": "JVBERi0xLjQK...",
+        "PDF데이터": {
+          "사용가능": true,
+          "페이지수": 1,
+          "문서제목": "증명서",
+          "항목": {
+            "성명": "홍길동",
+            "발급일": "2026년 1월 2일"
+          },
+          "표": [
+            {
+              "쪽": 1,
+              "열": [
+                "구분",
+                "내용"
+              ],
+              "행": [
+                {
+                  "구분": "1",
+                  "내용": "예시"
+                }
+              ]
+            }
+          ],
+          "텍스트": "문서확인번호 0000-0000-0000-0000 ..."
+        },
         "문서파일명": "토지대장.pdf"
       }
     },
@@ -145,7 +169,7 @@ _결과 도착 / When the result is ready_
 
 ### 토지대장 결과 조회 / Land register lookup result
 
-- **하는 일 / Purpose**: 토지대장 결과 조회 / Land register lookup result. REST `POST /rest/get_land_register`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 토지대장 결과 조회 / Land register lookup result. REST `POST /rest/get_land_register`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

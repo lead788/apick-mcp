@@ -22,7 +22,7 @@
 
 ### URL 마크다운 변환 / URL to Markdown conversion
 
-- **하는 일 / Purpose**: URL 마크다운 변환 / URL to Markdown conversion. REST `POST /rest/url_to_markdown`, 15P / 15 P.
+- **하는 일 / Purpose**: URL 마크다운 변환 / URL to Markdown conversion. REST `POST /rest/url_to_markdown`, 25P / 25 P.
 - **필수 입력 / Required input**: `url`.
 
 **입력값 / Parameters**
@@ -70,7 +70,7 @@
   },
   "api": {
     "success": true,
-    "cost": 15,
+    "cost": 25,
     "ms": 4321,
     "pl_id": 50232
   }

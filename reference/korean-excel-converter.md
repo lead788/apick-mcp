@@ -23,7 +23,7 @@
 
 ### JSON 데이터 엑셀 변환 / JSON data to Excel conversion
 
-- **하는 일 / Purpose**: JSON 데이터 엑셀 변환 / JSON data to Excel conversion. REST `POST /rest/json_to_excel`, 10P / 10 P.
+- **하는 일 / Purpose**: JSON 데이터 엑셀 변환 / JSON data to Excel conversion. REST `POST /rest/json_to_excel`, 15P / 15 P.
 - **필수 입력 / Required input**: `data_list`.
 
 **REST 호출 예 / REST example**
@@ -61,7 +61,7 @@ curl -X POST https://apick.app/rest/base64_to_image \
 
 ### base64 이미지 변환 / Base64 to image conversion
 
-- **하는 일 / Purpose**: base64 이미지 변환 / Base64 to image conversion. REST `POST /rest/base64_to_image`, 10P / 10 P.
+- **하는 일 / Purpose**: base64 이미지 변환 / Base64 to image conversion. REST `POST /rest/base64_to_image`, 15P / 15 P.
 - **필수 입력 / Required input**: `base64`.
 
 **입력값 / Parameters**

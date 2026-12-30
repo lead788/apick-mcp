@@ -23,7 +23,7 @@
 
 ### 침수차 여부 조회 / Flooded vehicle status lookup
 
-- **하는 일 / Purpose**: 침수차 여부 조회 / Flooded vehicle status lookup. REST `POST /rest/get_car_flooding`, 20P / 20 P.
+- **하는 일 / Purpose**: 침수차 여부 조회 / Flooded vehicle status lookup. REST `POST /rest/get_car_flooding`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -53,7 +53,7 @@ curl -X POST https://apick.app/rest/get_car_scrap \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 156,
     "pl_id": 8417706
   }
@@ -74,7 +74,7 @@ curl -X POST https://apick.app/rest/get_car_scrap \
 
 ### 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup
 
-- **하는 일 / Purpose**: 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup. REST `POST /rest/get_car_scrap`, 20P / 20 P.
+- **하는 일 / Purpose**: 폐차·사고 처리 여부 조회 / Vehicle scrap and accident status lookup. REST `POST /rest/get_car_scrap`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -95,7 +95,7 @@ curl -X POST https://apick.app/rest/get_car_scrap \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 156,
     "pl_id": 8417706
   }

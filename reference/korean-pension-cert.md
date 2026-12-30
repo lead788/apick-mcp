@@ -13,17 +13,17 @@
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
 | 연금 통합 조회 요청 | `req_nps_bundle` | 국민연금 통합조회를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 증명 3종을 차례로 발급합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 연금 통합 결과 조회 | `get_nps_bundle` | req_nps_bundle의 transactionId로 승인 상태와 국민연금 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 증명마다 result.npsJoin |
+| 연금 통합 결과 조회 | `get_nps_bundle` | req_nps_bundle의 transactionId로 승인 상태와 국민연금 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode |
 | 연금 가입자 가입증명 조회 요청 | `req_nps_join_cert` | 국민연금 가입자 가입증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_join_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 연금 가입자 가입증명 결과 조회 | `get_nps_join_cert` | req_nps_join_cert의 transactionId로 승인 상태와 국민연금 가입자 가입증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result.np |
+| 연금 가입자 가입증명 결과 조회 | `get_nps_join_cert` | req_nps_join_cert의 transactionId로 승인 상태와 국민연금 가입자 가입증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, |
 | 연금 가입자증명서 조회 요청 | `req_nps_member_cert` | 국민연금 가입자증명서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_member_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 연금 가입자증명서 결과 조회 | `get_nps_member_cert` | req_nps_member_cert의 transactionId로 승인 상태와 국민연금 가입자증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result.np |
+| 연금 가입자증명서 결과 조회 | `get_nps_member_cert` | req_nps_member_cert의 transactionId로 승인 상태와 국민연금 가입자증명서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, |
 | 연금보험료 납부확인서 조회 요청 | `req_nps_paid_cert` | 국민연금보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_paid_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 연금보험료 납부확인서 결과 조회 | `get_nps_paid_cert` | req_nps_paid_cert의 transactionId로 승인 상태와 국민연금보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result.np |
+| 연금보험료 납부확인서 결과 조회 | `get_nps_paid_cert` | req_nps_paid_cert의 transactionId로 승인 상태와 국민연금보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, |
 | 연금 소득공제용 납부확인서 조회 요청 | `req_nps_deduction_cert` | 국민연금 소득공제용 납부확인서를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_deduction_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 연금 소득공제용 납부확인서 결과 조회 | `get_nps_deduction_cert` | req_nps_deduction_cert의 transactionId로 승인 상태와 국민연금 소득공제용 납부확인서 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 resu |
+| 연금 소득공제용 납부확인서 결과 조회 | `get_nps_deduction_cert` | req_nps_deduction_cert의 transactionId로 승인 상태와 국민연금 소득공제용 납부확인서 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 st |
 | 연금보험료 미납증명 조회 요청 | `req_nps_contribution_unpaid_cert` | 국민연금보험료 미납증명 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nps_contribution_unpaid_cert에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 연금보험료 미납증명 결과 조회 | `get_nps_contribution_unpaid_cert` | req_nps_contribution_unpaid_cert의 transactionId로 승인 상태와 국민연금보험료 미납증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. |
+| 연금보험료 미납증명 결과 조회 | `get_nps_contribution_unpaid_cert` | req_nps_contribution_unpaid_cert의 transactionId로 승인 상태와 국민연금보험료 미납증명 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvai |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -142,8 +142,8 @@ _결과 도착 / When the result is ready_
           "시작": "2022",
           "끝": "2026"
         },
-        "신청인": "",
-        "생년월일": "",
+        "신청인": "홍길동",
+        "생년월일": "950101",
         "연도별내역": [
           {
             "발급연도": "2026",
@@ -206,11 +206,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -233,7 +233,7 @@ _결과 도착 / When the result is ready_
 
 ### 연금 통합 결과 조회 / Pension combined lookup result
 
-- **하는 일 / Purpose**: 연금 통합 결과 조회 / Pension combined lookup result. REST `POST /rest/get_nps_bundle`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연금 통합 결과 조회 / Pension combined lookup result. REST `POST /rest/get_nps_bundle`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -339,7 +339,9 @@ _결과 도착 / When the result is ready_
             "가입자구분": "사업장가입자"
           }
         ],
-        "사업장목록": []
+        "사업장목록": [
+          "12345678901"
+        ]
       }
     },
     "message": "인증이 완료되었습니다.",
@@ -358,11 +360,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -385,7 +387,7 @@ _결과 도착 / When the result is ready_
 
 ### 연금 가입자 가입증명 결과 조회 / Pension member enrollment certificate lookup result
 
-- **하는 일 / Purpose**: 연금 가입자 가입증명 결과 조회 / Pension member enrollment certificate lookup result. REST `POST /rest/get_nps_join_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연금 가입자 가입증명 결과 조회 / Pension member enrollment certificate lookup result. REST `POST /rest/get_nps_join_cert`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -483,10 +485,10 @@ _결과 도착 / When the result is ready_
     "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
     "result": {
       "npsMemberCert": {
-        "최초취득일": "",
-        "현재가입자종류": "",
-        "현재최종취득일": "",
-        "발급사유": "",
+        "최초취득일": "1998-04-01",
+        "현재가입자종류": "사업장가입자",
+        "현재최종취득일": "2021-03-01",
+        "발급사유": "개인 확인용",
         "가입기간있음": true
       }
     },
@@ -506,11 +508,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -533,7 +535,7 @@ _결과 도착 / When the result is ready_
 
 ### 연금 가입자증명서 결과 조회 / Pension member certificate lookup result
 
-- **하는 일 / Purpose**: 연금 가입자증명서 결과 조회 / Pension member certificate lookup result. REST `POST /rest/get_nps_member_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연금 가입자증명서 결과 조회 / Pension member certificate lookup result. REST `POST /rest/get_nps_member_cert`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -637,7 +639,9 @@ _결과 도착 / When the result is ready_
           "시작": "1988",
           "끝": "2026"
         },
-        "사업장목록": [],
+        "사업장목록": [
+          "12345678901"
+        ],
         "연도별": [
           {
             "연도": "2025",
@@ -666,11 +670,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -693,7 +697,7 @@ _결과 도착 / When the result is ready_
 
 ### 연금보험료 납부확인서 결과 조회 / Pension premium payment confirmation lookup result
 
-- **하는 일 / Purpose**: 연금보험료 납부확인서 결과 조회 / Pension premium payment confirmation lookup result. REST `POST /rest/get_nps_paid_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연금보험료 납부확인서 결과 조회 / Pension premium payment confirmation lookup result. REST `POST /rest/get_nps_paid_cert`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -791,8 +795,8 @@ _결과 도착 / When the result is ready_
           "시작": "2022",
           "끝": "2026"
         },
-        "신청인": "",
-        "생년월일": "",
+        "신청인": "홍길동",
+        "생년월일": "950101",
         "연도별내역": [
           {
             "발급연도": "2026",
@@ -822,11 +826,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -849,7 +853,7 @@ _결과 도착 / When the result is ready_
 
 ### 연금 소득공제용 납부확인서 결과 조회 / Pension payment confirmation for income deduction lookup result
 
-- **하는 일 / Purpose**: 연금 소득공제용 납부확인서 결과 조회 / Pension payment confirmation for income deduction lookup result. REST `POST /rest/get_nps_deduction_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연금 소득공제용 납부확인서 결과 조회 / Pension payment confirmation for income deduction lookup result. REST `POST /rest/get_nps_deduction_cert`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -946,7 +950,7 @@ _결과 도착 / When the result is ready_
     "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
     "result": {
       "npsContributionUnpaidCert": {
-        "미납여부": "",
+        "미납여부": "미납 없음",
         "미납월수": 0,
         "미납금액": 0,
         "납부할수없는보험료": 0,
@@ -977,11 +981,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1004,7 +1008,7 @@ _결과 도착 / When the result is ready_
 
 ### 연금보험료 미납증명 결과 조회 / Pension premium unpaid certificate lookup result
 
-- **하는 일 / Purpose**: 연금보험료 미납증명 결과 조회 / Pension premium unpaid certificate lookup result. REST `POST /rest/get_nps_contribution_unpaid_cert`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 연금보험료 미납증명 결과 조회 / Pension premium unpaid certificate lookup result. REST `POST /rest/get_nps_contribution_unpaid_cert`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

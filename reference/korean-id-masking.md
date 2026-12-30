@@ -301,7 +301,7 @@ curl -X POST https://apick.app/rest/hide_rrn \
 
 ### 주민등록번호 마스킹 / Resident number masking
 
-- **하는 일 / Purpose**: 주민등록번호 마스킹 / Resident number masking. REST `POST /rest/hide_rrn`, 20P / 20 P.
+- **하는 일 / Purpose**: 주민등록번호 마스킹 / Resident number masking. REST `POST /rest/hide_rrn`, 30P / 30 P.
 - **필수 입력 / Required input**: `image`, `type`.
 
 **입력값 / Parameters**

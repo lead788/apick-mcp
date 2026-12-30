@@ -53,8 +53,41 @@ curl -X POST https://apick.app/rest/naver_rank \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 20,
@@ -86,8 +119,41 @@ curl -X POST https://apick.app/rest/naver_rank \
     "markdown": "# 본문 ...",
     "metadata": {
       "description": "설명",
-      "lang": "ko"
-    }
+      "lang": "ko",
+      "og": {
+        "title": "제목"
+      }
+    },
+    "sections": [
+      {
+        "heading": "제목",
+        "level": 1,
+        "text": "본문 ..."
+      }
+    ],
+    "tables": [
+      {
+        "caption": "",
+        "rows": [
+          [
+            "항목",
+            "값"
+          ]
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "action": "/search",
+        "method": "get",
+        "fields": [
+          {
+            "name": "q",
+            "type": "search"
+          }
+        ]
+      }
+    ]
   },
   "api": {
     "cost": 30,

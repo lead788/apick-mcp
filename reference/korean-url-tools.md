@@ -23,7 +23,7 @@
 
 ### 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates
 
-- **하는 일 / Purpose**: 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates. REST `POST /rest/web_capture_extract`, 20P / 20 P.
+- **하는 일 / Purpose**: 웹페이지 캡처+텍스트 좌표 / Web page capture with text coordinates. REST `POST /rest/web_capture_extract`, 30P / 30 P.
 - **필수 입력 / Required input**: `url`.
 
 **REST 호출 예 / REST example**
@@ -87,7 +87,7 @@ curl -X POST https://apick.app/rest/url_similarity \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 6120,
     "pl_id": 50233
   }
@@ -123,7 +123,7 @@ curl -X POST https://apick.app/rest/url_similarity \
 
 ### URL 유사도 비교 / URL similarity comparison
 
-- **하는 일 / Purpose**: URL 유사도 비교 / URL similarity comparison. REST `POST /rest/url_similarity`, 10P / 10 P.
+- **하는 일 / Purpose**: URL 유사도 비교 / URL similarity comparison. REST `POST /rest/url_similarity`, 15P / 15 P.
 - **필수 입력 / Required input**: `url1`, `url2`.
 
 **입력값 / Parameters**
@@ -145,7 +145,7 @@ curl -X POST https://apick.app/rest/url_similarity \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 4125,
     "pl_id": 99911
   }

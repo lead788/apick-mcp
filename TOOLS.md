@@ -2,10 +2,10 @@
 
 자동차등록원부 등본의 PDF·본문·차대번호는 REST 또는 `apick-api` SDK로 받습니다. 이 상품에는 전용 MCP 도구가 없습니다. The vehicle register is available through REST or the SDK. Read `data.result.vehicleRegisterDoc.문서내용` for the text and optional VIN.
 
-**922 tools** in the combined `all` server: 921 domain tools across **9 domain servers** plus `find_tools`.
-통합 서버 `all` 에 **Tool 922개**: 분야별 서버 9개의 Tool 921개와 `find_tools`.
+**1037 tools** in the combined `all` server: 1036 domain tools across **9 domain servers** plus `find_tools`.
+통합 서버 `all` 에 **Tool 1037개**: 분야별 서버 9개의 Tool 1036개와 `find_tools`.
 
-5.44.1 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-922)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
+5.46.0 계약 기준입니다. 맨 아래 [전체 Tool 목록](#complete-inventory--전체-tool-목록-1037)에 모든 Tool 이 있습니다. 실제 연결한 서버의 현재 제공 목록은 `tools/list`로 확인하세요. Current availability is returned by `tools/list` on the connected server.
 
 
 
@@ -18,20 +18,20 @@ Endpoint pattern: `https://apick.app/mcp/{server}` — connect to `all` for ever
 
 | Server 서버 | Endpoint | Tools | Coverage 범위 |
 | --- | --- | --- | --- |
-| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 695 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
+| [Business & Commerce · 사업자 · 커머스](#business) | `/mcp/business` | 827 | 사업자·법인 조회, 택배 배송조회, 부동산 실거래가, 차량 이력, 건축물대장·토지대장 발급, 등기부 AI 권리분석·변동 모니터링, 간편인증 데이터 조회·가족관계·주민등록·세무 증빙서류 발급·전자세금계산서, 이메일 위험 일괄 검사, 유효성 검사. |
 | [Identity Verification · 신분증 진위확인 · 마스킹](#identity) | `/mcp/identity` | 16 | 주민등록증·운전면허증·여권·외국인등록증 진위확인, 실명확인, 개인정보 마스킹. |
 | [OCR · OCR 문자인식](#ocr) | `/mcp/ocr` | 8 | 이미지 텍스트 추출, 신분증 항목 추출, 사업자 서류 판독. |
 | [Finance · 금융 · 계좌확인](#finance) | `/mcp/finance` | 7 | 계좌 예금주 실명조회, 1원 인증, 암호화폐 통합 시세·김치프리미엄, 월평균·연평균 환율. |
 | [Web Data · 웹 데이터](#web-data) | `/mcp/web-data` | 27 | 페이지 Markdown·링크·메타·PDF, 사이트맵·URL 지도, 구조화 추출·변경 감지·가격 추적, 검색·크롤·배치 동기 수집. |
-| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 89 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막·영상 정보·썸네일), 인스타그램·X(프로필·게시물), 아마존·쿠팡 상품, 링크드인(회사·채용공고). |
+| [Web & Search · 웹 · 검색](#web) | `/mcp/web` | 72 | 도메인·IP 조회, WHOIS, 웹페이지 조회, URL→Markdown 변환, 페이지 캡처·텍스트 좌표, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 쿠팡 상품. |
 | [File Conversion · 파일 변환 · 워터마크](#convert) | `/mcp/convert` | 63 | 한글·워드·엑셀·PPT·PDF·이미지 파일 변환, 문서 Markdown 변환, 서식 문서 작성·목록·미리보기·AI 채우기, 음성인식(STT), 비동기 TTS, 워터마크. |
 | [Vision · 이미지 · 영상 분석](#vision) | `/mcp/vision` | 8 | 얼굴 검출, 얼굴 유사도 비교, 이미지 유사도, 유해이미지 판별, 영상 추출. |
 | [AI & LLM · AI · LLM](#ai) | `/mcp/ai` | 35 | LLM 챗, 텍스트 도구, 이미지 생성·편집·대량 작업, 비동기 영상 생성. |
-| **All 통합** | `/mcp/all` | **922** | 아래 전부 + [`find_tools`](#find-tools) |
+| **All 통합** | `/mcp/all` | **1037** | 아래 전부 + [`find_tools`](#find-tools) |
 
-<details><summary><b>All 922 MCP tool names / 전체 MCP Tool 이름</b></summary>
+<details><summary><b>All 1037 MCP tool names / 전체 MCP Tool 이름</b></summary>
 
-Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `registry_pdf_parse` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `building_std_value` · `house_market_value` · `property_trade_cases` · `app_reviews` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_cadastral_map` · `get_cadastral_map` · `req_forest_map` · `get_forest_map` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `req_pkg_healthcare_check` · `get_pkg_healthcare_check` · `req_pkg_vat_filing_check` · `get_pkg_vat_filing_check` · `req_pkg_franchise_sales_check` · `get_pkg_franchise_sales_check` · `req_pkg_counterparty_docs_check` · `get_pkg_counterparty_docs_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `biz_bulk_match` · `biz_address_history` · `biz_workforce` · `biz_bid_profile` · `biz_change_feed` · `biz_data_file` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_vehicle_total_check` · `pkg_realestate_total_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup` · `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle` · `req_kb_account_list` · `get_kb_account_list` · `req_kb_transaction_history` · `get_kb_transaction_history` · `req_kb_biz_account_list` · `get_kb_biz_account_list` · `req_kb_biz_transaction_history` · `get_kb_biz_transaction_history` · `req_ibk_account_list` · `get_ibk_account_list` · `req_ibk_transaction_history` · `get_ibk_transaction_history` · `req_ibk_biz_account_list` · `get_ibk_biz_account_list` · `req_ibk_biz_transaction_history` · `get_ibk_biz_transaction_history` · `req_hana_account_list` · `get_hana_account_list` · `req_hana_transaction_history` · `get_hana_transaction_history` · `req_hana_biz_account_list` · `get_hana_biz_account_list` · `req_hana_biz_transaction_history` · `get_hana_biz_transaction_history` · `req_nh_account_list` · `get_nh_account_list` · `req_nh_transaction_history` · `get_nh_transaction_history` · `req_kb_account_detail` · `get_kb_account_detail` · `req_kb_biz_account_detail` · `get_kb_biz_account_detail` · `req_ibk_account_detail` · `get_ibk_account_detail` · `req_ibk_biz_account_detail` · `get_ibk_biz_account_detail` · `req_hana_account_detail` · `get_hana_account_detail` · `req_hana_biz_account_detail` · `get_hana_biz_account_detail` · `req_nh_account_detail` · `get_nh_account_detail` · `req_kb_transfer_limit` · `get_kb_transfer_limit` · `req_kb_biz_transfer_limit` · `get_kb_biz_transfer_limit` · `req_ibk_transfer_limit` · `get_ibk_transfer_limit` · `req_ibk_biz_transfer_limit` · `get_ibk_biz_transfer_limit` · `req_hana_transfer_limit` · `get_hana_transfer_limit` · `req_hana_biz_transfer_limit` · `get_hana_biz_transfer_limit` · `req_nh_transfer_limit` · `get_nh_transfer_limit` · `req_kb_passbook_copy` · `get_kb_passbook_copy` · `req_kb_biz_passbook_copy` · `get_kb_biz_passbook_copy` · `req_ibk_passbook_copy` · `get_ibk_passbook_copy` · `req_ibk_biz_passbook_copy` · `get_ibk_biz_passbook_copy` · `req_hana_passbook_copy` · `get_hana_passbook_copy` · `req_hana_biz_passbook_copy` · `get_hana_biz_passbook_copy` · `req_nh_passbook_copy` · `get_nh_passbook_copy` · `req_kb_bank_bundle` · `get_kb_bank_bundle` · `req_kb_biz_bank_bundle` · `get_kb_biz_bank_bundle` · `req_ibk_bank_bundle` · `get_ibk_bank_bundle` · `req_ibk_biz_bank_bundle` · `get_ibk_biz_bank_bundle` · `req_hana_bank_bundle` · `get_hana_bank_bundle` · `req_hana_biz_bank_bundle` · `get_hana_biz_bank_bundle` · `req_shinhan_biz_account_list` · `get_shinhan_biz_account_list` · `req_shinhan_biz_transaction_history` · `get_shinhan_biz_transaction_history` · `req_shinhan_biz_account_detail` · `get_shinhan_biz_account_detail` · `req_shinhan_biz_passbook_copy` · `get_shinhan_biz_passbook_copy` · `req_shinhan_biz_bank_bundle` · `get_shinhan_biz_bank_bundle` · `req_nh_bank_bundle` · `get_nh_bank_bundle` · `req_shinhan_biz_transfer_limit` · `get_shinhan_biz_transfer_limit` · `req_woori_biz_transfer_limit` · `get_woori_biz_transfer_limit` · `req_nh_biz_transfer_limit` · `get_nh_biz_transfer_limit` · `req_hana_biz_card_limit` · `get_hana_biz_card_limit` · `req_woori_biz_card_limit` · `get_woori_biz_card_limit` · `req_shinhan_biz_card_limit` · `get_shinhan_biz_card_limit` · `req_woori_biz_account_list` · `get_woori_biz_account_list` · `req_woori_biz_transaction_history` · `get_woori_biz_transaction_history` · `req_woori_biz_account_detail` · `get_woori_biz_account_detail` · `req_nh_biz_account_list` · `get_nh_biz_account_list` · `req_nh_biz_transaction_history` · `get_nh_biz_transaction_history` · `req_kbcard_biz_card_list` · `get_kbcard_biz_card_list` · `req_kbcard_biz_card_limit` · `get_kbcard_biz_card_limit` · `req_kbcard_biz_card_detail` · `get_kbcard_biz_card_detail` · `req_kbcard_biz_transaction_history` · `get_kbcard_biz_transaction_history` · `req_kbcard_biz_transaction_detail` · `get_kbcard_biz_transaction_detail` · `req_kbcard_biz_statement` · `get_kbcard_biz_statement` · `req_kbcard_biz_next_payment` · `get_kbcard_biz_next_payment` · `req_kbcard_biz_overdue` · `get_kbcard_biz_overdue` · `req_kbcard_biz_monthly_usage` · `get_kbcard_biz_monthly_usage` · `req_kbcard_biz_slip_history` · `get_kbcard_biz_slip_history` · `req_hana_biz_card_list` · `get_hana_biz_card_list` · `req_hana_biz_card_transaction_history` · `get_hana_biz_card_transaction_history` · `req_shinhan_biz_card_list` · `get_shinhan_biz_card_list` · `req_shinhan_biz_card_transaction_history` · `get_shinhan_biz_card_transaction_history` · `req_woori_biz_card_list` · `get_woori_biz_card_list` · `req_ibk_biz_card_list` · `get_ibk_biz_card_list` · `req_ibk_biz_card_limit` · `get_ibk_biz_card_limit` · `req_ibk_biz_card_transaction_history` · `get_ibk_biz_card_transaction_history` · `req_ibk_biz_card_transaction_detail` · `get_ibk_biz_card_transaction_detail` · `req_ibk_biz_monthly_usage` · `get_ibk_biz_monthly_usage` · `req_ibk_biz_next_payment` · `get_ibk_biz_next_payment` · `req_ibk_biz_statement` · `get_ibk_biz_statement` · `req_ibk_biz_overdue` · `get_ibk_biz_overdue` · `req_ibk_biz_slip_history` · `get_ibk_biz_slip_history` · `req_ibk_biz_transit_history` · `get_ibk_biz_transit_history`
+Business`biz_detail` · `venture_biz_info` · `ecommerce_registration` · `land_rt_price` · `req_pccc` · `get_pccc` · `get_car_flooding` · `get_car_scrap` · `vehicle_model_info` · `vehicle_catalog` · `vehicle_parts` · `vehicle_part` · `vehicle_vin` · `vehicle_maintenance_kit` · `vehicle_part_fit` · `vehicle_emission` · `vehicle_recall` · `hipass_unpaid` · `vehicle_tax_calc` · `parcel_tracking` · `parcel_tracking_auto` · `check_email_valid` · `email_risk_batch` · `check_phone_valid` · `check_spam_number` · `holiday_info` · `search_juso` · `info` · `bid_notice` · `bid_award` · `debarred_company` · `dart_disclosure` · `dart_company` · `dart_financials` · `dart_financial_trend` · `dart_ownership` · `dart_company_report` · `corp_finance` · `rtms_trade` · `rtms_rent` · `public_price` · `land_info` · `bldrgst` · `court_auction` · `court_auction_search` · `court_auction_changes` · `court_auction_address` · `court_auction_estimate` · `court_auction_stats` · `court_auction_market` · `court_auction_rights` · `court_auction_report` · `court_auction_ai` · `court_auction_bid_calc` · `court_auction_batch` · `court_auction_brief` · `court_auction_recommend` · `court_auction_compare` · `court_auction_investment` · `court_auction_market_report` · `registry_doc_verify` · `registry_pdf_parse` · `geocode` · `tax_cert_verify` · `tax_invoice_third_party_check` · `std_price_commercial` · `building_std_value` · `house_market_value` · `property_trade_cases` · `geo_standardize` · `geo_batch_geocode` · `geo_reverse` · `geo_address_search` · `geo_place_search` · `geo_admin_code` · `geo_compare_address` · `geo_measure` · `geo_geojson_analyze` · `geo_address_quality` · `geo_address_autocomplete` · `geo_district_boundary` · `geo_neighborhood` · `geo_site_score` · `geo_address_cleanup` · `lease_safety_check` · `counterparty_compliance_report` · `req_cash_receipt_deduction` · `get_cash_receipt_deduction` · `req_tax_return_history` · `get_tax_return_history` · `req_employment` · `get_employment` · `req_personal_income` · `get_personal_income` · `req_nps_join_history` · `get_nps_join_history` · `req_nps_deduction_cert` · `get_nps_deduction_cert` · `req_nps_career_history` · `get_nps_career_history` · `req_nps_join_cert` · `get_nps_join_cert` · `req_nps_career_cert` · `get_nps_career_cert` · `req_nps_lump_sum_cert` · `get_nps_lump_sum_cert` · `req_nps_rehabilitation_cert` · `get_nps_rehabilitation_cert` · `req_nps_pension_tax_cert` · `get_nps_pension_tax_cert` · `req_nps_pension_payment_cert` · `get_nps_pension_payment_cert` · `req_nps_member_cert` · `get_nps_member_cert` · `req_nps_paid_cert` · `get_nps_paid_cert` · `req_nps_contribution_unpaid_cert` · `get_nps_contribution_unpaid_cert` · `req_driving_license` · `get_driving_license` · `req_health_checkup` · `get_health_checkup` · `req_income_cert_bundle` · `get_income_cert_bundle` · `req_business_cert_bundle` · `get_business_cert_bundle` · `req_nps_bundle` · `get_nps_bundle` · `req_hometax_bundle` · `get_hometax_bundle` · `req_hometax_biz_bundle` · `get_hometax_biz_bundle` · `req_efine_bundle` · `get_efine_bundle` · `req_building_register` · `get_building_register` · `req_efine_penalty_points` · `get_efine_penalty_points` · `req_efine_muin_list` · `get_efine_muin_list` · `req_family_cert_basic` · `get_family_cert_basic` · `req_family_cert_family` · `get_family_cert_family` · `req_family_cert_marriage` · `get_family_cert_marriage` · `req_family_cert_basic_detail` · `get_family_cert_basic_detail` · `req_family_cert_family_detail` · `get_family_cert_family_detail` · `req_family_cert_marriage_detail` · `get_family_cert_marriage_detail` · `req_family_cert_adoption` · `get_family_cert_adoption` · `req_family_cert_adoption_detail` · `get_family_cert_adoption_detail` · `req_family_cert_full_adoption` · `get_family_cert_full_adoption` · `req_family_cert_full_adoption_detail` · `get_family_cert_full_adoption_detail` · `req_nhis_payment_certificate` · `get_nhis_payment_certificate` · `req_efine_license_info` · `get_efine_license_info` · `req_efine_license_suspension` · `get_efine_license_suspension` · `req_efine_license_incapacity` · `get_efine_license_incapacity` · `req_efine_international_license` · `get_efine_international_license` · `req_efine_fine_unpaid` · `get_efine_fine_unpaid` · `req_efine_fine_paid` · `get_efine_fine_paid` · `req_efine_penalty_unpaid` · `get_efine_penalty_unpaid` · `req_efine_penalty_paid` · `get_efine_penalty_paid` · `req_efine_violation_check` · `get_efine_violation_check` · `req_efine_accident_confirm` · `get_efine_accident_confirm` · `req_cash_receipt_issue` · `get_cash_receipt_issue` · `req_cash_receipt_cancel` · `get_cash_receipt_cancel` · `req_cash_receipt_amend` · `get_cash_receipt_amend` · `req_cash_receipt_list` · `get_cash_receipt_list` · `req_income_by_payer` · `get_income_by_payer` · `req_income_data_check` · `get_income_data_check` · `req_withholding_submit_history` · `get_withholding_submit_history` · `req_wage_income_statement` · `get_wage_income_statement` · `req_tax_payment_history` · `get_tax_payment_history` · `req_local_tax_payment` · `get_local_tax_payment` · `req_police_penalty` · `get_police_penalty` · `req_mortgage_loan` · `get_mortgage_loan` · `req_housing_refund_balance` · `get_housing_refund_balance` · `req_housing_pension_balance` · `get_housing_pension_balance` · `req_housing_loan_stage` · `get_housing_loan_stage` · `req_mortgage_application` · `get_mortgage_application` · `req_parking_fine_target` · `get_parking_fine_target` · `req_confirm_verify` · `get_confirm_verify` · `req_power_bill` · `get_power_bill` · `req_employment_insurance_burden` · `get_employment_insurance_burden` · `req_gwangju_water_bill` · `get_gwangju_water_bill` · `req_tech_cert_verify` · `get_tech_cert_verify` · `req_social_insurance_workplace` · `get_social_insurance_workplace` · `req_nhis_premium_status` · `get_nhis_premium_status` · `req_nhis_premium_arrears_check` · `get_nhis_premium_arrears_check` · `req_accident_free_7y` · `get_accident_free_7y` · `req_franchise_sales_total` · `get_franchise_sales_total` · `req_biz_purchase_total` · `get_biz_purchase_total` · `req_consumer_usage_total` · `get_consumer_usage_total` · `req_standard_pay_history` · `get_standard_pay_history` · `req_passport_status` · `get_passport_status` · `req_passport_history` · `get_passport_history` · `req_military_service_cert` · `get_military_service_cert` · `req_vehicle_register_doc` · `get_vehicle_register_doc` · `req_vehicle_owner_verify` · `get_vehicle_owner_verify` · `req_driving_license_valid` · `get_driving_license_valid` · `req_vehicle_status_check` · `get_vehicle_status_check` · `req_vehicle_commercial_check` · `get_vehicle_commercial_check` · `req_vehicle_vin_match` · `get_vehicle_vin_match` · `req_vehicle_inspection_due` · `get_vehicle_inspection_due` · `req_vehicle_lien_check` · `get_vehicle_lien_check` · `req_vehicle_tax_check` · `get_vehicle_tax_check` · `req_vehicle_insurance_check` · `get_vehicle_insurance_check` · `req_vehicle_tuning_check` · `get_vehicle_tuning_check` · `req_vehicle_total_loss_check` · `get_vehicle_total_loss_check` · `req_local_tax_arrears_check` · `get_local_tax_arrears_check` · `req_landlord_tax_arrears_check` · `get_landlord_tax_arrears_check` · `req_building_owner_match` · `get_building_owner_match` · `req_driver_career_cert` · `get_driver_career_cert` · `req_local_tax_clearance_cert` · `get_local_tax_clearance_cert` · `req_immigration_fact_cert` · `get_immigration_fact_cert` · `req_building_register_cho` · `get_building_register_cho` · `req_land_register` · `get_land_register` · `req_cadastral_map` · `get_cadastral_map` · `req_forest_map` · `get_forest_map` · `req_tax_return_pdf` · `get_tax_return_pdf` · `req_income_amount_cert` · `get_income_amount_cert` · `req_pension_credit_cert` · `get_pension_credit_cert` · `req_business_registration_cert` · `get_business_registration_cert` · `req_vat_tax_base_cert` · `get_vat_tax_base_cert` · `req_financial_statement_cert` · `get_financial_statement_cert` · `req_fact_cert` · `get_fact_cert` · `req_tax_clearance_cert` · `get_tax_clearance_cert` · `req_closure_cert` · `get_closure_cert` · `req_resident_registration` · `get_resident_registration` · `req_resident_registration_cho` · `get_resident_registration_cho` · `req_business_sales` · `get_business_sales` · `req_business_purchase` · `get_business_purchase` · `req_etax_sales_list` · `get_etax_sales_list` · `req_etax_purchase_list` · `get_etax_purchase_list` · `req_etax_sales_summary` · `get_etax_sales_summary` · `req_etax_purchase_summary` · `get_etax_purchase_summary` · `req_etax_stats` · `get_etax_stats` · `req_etax_client_list` · `get_etax_client_list` · `req_etax_item_list` · `get_etax_item_list` · `req_etax_issue` · `get_etax_issue` · `req_etax_amend` · `get_etax_amend` · `req_etax_status` · `get_etax_status` · `req_vehicle_history` · `get_vehicle_history` · `req_income_bundle` · `get_income_bundle` · `req_tax_bundle` · `get_tax_bundle` · `req_housing_bundle` · `get_housing_bundle` · `req_license_bundle` · `get_license_bundle` · `req_nhis_bundle` · `get_nhis_bundle` · `req_family_cert_bundle` · `get_family_cert_bundle` · `req_nps_cert_bundle` · `get_nps_cert_bundle` · `req_nps_insolvency_bundle` · `get_nps_insolvency_bundle` · `req_gov24_bundle` · `get_gov24_bundle` · `req_pkg_driver_hiring_check` · `get_pkg_driver_hiring_check` · `req_pkg_career_verification` · `get_pkg_career_verification` · `req_pkg_year_end_tax_check` · `get_pkg_year_end_tax_check` · `req_pkg_personal_rehabilitation_check` · `get_pkg_personal_rehabilitation_check` · `req_pkg_business_loan_check` · `get_pkg_business_loan_check` · `req_pkg_business_closure_check` · `get_pkg_business_closure_check` · `req_pkg_rental_eligibility_check` · `get_pkg_rental_eligibility_check` · `req_pkg_traffic_accident_check` · `get_pkg_traffic_accident_check` · `req_pkg_healthcare_check` · `get_pkg_healthcare_check` · `req_pkg_vat_filing_check` · `get_pkg_vat_filing_check` · `req_pkg_franchise_sales_check` · `get_pkg_franchise_sales_check` · `req_pkg_counterparty_docs_check` · `get_pkg_counterparty_docs_check` · `registry_realestate_search` · `registry_corporate_search` · `registry_realestate_jobs_create` · `registry_corporate_jobs_create` · `kras_report_jobs_create` · `kras_report_jobs_status` · `registry_risk` · `kras_report_jobs_pdf` · `registry_case_status` · `sanctions_screening` · `registry_ai_analysis` · `registry_realestate_ai` · `court_auction_rights_ai_request` · `court_auction_rights_ai_result` · `court_auction_total_ai_request` · `court_auction_total_ai_result` · `iros_monitor_register` · `iros_monitor_status` · `iros_monitor_changed` · `iros_monitor_list` · `biz_search` · `biz_search_marketing` · `biz_search_mobile` · `biz_search_email` · `biz_search_seller` · `biz_search_fresh` · `biz_search_closed` · `biz_search_food` · `biz_search_cafe` · `biz_search_medical` · `biz_search_beauty` · `biz_search_academy` · `biz_search_factory` · `biz_search_it` · `biz_search_construction` · `biz_search_realty` · `biz_search_region` · `biz_search_nearby` · `biz_search_scale` · `biz_search_finance` · `biz_search_venture` · `biz_search_procurement` · `biz_search_stats` · `biz_package_lead` · `biz_package_company` · `biz_package_region` · `biz_bulk_match` · `biz_address_history` · `biz_workforce` · `biz_bid_profile` · `biz_change_feed` · `biz_data_file` · `court_auction_photos` · `court_auction_docs` · `court_auction_appraisal` · `court_auction_appraisal_status` · `court_auction_docs_status` · `court_auction_jobs_status` · `geo_intel_population` · `geo_intel_household` · `geo_intel_company` · `geo_intel_boundary` · `geo_intel_transcoord` · `geo_intel_reverse` · `geo_intel_living_pop` · `geo_intel_living_pop_district` · `geo_intel_est_sales` · `geo_intel_subway_flow` · `biz_density` · `biz_industry_mix` · `biz_open_close` · `biz_competitors` · `biz_vacancy_scan` · `biz_status_lookup` · `biz_survival_stats` · `biz_compare` · `biz_heat_grid` · `biz_new_stores` · `auction_location_brief` · `building_use_check` · `registry_owner_match` · `registry_secured_rights` · `registry_restrictions` · `vehicle_flood_check` · `vehicle_recall_check` · `debarred_check` · `pkg_used_car_check` · `pkg_vehicle_total_check` · `pkg_realestate_total_check` · `pkg_jeonse_registry_check` · `registry_trust_check` · `registry_shared_ownership` · `building_age_check` · `biz_active_check` · `biz_ceo_match` · `pkg_partner_onboarding` · `pkg_sale_registry_check` · `building_area_check` · `land_zoning_check` · `building_seismic_check` · `building_parking_elevator_check` · `account_holder_match` · `building_profile_autofill` · `biz_invoice_ready` · `biz_registry_summary` · `biz_monthly_sales_estimate` · `web_page_diff_check` · `jeonse_ratio_check` · `biz_density_check` · `vin_decode_check` · `tire_size_match` · `webhook_signature_verify` · `business_doc_valid` · `doc_struct_ready` · `doc_schema_extract` · `contract_clause_extract` · `text_translate` · `text_embedding` · `apt_price_trend` · `seoul_poptime_report` · `seoul_pop_compare` · `seoul_pop_trend` · `geo_age_structure` · `geo_extinction_index` · `seoul_subway_crowd_check` · `seoul_pop_evening_check` · `biz_open_close_check` · `biz_survival_check` · `biz_vacancy_check` · `biz_status_check` · `biz_area_compare` · `biz_new_stores_check` · `toll_fare` · `charging_station` · `fuel_price` · `corp_outline_lookup` · `biz_license_lookup` · `bid_contract_lookup` · `business_basic_bundle` · `company_bid_bundle` · `corporate_disclosure_bundle` · `doc_verify_bundle` · `address_geo_bundle` · `address_realestate_bundle` · `realestate_bundle` · `vehicle_identity_bundle` · `req_kb_account_list` · `get_kb_account_list` · `req_kb_transaction_history` · `get_kb_transaction_history` · `req_kb_biz_account_list` · `get_kb_biz_account_list` · `req_kb_biz_transaction_history` · `get_kb_biz_transaction_history` · `req_ibk_account_list` · `get_ibk_account_list` · `req_ibk_transaction_history` · `get_ibk_transaction_history` · `req_ibk_biz_account_list` · `get_ibk_biz_account_list` · `req_ibk_biz_transaction_history` · `get_ibk_biz_transaction_history` · `req_hana_account_list` · `get_hana_account_list` · `req_hana_transaction_history` · `get_hana_transaction_history` · `req_hana_biz_account_list` · `get_hana_biz_account_list` · `req_hana_biz_transaction_history` · `get_hana_biz_transaction_history` · `req_nh_account_list` · `get_nh_account_list` · `req_nh_transaction_history` · `get_nh_transaction_history` · `req_kb_account_detail` · `get_kb_account_detail` · `req_kb_biz_account_detail` · `get_kb_biz_account_detail` · `req_ibk_account_detail` · `get_ibk_account_detail` · `req_ibk_biz_account_detail` · `get_ibk_biz_account_detail` · `req_hana_account_detail` · `get_hana_account_detail` · `req_hana_biz_account_detail` · `get_hana_biz_account_detail` · `req_nh_account_detail` · `get_nh_account_detail` · `req_kb_transfer_limit` · `get_kb_transfer_limit` · `req_kb_biz_transfer_limit` · `get_kb_biz_transfer_limit` · `req_ibk_transfer_limit` · `get_ibk_transfer_limit` · `req_ibk_biz_transfer_limit` · `get_ibk_biz_transfer_limit` · `req_hana_transfer_limit` · `get_hana_transfer_limit` · `req_hana_biz_transfer_limit` · `get_hana_biz_transfer_limit` · `req_nh_transfer_limit` · `get_nh_transfer_limit` · `req_kb_passbook_copy` · `get_kb_passbook_copy` · `req_kb_biz_passbook_copy` · `get_kb_biz_passbook_copy` · `req_ibk_passbook_copy` · `get_ibk_passbook_copy` · `req_ibk_biz_passbook_copy` · `get_ibk_biz_passbook_copy` · `req_hana_passbook_copy` · `get_hana_passbook_copy` · `req_hana_biz_passbook_copy` · `get_hana_biz_passbook_copy` · `req_nh_passbook_copy` · `get_nh_passbook_copy` · `req_kb_bank_bundle` · `get_kb_bank_bundle` · `req_kb_biz_bank_bundle` · `get_kb_biz_bank_bundle` · `req_ibk_bank_bundle` · `get_ibk_bank_bundle` · `req_ibk_biz_bank_bundle` · `get_ibk_biz_bank_bundle` · `req_hana_bank_bundle` · `get_hana_bank_bundle` · `req_hana_biz_bank_bundle` · `get_hana_biz_bank_bundle` · `req_shinhan_biz_account_list` · `get_shinhan_biz_account_list` · `req_shinhan_biz_transaction_history` · `get_shinhan_biz_transaction_history` · `req_shinhan_biz_account_detail` · `get_shinhan_biz_account_detail` · `req_shinhan_biz_passbook_copy` · `get_shinhan_biz_passbook_copy` · `req_shinhan_biz_bank_bundle` · `get_shinhan_biz_bank_bundle` · `req_nh_bank_bundle` · `get_nh_bank_bundle` · `req_shinhan_biz_transfer_limit` · `get_shinhan_biz_transfer_limit` · `req_woori_biz_transfer_limit` · `get_woori_biz_transfer_limit` · `req_nh_biz_transfer_limit` · `get_nh_biz_transfer_limit` · `req_hana_biz_card_limit` · `get_hana_biz_card_limit` · `req_woori_biz_card_limit` · `get_woori_biz_card_limit` · `req_shinhan_biz_card_limit` · `get_shinhan_biz_card_limit` · `req_woori_biz_account_list` · `get_woori_biz_account_list` · `req_woori_biz_transaction_history` · `get_woori_biz_transaction_history` · `req_woori_biz_account_detail` · `get_woori_biz_account_detail` · `req_nh_biz_account_list` · `get_nh_biz_account_list` · `req_nh_biz_transaction_history` · `get_nh_biz_transaction_history` · `req_kbcard_biz_card_list` · `get_kbcard_biz_card_list` · `req_kbcard_biz_card_limit` · `get_kbcard_biz_card_limit` · `req_kbcard_biz_card_detail` · `get_kbcard_biz_card_detail` · `req_kbcard_biz_transaction_history` · `get_kbcard_biz_transaction_history` · `req_kbcard_biz_transaction_detail` · `get_kbcard_biz_transaction_detail` · `req_kbcard_biz_statement` · `get_kbcard_biz_statement` · `req_kbcard_biz_next_payment` · `get_kbcard_biz_next_payment` · `req_kbcard_biz_overdue` · `get_kbcard_biz_overdue` · `req_kbcard_biz_monthly_usage` · `get_kbcard_biz_monthly_usage` · `req_kbcard_biz_slip_history` · `get_kbcard_biz_slip_history` · `req_hana_biz_card_list` · `get_hana_biz_card_list` · `req_hana_biz_card_transaction_history` · `get_hana_biz_card_transaction_history` · `req_shinhan_biz_card_list` · `get_shinhan_biz_card_list` · `req_shinhan_biz_card_transaction_history` · `get_shinhan_biz_card_transaction_history` · `req_woori_biz_card_list` · `get_woori_biz_card_list` · `req_ibk_biz_card_list` · `get_ibk_biz_card_list` · `req_ibk_biz_card_limit` · `get_ibk_biz_card_limit` · `req_ibk_biz_card_transaction_history` · `get_ibk_biz_card_transaction_history` · `req_ibk_biz_card_transaction_detail` · `get_ibk_biz_card_transaction_detail` · `req_ibk_biz_monthly_usage` · `get_ibk_biz_monthly_usage` · `req_ibk_biz_next_payment` · `get_ibk_biz_next_payment` · `req_ibk_biz_statement` · `get_ibk_biz_statement` · `req_ibk_biz_overdue` · `get_ibk_biz_overdue` · `req_ibk_biz_slip_history` · `get_ibk_biz_slip_history` · `req_ibk_biz_transit_history` · `get_ibk_biz_transit_history` · `scourt_case` · `req_hanacard_biz_statement` · `get_hanacard_biz_statement` · `req_hanacard_biz_next_payment` · `get_hanacard_biz_next_payment` · `req_hanacard_biz_overdue` · `get_hanacard_biz_overdue` · `req_hanacard_biz_monthly_usage` · `get_hanacard_biz_monthly_usage` · `req_hanacard_biz_slip_history` · `get_hanacard_biz_slip_history` · `req_shinhancard_biz_statement` · `get_shinhancard_biz_statement` · `req_shinhancard_biz_next_payment` · `get_shinhancard_biz_next_payment` · `req_shinhancard_biz_overdue` · `get_shinhancard_biz_overdue` · `req_shinhancard_biz_monthly_usage` · `get_shinhancard_biz_monthly_usage` · `req_shinhancard_biz_slip_history` · `get_shinhancard_biz_slip_history` · `req_lottecard_biz_statement` · `get_lottecard_biz_statement` · `req_lottecard_biz_next_payment` · `get_lottecard_biz_next_payment` · `req_lottecard_biz_overdue` · `get_lottecard_biz_overdue` · `req_lottecard_biz_monthly_usage` · `get_lottecard_biz_monthly_usage` · `req_lottecard_biz_slip_history` · `get_lottecard_biz_slip_history` · `req_wooricard_biz_statement` · `get_wooricard_biz_statement` · `req_wooricard_biz_next_payment` · `get_wooricard_biz_next_payment` · `req_wooricard_biz_overdue` · `get_wooricard_biz_overdue` · `req_wooricard_biz_monthly_usage` · `get_wooricard_biz_monthly_usage` · `req_wooricard_biz_slip_history` · `get_wooricard_biz_slip_history` · `req_nhcard_biz_statement` · `get_nhcard_biz_statement` · `req_nhcard_biz_next_payment` · `get_nhcard_biz_next_payment` · `req_nhcard_biz_overdue` · `get_nhcard_biz_overdue` · `req_nhcard_biz_monthly_usage` · `get_nhcard_biz_monthly_usage` · `req_nhcard_biz_slip_history` · `get_nhcard_biz_slip_history` · `req_hanacard_biz_transaction_detail` · `get_hanacard_biz_transaction_detail` · `req_shinhancard_biz_transaction_detail` · `get_shinhancard_biz_transaction_detail` · `req_lottecard_biz_transaction_detail` · `get_lottecard_biz_transaction_detail` · `req_wooricard_biz_transaction_detail` · `get_wooricard_biz_transaction_detail` · `req_nhcard_biz_transaction_detail` · `get_nhcard_biz_transaction_detail` · `req_bccard_biz_transaction_detail` · `get_bccard_biz_transaction_detail` · `req_wetax_history` · `get_wetax_history` · `req_bccard_biz_card_limit` · `get_bccard_biz_card_limit` · `req_shinhancard_biz_card_limit` · `get_shinhancard_biz_card_limit` · `req_hanacard_biz_card_limit` · `get_hanacard_biz_card_limit` · `req_lottecard_biz_card_list` · `get_lottecard_biz_card_list` · `req_lottecard_biz_transaction_history` · `get_lottecard_biz_transaction_history` · `req_lottecard_biz_card_limit` · `get_lottecard_biz_card_limit` · `req_wooricard_biz_card_list` · `get_wooricard_biz_card_list` · `req_wooricard_biz_transaction_history` · `get_wooricard_biz_transaction_history` · `req_wooricard_biz_card_limit` · `get_wooricard_biz_card_limit` · `req_nhcard_biz_card_list` · `get_nhcard_biz_card_list` · `req_nhcard_biz_transaction_history` · `get_nhcard_biz_transaction_history` · `req_nhcard_biz_card_limit` · `get_nhcard_biz_card_limit` · `req_nh_biz_account_detail` · `get_nh_biz_account_detail` · `req_nh_biz_passbook_copy` · `get_nh_biz_passbook_copy` · `req_woori_biz_passbook_copy` · `get_woori_biz_passbook_copy` · `req_nh_biz_foreign_account_list` · `get_nh_biz_foreign_account_list` · `req_nh_biz_loan_account_list` · `get_nh_biz_loan_account_list` · `req_woori_biz_foreign_account_list` · `get_woori_biz_foreign_account_list` · `req_woori_biz_loan_account_list` · `get_woori_biz_loan_account_list` · `req_nh_biz_bank_bundle` · `get_nh_biz_bank_bundle` · `req_woori_biz_bank_bundle` · `get_woori_biz_bank_bundle` · `req_bccard_biz_card_list` · `get_bccard_biz_card_list` · `req_bccard_biz_transaction_history` · `get_bccard_biz_transaction_history` · `req_shinhancard_biz_card_list` · `get_shinhancard_biz_card_list` · `req_shinhancard_biz_transaction_history` · `get_shinhancard_biz_transaction_history` · `req_hanacard_biz_card_list` · `get_hanacard_biz_card_list` · `req_hanacard_biz_transaction_history` · `get_hanacard_biz_transaction_history` · `req_pkg_corporate_loan_check` · `get_pkg_corporate_loan_check` · `req_pkg_phone_sale_check` · `get_pkg_phone_sale_check` · `req_pkg_phone_recycle_check` · `get_pkg_phone_recycle_check` · `req_pkg_rental_customer_check` · `get_pkg_rental_customer_check` · `req_pkg_rental_install_check` · `get_pkg_rental_install_check` · `req_pkg_seller_onboarding_check` · `get_pkg_seller_onboarding_check` · `req_pkg_rental_biz_check` · `get_pkg_rental_biz_check`
 
 Identity`identi_card1` · `identi_card2` · `identi_card3` · `identi_card4` · `identi_card5` · `identi_card_image1` · `identi_card_image2` · `identi_card_image3` · `identi_card_image4` · `identi_card_image5` · `name_rrn_auth` · `hide_rrn` · `identity_document_residence_card` · `identity_document_passport` · `identity_document_id_card` · `identity_document_driver_license`
 
@@ -39,7 +39,7 @@ OCR`ocr` · `business_doc_ocr` · `payment_card_ocr` · `ocr_identi1` · `ocr_id
 
 Finance`transfer_1won` · `account_realname` · `bank_code` · `crypto_market` · `exchange_rate` · `loan_interest_rate` · `intl_interest_rate`
 
-Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `crawl_youtube` · `youtube_search` · `youtube_playlist` · `youtube_channel` · `youtube_hashtag` · `youtube_comments` · `youtube_metadata` · `youtube_thumbnail` · `youtube_subtitle_list` · `youtube_subtitle` · `instagram_profile` · `instagram_post` · `amazon_product` · `x_profile` · `x_post` · `coupang_product` · `linkedin_company` · `linkedin_job` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news` · `ip_geo_basic` · `ip_geo_detail` · `ip_asn` · `ip_isp` · `ip_domain` · `ip_connection_type` · `ip_network` · `ip_geo_confidence` · `ip_eu_check` · `ip_company` · `ip_vpn_check` · `ip_proxy_check` · `ip_hosting_check` · `ip_tor_check` · `ip_anonymous` · `ip_risk_score` · `ip_region_policy` · `ip_bot_likelihood` · `threat_ip_check` · `threat_wallet_check` · `threat_phone_check` · `ip_geo_batch` · `ip_threat` · `ip_threat_bulk` · `ip_threat_feed` · `threat_ip_list`
+Web`nslookup` · `reverse_ip` · `location` · `ip_intel` · `ip_history` · `whois` · `url_html` · `url_screenshot` · `url_similarity` · `google_search` · `google_image_search` · `google_news_search` · `google_shopping_search` · `google_maps_search` · `google_rank_check` · `google_lens_search` · `coupang_product` · `url_to_markdown` · `web_capture_extract` · `web_scrape` · `web_reader` · `web_map` · `web_links` · `web_metadata` · `web_sitemap` · `web_parse_pdf` · `web_diff` · `web_extract` · `web_site_search` · `web_search` · `web_crawl` · `web_batch_scrape` · `web_llmstxt` · `web_research` · `price_watch` · `naver_rank` · `job_postings` · `hiring_signal` · `subsidy_program` · `company_news` · `used_car_price` · `car_market_trend` · `apt_school` · `commercial_zone` · `auction_insight` · `realestate_news` · `ip_geo_basic` · `ip_geo_detail` · `ip_asn` · `ip_isp` · `ip_domain` · `ip_connection_type` · `ip_network` · `ip_geo_confidence` · `ip_eu_check` · `ip_company` · `ip_vpn_check` · `ip_proxy_check` · `ip_hosting_check` · `ip_tor_check` · `ip_anonymous` · `ip_risk_score` · `ip_region_policy` · `ip_bot_likelihood` · `threat_ip_check` · `threat_wallet_check` · `threat_phone_check` · `ip_geo_batch` · `ip_threat` · `ip_threat_bulk` · `ip_threat_feed` · `threat_ip_list`
 
 Convert`stt` · `tts_jobs_create` · `tts_gemini_create` · `tts_gemini_voices` · `tts_openai_create` · `tts_openai_voices` · `tts_options` · `tts_quote` · `tts_jobs_status` · `tts_jobs_cancel` · `tts_jobs_result` · `tts_jobs_subtitles` · `voice_change` · `face_blur` · `pdf_to_docx` · `pdf_to_image` · `pdf_merge` · `html_to_pdf` · `docx_to_pdf` · `hwp_to_pdf` · `file_convert` · `file_to_markdown` · `json_to_excel` · `base64_to_image` · `set_watermark` · `get_watermark` · `draw_watermark_pdf` · `draw_watermark_image` · `remove_watermark_image` · `remove_watermark_pdf` · `remove_watermark_video` · `form_document` · `form_list` · `form_fields` · `form_preview` · `form_bundle` · `form_ai_fill` · `document_create` · `document_list` · `document_get` · `document_update` · `document_delete` · `document_ai_write` · `document_quote` · `document_download` · `document_quota` · `document_template` · `document_templates` · `document_assist` · `document_review` · `document_attachment_list` · `document_attachment_add` · `document_attachment_remove` · `document_download_bundle` · `document_download_pdf` · `document_workflow_quote` · `document_workflow_start` · `document_workflow_get` · `document_workflow_answer` · `document_workflow_apply` · `document_workflow_cancel` · `document_verify` · `document_finalize`
 
@@ -197,7 +197,7 @@ Call the recommended tool afterwards with your API key as usual. 추천받은 To
 
 ## Business & Commerce · 사업자 · 커머스
 
-`https://apick.app/mcp/business` — 695 tools
+`https://apick.app/mcp/business` — 827 tools
 
 Korean business registry, corporate credit, parcel tracking, real-estate prices, vehicle history, and input validation.
 
@@ -244,7 +244,6 @@ Korean business registry, corporate credit, parcel tracking, real-estate prices,
 | [`court_auction_changes`](#court-auction-changes) | 법원 경매 신규·변경 피드 | — |
 | [`registry_doc_verify`](#registry-doc-verify) | 등기·증명서 발급확인 | `issue_no` |
 | [`registry_pdf_parse`](#registry-pdf-parse) | 등기부등본 PDF 분석 | `pdf_url` |
-| [`app_reviews`](#app-reviews) | 앱 리뷰 조회 | `appId` |
 | [`email_risk_batch`](#email-risk-batch) | 이메일 위험도 일괄 검사 | `emails` |
 | [`geo_standardize`](#geo-standardize) | 주소 표준화·코드 변환 | — |
 | [`geo_batch_geocode`](#geo-batch-geocode) | 대량 주소 좌표 변환 | `addresses` |
@@ -2320,25 +2319,6 @@ Analyze Korean rent transactions into jeonse share, deposit and monthly-rent ban
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"rtms_rent","arguments":{"lawdCd":"<lawdCd>","dealYmd":"<dealYmd>","propertyType":"<propertyType>","pageNo":1,"numOfRows":1}}}
 ```
 
-<a id="app-reviews"></a>
-
-### `app_reviews` — 앱 리뷰 조회
-
-Get App Store app metadata and customer reviews (Apple iTunes) by numeric app id.
-
-앱스토어 앱 정보(평점·가격·장르)와 고객 리뷰를 함께 돌려줍니다. country 기본 kr, page 로 리뷰 페이지를 넘깁니다(최대 10).
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `business`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `appId` | `string` | **필수 / required** | 앱스토어 앱 ID (숫자) |
-| `country` | `string` | 선택 / optional | 국가 코드 (기본 kr) |
-| `page` | `integer` | 선택 / optional | 리뷰 페이지 (기본 1, 최대 10) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"app_reviews","arguments":{"appId":"<appId>","country":"<country>","page":1}}}
-```
 
 <a id="email-risk-batch"></a>
 
@@ -11000,6 +10980,2905 @@ CSV list of Korean businesses by region and industry, 1,000 rows or more.
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"biz_data_file","arguments":{"sido":"<sido>","industry":"<industry>","limit":1000}}}
 ```
 
+
+<a id="scourt-case"></a>
+
+### `scourt_case` — 법원 사건 조회
+
+REST: `POST /rest/scourt_case` · SDK: `scourtCase()` · 요금: 호출당 60포인트
+
+Look up a Korean court case by court, case number and party name. 법원명·사건번호·당사자명으로 사건의 일반내용(재판부·접수일·종국결과·당사자), 기일, 제출서류 접수 내역, 송달 내역, 진행내역을 조회합니다. 민사 본안, 신청(가압류·가처분), 독촉·전자독촉, 집행, 기타 사건을 지원하며, 사건이 없으면 success 0 으로 응답하고 과금되지 않습니다.
+
+> **읽기 전용 / read-only** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `court` | `string` | **필수 / required** | 법원명 (예: 서울남부지방법원) |
+| `case_no` | `string` | **필수 / required** | 사건번호 (예: 2025가소274479, 2025차전120510) |
+| `party_name` | `string` | **필수 / required** | 당사자명 (예: 홍길동) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"scourt_case","arguments":{"court":"<court>","case_no":"<case_no>","party_name":"<party_name>"}}}
+```
+
+<a id="req-hanacard-biz-statement"></a>
+
+### `req_hanacard_biz_statement` — 하나카드 법인카드 이용대금명세서조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_statement` · SDK: `requestHanacardBizStatement()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_statement","arguments":{}}}
+```
+
+<a id="get-hanacard-biz-statement"></a>
+
+### `get_hanacard_biz_statement` — 하나카드 법인카드 이용대금명세서조회 결과
+
+REST: `POST /rest/get_hanacard_biz_statement` · SDK: `getHanacardBizStatement()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_statement의 transactionId로 승인 상태와 하나카드 법인카드 이용대금명세서조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_statement 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_statement","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-next-payment"></a>
+
+### `req_hanacard_biz_next_payment` — 하나카드 법인카드 결제예정내역조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_next_payment` · SDK: `requestHanacardBizNextPayment()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_next_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_next_payment","arguments":{}}}
+```
+
+<a id="get-hanacard-biz-next-payment"></a>
+
+### `get_hanacard_biz_next_payment` — 하나카드 법인카드 결제예정내역조회 결과
+
+REST: `POST /rest/get_hanacard_biz_next_payment` · SDK: `getHanacardBizNextPayment()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_next_payment의 transactionId로 승인 상태와 하나카드 법인카드 결제예정내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_next_payment 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_next_payment","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-overdue"></a>
+
+### `req_hanacard_biz_overdue` — 하나카드 법인카드 연체현황조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_overdue` · SDK: `requestHanacardBizOverdue()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_overdue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_overdue","arguments":{}}}
+```
+
+<a id="get-hanacard-biz-overdue"></a>
+
+### `get_hanacard_biz_overdue` — 하나카드 법인카드 연체현황조회 결과
+
+REST: `POST /rest/get_hanacard_biz_overdue` · SDK: `getHanacardBizOverdue()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_overdue의 transactionId로 승인 상태와 하나카드 법인카드 연체현황조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_overdue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_overdue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-monthly-usage"></a>
+
+### `req_hanacard_biz_monthly_usage` — 하나카드 법인카드 월별사용액조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_monthly_usage` · SDK: `requestHanacardBizMonthlyUsage()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_monthly_usage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_monthly_usage","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-hanacard-biz-monthly-usage"></a>
+
+### `get_hanacard_biz_monthly_usage` — 하나카드 법인카드 월별사용액조회 결과
+
+REST: `POST /rest/get_hanacard_biz_monthly_usage` · SDK: `getHanacardBizMonthlyUsage()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_monthly_usage의 transactionId로 승인 상태와 하나카드 법인카드 월별사용액조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_monthly_usage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_monthly_usage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-slip-history"></a>
+
+### `req_hanacard_biz_slip_history` — 하나카드 법인카드 매입전표조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_slip_history` · SDK: `requestHanacardBizSlipHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_slip_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_slip_history","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-hanacard-biz-slip-history"></a>
+
+### `get_hanacard_biz_slip_history` — 하나카드 법인카드 매입전표조회 결과
+
+REST: `POST /rest/get_hanacard_biz_slip_history` · SDK: `getHanacardBizSlipHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_slip_history의 transactionId로 승인 상태와 하나카드 법인카드 매입전표조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_slip_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_slip_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-statement"></a>
+
+### `req_shinhancard_biz_statement` — 신한카드 법인카드 이용대금명세서조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_statement` · SDK: `requestShinhancardBizStatement()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_statement","arguments":{}}}
+```
+
+<a id="get-shinhancard-biz-statement"></a>
+
+### `get_shinhancard_biz_statement` — 신한카드 법인카드 이용대금명세서조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_statement` · SDK: `getShinhancardBizStatement()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_statement의 transactionId로 승인 상태와 신한카드 법인카드 이용대금명세서조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_statement 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_statement","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-next-payment"></a>
+
+### `req_shinhancard_biz_next_payment` — 신한카드 법인카드 결제예정내역조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_next_payment` · SDK: `requestShinhancardBizNextPayment()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_next_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_next_payment","arguments":{}}}
+```
+
+<a id="get-shinhancard-biz-next-payment"></a>
+
+### `get_shinhancard_biz_next_payment` — 신한카드 법인카드 결제예정내역조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_next_payment` · SDK: `getShinhancardBizNextPayment()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_next_payment의 transactionId로 승인 상태와 신한카드 법인카드 결제예정내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_next_payment 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_next_payment","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-overdue"></a>
+
+### `req_shinhancard_biz_overdue` — 신한카드 법인카드 연체현황조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_overdue` · SDK: `requestShinhancardBizOverdue()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_overdue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_overdue","arguments":{}}}
+```
+
+<a id="get-shinhancard-biz-overdue"></a>
+
+### `get_shinhancard_biz_overdue` — 신한카드 법인카드 연체현황조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_overdue` · SDK: `getShinhancardBizOverdue()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_overdue의 transactionId로 승인 상태와 신한카드 법인카드 연체현황조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_overdue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_overdue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-monthly-usage"></a>
+
+### `req_shinhancard_biz_monthly_usage` — 신한카드 법인카드 월별사용액조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_monthly_usage` · SDK: `requestShinhancardBizMonthlyUsage()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_monthly_usage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_monthly_usage","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-shinhancard-biz-monthly-usage"></a>
+
+### `get_shinhancard_biz_monthly_usage` — 신한카드 법인카드 월별사용액조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_monthly_usage` · SDK: `getShinhancardBizMonthlyUsage()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_monthly_usage의 transactionId로 승인 상태와 신한카드 법인카드 월별사용액조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_monthly_usage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_monthly_usage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-slip-history"></a>
+
+### `req_shinhancard_biz_slip_history` — 신한카드 법인카드 매입전표조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_slip_history` · SDK: `requestShinhancardBizSlipHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_slip_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_slip_history","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-shinhancard-biz-slip-history"></a>
+
+### `get_shinhancard_biz_slip_history` — 신한카드 법인카드 매입전표조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_slip_history` · SDK: `getShinhancardBizSlipHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_slip_history의 transactionId로 승인 상태와 신한카드 법인카드 매입전표조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_slip_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_slip_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-statement"></a>
+
+### `req_lottecard_biz_statement` — 롯데카드 법인카드 이용대금명세서조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_statement` · SDK: `requestLottecardBizStatement()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_statement","arguments":{}}}
+```
+
+<a id="get-lottecard-biz-statement"></a>
+
+### `get_lottecard_biz_statement` — 롯데카드 법인카드 이용대금명세서조회 결과
+
+REST: `POST /rest/get_lottecard_biz_statement` · SDK: `getLottecardBizStatement()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_statement의 transactionId로 승인 상태와 롯데카드 법인카드 이용대금명세서조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_statement 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_statement","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-next-payment"></a>
+
+### `req_lottecard_biz_next_payment` — 롯데카드 법인카드 결제예정내역조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_next_payment` · SDK: `requestLottecardBizNextPayment()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_next_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_next_payment","arguments":{}}}
+```
+
+<a id="get-lottecard-biz-next-payment"></a>
+
+### `get_lottecard_biz_next_payment` — 롯데카드 법인카드 결제예정내역조회 결과
+
+REST: `POST /rest/get_lottecard_biz_next_payment` · SDK: `getLottecardBizNextPayment()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_next_payment의 transactionId로 승인 상태와 롯데카드 법인카드 결제예정내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_next_payment 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_next_payment","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-overdue"></a>
+
+### `req_lottecard_biz_overdue` — 롯데카드 법인카드 연체현황조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_overdue` · SDK: `requestLottecardBizOverdue()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_overdue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_overdue","arguments":{}}}
+```
+
+<a id="get-lottecard-biz-overdue"></a>
+
+### `get_lottecard_biz_overdue` — 롯데카드 법인카드 연체현황조회 결과
+
+REST: `POST /rest/get_lottecard_biz_overdue` · SDK: `getLottecardBizOverdue()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_overdue의 transactionId로 승인 상태와 롯데카드 법인카드 연체현황조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_overdue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_overdue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-monthly-usage"></a>
+
+### `req_lottecard_biz_monthly_usage` — 롯데카드 법인카드 월별사용액조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_monthly_usage` · SDK: `requestLottecardBizMonthlyUsage()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_monthly_usage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_monthly_usage","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-lottecard-biz-monthly-usage"></a>
+
+### `get_lottecard_biz_monthly_usage` — 롯데카드 법인카드 월별사용액조회 결과
+
+REST: `POST /rest/get_lottecard_biz_monthly_usage` · SDK: `getLottecardBizMonthlyUsage()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_monthly_usage의 transactionId로 승인 상태와 롯데카드 법인카드 월별사용액조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_monthly_usage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_monthly_usage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-slip-history"></a>
+
+### `req_lottecard_biz_slip_history` — 롯데카드 법인카드 매입전표조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_slip_history` · SDK: `requestLottecardBizSlipHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_slip_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_slip_history","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-lottecard-biz-slip-history"></a>
+
+### `get_lottecard_biz_slip_history` — 롯데카드 법인카드 매입전표조회 결과
+
+REST: `POST /rest/get_lottecard_biz_slip_history` · SDK: `getLottecardBizSlipHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_slip_history의 transactionId로 승인 상태와 롯데카드 법인카드 매입전표조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_slip_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_slip_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-statement"></a>
+
+### `req_wooricard_biz_statement` — 우리카드 법인카드 이용대금명세서조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_statement` · SDK: `requestWooricardBizStatement()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_statement","arguments":{}}}
+```
+
+<a id="get-wooricard-biz-statement"></a>
+
+### `get_wooricard_biz_statement` — 우리카드 법인카드 이용대금명세서조회 결과
+
+REST: `POST /rest/get_wooricard_biz_statement` · SDK: `getWooricardBizStatement()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_statement의 transactionId로 승인 상태와 우리카드 법인카드 이용대금명세서조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_statement 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_statement","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-next-payment"></a>
+
+### `req_wooricard_biz_next_payment` — 우리카드 법인카드 결제예정내역조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_next_payment` · SDK: `requestWooricardBizNextPayment()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_next_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_next_payment","arguments":{}}}
+```
+
+<a id="get-wooricard-biz-next-payment"></a>
+
+### `get_wooricard_biz_next_payment` — 우리카드 법인카드 결제예정내역조회 결과
+
+REST: `POST /rest/get_wooricard_biz_next_payment` · SDK: `getWooricardBizNextPayment()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_next_payment의 transactionId로 승인 상태와 우리카드 법인카드 결제예정내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_next_payment 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_next_payment","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-overdue"></a>
+
+### `req_wooricard_biz_overdue` — 우리카드 법인카드 연체현황조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_overdue` · SDK: `requestWooricardBizOverdue()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_overdue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_overdue","arguments":{}}}
+```
+
+<a id="get-wooricard-biz-overdue"></a>
+
+### `get_wooricard_biz_overdue` — 우리카드 법인카드 연체현황조회 결과
+
+REST: `POST /rest/get_wooricard_biz_overdue` · SDK: `getWooricardBizOverdue()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_overdue의 transactionId로 승인 상태와 우리카드 법인카드 연체현황조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_overdue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_overdue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-monthly-usage"></a>
+
+### `req_wooricard_biz_monthly_usage` — 우리카드 법인카드 월별사용액조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_monthly_usage` · SDK: `requestWooricardBizMonthlyUsage()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_monthly_usage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_monthly_usage","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-wooricard-biz-monthly-usage"></a>
+
+### `get_wooricard_biz_monthly_usage` — 우리카드 법인카드 월별사용액조회 결과
+
+REST: `POST /rest/get_wooricard_biz_monthly_usage` · SDK: `getWooricardBizMonthlyUsage()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_monthly_usage의 transactionId로 승인 상태와 우리카드 법인카드 월별사용액조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_monthly_usage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_monthly_usage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-slip-history"></a>
+
+### `req_wooricard_biz_slip_history` — 우리카드 법인카드 매입전표조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_slip_history` · SDK: `requestWooricardBizSlipHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_slip_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_slip_history","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-wooricard-biz-slip-history"></a>
+
+### `get_wooricard_biz_slip_history` — 우리카드 법인카드 매입전표조회 결과
+
+REST: `POST /rest/get_wooricard_biz_slip_history` · SDK: `getWooricardBizSlipHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_slip_history의 transactionId로 승인 상태와 우리카드 법인카드 매입전표조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_slip_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_slip_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-statement"></a>
+
+### `req_nhcard_biz_statement` — NH농협카드 법인카드 이용대금명세서조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_statement` · SDK: `requestNhcardBizStatement()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_statement에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_statement","arguments":{}}}
+```
+
+<a id="get-nhcard-biz-statement"></a>
+
+### `get_nhcard_biz_statement` — NH농협카드 법인카드 이용대금명세서조회 결과
+
+REST: `POST /rest/get_nhcard_biz_statement` · SDK: `getNhcardBizStatement()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_statement의 transactionId로 승인 상태와 NH농협카드 법인카드 이용대금명세서조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_statement 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_statement","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-next-payment"></a>
+
+### `req_nhcard_biz_next_payment` — NH농협카드 법인카드 결제예정내역조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_next_payment` · SDK: `requestNhcardBizNextPayment()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_next_payment에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_next_payment","arguments":{}}}
+```
+
+<a id="get-nhcard-biz-next-payment"></a>
+
+### `get_nhcard_biz_next_payment` — NH농협카드 법인카드 결제예정내역조회 결과
+
+REST: `POST /rest/get_nhcard_biz_next_payment` · SDK: `getNhcardBizNextPayment()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_next_payment의 transactionId로 승인 상태와 NH농협카드 법인카드 결제예정내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_next_payment 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_next_payment","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-overdue"></a>
+
+### `req_nhcard_biz_overdue` — NH농협카드 법인카드 연체현황조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_overdue` · SDK: `requestNhcardBizOverdue()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_overdue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관). 없으면 전체 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_overdue","arguments":{}}}
+```
+
+<a id="get-nhcard-biz-overdue"></a>
+
+### `get_nhcard_biz_overdue` — NH농협카드 법인카드 연체현황조회 결과
+
+REST: `POST /rest/get_nhcard_biz_overdue` · SDK: `getNhcardBizOverdue()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_overdue의 transactionId로 승인 상태와 NH농협카드 법인카드 연체현황조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_overdue 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_overdue","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-monthly-usage"></a>
+
+### `req_nhcard_biz_monthly_usage` — NH농협카드 법인카드 월별사용액조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_monthly_usage` · SDK: `requestNhcardBizMonthlyUsage()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_monthly_usage에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `month` | `string` | 선택 / optional | 조회 월 YYYYMM. 없으면 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_monthly_usage","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-nhcard-biz-monthly-usage"></a>
+
+### `get_nhcard_biz_monthly_usage` — NH농협카드 법인카드 월별사용액조회 결과
+
+REST: `POST /rest/get_nhcard_biz_monthly_usage` · SDK: `getNhcardBizMonthlyUsage()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_monthly_usage의 transactionId로 승인 상태와 NH농협카드 법인카드 월별사용액조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_monthly_usage 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_monthly_usage","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-slip-history"></a>
+
+### `req_nhcard_biz_slip_history` — NH농협카드 법인카드 매입전표조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_slip_history` · SDK: `requestNhcardBizSlipHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_slip_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `cardNumber` | `string` | **필수 / required** | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_slip_history","arguments":{"cardNumber":"<cardNumber>"}}}
+```
+
+<a id="get-nhcard-biz-slip-history"></a>
+
+### `get_nhcard_biz_slip_history` — NH농협카드 법인카드 매입전표조회 결과
+
+REST: `POST /rest/get_nhcard_biz_slip_history` · SDK: `getNhcardBizSlipHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_slip_history의 transactionId로 승인 상태와 NH농협카드 법인카드 매입전표조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_slip_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_slip_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-transaction-detail"></a>
+
+### `req_hanacard_biz_transaction_detail` — 하나카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_transaction_detail` · SDK: `requestHanacardBizTransactionDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_transaction_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approvalNo` | `string` | **필수 / required** | 조회할 승인번호 |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_transaction_detail","arguments":{"approvalNo":"<approvalNo>"}}}
+```
+
+<a id="get-hanacard-biz-transaction-detail"></a>
+
+### `get_hanacard_biz_transaction_detail` — 하나카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_hanacard_biz_transaction_detail` · SDK: `getHanacardBizTransactionDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_transaction_detail의 transactionId로 승인 상태와 하나카드 법인카드 이용내역상세조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_transaction_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_transaction_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-transaction-detail"></a>
+
+### `req_shinhancard_biz_transaction_detail` — 신한카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_transaction_detail` · SDK: `requestShinhancardBizTransactionDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_transaction_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approvalNo` | `string` | **필수 / required** | 조회할 승인번호 |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_transaction_detail","arguments":{"approvalNo":"<approvalNo>"}}}
+```
+
+<a id="get-shinhancard-biz-transaction-detail"></a>
+
+### `get_shinhancard_biz_transaction_detail` — 신한카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_transaction_detail` · SDK: `getShinhancardBizTransactionDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_transaction_detail의 transactionId로 승인 상태와 신한카드 법인카드 이용내역상세조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_transaction_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_transaction_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-transaction-detail"></a>
+
+### `req_lottecard_biz_transaction_detail` — 롯데카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_transaction_detail` · SDK: `requestLottecardBizTransactionDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_transaction_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approvalNo` | `string` | **필수 / required** | 조회할 승인번호 |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_transaction_detail","arguments":{"approvalNo":"<approvalNo>"}}}
+```
+
+<a id="get-lottecard-biz-transaction-detail"></a>
+
+### `get_lottecard_biz_transaction_detail` — 롯데카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_lottecard_biz_transaction_detail` · SDK: `getLottecardBizTransactionDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_transaction_detail의 transactionId로 승인 상태와 롯데카드 법인카드 이용내역상세조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_transaction_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_transaction_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-transaction-detail"></a>
+
+### `req_wooricard_biz_transaction_detail` — 우리카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_transaction_detail` · SDK: `requestWooricardBizTransactionDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_transaction_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approvalNo` | `string` | **필수 / required** | 조회할 승인번호 |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_transaction_detail","arguments":{"approvalNo":"<approvalNo>"}}}
+```
+
+<a id="get-wooricard-biz-transaction-detail"></a>
+
+### `get_wooricard_biz_transaction_detail` — 우리카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_wooricard_biz_transaction_detail` · SDK: `getWooricardBizTransactionDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_transaction_detail의 transactionId로 승인 상태와 우리카드 법인카드 이용내역상세조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_transaction_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_transaction_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-transaction-detail"></a>
+
+### `req_nhcard_biz_transaction_detail` — NH농협카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_transaction_detail` · SDK: `requestNhcardBizTransactionDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_transaction_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approvalNo` | `string` | **필수 / required** | 조회할 승인번호 |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_transaction_detail","arguments":{"approvalNo":"<approvalNo>"}}}
+```
+
+<a id="get-nhcard-biz-transaction-detail"></a>
+
+### `get_nhcard_biz_transaction_detail` — NH농협카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_nhcard_biz_transaction_detail` · SDK: `getNhcardBizTransactionDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_transaction_detail의 transactionId로 승인 상태와 NH농협카드 법인카드 이용내역상세조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_transaction_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_transaction_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-bccard-biz-transaction-detail"></a>
+
+### `req_bccard_biz_transaction_detail` — BC카드 법인카드 이용내역상세조회 인증 요청
+
+REST: `POST /rest/req_bccard_biz_transaction_detail` · SDK: `requestBccardBizTransactionDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+BC카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_bccard_biz_transaction_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `approvalNo` | `string` | **필수 / required** | 조회할 승인번호 |
+| `cardNumber` | `string` | 선택 / optional | 조회할 카드번호(하이픈 유무 무관) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_bccard_biz_transaction_detail","arguments":{"approvalNo":"<approvalNo>"}}}
+```
+
+<a id="get-bccard-biz-transaction-detail"></a>
+
+### `get_bccard_biz_transaction_detail` — BC카드 법인카드 이용내역상세조회 결과
+
+REST: `POST /rest/get_bccard_biz_transaction_detail` · SDK: `getBccardBizTransactionDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_bccard_biz_transaction_detail의 transactionId로 승인 상태와 BC카드 법인카드 이용내역상세조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_bccard_biz_transaction_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_bccard_biz_transaction_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wetax-history"></a>
+
+### `req_wetax_history` — 지방세 내역조회 인증 요청
+
+REST: `POST /rest/req_wetax_history` · SDK: `requestWetaxHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+지방세 내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wetax_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `number` | **필수 / required** | 등록한 공동인증서 ID |
+| `auth_type` | `string` | 선택 / optional | certificate(공동인증서). 간편인증은 받지 않습니다 |
+| `months` | `integer` | 선택 / optional | 조회 기간 개월 수(1~24). 기본 12 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wetax_history","arguments":{"certificate_id":"<certificate_id>"}}}
+```
+
+<a id="get-wetax-history"></a>
+
+### `get_wetax_history` — 지방세 내역조회 결과
+
+REST: `POST /rest/get_wetax_history` · SDK: `getWetaxHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wetax_history의 transactionId로 승인 상태와 지방세 내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wetax_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wetax_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-bccard-biz-card-limit"></a>
+
+### `req_bccard_biz_card_limit` — BC카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_bccard_biz_card_limit` · SDK: `requestBccardBizCardLimit()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+BC카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_bccard_biz_card_limit에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_bccard_biz_card_limit","arguments":{}}}
+```
+
+<a id="get-bccard-biz-card-limit"></a>
+
+### `get_bccard_biz_card_limit` — BC카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_bccard_biz_card_limit` · SDK: `getBccardBizCardLimit()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_bccard_biz_card_limit의 transactionId로 승인 상태와 BC카드 법인카드 한도조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_bccard_biz_card_limit 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_bccard_biz_card_limit","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-card-limit"></a>
+
+### `req_shinhancard_biz_card_limit` — 신한카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_card_limit` · SDK: `requestShinhancardBizCardLimit()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_card_limit에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_card_limit","arguments":{}}}
+```
+
+<a id="get-shinhancard-biz-card-limit"></a>
+
+### `get_shinhancard_biz_card_limit` — 신한카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_card_limit` · SDK: `getShinhancardBizCardLimit()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_card_limit의 transactionId로 승인 상태와 신한카드 법인카드 한도조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_card_limit 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_card_limit","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-card-limit"></a>
+
+### `req_hanacard_biz_card_limit` — 하나카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_card_limit` · SDK: `requestHanacardBizCardLimit()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_card_limit에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_card_limit","arguments":{}}}
+```
+
+<a id="get-hanacard-biz-card-limit"></a>
+
+### `get_hanacard_biz_card_limit` — 하나카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_hanacard_biz_card_limit` · SDK: `getHanacardBizCardLimit()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_card_limit의 transactionId로 승인 상태와 하나카드 법인카드 한도조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_card_limit 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_card_limit","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-card-list"></a>
+
+### `req_lottecard_biz_card_list` — 롯데카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_card_list` · SDK: `requestLottecardBizCardList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_card_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_card_list","arguments":{}}}
+```
+
+<a id="get-lottecard-biz-card-list"></a>
+
+### `get_lottecard_biz_card_list` — 롯데카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_lottecard_biz_card_list` · SDK: `getLottecardBizCardList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_card_list의 transactionId로 승인 상태와 롯데카드 법인카드 목록조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_card_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_card_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-transaction-history"></a>
+
+### `req_lottecard_biz_transaction_history` — 롯데카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_transaction_history` · SDK: `requestLottecardBizTransactionHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_transaction_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `startDate` | `string` | 선택 / optional | 조회 시작일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `endDate` | `string` | 선택 / optional | 조회 종료일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `page` | `string` | 선택 / optional | 결과 페이지 번호(1부터 시작, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 건수(기본 50, 최대 500) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_transaction_history","arguments":{}}}
+```
+
+<a id="get-lottecard-biz-transaction-history"></a>
+
+### `get_lottecard_biz_transaction_history` — 롯데카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_lottecard_biz_transaction_history` · SDK: `getLottecardBizTransactionHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_transaction_history의 transactionId로 승인 상태와 롯데카드 법인카드 이용내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_transaction_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_transaction_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-lottecard-biz-card-limit"></a>
+
+### `req_lottecard_biz_card_limit` — 롯데카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_lottecard_biz_card_limit` · SDK: `requestLottecardBizCardLimit()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+롯데카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_lottecard_biz_card_limit에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_lottecard_biz_card_limit","arguments":{}}}
+```
+
+<a id="get-lottecard-biz-card-limit"></a>
+
+### `get_lottecard_biz_card_limit` — 롯데카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_lottecard_biz_card_limit` · SDK: `getLottecardBizCardLimit()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_lottecard_biz_card_limit의 transactionId로 승인 상태와 롯데카드 법인카드 한도조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_lottecard_biz_card_limit 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_lottecard_biz_card_limit","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-card-list"></a>
+
+### `req_wooricard_biz_card_list` — 우리카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_card_list` · SDK: `requestWooricardBizCardList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_card_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_card_list","arguments":{}}}
+```
+
+<a id="get-wooricard-biz-card-list"></a>
+
+### `get_wooricard_biz_card_list` — 우리카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_wooricard_biz_card_list` · SDK: `getWooricardBizCardList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_card_list의 transactionId로 승인 상태와 우리카드 법인카드 목록조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_card_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_card_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-transaction-history"></a>
+
+### `req_wooricard_biz_transaction_history` — 우리카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_transaction_history` · SDK: `requestWooricardBizTransactionHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_transaction_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `startDate` | `string` | 선택 / optional | 조회 시작일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `endDate` | `string` | 선택 / optional | 조회 종료일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `page` | `string` | 선택 / optional | 결과 페이지 번호(1부터 시작, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 건수(기본 50, 최대 500) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_transaction_history","arguments":{}}}
+```
+
+<a id="get-wooricard-biz-transaction-history"></a>
+
+### `get_wooricard_biz_transaction_history` — 우리카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_wooricard_biz_transaction_history` · SDK: `getWooricardBizTransactionHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_transaction_history의 transactionId로 승인 상태와 우리카드 법인카드 이용내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_transaction_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_transaction_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-wooricard-biz-card-limit"></a>
+
+### `req_wooricard_biz_card_limit` — 우리카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_wooricard_biz_card_limit` · SDK: `requestWooricardBizCardLimit()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_wooricard_biz_card_limit에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_wooricard_biz_card_limit","arguments":{}}}
+```
+
+<a id="get-wooricard-biz-card-limit"></a>
+
+### `get_wooricard_biz_card_limit` — 우리카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_wooricard_biz_card_limit` · SDK: `getWooricardBizCardLimit()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_wooricard_biz_card_limit의 transactionId로 승인 상태와 우리카드 법인카드 한도조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_wooricard_biz_card_limit 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_wooricard_biz_card_limit","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-card-list"></a>
+
+### `req_nhcard_biz_card_list` — NH농협카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_card_list` · SDK: `requestNhcardBizCardList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_card_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_card_list","arguments":{}}}
+```
+
+<a id="get-nhcard-biz-card-list"></a>
+
+### `get_nhcard_biz_card_list` — NH농협카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_nhcard_biz_card_list` · SDK: `getNhcardBizCardList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_card_list의 transactionId로 승인 상태와 NH농협카드 법인카드 목록조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_card_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_card_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-transaction-history"></a>
+
+### `req_nhcard_biz_transaction_history` — NH농협카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_transaction_history` · SDK: `requestNhcardBizTransactionHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_transaction_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `startDate` | `string` | 선택 / optional | 조회 시작일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `endDate` | `string` | 선택 / optional | 조회 종료일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `page` | `string` | 선택 / optional | 결과 페이지 번호(1부터 시작, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 건수(기본 50, 최대 500) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_transaction_history","arguments":{}}}
+```
+
+<a id="get-nhcard-biz-transaction-history"></a>
+
+### `get_nhcard_biz_transaction_history` — NH농협카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_nhcard_biz_transaction_history` · SDK: `getNhcardBizTransactionHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_transaction_history의 transactionId로 승인 상태와 NH농협카드 법인카드 이용내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_transaction_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_transaction_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nhcard-biz-card-limit"></a>
+
+### `req_nhcard_biz_card_limit` — NH농협카드 법인카드 한도조회 인증 요청
+
+REST: `POST /rest/req_nhcard_biz_card_limit` · SDK: `requestNhcardBizCardLimit()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhcard_biz_card_limit에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nhcard_biz_card_limit","arguments":{}}}
+```
+
+<a id="get-nhcard-biz-card-limit"></a>
+
+### `get_nhcard_biz_card_limit` — NH농협카드 법인카드 한도조회 결과
+
+REST: `POST /rest/get_nhcard_biz_card_limit` · SDK: `getNhcardBizCardLimit()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nhcard_biz_card_limit의 transactionId로 승인 상태와 NH농협카드 법인카드 한도조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nhcard_biz_card_limit 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nhcard_biz_card_limit","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nh-biz-account-detail"></a>
+
+### `req_nh_biz_account_detail` — NH농협은행 기업 계좌상세 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_account_detail` · SDK: `requestNhBizAccountDetail()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협은행 기업 계좌상세 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nh_biz_account_detail에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `accountNumber` | `string` | **필수 / required** | 조회할 계좌번호(하이픈 유무 무관) |
+| `productCode` | `string` | 선택 / optional | 은행이 요구하는 상품·계좌 순번(선택) |
+| `accountSeqNo` | `string` | 선택 / optional | 하나은행 기업 계좌 순번(선택) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nh_biz_account_detail","arguments":{"accountNumber":"<accountNumber>"}}}
+```
+
+<a id="get-nh-biz-account-detail"></a>
+
+### `get_nh_biz_account_detail` — NH농협은행 기업 계좌상세 조회 결과
+
+REST: `POST /rest/get_nh_biz_account_detail` · SDK: `getNhBizAccountDetail()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nh_biz_account_detail의 transactionId로 승인 상태와 NH농협은행 기업 계좌상세 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nh_biz_account_detail 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nh_biz_account_detail","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nh-biz-passbook-copy"></a>
+
+### `req_nh_biz_passbook_copy` — NH농협은행 기업 통장사본 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_passbook_copy` · SDK: `requestNhBizPassbookCopy()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협은행 기업 통장사본 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nh_biz_passbook_copy에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `accountNumber` | `string` | **필수 / required** | 조회할 계좌번호(하이픈 유무 무관) |
+| `productCode` | `string` | 선택 / optional | 은행이 요구하는 상품·계좌 순번(선택) |
+| `accountSeqNo` | `string` | 선택 / optional | 하나은행 기업 계좌 순번(선택) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nh_biz_passbook_copy","arguments":{"accountNumber":"<accountNumber>"}}}
+```
+
+<a id="get-nh-biz-passbook-copy"></a>
+
+### `get_nh_biz_passbook_copy` — NH농협은행 기업 통장사본 조회 결과
+
+REST: `POST /rest/get_nh_biz_passbook_copy` · SDK: `getNhBizPassbookCopy()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nh_biz_passbook_copy의 transactionId로 승인 상태와 NH농협은행 기업 통장사본 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nh_biz_passbook_copy 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nh_biz_passbook_copy","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-woori-biz-passbook-copy"></a>
+
+### `req_woori_biz_passbook_copy` — 우리은행 기업 통장사본 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_passbook_copy` · SDK: `requestWooriBizPassbookCopy()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리은행 기업 통장사본 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_woori_biz_passbook_copy에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `accountNumber` | `string` | **필수 / required** | 조회할 계좌번호(하이픈 유무 무관) |
+| `productCode` | `string` | 선택 / optional | 은행이 요구하는 상품·계좌 순번(선택) |
+| `accountSeqNo` | `string` | 선택 / optional | 하나은행 기업 계좌 순번(선택) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_woori_biz_passbook_copy","arguments":{"accountNumber":"<accountNumber>"}}}
+```
+
+<a id="get-woori-biz-passbook-copy"></a>
+
+### `get_woori_biz_passbook_copy` — 우리은행 기업 통장사본 조회 결과
+
+REST: `POST /rest/get_woori_biz_passbook_copy` · SDK: `getWooriBizPassbookCopy()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_woori_biz_passbook_copy의 transactionId로 승인 상태와 우리은행 기업 통장사본 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_woori_biz_passbook_copy 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_woori_biz_passbook_copy","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nh-biz-foreign-account-list"></a>
+
+### `req_nh_biz_foreign_account_list` — NH농협은행 기업 외화계좌 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_foreign_account_list` · SDK: `requestNhBizForeignAccountList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협은행 기업 외화계좌 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nh_biz_foreign_account_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nh_biz_foreign_account_list","arguments":{}}}
+```
+
+<a id="get-nh-biz-foreign-account-list"></a>
+
+### `get_nh_biz_foreign_account_list` — NH농협은행 기업 외화계좌 조회 결과
+
+REST: `POST /rest/get_nh_biz_foreign_account_list` · SDK: `getNhBizForeignAccountList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nh_biz_foreign_account_list의 transactionId로 승인 상태와 NH농협은행 기업 외화계좌 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nh_biz_foreign_account_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nh_biz_foreign_account_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nh-biz-loan-account-list"></a>
+
+### `req_nh_biz_loan_account_list` — NH농협은행 기업 대출계좌 조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_loan_account_list` · SDK: `requestNhBizLoanAccountList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+NH농협은행 기업 대출계좌 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nh_biz_loan_account_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nh_biz_loan_account_list","arguments":{}}}
+```
+
+<a id="get-nh-biz-loan-account-list"></a>
+
+### `get_nh_biz_loan_account_list` — NH농협은행 기업 대출계좌 조회 결과
+
+REST: `POST /rest/get_nh_biz_loan_account_list` · SDK: `getNhBizLoanAccountList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nh_biz_loan_account_list의 transactionId로 승인 상태와 NH농협은행 기업 대출계좌 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nh_biz_loan_account_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nh_biz_loan_account_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-woori-biz-foreign-account-list"></a>
+
+### `req_woori_biz_foreign_account_list` — 우리은행 기업 외화계좌 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_foreign_account_list` · SDK: `requestWooriBizForeignAccountList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리은행 기업 외화계좌 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_woori_biz_foreign_account_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_woori_biz_foreign_account_list","arguments":{}}}
+```
+
+<a id="get-woori-biz-foreign-account-list"></a>
+
+### `get_woori_biz_foreign_account_list` — 우리은행 기업 외화계좌 조회 결과
+
+REST: `POST /rest/get_woori_biz_foreign_account_list` · SDK: `getWooriBizForeignAccountList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_woori_biz_foreign_account_list의 transactionId로 승인 상태와 우리은행 기업 외화계좌 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_woori_biz_foreign_account_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_woori_biz_foreign_account_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-woori-biz-loan-account-list"></a>
+
+### `req_woori_biz_loan_account_list` — 우리은행 기업 대출계좌 조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_loan_account_list` · SDK: `requestWooriBizLoanAccountList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+우리은행 기업 대출계좌 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_woori_biz_loan_account_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_woori_biz_loan_account_list","arguments":{}}}
+```
+
+<a id="get-woori-biz-loan-account-list"></a>
+
+### `get_woori_biz_loan_account_list` — 우리은행 기업 대출계좌 조회 결과
+
+REST: `POST /rest/get_woori_biz_loan_account_list` · SDK: `getWooriBizLoanAccountList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_woori_biz_loan_account_list의 transactionId로 승인 상태와 우리은행 기업 대출계좌 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_woori_biz_loan_account_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_woori_biz_loan_account_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-nh-biz-bank-bundle"></a>
+
+### `req_nh_biz_bank_bundle` — NH농협은행 기업 계좌·거래내역 통합조회 인증 요청
+
+REST: `POST /rest/req_nh_biz_bank_bundle` · SDK: `requestNhBizBankBundle()` · 요금: 인증 발송 성공 시 120P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+NH농협은행 기업 계좌·거래내역 통합조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nh_biz_bank_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `products` | `array` | 선택 / optional | 받을 항목을 고릅니다. 상품 키 또는 한글 이름을 배열로 보내거나 쉼표로 구분합니다. 주지 않으면 전체를 받고 전체 단가로 과금하며, 주면 고른 항목만 인증·조회하고 고른 항목 단가의 합으로 과금합니다. 항목별 단가는 '받을 수 있는 항목' 목록에 표시됩니다. |
+| `accountNumber` | `string` | 선택 / optional | 조회할 계좌번호(하이픈 유무 무관) ('NH농협은행 기업 계좌상세 조회'를 고를 때 필요) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `productCode` | `string` | 선택 / optional | 은행이 요구하는 상품·계좌 순번(선택) |
+| `accountSeqNo` | `string` | 선택 / optional | 하나은행 기업 계좌 순번(선택) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `page` | `string` | 선택 / optional | 결과 페이지(1부터, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 거래 건수(기본 50, 최대 500, 별칭 limit) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_nh_biz_bank_bundle","arguments":{}}}
+```
+
+<a id="get-nh-biz-bank-bundle"></a>
+
+### `get_nh_biz_bank_bundle` — NH농협은행 기업 계좌·거래내역 통합조회 결과
+
+REST: `POST /rest/get_nh_biz_bank_bundle` · SDK: `getNhBizBankBundle()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_nh_biz_bank_bundle의 transactionId로 승인 상태와 NH농협은행 기업 계좌·거래내역 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_nh_biz_bank_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_nh_biz_bank_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-woori-biz-bank-bundle"></a>
+
+### `req_woori_biz_bank_bundle` — 우리은행 기업 계좌·거래내역 통합조회 인증 요청
+
+REST: `POST /rest/req_woori_biz_bank_bundle` · SDK: `requestWooriBizBankBundle()` · 요금: 인증 발송 성공 시 120P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+우리은행 기업 계좌·거래내역 통합조회를 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_woori_biz_bank_bundle에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `products` | `array` | 선택 / optional | 받을 항목을 고릅니다. 상품 키 또는 한글 이름을 배열로 보내거나 쉼표로 구분합니다. 주지 않으면 전체를 받고 전체 단가로 과금하며, 주면 고른 항목만 인증·조회하고 고른 항목 단가의 합으로 과금합니다. 항목별 단가는 '받을 수 있는 항목' 목록에 표시됩니다. |
+| `accountNumber` | `string` | 선택 / optional | 조회할 계좌번호(하이픈 유무 무관) ('우리은행 기업 계좌상세 조회'를 고를 때 필요) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `productCode` | `string` | 선택 / optional | 은행이 요구하는 상품·계좌 순번(선택) |
+| `accountSeqNo` | `string` | 선택 / optional | 하나은행 기업 계좌 순번(선택) |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `page` | `string` | 선택 / optional | 결과 페이지(1부터, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 거래 건수(기본 50, 최대 500, 별칭 limit) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_woori_biz_bank_bundle","arguments":{}}}
+```
+
+<a id="get-woori-biz-bank-bundle"></a>
+
+### `get_woori_biz_bank_bundle` — 우리은행 기업 계좌·거래내역 통합조회 결과
+
+REST: `POST /rest/get_woori_biz_bank_bundle` · SDK: `getWooriBizBankBundle()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_woori_biz_bank_bundle의 transactionId로 승인 상태와 우리은행 기업 계좌·거래내역 통합조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_woori_biz_bank_bundle 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_woori_biz_bank_bundle","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-bccard-biz-card-list"></a>
+
+### `req_bccard_biz_card_list` — BC카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_bccard_biz_card_list` · SDK: `requestBccardBizCardList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+BC카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_bccard_biz_card_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_bccard_biz_card_list","arguments":{}}}
+```
+
+<a id="get-bccard-biz-card-list"></a>
+
+### `get_bccard_biz_card_list` — BC카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_bccard_biz_card_list` · SDK: `getBccardBizCardList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_bccard_biz_card_list의 transactionId로 승인 상태와 BC카드 법인카드 목록조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_bccard_biz_card_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_bccard_biz_card_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-bccard-biz-transaction-history"></a>
+
+### `req_bccard_biz_transaction_history` — BC카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_bccard_biz_transaction_history` · SDK: `requestBccardBizTransactionHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+BC카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_bccard_biz_transaction_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `startDate` | `string` | 선택 / optional | 조회 시작일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `endDate` | `string` | 선택 / optional | 조회 종료일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `page` | `string` | 선택 / optional | 결과 페이지 번호(1부터 시작, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 건수(기본 50, 최대 500) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_bccard_biz_transaction_history","arguments":{}}}
+```
+
+<a id="get-bccard-biz-transaction-history"></a>
+
+### `get_bccard_biz_transaction_history` — BC카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_bccard_biz_transaction_history` · SDK: `getBccardBizTransactionHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_bccard_biz_transaction_history의 transactionId로 승인 상태와 BC카드 법인카드 이용내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_bccard_biz_transaction_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_bccard_biz_transaction_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-card-list"></a>
+
+### `req_shinhancard_biz_card_list` — 신한카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_card_list` · SDK: `requestShinhancardBizCardList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_card_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_card_list","arguments":{}}}
+```
+
+<a id="get-shinhancard-biz-card-list"></a>
+
+### `get_shinhancard_biz_card_list` — 신한카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_card_list` · SDK: `getShinhancardBizCardList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_card_list의 transactionId로 승인 상태와 신한카드 법인카드 목록조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_card_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_card_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-shinhancard-biz-transaction-history"></a>
+
+### `req_shinhancard_biz_transaction_history` — 신한카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_shinhancard_biz_transaction_history` · SDK: `requestShinhancardBizTransactionHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+신한카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_shinhancard_biz_transaction_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `startDate` | `string` | 선택 / optional | 조회 시작일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `endDate` | `string` | 선택 / optional | 조회 종료일(YYYYMMDD 또는 YYYY-MM-DD) |
+| `page` | `string` | 선택 / optional | 결과 페이지 번호(1부터 시작, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 건수(기본 50, 최대 500) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_shinhancard_biz_transaction_history","arguments":{}}}
+```
+
+<a id="get-shinhancard-biz-transaction-history"></a>
+
+### `get_shinhancard_biz_transaction_history` — 신한카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_shinhancard_biz_transaction_history` · SDK: `getShinhancardBizTransactionHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_shinhancard_biz_transaction_history의 transactionId로 승인 상태와 신한카드 법인카드 이용내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_shinhancard_biz_transaction_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_shinhancard_biz_transaction_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-card-list"></a>
+
+### `req_hanacard_biz_card_list` — 하나카드 법인카드 목록조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_card_list` · SDK: `requestHanacardBizCardList()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_card_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_card_list","arguments":{}}}
+```
+
+<a id="get-hanacard-biz-card-list"></a>
+
+### `get_hanacard_biz_card_list` — 하나카드 법인카드 목록조회 결과
+
+REST: `POST /rest/get_hanacard_biz_card_list` · SDK: `getHanacardBizCardList()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_card_list의 transactionId로 승인 상태와 하나카드 법인카드 목록조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_card_list 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_card_list","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-hanacard-biz-transaction-history"></a>
+
+### `req_hanacard_biz_transaction_history` — 하나카드 법인카드 이용내역조회 인증 요청
+
+REST: `POST /rest/req_hanacard_biz_transaction_history` · SDK: `requestHanacardBizTransactionHistory()` · 요금: 인증 발송 성공 시 40P(결과 포함 전액)
+
+하나카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_hanacard_biz_transaction_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `startDate` | `string` | 선택 / optional | 조회 시작일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 종료일 3개월 전 |
+| `endDate` | `string` | 선택 / optional | 조회 종료일 YYYYMMDD 또는 YYYY-MM-DD. 없으면 오늘 |
+| `cardNumber` | `string` | 선택 / optional | 특정 카드번호(없으면 전체) |
+| `page` | `string` | 선택 / optional | 결과 페이지 번호(1부터 시작, 기본 1) |
+| `pageSize` | `string` | 선택 / optional | 페이지당 건수(기본 50, 최대 500) |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_hanacard_biz_transaction_history","arguments":{}}}
+```
+
+<a id="get-hanacard-biz-transaction-history"></a>
+
+### `get_hanacard_biz_transaction_history` — 하나카드 법인카드 이용내역조회 결과
+
+REST: `POST /rest/get_hanacard_biz_transaction_history` · SDK: `getHanacardBizTransactionHistory()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_hanacard_biz_transaction_history의 transactionId로 승인 상태와 하나카드 법인카드 이용내역조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_hanacard_biz_transaction_history 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_hanacard_biz_transaction_history","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-corporate-loan-check"></a>
+
+### `req_pkg_corporate_loan_check` — 법인 대출·정책자금 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_corporate_loan_check` · SDK: `requestPkgCorporateLoanCheck()` · 요금: 인증 발송 성공 시 356P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+법인 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_corporate_loan_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `period` | `string` | 선택 / optional | 과세기간(1=1기, 2=2기, all=연간) |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `businessYear` | `string` | 선택 / optional | 귀속연도 4자리. 없으면 지난해 |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_corporate_loan_check","arguments":{"business_no":"<business_no>","year":"<year>"}}}
+```
+
+<a id="get-pkg-corporate-loan-check"></a>
+
+### `get_pkg_corporate_loan_check` — 법인 대출·정책자금 패키지 결과
+
+REST: `POST /rest/get_pkg_corporate_loan_check` · SDK: `getPkgCorporateLoanCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_corporate_loan_check의 transactionId로 승인 상태와 법인 대출·정책자금 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_corporate_loan_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_corporate_loan_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-phone-sale-check"></a>
+
+### `req_pkg_phone_sale_check` — 휴대폰 판매 고객확인 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_phone_sale_check` · SDK: `requestPkgPhoneSaleCheck()` · 요금: 인증 발송 성공 시 244P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+휴대폰 판매 고객확인 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_phone_sale_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `insuranceYears` | `number` | 선택 / optional | 보험료 조회 연수(1~3). 기본 1 |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `se` | `string` | 선택 / optional | 구분 코드. 기본 01. 실측에서 확정한다. |
+| `fromYm` | `string` | 선택 / optional | 조회시작년월 YYYYMM. 기본 올해 1월 |
+| `toYm` | `string` | 선택 / optional | 조회종료년월 YYYYMM. 기본 이번 달 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `amount_open_yn` | `string` | 선택 / optional | 금액 공개 여부 Y/N(생략 시 N) |
+| `income_source_open_yn` | `string` | 선택 / optional | 소득발생처 공개 여부 Y/N(생략 시 Y) |
+| `withholding_all_print_yn` | `string` | 선택 / optional | 원천징수의무자 전체 표시 Y/N(생략 시 N) |
+| `address_open_yn` | `string` | 선택 / optional | 주소 공개 여부 Y/N(생략 시 N) |
+| `resno_open_yn` | `string` | 선택 / optional | 주민등록번호 공개 여부 Y/N(생략 시 N) |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시). 전남광주통합특별시는 광주광역시·전라남도와 같은 값으로 받습니다. |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구). sido와 실제 존재하는 조합이어야 합니다. |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_phone_sale_check","arguments":{"year":"<year>","sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-pkg-phone-sale-check"></a>
+
+### `get_pkg_phone_sale_check` — 휴대폰 판매 고객확인 패키지 결과
+
+REST: `POST /rest/get_pkg_phone_sale_check` · SDK: `getPkgPhoneSaleCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_phone_sale_check의 transactionId로 승인 상태와 휴대폰 판매 고객확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_phone_sale_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_phone_sale_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-phone-recycle-check"></a>
+
+### `req_pkg_phone_recycle_check` — 중고폰 매입·거래 검증 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_phone_recycle_check` · SDK: `requestPkgPhoneRecycleCheck()` · 요금: 인증 발송 성공 시 202P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+중고폰 매입·거래 검증 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_phone_recycle_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `insuranceYears` | `number` | 선택 / optional | 보험료 조회 연수(1~3). 기본 1 |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시). 전남광주통합특별시는 광주광역시·전라남도와 같은 값으로 받습니다. |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구). sido와 실제 존재하는 조합이어야 합니다. |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+| `incomeYears` | `number` | 선택 / optional | 조회 연수(1~5). 기본 1 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_phone_recycle_check","arguments":{"sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-pkg-phone-recycle-check"></a>
+
+### `get_pkg_phone_recycle_check` — 중고폰 매입·거래 검증 패키지 결과
+
+REST: `POST /rest/get_pkg_phone_recycle_check` · SDK: `getPkgPhoneRecycleCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_phone_recycle_check의 transactionId로 승인 상태와 중고폰 매입·거래 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_phone_recycle_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_phone_recycle_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-rental-customer-check"></a>
+
+### `req_pkg_rental_customer_check` — 렌탈 고객 확인 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_rental_customer_check` · SDK: `requestPkgRentalCustomerCheck()` · 요금: 인증 발송 성공 시 286P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+렌탈 고객 확인 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_rental_customer_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `insuranceYears` | `number` | 선택 / optional | 보험료 조회 연수(1~3). 기본 1 |
+| `business_no` | `string` | 선택 / optional | 사업장 납부확인서의 PDF 비밀번호로 쓸 사업자등록번호(숫자 10자리) |
+| `year` | `string` | 선택 / optional | 조회 연도 4자리. 없으면 올해 |
+| `yearFrom` | `string` | 선택 / optional | 조회 시작 연도 4자리 |
+| `yearTo` | `string` | 선택 / optional | 조회 종료 연도 4자리 |
+| `monthFrom` | `string` | 선택 / optional | 조회 시작 월 1~12. 없으면 1 |
+| `monthTo` | `string` | 선택 / optional | 조회 종료 월 1~12. 없으면 12 |
+| `purpose` | `string` | 선택 / optional | 발급 용도. payment(납부확인용, 기본)·year_end(연말정산용)·school(학교제출용)·income_tax(종합소득세신고용) |
+| `language` | `string` | 선택 / optional | 국문(ko, 기본) 또는 영문(en) |
+| `insurance` | `string` | 선택 / optional | all(건강·장기요양, 기본)·health(건강만)·longterm(장기요양만) |
+| `workplace` | `string` | 선택 / optional | 발급할 사업장. 사업장명·사업장관리번호·1부터 시작하는 순번. 없으면 첫 번째 |
+| `format` | `string` | 선택 / optional | pdf(기본) 또는 both. both 는 문서와 조회 요약을 함께 준다 |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `se` | `string` | 선택 / optional | 구분 코드. 기본 01. 실측에서 확정한다. |
+| `fromYm` | `string` | 선택 / optional | 조회시작년월 YYYYMM. 기본 올해 1월 |
+| `toYm` | `string` | 선택 / optional | 조회종료년월 YYYYMM. 기본 이번 달 |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시). 전남광주통합특별시는 광주광역시·전라남도와 같은 값으로 받습니다. |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구). sido와 실제 존재하는 조합이어야 합니다. |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+| `incomeYears` | `number` | 선택 / optional | 조회 연수(1~5). 기본 1 |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_rental_customer_check","arguments":{"sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-pkg-rental-customer-check"></a>
+
+### `get_pkg_rental_customer_check` — 렌탈 고객 확인 패키지 결과
+
+REST: `POST /rest/get_pkg_rental_customer_check` · SDK: `getPkgRentalCustomerCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_rental_customer_check의 transactionId로 승인 상태와 렌탈 고객 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_rental_customer_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_rental_customer_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-rental-install-check"></a>
+
+### `req_pkg_rental_install_check` — 렌탈 설치지·계약지 확인 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_rental_install_check` · SDK: `requestPkgRentalInstallCheck()` · 요금: 인증 발송 성공 시 132P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+렌탈 설치지·계약지 확인 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_rental_install_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `purposeCd` | `string` | 선택 / optional | 발급 용도 코드. 기본 01(본인확인용) |
+| `submitTarget` | `string` | 선택 / optional | 제출할 기관명. 기본 공란 |
+| `sido` | `string` | **필수 / required** | 주민등록 주소지의 시도(예: 서울특별시). 전남광주통합특별시는 광주광역시·전라남도와 같은 값으로 받습니다. |
+| `sigungu` | `string` | **필수 / required** | 주민등록 주소지의 시군구(예: 구로구). sido와 실제 존재하는 조합이어야 합니다. |
+| `includeAddressHistory` | `string` | 선택 / optional | Y 이면 과거 주소 변동 이력을 포함한다. 기본 N |
+| `includeHousehold` | `string` | 선택 / optional | Y 이면 세대원 전체를 포함한다. 기본 Y |
+| `includePersonalHistory` | `string` | 선택 / optional | Y 이면 개인 인적사항 변동 이력을 포함한다. 기본 N |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_rental_install_check","arguments":{"sido":"<sido>","sigungu":"<sigungu>"}}}
+```
+
+<a id="get-pkg-rental-install-check"></a>
+
+### `get_pkg_rental_install_check` — 렌탈 설치지·계약지 확인 패키지 결과
+
+REST: `POST /rest/get_pkg_rental_install_check` · SDK: `getPkgRentalInstallCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_rental_install_check의 transactionId로 승인 상태와 렌탈 설치지·계약지 확인 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_rental_install_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_rental_install_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-seller-onboarding-check"></a>
+
+### `req_pkg_seller_onboarding_check` — 온라인 판매업자 온보딩 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_seller_onboarding_check` · SDK: `requestPkgSellerOnboardingCheck()` · 요금: 인증 발송 성공 시 272P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+온라인 판매업자 온보딩 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_seller_onboarding_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `period` | `string` | 선택 / optional | 과세기간(1=1기, 2=2기, all=연간) |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_seller_onboarding_check","arguments":{"business_no":"<business_no>","year":"<year>"}}}
+```
+
+<a id="get-pkg-seller-onboarding-check"></a>
+
+### `get_pkg_seller_onboarding_check` — 온라인 판매업자 온보딩 패키지 결과
+
+REST: `POST /rest/get_pkg_seller_onboarding_check` · SDK: `getPkgSellerOnboardingCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_seller_onboarding_check의 transactionId로 승인 상태와 온라인 판매업자 온보딩 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_seller_onboarding_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_seller_onboarding_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
+<a id="req-pkg-rental-biz-check"></a>
+
+### `req_pkg_rental_biz_check` — 렌탈 법인·사업자 계약 검증 패키지 인증 요청
+
+REST: `POST /rest/req_pkg_rental_biz_check` · SDK: `requestPkgRentalBizCheck()` · 요금: 인증 발송 성공 시 272P(결과 포함 전액, 고른 항목·조회 범위에 따라 달라짐)
+
+렌탈 법인·사업자 계약 검증 패키지를 위한 본인 간편인증을 요청합니다. 승인 한 번으로 담긴 조회를 함께 실행합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_pkg_rental_biz_check에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+공통 입력 `name`·`birthDate`·`phone`·`authProvider`·`telco` 와 응답·과금은 [간편인증 데이터 조회 공통 계약](#simple-auth-data)을 따릅니다.
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `business_type` | `string` | 선택 / optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal |
+| `certificate_id` | `string` | 선택 / optional | 등록한 공동인증서 ID. 없으면 기본 인증서를 쓴다 |
+| `auth_type` | `string` | 선택 / optional | 인증 방식. certificate(공동인증서) 또는 simple(간편인증). 없으면 business_type·certificate_id 로 정한다 |
+| `business_no` | `string` | **필수 / required** | 사업자등록번호 10자리 |
+| `engl_yn` | `string` | 선택 / optional | 영문 증명 여부 Y/N(기본 N) |
+| `use_purpose` | `string` | 선택 / optional | 사용용도 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `submit_to` | `string` | 선택 / optional | 제출처 코드 2자리(선택). 보내지 않으면 99(기타)로 신청합니다. |
+| `delivery` | `string` | 선택 / optional | 교부방법(선택·06 프린터·10 화면·04 팩스·12 전자문서지갑). 보내지 않으면 06 입니다. 문서는 응답으로 받습니다. |
+| `quantity` | `string` | 선택 / optional | 발급희망수량 1~5(생략 시 1) |
+| `email` | `string` | 선택 / optional | 이메일(미입력 시 회원정보) |
+| `fax_no` | `string` | 선택 / optional | 팩스번호(팩스 발송 시 필수) |
+| `wallet_address` | `string` | 선택 / optional | 전자문서지갑 주소(지갑 발급 시 필수) |
+| `format` | `string` (json / pdf / both) | 선택 / optional | 응답 형식(pdf=PDF만·json=PDF를 JSON으로 파싱·both=둘 다, 기본 both) |
+| `year` | `string` | **필수 / required** | 귀속연도 4자리(최근 5년) |
+| `cert_type` | `string` | 선택 / optional | 증명 종류(선택·B0006 납세증명서·B0010 해외이주용). 보내지 않으면 B0006 입니다. 해외이주용은 submit_to 를 06 으로 보냅니다. |
+| `start_month` | `string` | 선택 / optional | 수납기간 시작월 2자리(01~12, 생략 시 01) |
+| `end_month` | `string` | 선택 / optional | 수납기간 종료월 2자리(01~12, 생략 시 12) |
+| `itrf_cd` | `string` | 선택 / optional | 세목 코드 2자리(선택·10 종합소득세·41 부가가치세·99 기타). 보내지 않으면 99 입니다. |
+| `issuance` | `string` | 선택 / optional | 발급유형(1 한글·2 영문, 생략 시 1) |
+| `period` | `string` | 선택 / optional | 과세기간(1=1기, 2=2기, all=연간) |
+| `from` | `string` | 선택 / optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 |
+| `to` | `string` | 선택 / optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 |
+| `bind_id` | `string` | 선택 / optional | 이미 확인한 사업자 바인딩 ID |
+| `agreed` | `boolean` | 선택 / optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"req_pkg_rental_biz_check","arguments":{"business_no":"<business_no>","year":"<year>"}}}
+```
+
+<a id="get-pkg-rental-biz-check"></a>
+
+### `get_pkg_rental_biz_check` — 렌탈 법인·사업자 계약 검증 패키지 결과
+
+REST: `POST /rest/get_pkg_rental_biz_check` · SDK: `getPkgRentalBizCheck()` · 요금: 접수 때 결제 완료; 결과 1회 무료, 2회부터 회당 30P
+
+req_pkg_rental_biz_check의 transactionId로 승인 상태와 렌탈 법인·사업자 계약 검증 패키지 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, errorCode를 확인하세요. 결과는 result 아래 상품별 섹션에 있습니다. resultExpiresAt 이후에는 RESULT_EXPIRED가 반환되어 새로 접수해야 합니다.
+
+> **부작용 있음 / has side effects** · 외부 데이터 조회 / external lookup · server `business`
+
+| Parameter | Type | Required | Description 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | `string` | **필수 / required** | 동일 상품의 req_pkg_rental_biz_check 응답에서 받은 transactionId (소문자 16진수 32자리) |
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pkg_rental_biz_check","arguments":{"transactionId":"<transactionId>"}}}
+```
+
 <a id="identity"></a>
 
 ## Identity Verification · 신분증 진위확인 · 마스킹
@@ -11693,11 +14572,11 @@ Jina Reader·Firecrawl 과 비슷한 입력으로 한국어 페이지를 읽습�
 
 ## Web & Search · 웹 · 검색
 
-`https://apick.app/mcp/web` — 89 tools
+`https://apick.app/mcp/web` — 72 tools
 
-Domain and IP intelligence, WHOIS, page capture, Google search (web, images, news, shopping, maps, rank check), YouTube (search, channels, playlists, comments, subtitles), Instagram and X (profiles, posts), and Amazon (products).
+Domain and IP intelligence, WHOIS, page capture, Google search (web, images, news, shopping, maps, rank check).
 
-도메인·IP 조회, WHOIS, 웹페이지 조회, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위), 유튜브(검색·채널·재생목록·댓글·자막), 인스타그램·X(프로필·게시물), 아마존(상품).
+도메인·IP 조회, WHOIS, 웹페이지 조회, 구글 검색(웹·이미지·뉴스·쇼핑·지도·장소 상세·순위).
 
 | Tool | 기능 | Required 필수 |
 | --- | --- | --- |
@@ -11718,24 +14597,7 @@ Domain and IP intelligence, WHOIS, page capture, Google search (web, images, new
 | [`google_maps_search`](#google-maps-search) | 구글 지도 장소 검색 | `keyword` |
 | [`google_rank_check`](#google-rank-check) | 구글 검색 순위 확인 | `keyword`, `domain` |
 | [`google_lens_search`](#google-lens-search) | 구글 렌즈 검색(이미지로 검색) | `image_url` |
-| [`crawl_youtube`](#crawl-youtube) | 유튜브 계정 정보 조회 | `user_id` |
-| [`youtube_metadata`](#youtube-metadata) | 유튜브 영상 정보 조회 | `url` |
-| [`youtube_thumbnail`](#youtube-thumbnail) | 유튜브 썸네일 다운로드 | `url` |
-| [`youtube_subtitle_list`](#youtube-subtitle-list) | 유튜브 자막 목록 조회 | `url` |
-| [`youtube_subtitle`](#youtube-subtitle) | 유튜브 자막 다운로드 | `url`, `lang` |
-| [`youtube_search`](#youtube-search) | 유튜브 검색 | undefined |
-| [`youtube_channel`](#youtube-channel) | 유튜브 채널 조회 | undefined |
-| [`youtube_playlist`](#youtube-playlist) | 유튜브 재생목록 조회 | undefined |
-| [`youtube_hashtag`](#youtube-hashtag) | 유튜브 해시태그 영상 조회 | undefined |
-| [`youtube_comments`](#youtube-comments) | 유튜브 댓글 조회 | undefined |
-| [`instagram_profile`](#instagram-profile) | 인스타그램 프로필 조회 | `username` 또는 `url` |
-| [`instagram_post`](#instagram-post) | 인스타그램 게시물·릴스 조회 | `url` |
-| [`amazon_product`](#amazon-product) | 아마존 상품 정보 조회 | `url` 또는 `asin` |
 | [`coupang_product`](#coupang-product) | 쿠팡 상품 정보 조회 | `url` 또는 `product_id` |
-| [`x_profile`](#x-profile) | X 프로필 조회 | `username` 또는 `url` |
-| [`x_post`](#x-post) | X 게시물 조회 | `url` |
-| [`linkedin_company`](#linkedin-company) | 링크드인 회사 조회 | `url` |
-| [`linkedin_job`](#linkedin-job) | 링크드인 채용공고 조회 | `url` |
 | `ip_intel` | IP 평판 조회 | `ip` |
 | `web_scrape` | 웹페이지 본문 추출(Markdown·JSON) | `url` |
 | `web_reader` | URL 리더(Jina 호환) | `url` |
@@ -12067,278 +14929,13 @@ Reverse image search: upload an image and get visually matching web pages and la
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"google_lens_search","arguments":{"image_url":"https://example.com/file"}}}
 ```
 
-<a id="crawl-youtube"></a>
 
-### `crawl_youtube` — 유튜브 계정 정보 조회
 
-Collect a YouTube channel profile and its latest uploaded videos.
 
-유튜브 계정(채널) 정보와 최근 게시한 동영상 정보를 조회해 반환합니다.
 
-채널 정보(이름·핸들·구독자 수·설명·인증 여부)와 최근 업로드 영상 최대 60개(제목·주소·조회수·길이·썸네일)를 `user.posts` 로 돌려줍니다. / Returns the channel profile and up to 60 latest uploads in `user.posts`.
 
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
 
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `user_id` | `string` | **필수 / required** | 조회할 유튜브 채널 아이디(예: CNN)·핸들(@CNN)·채널 ID(UC…) 또는 채널 URL |
 
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"crawl_youtube","arguments":{"user_id":"<user_id>"}}}
-```
-
-<a id="youtube-metadata"></a>
-
-### `youtube_metadata` — 유튜브 영상 정보 조회
-
-Look up metadata of a public YouTube video: title, channel, duration, views, likes, upload date, description, tags, chapters and thumbnails. 20 points per call.
-
-유튜브 공개 영상의 제목·채널·길이·조회수·좋아요·업로드일·설명·태그·챕터·썸네일 목록을 조회합니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 유튜브 영상 URL 또는 11자리 영상 ID (watch·youtu.be·shorts 주소 지원) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_metadata","arguments":{"url":"<url>"}}}
-```
-
----
-
-<a id="youtube-thumbnail"></a>
-
-### `youtube_thumbnail` — 유튜브 썸네일 다운로드
-
-Download the largest thumbnail of a public YouTube video as a JPG image. 20 points per call.
-
-유튜브 공개 영상의 가장 큰 썸네일을 JPG 이미지로 내려받습니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 유튜브 영상 URL 또는 11자리 영상 ID (watch·youtu.be·shorts 주소 지원) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_thumbnail","arguments":{"url":"<url>"}}}
-```
-
----
-
-<a id="youtube-subtitle-list"></a>
-
-### `youtube_subtitle_list` — 유튜브 자막 목록 조회
-
-List the manual and auto-generated subtitle languages available for a public YouTube video. 20 points per call.
-
-유튜브 공개 영상의 수동 자막과 자동 생성 자막 언어 목록을 조회합니다. 자동 번역 자막은 `translated: true`로 표시됩니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 유튜브 영상 URL 또는 11자리 영상 ID (watch·youtu.be·shorts 주소 지원) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_subtitle_list","arguments":{"url":"<url>"}}}
-```
-
----
-
-<a id="youtube-subtitle"></a>
-
-### `youtube_subtitle` — 유튜브 자막 다운로드
-
-Download the subtitles of a public YouTube video in one language as VTT, SRT or plain text. Check available languages with `youtube_subtitle_list` first. 30 points per call.
-
-유튜브 공개 영상의 자막을 언어별로 VTT·SRT·텍스트 파일로 내려받습니다. 제공 언어는 `youtube_subtitle_list`로 먼저 확인하고, 영상 원어 자막 사용을 권장합니다. 호출당 30포인트.
-
-> 자동 번역 자막(목록의 `translated: true`)은 유튜브 제한으로 받지 못할 수 있습니다. 이때는 원어 자막을 쓰라는 안내와 함께 실패로 응답하며 과금되지 않습니다. / Auto-translated captions (`translated: true`) may be refused by YouTube; the call then fails with guidance to use an original-language track and is not charged.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 유튜브 영상 URL 또는 11자리 영상 ID (watch·youtu.be·shorts 주소 지원) |
-| `lang` | `string` | **필수 / required** | 자막 언어 코드 (예: ko, en, en-US, en-orig). 자막 목록 조회 결과의 lang 값 |
-| `format` | `string` | 선택 / optional | `vtt`(기본)·`srt`·`txt`. `txt`는 시간 정보를 뺀 본문만 반환 |
-| `type` | `string` | 선택 / optional | `any`(기본: 수동 자막 우선)·`manual`·`auto` |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_subtitle","arguments":{"url":"<url>","lang":"en","format":"srt"}}}
-```
-
----
-
-<a id="youtube-search"></a>
-
-### `youtube_search` — 유튜브 검색
-
-Search YouTube by keyword and list videos, shorts, channels or playlists with title, channel, duration, views and thumbnail. Supports sort (relevance, date, views, rating) and filters (upload date, type, duration). 20 points per call.
-
-키워드로 유튜브 영상·쇼츠·채널·재생목록을 검색합니다. 정렬(관련도·업로드일·조회수·평점)과 업로드 시기·종류·길이 조건을 지정할 수 있습니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `query` | `string` | **필수 / required** | 검색어 (1~200자) |
-| `count` | `integer` | 선택 / optional | 결과 수 1~50 (기본 10) |
-| `sort` | `string` | 선택 / optional | `relevance`(기본)·`date`·`views`·`rating` |
-| `type` | `string` | 선택 / optional | `any`(기본)·`video`·`channel`·`playlist`·`movie` |
-| `upload_date` | `string` | 선택 / optional | `any`(기본)·`hour`·`today`·`week`·`month`·`year` |
-| `duration` | `string` | 선택 / optional | `any`(기본)·`short`(4분 미만)·`medium`(4~20분)·`long`(20분 초과) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_search","arguments":{"query":"파이썬 기초 강좌","count":5,"type":"video"}}}
-```
-
----
-
-<a id="youtube-channel"></a>
-
-### `youtube_channel` — 유튜브 채널 조회
-
-Look up a YouTube channel (name, handle, subscribers, description) and list items of its videos, shorts, live or playlists tab. 20 points per call.
-
-유튜브 채널의 이름·핸들·구독자 수·소개와 영상·쇼츠·라이브·재생목록 탭의 목록을 조회합니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `channel` | `string` | **필수 / required** | 채널 URL, 핸들(@이름) 또는 채널 ID(UC…) |
-| `tab` | `string` | 선택 / optional | `videos`(기본)·`shorts`·`streams`·`playlists` |
-| `count` | `integer` | 선택 / optional | 가져올 항목 수 1~100 (기본 30) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_channel","arguments":{"channel":"@jocoding","tab":"videos","count":10}}}
-```
-
----
-
-<a id="youtube-playlist"></a>
-
-### `youtube_playlist` — 유튜브 재생목록 조회
-
-Look up a public YouTube playlist: title, channel, video count and the list of videos in it. 20 points per call.
-
-유튜브 공개 재생목록의 제목·채널·영상 수와 수록 영상 목록을 조회합니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 재생목록 URL(list= 포함) 또는 재생목록 ID(PL…) |
-| `count` | `integer` | 선택 / optional | 가져올 영상 수 1~200 (기본 50) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_playlist","arguments":{"url":"https://www.youtube.com/playlist?list=<playlist_id>","count":50}}}
-```
-
----
-
-<a id="youtube-hashtag"></a>
-
-### `youtube_hashtag` — 유튜브 해시태그 영상 조회
-
-List videos on a YouTube hashtag page. 20 points per call.
-
-유튜브 해시태그 페이지에 올라온 영상 목록을 조회합니다. 호출당 20포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `hashtag` | `string` | **필수 / required** | 해시태그 (# 생략 가능, 예: kpop) |
-| `count` | `integer` | 선택 / optional | 가져올 영상 수 1~100 (기본 30) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_hashtag","arguments":{"hashtag":"kpop","count":20}}}
-```
-
----
-
-<a id="youtube-comments"></a>
-
-### `youtube_comments` — 유튜브 댓글 조회
-
-List comments of a public YouTube video sorted by top or newest, with author, text, likes, pinned/hearted flags and optional replies. 30 points per call.
-
-유튜브 공개 영상의 댓글을 인기순 또는 최신순으로 조회합니다. 작성자·내용·좋아요·고정·하트 여부와 답글을 함께 받을 수 있습니다. 호출당 30포인트.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 유튜브 영상 URL 또는 11자리 영상 ID (watch·youtu.be·shorts 주소 지원) |
-| `count` | `integer` | 선택 / optional | 가져올 댓글 수 1~200 (기본 20, 답글 포함) |
-| `sort` | `string` | 선택 / optional | `top`(기본, 인기순)·`new`(최신순) |
-| `replies` | `boolean` | 선택 / optional | `true`면 댓글마다 답글을 최대 5개까지 함께 가져옵니다 (기본 `false`) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"youtube_comments","arguments":{"url":"<url>","count":20,"sort":"top"}}}
-```
-
----
-
-<a id="instagram-profile"></a>
-
-### `instagram_profile` — 인스타그램 프로필 조회
-
-Instagram public profile: followers, following, posts count, bio, verification and the 12 latest posts.
-
-인스타그램 공개 계정의 팔로워·팔로잉·게시물 수·소개·인증 여부와 최근 게시물 12개를 조회합니다. 처리에 보통 40~60초가 걸립니다.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `username` | `string` | 선택 / optional | 인스타그램 사용자명 (username 또는 url 중 하나 필수) |
-| `url` | `string` | 선택 / optional | 인스타그램 프로필 주소 (예: https://www.instagram.com/natgeo/) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"instagram_profile","arguments":{"username":"<username>"}}}
-```
-
-<a id="instagram-post"></a>
-
-### `instagram_post` — 인스타그램 게시물·릴스 조회
-
-Instagram post or reel by URL: likes, comments count, views, caption, hashtags and media URLs.
-
-인스타그램 게시물·릴스 주소로 좋아요·댓글 수·조회수·캡션·해시태그·미디어 주소를 조회합니다.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 인스타그램 게시물·릴스 주소 (예: https://www.instagram.com/p/코드/ 또는 /reel/코드/) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"instagram_post","arguments":{"url":"<url>"}}}
-```
-
-<a id="amazon-product"></a>
-
-### `amazon_product` — 아마존 상품 정보 조회
-
-Amazon product by URL or ASIN: title, price, rating, reviews count, availability, seller, features and images. 20 points per call; failed calls are free.
-
-아마존 상품 주소 또는 ASIN 으로 상품명·가격·평점·리뷰 수·재고·판매자·특징·이미지를 조회합니다. 호출당 20P, 실패하면 과금되지 않습니다.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | 선택 / optional | 아마존 상품 주소 (/dp/ASIN 형식, url 또는 asin 중 하나 필수) |
-| `asin` | `string` | 선택 / optional | ASIN 10자리 (미국 아마존 기준) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"amazon_product","arguments":{"asin":"B0BDHWDR12"}}}
-```
 
 <a id="coupang-product"></a>
 
@@ -12359,78 +14956,9 @@ Coupang product by URL or product id: title, prices, discount, rating, reviews, 
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"coupang_product","arguments":{"product_id":"8314992021"}}}
 ```
 
-<a id="x-profile"></a>
 
-### `x_profile` — X 프로필 조회
 
-X (Twitter) public profile: followers, following, posts count, bio, verification and recent posts with engagement. 20 points per call.
 
-X 공개 계정의 팔로워·팔로잉·게시물 수·소개·인증 여부와 최근 게시물 반응 지표를 조회합니다. 호출당 20P.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `username` | `string` | 선택 / optional | X 사용자명 (@ 없이도 가능, username 또는 url 중 하나 필수) |
-| `url` | `string` | 선택 / optional | X 프로필 주소 (예: https://x.com/NASA) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"x_profile","arguments":{"username":"NASA"}}}
-```
-
-<a id="x-post"></a>
-
-### `x_post` — X 게시물 조회
-
-X (Twitter) post by URL: text, time, likes, reposts, replies, views, hashtags and media URLs. 10 points per call.
-
-X 게시물 주소로 본문·작성 시각·좋아요·리포스트·답글·조회수·해시태그·미디어 주소를 조회합니다. 호출당 10P.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | X 게시물 주소 (예: https://x.com/NASA/status/1234567890) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"x_post","arguments":{"url":"https://x.com/NASA/status/<id>"}}}
-```
-
-<a id="linkedin-company"></a>
-
-### `linkedin_company` — 링크드인 회사 조회
-
-LinkedIn company page by URL: name, about, website, industries, company size, founded year, followers, headquarters and specialties. 30 points per call; failed calls are free.
-
-링크드인 회사 주소로 회사명·소개·홈페이지·업종·규모·설립 연도·팔로워·본사·특기를 조회합니다. 호출당 30P, 실패하면 과금되지 않습니다. 보통 5~15초 걸립니다.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 링크드인 회사 주소 (예: `https://www.linkedin.com/company/{아이디}`) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"linkedin_company","arguments":{"url":"https://www.linkedin.com/company/microsoft"}}}
-```
-
-<a id="linkedin-job"></a>
-
-### `linkedin_job` — 링크드인 채용공고 조회
-
-LinkedIn job posting by URL: title, company, location, employment type, seniority, industries, summary, description, posted date and applicants. 30 points per call; failed calls are free.
-
-링크드인 채용공고 주소로 직무·회사·근무지·고용형태·경력수준·산업·요약·공고 본문·게시일·지원자 수를 조회합니다. 호출당 30P, 실패하면 과금되지 않습니다. 보통 5~15초 걸립니다.
-
-> 읽기 전용 / read-only · 외부 데이터 조회 / external lookup · server `web`
-
-| Parameter | Type | Required | Description 설명 |
-| --- | --- | --- | --- |
-| `url` | `string` | **필수 / required** | 링크드인 채용공고 주소 (예: `https://www.linkedin.com/jobs/view/{번호}`) |
-
-```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"linkedin_job","arguments":{"url":"https://www.linkedin.com/jobs/view/4445916652"}}}
-```
 
 <a id="url-to-markdown"></a>
 
@@ -14168,12 +16696,12 @@ Finalize only if verification for the current version contains no blocking issue
 
 <!-- inventory:start (generated from live tools/list, 2026-12-25) -->
 
-## Complete inventory / 전체 Tool 목록 (922)
+## Complete inventory / 전체 Tool 목록 (1037)
 
 Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Required inputs are listed; see `tools/list` for the full JSON Schema of each tool.
 `https://apick.app/mcp/all` 이 제공하는 모든 Tool 을 분야 서버별로 정리했습니다. 필수 입력만 적었으며, 전체 입력 스키마는 `tools/list` 로 확인합니다.
 
-### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 695)
+### Business & Commerce · 사업자 · 커머스 (`/mcp/business`, 827)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -14246,7 +16774,6 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `building_std_value` | 건축물 시가표준액 조회 | Look up the local-tax standard market price of a building unit (officetel, commercial unit, office) in Korea by address or PNU. | — |
 | `house_market_value` | 주택 시가인정액 조회 | Look up the recognized market value of a Korean house unit by address or PNU and base date. | `base_date` |
 | `property_trade_cases` | 부동산 거래사례 조회 | Look up Korean real-estate sale cases by address or PNU and property type. | `property_type` |
-| `app_reviews` | 앱 리뷰 조회 | Get iOS app metadata and customer reviews by numeric app id. | `appId` |
 | `geo_standardize` | 주소 표준화·코드 변환 | Normalize a Korean address into standard jibun/road text, administrative codes, coordinates and postal code in one response. | — |
 | `geo_batch_geocode` | 대량 주소 좌표 변환 | Geocode a list of Korean addresses at once, deduplicating repeats and summarizing successes and failures. | `addresses` |
 | `geo_reverse` | 좌표→주소·행정구역 | Convert coordinates into jibun and road addresses, postal code and administrative codes. | — |
@@ -14872,6 +17399,139 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `get_ibk_biz_slip_history` | IBK기업은행 법인카드 매출표매입내역조회 결과 | Get the result of the IBK corporate card lookup: slip history. | `transactionId` |
 | `req_ibk_biz_transit_history` | IBK기업은행 법인카드 교통·하이패스 이용내역조회 인증 요청 | Request consent for a IBK corporate card lookup: transit history. | `cardNumber` |
 | `get_ibk_biz_transit_history` | IBK기업은행 법인카드 교통·하이패스 이용내역조회 결과 | Get the result of the IBK corporate card lookup: transit history. | `transactionId` |
+| `scourt_case` | 법원 사건 조회 | Look up a Korean court case by court, case number and party name. | `court`, `case_no`, `party_name` |
+| `req_hanacard_biz_statement` | 하나카드 법인카드 이용대금명세서조회 인증 요청 | 하나카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_hanacard_biz_statement` | 하나카드 법인카드 이용대금명세서조회 결과 | req_hanacard_biz_statement의 transactionId로 승인 상태와 하나카드 법인카드 이용대금명세서조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_next_payment` | 하나카드 법인카드 결제예정내역조회 인증 요청 | 하나카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_hanacard_biz_next_payment` | 하나카드 법인카드 결제예정내역조회 결과 | req_hanacard_biz_next_payment의 transactionId로 승인 상태와 하나카드 법인카드 결제예정내역조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_overdue` | 하나카드 법인카드 연체현황조회 인증 요청 | 하나카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_hanacard_biz_overdue` | 하나카드 법인카드 연체현황조회 결과 | req_hanacard_biz_overdue의 transactionId로 승인 상태와 하나카드 법인카드 연체현황조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_monthly_usage` | 하나카드 법인카드 월별사용액조회 인증 요청 | 하나카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_hanacard_biz_monthly_usage` | 하나카드 법인카드 월별사용액조회 결과 | req_hanacard_biz_monthly_usage의 transactionId로 승인 상태와 하나카드 법인카드 월별사용액조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_slip_history` | 하나카드 법인카드 매입전표조회 인증 요청 | 하나카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_hanacard_biz_slip_history` | 하나카드 법인카드 매입전표조회 결과 | req_hanacard_biz_slip_history의 transactionId로 승인 상태와 하나카드 법인카드 매입전표조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_statement` | 신한카드 법인카드 이용대금명세서조회 인증 요청 | 신한카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_shinhancard_biz_statement` | 신한카드 법인카드 이용대금명세서조회 결과 | req_shinhancard_biz_statement의 transactionId로 승인 상태와 신한카드 법인카드 이용대금명세서조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_next_payment` | 신한카드 법인카드 결제예정내역조회 인증 요청 | 신한카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_shinhancard_biz_next_payment` | 신한카드 법인카드 결제예정내역조회 결과 | req_shinhancard_biz_next_payment의 transactionId로 승인 상태와 신한카드 법인카드 결제예정내역조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_overdue` | 신한카드 법인카드 연체현황조회 인증 요청 | 신한카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_shinhancard_biz_overdue` | 신한카드 법인카드 연체현황조회 결과 | req_shinhancard_biz_overdue의 transactionId로 승인 상태와 신한카드 법인카드 연체현황조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_monthly_usage` | 신한카드 법인카드 월별사용액조회 인증 요청 | 신한카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_shinhancard_biz_monthly_usage` | 신한카드 법인카드 월별사용액조회 결과 | req_shinhancard_biz_monthly_usage의 transactionId로 승인 상태와 신한카드 법인카드 월별사용액조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_slip_history` | 신한카드 법인카드 매입전표조회 인증 요청 | 신한카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_shinhancard_biz_slip_history` | 신한카드 법인카드 매입전표조회 결과 | req_shinhancard_biz_slip_history의 transactionId로 승인 상태와 신한카드 법인카드 매입전표조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_statement` | 롯데카드 법인카드 이용대금명세서조회 인증 요청 | 롯데카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_lottecard_biz_statement` | 롯데카드 법인카드 이용대금명세서조회 결과 | req_lottecard_biz_statement의 transactionId로 승인 상태와 롯데카드 법인카드 이용대금명세서조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_next_payment` | 롯데카드 법인카드 결제예정내역조회 인증 요청 | 롯데카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_lottecard_biz_next_payment` | 롯데카드 법인카드 결제예정내역조회 결과 | req_lottecard_biz_next_payment의 transactionId로 승인 상태와 롯데카드 법인카드 결제예정내역조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_overdue` | 롯데카드 법인카드 연체현황조회 인증 요청 | 롯데카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_lottecard_biz_overdue` | 롯데카드 법인카드 연체현황조회 결과 | req_lottecard_biz_overdue의 transactionId로 승인 상태와 롯데카드 법인카드 연체현황조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_monthly_usage` | 롯데카드 법인카드 월별사용액조회 인증 요청 | 롯데카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_lottecard_biz_monthly_usage` | 롯데카드 법인카드 월별사용액조회 결과 | req_lottecard_biz_monthly_usage의 transactionId로 승인 상태와 롯데카드 법인카드 월별사용액조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_slip_history` | 롯데카드 법인카드 매입전표조회 인증 요청 | 롯데카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_lottecard_biz_slip_history` | 롯데카드 법인카드 매입전표조회 결과 | req_lottecard_biz_slip_history의 transactionId로 승인 상태와 롯데카드 법인카드 매입전표조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_statement` | 우리카드 법인카드 이용대금명세서조회 인증 요청 | 우리카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_wooricard_biz_statement` | 우리카드 법인카드 이용대금명세서조회 결과 | req_wooricard_biz_statement의 transactionId로 승인 상태와 우리카드 법인카드 이용대금명세서조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_next_payment` | 우리카드 법인카드 결제예정내역조회 인증 요청 | 우리카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_wooricard_biz_next_payment` | 우리카드 법인카드 결제예정내역조회 결과 | req_wooricard_biz_next_payment의 transactionId로 승인 상태와 우리카드 법인카드 결제예정내역조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_overdue` | 우리카드 법인카드 연체현황조회 인증 요청 | 우리카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_wooricard_biz_overdue` | 우리카드 법인카드 연체현황조회 결과 | req_wooricard_biz_overdue의 transactionId로 승인 상태와 우리카드 법인카드 연체현황조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_monthly_usage` | 우리카드 법인카드 월별사용액조회 인증 요청 | 우리카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_wooricard_biz_monthly_usage` | 우리카드 법인카드 월별사용액조회 결과 | req_wooricard_biz_monthly_usage의 transactionId로 승인 상태와 우리카드 법인카드 월별사용액조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_slip_history` | 우리카드 법인카드 매입전표조회 인증 요청 | 우리카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_wooricard_biz_slip_history` | 우리카드 법인카드 매입전표조회 결과 | req_wooricard_biz_slip_history의 transactionId로 승인 상태와 우리카드 법인카드 매입전표조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_statement` | NH농협카드 법인카드 이용대금명세서조회 인증 요청 | NH농협카드 법인카드 이용대금명세서조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nhcard_biz_statement` | NH농협카드 법인카드 이용대금명세서조회 결과 | req_nhcard_biz_statement의 transactionId로 승인 상태와 NH농협카드 법인카드 이용대금명세서조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_next_payment` | NH농협카드 법인카드 결제예정내역조회 인증 요청 | NH농협카드 법인카드 결제예정내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nhcard_biz_next_payment` | NH농협카드 법인카드 결제예정내역조회 결과 | req_nhcard_biz_next_payment의 transactionId로 승인 상태와 NH농협카드 법인카드 결제예정내역조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_overdue` | NH농협카드 법인카드 연체현황조회 인증 요청 | NH농협카드 법인카드 연체현황조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nhcard_biz_overdue` | NH농협카드 법인카드 연체현황조회 결과 | req_nhcard_biz_overdue의 transactionId로 승인 상태와 NH농협카드 법인카드 연체현황조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_monthly_usage` | NH농협카드 법인카드 월별사용액조회 인증 요청 | NH농협카드 법인카드 월별사용액조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_nhcard_biz_monthly_usage` | NH농협카드 법인카드 월별사용액조회 결과 | req_nhcard_biz_monthly_usage의 transactionId로 승인 상태와 NH농협카드 법인카드 월별사용액조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_slip_history` | NH농협카드 법인카드 매입전표조회 인증 요청 | NH농협카드 법인카드 매입전표조회를 위한 본인 간편인증을 요청합니다. | `cardNumber` |
+| `get_nhcard_biz_slip_history` | NH농협카드 법인카드 매입전표조회 결과 | req_nhcard_biz_slip_history의 transactionId로 승인 상태와 NH농협카드 법인카드 매입전표조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_transaction_detail` | 하나카드 법인카드 이용내역상세조회 인증 요청 | 하나카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. | `approvalNo` |
+| `get_hanacard_biz_transaction_detail` | 하나카드 법인카드 이용내역상세조회 결과 | req_hanacard_biz_transaction_detail의 transactionId로 승인 상태와 하나카드 법인카드 이용내역상세조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_transaction_detail` | 신한카드 법인카드 이용내역상세조회 인증 요청 | 신한카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. | `approvalNo` |
+| `get_shinhancard_biz_transaction_detail` | 신한카드 법인카드 이용내역상세조회 결과 | req_shinhancard_biz_transaction_detail의 transactionId로 승인 상태와 신한카드 법인카드 이용내역상세조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_transaction_detail` | 롯데카드 법인카드 이용내역상세조회 인증 요청 | 롯데카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. | `approvalNo` |
+| `get_lottecard_biz_transaction_detail` | 롯데카드 법인카드 이용내역상세조회 결과 | req_lottecard_biz_transaction_detail의 transactionId로 승인 상태와 롯데카드 법인카드 이용내역상세조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_transaction_detail` | 우리카드 법인카드 이용내역상세조회 인증 요청 | 우리카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. | `approvalNo` |
+| `get_wooricard_biz_transaction_detail` | 우리카드 법인카드 이용내역상세조회 결과 | req_wooricard_biz_transaction_detail의 transactionId로 승인 상태와 우리카드 법인카드 이용내역상세조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_transaction_detail` | NH농협카드 법인카드 이용내역상세조회 인증 요청 | NH농협카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. | `approvalNo` |
+| `get_nhcard_biz_transaction_detail` | NH농협카드 법인카드 이용내역상세조회 결과 | req_nhcard_biz_transaction_detail의 transactionId로 승인 상태와 NH농협카드 법인카드 이용내역상세조회 결과를 조회합니다. | `transactionId` |
+| `req_bccard_biz_transaction_detail` | BC카드 법인카드 이용내역상세조회 인증 요청 | BC카드 법인카드 이용내역상세조회를 위한 본인 간편인증을 요청합니다. | `approvalNo` |
+| `get_bccard_biz_transaction_detail` | BC카드 법인카드 이용내역상세조회 결과 | req_bccard_biz_transaction_detail의 transactionId로 승인 상태와 BC카드 법인카드 이용내역상세조회 결과를 조회합니다. | `transactionId` |
+| `req_wetax_history` | 지방세 내역조회 인증 요청 | 지방세 내역조회를 위한 본인 간편인증을 요청합니다. | `certificate_id` |
+| `get_wetax_history` | 지방세 내역조회 결과 | req_wetax_history의 transactionId로 승인 상태와 지방세 내역조회 결과를 조회합니다. | `transactionId` |
+| `req_bccard_biz_card_limit` | BC카드 법인카드 한도조회 인증 요청 | BC카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_bccard_biz_card_limit` | BC카드 법인카드 한도조회 결과 | req_bccard_biz_card_limit의 transactionId로 승인 상태와 BC카드 법인카드 한도조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_card_limit` | 신한카드 법인카드 한도조회 인증 요청 | 신한카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_shinhancard_biz_card_limit` | 신한카드 법인카드 한도조회 결과 | req_shinhancard_biz_card_limit의 transactionId로 승인 상태와 신한카드 법인카드 한도조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_card_limit` | 하나카드 법인카드 한도조회 인증 요청 | 하나카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_hanacard_biz_card_limit` | 하나카드 법인카드 한도조회 결과 | req_hanacard_biz_card_limit의 transactionId로 승인 상태와 하나카드 법인카드 한도조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_card_list` | 롯데카드 법인카드 목록조회 인증 요청 | 롯데카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_lottecard_biz_card_list` | 롯데카드 법인카드 목록조회 결과 | req_lottecard_biz_card_list의 transactionId로 승인 상태와 롯데카드 법인카드 목록조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_transaction_history` | 롯데카드 법인카드 이용내역조회 인증 요청 | 롯데카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_lottecard_biz_transaction_history` | 롯데카드 법인카드 이용내역조회 결과 | req_lottecard_biz_transaction_history의 transactionId로 승인 상태와 롯데카드 법인카드 이용내역조회 결과를 조회합니다. | `transactionId` |
+| `req_lottecard_biz_card_limit` | 롯데카드 법인카드 한도조회 인증 요청 | 롯데카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_lottecard_biz_card_limit` | 롯데카드 법인카드 한도조회 결과 | req_lottecard_biz_card_limit의 transactionId로 승인 상태와 롯데카드 법인카드 한도조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_card_list` | 우리카드 법인카드 목록조회 인증 요청 | 우리카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_wooricard_biz_card_list` | 우리카드 법인카드 목록조회 결과 | req_wooricard_biz_card_list의 transactionId로 승인 상태와 우리카드 법인카드 목록조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_transaction_history` | 우리카드 법인카드 이용내역조회 인증 요청 | 우리카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_wooricard_biz_transaction_history` | 우리카드 법인카드 이용내역조회 결과 | req_wooricard_biz_transaction_history의 transactionId로 승인 상태와 우리카드 법인카드 이용내역조회 결과를 조회합니다. | `transactionId` |
+| `req_wooricard_biz_card_limit` | 우리카드 법인카드 한도조회 인증 요청 | 우리카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_wooricard_biz_card_limit` | 우리카드 법인카드 한도조회 결과 | req_wooricard_biz_card_limit의 transactionId로 승인 상태와 우리카드 법인카드 한도조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_card_list` | NH농협카드 법인카드 목록조회 인증 요청 | NH농협카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nhcard_biz_card_list` | NH농협카드 법인카드 목록조회 결과 | req_nhcard_biz_card_list의 transactionId로 승인 상태와 NH농협카드 법인카드 목록조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_transaction_history` | NH농협카드 법인카드 이용내역조회 인증 요청 | NH농협카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nhcard_biz_transaction_history` | NH농협카드 법인카드 이용내역조회 결과 | req_nhcard_biz_transaction_history의 transactionId로 승인 상태와 NH농협카드 법인카드 이용내역조회 결과를 조회합니다. | `transactionId` |
+| `req_nhcard_biz_card_limit` | NH농협카드 법인카드 한도조회 인증 요청 | NH농협카드 법인카드 한도조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nhcard_biz_card_limit` | NH농협카드 법인카드 한도조회 결과 | req_nhcard_biz_card_limit의 transactionId로 승인 상태와 NH농협카드 법인카드 한도조회 결과를 조회합니다. | `transactionId` |
+| `req_nh_biz_account_detail` | NH농협은행 기업 계좌상세 조회 인증 요청 | NH농협은행 기업 계좌상세 조회를 위한 본인 간편인증을 요청합니다. | `accountNumber` |
+| `get_nh_biz_account_detail` | NH농협은행 기업 계좌상세 조회 결과 | req_nh_biz_account_detail의 transactionId로 승인 상태와 NH농협은행 기업 계좌상세 조회 결과를 조회합니다. | `transactionId` |
+| `req_nh_biz_passbook_copy` | NH농협은행 기업 통장사본 조회 인증 요청 | NH농협은행 기업 통장사본 조회를 위한 본인 간편인증을 요청합니다. | `accountNumber` |
+| `get_nh_biz_passbook_copy` | NH농협은행 기업 통장사본 조회 결과 | req_nh_biz_passbook_copy의 transactionId로 승인 상태와 NH농협은행 기업 통장사본 조회 결과를 조회합니다. | `transactionId` |
+| `req_woori_biz_passbook_copy` | 우리은행 기업 통장사본 조회 인증 요청 | 우리은행 기업 통장사본 조회를 위한 본인 간편인증을 요청합니다. | `accountNumber` |
+| `get_woori_biz_passbook_copy` | 우리은행 기업 통장사본 조회 결과 | req_woori_biz_passbook_copy의 transactionId로 승인 상태와 우리은행 기업 통장사본 조회 결과를 조회합니다. | `transactionId` |
+| `req_nh_biz_foreign_account_list` | NH농협은행 기업 외화계좌 조회 인증 요청 | NH농협은행 기업 외화계좌 조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nh_biz_foreign_account_list` | NH농협은행 기업 외화계좌 조회 결과 | req_nh_biz_foreign_account_list의 transactionId로 승인 상태와 NH농협은행 기업 외화계좌 조회 결과를 조회합니다. | `transactionId` |
+| `req_nh_biz_loan_account_list` | NH농협은행 기업 대출계좌 조회 인증 요청 | NH농협은행 기업 대출계좌 조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nh_biz_loan_account_list` | NH농협은행 기업 대출계좌 조회 결과 | req_nh_biz_loan_account_list의 transactionId로 승인 상태와 NH농협은행 기업 대출계좌 조회 결과를 조회합니다. | `transactionId` |
+| `req_woori_biz_foreign_account_list` | 우리은행 기업 외화계좌 조회 인증 요청 | 우리은행 기업 외화계좌 조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_woori_biz_foreign_account_list` | 우리은행 기업 외화계좌 조회 결과 | req_woori_biz_foreign_account_list의 transactionId로 승인 상태와 우리은행 기업 외화계좌 조회 결과를 조회합니다. | `transactionId` |
+| `req_woori_biz_loan_account_list` | 우리은행 기업 대출계좌 조회 인증 요청 | 우리은행 기업 대출계좌 조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_woori_biz_loan_account_list` | 우리은행 기업 대출계좌 조회 결과 | req_woori_biz_loan_account_list의 transactionId로 승인 상태와 우리은행 기업 대출계좌 조회 결과를 조회합니다. | `transactionId` |
+| `req_nh_biz_bank_bundle` | NH농협은행 기업 계좌·거래내역 통합조회 인증 요청 | NH농협은행 기업 계좌·거래내역 통합조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_nh_biz_bank_bundle` | NH농협은행 기업 계좌·거래내역 통합조회 결과 | req_nh_biz_bank_bundle의 transactionId로 승인 상태와 NH농협은행 기업 계좌·거래내역 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_woori_biz_bank_bundle` | 우리은행 기업 계좌·거래내역 통합조회 인증 요청 | 우리은행 기업 계좌·거래내역 통합조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_woori_biz_bank_bundle` | 우리은행 기업 계좌·거래내역 통합조회 결과 | req_woori_biz_bank_bundle의 transactionId로 승인 상태와 우리은행 기업 계좌·거래내역 통합조회 결과를 조회합니다. | `transactionId` |
+| `req_bccard_biz_card_list` | BC카드 법인카드 목록조회 인증 요청 | BC카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_bccard_biz_card_list` | BC카드 법인카드 목록조회 결과 | req_bccard_biz_card_list의 transactionId로 승인 상태와 BC카드 법인카드 목록조회 결과를 조회합니다. | `transactionId` |
+| `req_bccard_biz_transaction_history` | BC카드 법인카드 이용내역조회 인증 요청 | BC카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_bccard_biz_transaction_history` | BC카드 법인카드 이용내역조회 결과 | req_bccard_biz_transaction_history의 transactionId로 승인 상태와 BC카드 법인카드 이용내역조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_card_list` | 신한카드 법인카드 목록조회 인증 요청 | 신한카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_shinhancard_biz_card_list` | 신한카드 법인카드 목록조회 결과 | req_shinhancard_biz_card_list의 transactionId로 승인 상태와 신한카드 법인카드 목록조회 결과를 조회합니다. | `transactionId` |
+| `req_shinhancard_biz_transaction_history` | 신한카드 법인카드 이용내역조회 인증 요청 | 신한카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_shinhancard_biz_transaction_history` | 신한카드 법인카드 이용내역조회 결과 | req_shinhancard_biz_transaction_history의 transactionId로 승인 상태와 신한카드 법인카드 이용내역조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_card_list` | 하나카드 법인카드 목록조회 인증 요청 | 하나카드 법인카드 목록조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_hanacard_biz_card_list` | 하나카드 법인카드 목록조회 결과 | req_hanacard_biz_card_list의 transactionId로 승인 상태와 하나카드 법인카드 목록조회 결과를 조회합니다. | `transactionId` |
+| `req_hanacard_biz_transaction_history` | 하나카드 법인카드 이용내역조회 인증 요청 | 하나카드 법인카드 이용내역조회를 위한 본인 간편인증을 요청합니다. | — |
+| `get_hanacard_biz_transaction_history` | 하나카드 법인카드 이용내역조회 결과 | req_hanacard_biz_transaction_history의 transactionId로 승인 상태와 하나카드 법인카드 이용내역조회 결과를 조회합니다. | `transactionId` |
+| `req_pkg_corporate_loan_check` | 법인 대출·정책자금 패키지 인증 요청 | 법인 대출·정책자금 패키지를 위한 본인 간편인증을 요청합니다. | `business_no`, `year` |
+| `get_pkg_corporate_loan_check` | 법인 대출·정책자금 패키지 결과 | req_pkg_corporate_loan_check의 transactionId로 승인 상태와 법인 대출·정책자금 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_phone_sale_check` | 휴대폰 판매 고객확인 패키지 인증 요청 | 휴대폰 판매 고객확인 패키지를 위한 본인 간편인증을 요청합니다. | `year`, `sido`, `sigungu` |
+| `get_pkg_phone_sale_check` | 휴대폰 판매 고객확인 패키지 결과 | req_pkg_phone_sale_check의 transactionId로 승인 상태와 휴대폰 판매 고객확인 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_phone_recycle_check` | 중고폰 매입·거래 검증 패키지 인증 요청 | 중고폰 매입·거래 검증 패키지를 위한 본인 간편인증을 요청합니다. | `sido`, `sigungu` |
+| `get_pkg_phone_recycle_check` | 중고폰 매입·거래 검증 패키지 결과 | req_pkg_phone_recycle_check의 transactionId로 승인 상태와 중고폰 매입·거래 검증 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_rental_customer_check` | 렌탈 고객 확인 패키지 인증 요청 | 렌탈 고객 확인 패키지를 위한 본인 간편인증을 요청합니다. | `sido`, `sigungu` |
+| `get_pkg_rental_customer_check` | 렌탈 고객 확인 패키지 결과 | req_pkg_rental_customer_check의 transactionId로 승인 상태와 렌탈 고객 확인 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_rental_install_check` | 렌탈 설치지·계약지 확인 패키지 인증 요청 | 렌탈 설치지·계약지 확인 패키지를 위한 본인 간편인증을 요청합니다. | `sido`, `sigungu` |
+| `get_pkg_rental_install_check` | 렌탈 설치지·계약지 확인 패키지 결과 | req_pkg_rental_install_check의 transactionId로 승인 상태와 렌탈 설치지·계약지 확인 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_seller_onboarding_check` | 온라인 판매업자 온보딩 패키지 인증 요청 | 온라인 판매업자 온보딩 패키지를 위한 본인 간편인증을 요청합니다. | `business_no`, `year` |
+| `get_pkg_seller_onboarding_check` | 온라인 판매업자 온보딩 패키지 결과 | req_pkg_seller_onboarding_check의 transactionId로 승인 상태와 온라인 판매업자 온보딩 패키지 결과를 조회합니다. | `transactionId` |
+| `req_pkg_rental_biz_check` | 렌탈 법인·사업자 계약 검증 패키지 인증 요청 | 렌탈 법인·사업자 계약 검증 패키지를 위한 본인 간편인증을 요청합니다. | `business_no`, `year` |
+| `get_pkg_rental_biz_check` | 렌탈 법인·사업자 계약 검증 패키지 결과 | req_pkg_rental_biz_check의 transactionId로 승인 상태와 렌탈 법인·사업자 계약 검증 패키지 결과를 조회합니다. | `transactionId` |
 
 ### Identity · 신분증 (`/mcp/identity`, 16)
 
@@ -14919,7 +17579,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `loan_interest_rate` | 대출금리 조회 | Daily fixed base rates and yields by loan term for the requested business day. | — |
 | `intl_interest_rate` | 국제금리 조회 | Daily international interest rates (overnight RFRs such as SOFR and ESTR, term rates and CIRR) by currency and term. SOFR·ESTR·TONA 등 국제금리와 통화별 중장기 고시 금리를 일자별로 조회합니다. date(YYYYMMDD)를 생략하면 오늘이고, 영업일 기준이며 비영업일이면 직전 영업일 고시를 돌려주고 as_of_date 로 실제 고시일을 알립니다. | — |
 
-### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 89)
+### Web & Web Data · 웹 · 검색 · 웹 데이터 (`/mcp/web`, 72)
 
 | Tool | 이름 | Summary | Required 필수 입력 |
 | --- | --- | --- | --- |
@@ -14939,24 +17599,7 @@ Every tool exposed by `https://apick.app/mcp/all`, grouped by domain server. Req
 | `google_maps_search` | 구글 지도 장소 검색 | Google Maps place search: return up to 20 places (name, address, phone, rating, reviews, hours, coordinates) for a keyword. | `keyword` |
 | `google_rank_check` | 구글 검색 순위 확인 | Google rank check: find where a domain ranks (1-100) in Google results for a keyword. | `keyword`, `domain` |
 | `google_lens_search` | 구글 렌즈 검색(이미지로 검색) | Reverse image search: upload an image and get visually matching web pages and labels. | — |
-| `crawl_youtube` | 유튜브 계정 정보 조회 | Look up a YouTube channel profile and its latest uploaded videos. | `user_id` |
-| `youtube_search` | 유튜브 검색 | Search YouTube by keyword and list videos, shorts, channels or playlists with title, channel, duration, views and thumbnail. Supports sort (relevance, date, views, rating) and filters (upload date, type, duration). | `query` |
-| `youtube_playlist` | 유튜브 재생목록 조회 | Look up a public YouTube playlist: title, channel, video count and the list of videos in it. | `url` |
-| `youtube_channel` | 유튜브 채널 조회 | Look up a YouTube channel (name, handle, subscribers, description) and list items of its videos, shorts, live or playlists tab. | `channel` |
-| `youtube_hashtag` | 유튜브 해시태그 영상 조회 | List videos on a YouTube hashtag page. | `hashtag` |
-| `youtube_comments` | 유튜브 댓글 조회 | List comments of a public YouTube video sorted by top or newest, with author, text, likes, pinned/hearted flags and optional replies. | `url` |
-| `youtube_metadata` | 유튜브 영상 정보 조회 | Look up metadata of a public YouTube video: title, channel, duration, views, likes, upload date, description, tags, chapters and thumbnails. | `url` |
-| `youtube_thumbnail` | 유튜브 썸네일 다운로드 | Download the largest thumbnail of a public YouTube video as a JPG image. | `url` |
-| `youtube_subtitle_list` | 유튜브 자막 목록 조회 | List the manual and auto-generated subtitle languages available for a public YouTube video. | `url` |
-| `youtube_subtitle` | 유튜브 자막 다운로드 | Download the subtitles of a public YouTube video in one language as VTT, SRT or plain text. | `url`, `lang` |
-| `instagram_profile` | 인스타그램 프로필 조회 | Instagram public profile: followers, following, posts count, bio, verification and the 12 latest posts. | — |
-| `instagram_post` | 인스타그램 게시물·릴스 조회 | Instagram post or reel by URL: likes, comments count, views, caption, hashtags and media URLs. | `url` |
-| `amazon_product` | 아마존 상품 정보 조회 | Amazon product by URL or ASIN: title, price, rating, reviews count, availability, seller, features, images. | — |
-| `x_profile` | X 프로필 조회 | X (Twitter) public profile: followers, following, posts count, bio, verification and recent posts with engagement. | — |
-| `x_post` | X 게시물 조회 | X (Twitter) post by URL: text, time, likes, reposts, replies, views, hashtags and media URLs. | `url` |
 | `coupang_product` | 쿠팡 상품 조회 | Coupang product by URL or product id: title, prices, discount, rating, reviews, stock, seller, options, categories, images, option pinning by item_id/vendor_item_id, observation time and cache flag. Sold-out items are returned and billed (is_in_stock false, price may be empty). | — |
-| `linkedin_company` | 링크드인 회사 조회 | LinkedIn company page by URL: name, about, industries, company size, headquarters, followers, employees and updates. | `url` |
-| `linkedin_job` | 링크드인 채용공고 조회 | LinkedIn job posting by URL: title, company, location, employment type, seniority, industries, description, posted date and applicants. | `url` |
 | `url_to_markdown` | URL을 Markdown·JSON으로 변환 | Return the main content of a web page as clean Markdown and structured JSON (headings, links, images, plain text). | `url` |
 | `web_capture_extract` | 웹페이지 캡처+텍스트 좌표 | Capture a full-page screenshot and return the on-screen text blocks with their x/y/width/height coordinates. | `url` |
 | `web_scrape` | 웹페이지 본문 추출(Markdown·JSON) | 한 URL의 화면에 보이는 내용 전체를 Markdown·텍스트·링크·메타데이터·표·폼·섹션으로 돌려줍니다. | `url` |

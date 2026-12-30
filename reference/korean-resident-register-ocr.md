@@ -22,7 +22,7 @@
 
 ### 주민등록등본 텍스트 추출 / Resident registration copy text extraction
 
-- **하는 일 / Purpose**: 주민등록등본 텍스트 추출 / Resident registration copy text extraction. REST `POST /rest/ocr_identi4`, 12P / 12 P.
+- **하는 일 / Purpose**: 주민등록등본 텍스트 추출 / Resident registration copy text extraction. REST `POST /rest/ocr_identi4`, 20P / 20 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -49,7 +49,7 @@
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 591,
     "pl_id": 335
   }

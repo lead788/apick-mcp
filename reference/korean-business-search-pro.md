@@ -1,7 +1,5 @@
 # 사업자 통합 검색·시장 통계 (Korean business search and market statistics)
 
-> **2026-12-16 안내:** `biz_search_pro`(사업자 통합 검색 Pro)는 폐지되었습니다. `biz_search` 와 조건별 사업자 검색 Tool 을 쓰세요. / `biz_search_pro` was retired on 2026-12-16; use `biz_search` and the filtered business search tools.
-
 **조건으로 사업자를 찾고, 재무·벤처·입찰 참여 기업과 시장 통계까지 조회하는 API.**
 
 **Search Korean businesses and read market statistics, financial, venture and procurement company lists.**
@@ -14,11 +12,11 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 사업자 통합 검색 | (REST 전용 / REST only) | - |
-| 사업자 통계·시장 분석 | (REST 전용 / REST only) | - |
-| 기업 재무·상장사 검색 | (REST 전용 / REST only) | - |
-| 벤처기업·투자유치 기업 검색 | (REST 전용 / REST only) | - |
-| 공공 입찰 참여 기업 검색 | (REST 전용 / REST only) | - |
+| 사업자 통합 검색 | `biz_search` | Search Korean businesses by name, CEO, address, industry, phone, email, status, founding date, size and contact type. 사업자명·대표자명·주소·업종·전화·이메일·사업자상태·개업일·종업원 규모·연락처 종류 조건으로 사업자를 검색합니다. 조건을 하나 이상 보내야 하며 여러 조건은 AND 로 묶입니다. 한 |
+| 사업자 통계·시장 분석 | `biz_search_stats` | Aggregate Korean business statistics by region, industry, size, status and contact-channel coverage. 조건에 맞는 사업자의 시도별·업종별·규모별·휴폐업 상태별 분포와 연락처 보유율 통계를 집계합니다. 목록 대신 집계 결과를 돌려줍니다. |
+| 기업 재무·상장사 검색 | `biz_search_finance` | Search Korean companies by revenue, operating income, capital and listing market. 매출액·영업이익·자본금 규모와 상장시장 조건으로 기업을 검색합니다. 조건을 하나 이상 보내야 하며, 여러 조건은 모두 만족하는 사업자만 찾습니다(AND). 결과는 page·per_page·total·total_pages·items[] 로 오고, 상 |
+| 벤처기업·투자유치 기업 검색 | `biz_search_venture` | Search certified Korean venture companies and companies with investment history. 벤처 인증 기업과 투자 유치 이력이 있는 성장 기업을 검색합니다. 조건을 하나 이상 보내야 하며, 여러 조건은 모두 만족하는 사업자만 찾습니다(AND). 결과는 page·per_page·total·total_pages·items[] 로 오고, 상세 |
+| 공공 입찰 참여 기업 검색 | `biz_search_procurement` | Search Korean companies with public procurement bidding and award history. 공공 입찰 참여 이력과 낙찰 실적이 있는 기업을 검색합니다. 조건을 하나 이상 보내야 하며, 여러 조건은 모두 만족하는 사업자만 찾습니다(AND). 결과는 page·per_page·total·total_pages·items[] 로 오고, 상세 정보는 items |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -28,7 +26,7 @@
 
 ### 사업자 통합 검색 / Combined business search
 
-- **하는 일 / Purpose**: 사업자 통합 검색 / Combined business search. REST `POST /rest/biz_search_pro`, 30P / 30 P.
+- **하는 일 / Purpose**: 사업자 통합 검색 / Combined business search. REST `POST /rest/biz_search`, 40P / 40 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -68,29 +66,23 @@ curl -X POST https://apick.app/rest/biz_search_stats \
   "data": {
     "page": 1,
     "per_page": 10,
-    "total": 142,
-    "total_pages": 15,
+    "total": 234,
+    "total_pages": 24,
     "max_page": 1000,
     "items": [
       {
-        "id": "doc-01",
-        "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
+        "name": "에이픽커피 강남점",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 30,
-    "ms": 154,
-    "pl_id": 1092834
+    "cost": 40,
+    "ms": 214,
+    "pl_id": 9734570
   }
 }
 ```
@@ -100,16 +92,16 @@ curl -X POST https://apick.app/rest/biz_search_stats \
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
 | `data.page` | integer | 현재 페이지 번호입니다. | Current page number. |
-| `data.per_page` | integer | 한 페이지 결과 개수입니다. | Number of results on this page. |
-| `data.total` | integer | 조건 일치 전체 사업자 수입니다. | Total number of businesses matching the conditions. |
-| `data.items[].biz_no` | string | 사업자등록번호 10자리입니다. | 10-digit business registration number. |
+| `data.per_page` | integer | 한 페이지 항목 수(10)입니다. | Number of items per page (10). |
+| `data.total` | integer | 조건에 맞는 전체 사업자 수입니다. | Total number of businesses matching the criteria. |
+| `data.total_pages` | integer | 전체 페이지 수입니다. 열람 가능한 최대(max_page)를 넘지 않습니다. | Total number of pages. Does not exceed the maximum viewable (max_page). |
+| `data.max_page` | integer | 열람 가능한 최대 페이지(1000)입니다. | Maximum viewable page (1000). |
+| `data.message` | string | 결과가 0건일 때만 오는 안내 문구입니다. | Message returned only when there are 0 results. |
+| `data.items[]` | array | 검색 결과 목록입니다. 관련도 순으로 정렬됩니다. | List of search results, sorted by relevance. |
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
+| `data.items[].biz_no` | string | 사업자등록번호 10자리입니다. 상세 정보를 보려면 이 값으로 사업자 정보 조회를 호출하세요. | 10-digit business registration number. Use this value to call the business information lookup for details. |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
-| `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
+| `data.items[].addr` | string | 사업장 주소(시·도 + 시·군·구까지만)입니다. | Business address (only up to the city/province and city/county/district level). |
 
 ### 사업자 통계·시장 분석 / Business statistics and market analysis
 
@@ -160,14 +152,9 @@ curl -X POST https://apick.app/rest/biz_search_finance \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
@@ -193,7 +180,7 @@ curl -X POST https://apick.app/rest/biz_search_finance \
 
 ### 기업 재무·상장사 검색 / Company financials and listed company search
 
-- **하는 일 / Purpose**: 기업 재무·상장사 검색 / Company financials and listed company search. REST `POST /rest/biz_search_finance`, 20P / 20 P.
+- **하는 일 / Purpose**: 기업 재무·상장사 검색 / Company financials and listed company search. REST `POST /rest/biz_search_finance`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -240,20 +227,15 @@ curl -X POST https://apick.app/rest/biz_search_venture \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -271,14 +253,10 @@ curl -X POST https://apick.app/rest/biz_search_venture \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 ### 벤처기업·투자유치 기업 검색 / Venture and funded company search
 
-- **하는 일 / Purpose**: 벤처기업·투자유치 기업 검색 / Venture and funded company search. REST `POST /rest/biz_search_venture`, 20P / 20 P.
+- **하는 일 / Purpose**: 벤처기업·투자유치 기업 검색 / Venture and funded company search. REST `POST /rest/biz_search_venture`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -325,20 +303,15 @@ curl -X POST https://apick.app/rest/biz_search_procurement \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -356,14 +329,10 @@ curl -X POST https://apick.app/rest/biz_search_procurement \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 ### 공공 입찰 참여 기업 검색 / Public bidding company search
 
-- **하는 일 / Purpose**: 공공 입찰 참여 기업 검색 / Public bidding company search. REST `POST /rest/biz_search_procurement`, 20P / 20 P.
+- **하는 일 / Purpose**: 공공 입찰 참여 기업 검색 / Public bidding company search. REST `POST /rest/biz_search_procurement`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -401,20 +370,15 @@ curl -X POST https://apick.app/rest/biz_search_procurement \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -432,9 +396,5 @@ curl -X POST https://apick.app/rest/biz_search_procurement \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 

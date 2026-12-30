@@ -12,7 +12,7 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 사업자 통합 검색 | (REST 전용 / REST only) | - |
+| 사업자 통합 검색 | `biz_search` | Search Korean businesses by name, CEO, address, industry, phone, email, status, founding date, size and contact type. 사업자명·대표자명·주소·업종·전화·이메일·사업자상태·개업일·종업원 규모·연락처 종류 조건으로 사업자를 검색합니다. 조건을 하나 이상 보내야 하며 여러 조건은 AND 로 묶입니다. 한 |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -22,7 +22,7 @@
 
 ### 사업자 통합 검색 / Combined business search
 
-- **하는 일 / Purpose**: 사업자 통합 검색 / Combined business search. REST `POST /rest/biz_search`, 20P / 20 P.
+- **하는 일 / Purpose**: 사업자 통합 검색 / Combined business search. REST `POST /rest/biz_search`, 40P / 40 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -64,22 +64,16 @@
     "max_page": 1000,
     "items": [
       {
-        "id": "a1b2c3d4e5",
         "name": "에이픽커피 강남점",
-        "name_raw": "에이픽커피 강남점",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "커피전문점",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2019-03"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 40,
     "ms": 214,
     "pl_id": 9734570
   }
@@ -97,15 +91,9 @@
 | `data.max_page` | integer | 열람 가능한 최대 페이지(1000)입니다. | Maximum viewable page (1000). |
 | `data.message` | string | 결과가 0건일 때만 오는 안내 문구입니다. | Message returned only when there are 0 results. |
 | `data.items[]` | array | 검색 결과 목록입니다. 관련도 순으로 정렬됩니다. | List of search results, sorted by relevance. |
-| `data.items[].id` | string | 검색 결과 식별자입니다. | Search result identifier. |
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
-| `data.items[].name_raw` | string | 원본에 기록된 회사명 표기입니다. | Company name as recorded in the source. |
 | `data.items[].biz_no` | string | 사업자등록번호 10자리입니다. 상세 정보를 보려면 이 값으로 사업자 정보 조회를 호출하세요. | 10-digit business registration number. Use this value to call the business information lookup for details. |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 주소(시·도 + 시·군·구까지만)입니다. | Business address (only up to the city/province and city/county/district level). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태 코드입니다. active 영업, closed 폐업, suspended 휴업. | Business status code. active (operating), closed (closed), suspended (temporarily closed). |
-| `data.items[].status_label` | string | 사업자상태를 우리말로 표시한 값입니다(영업·폐업·휴업·확인 필요). | Business status in Korean (영업, 폐업, 휴업, 확인 필요). |
-| `data.items[].founded_at` | string | 개업 연·월입니다(예: 2019-03). 업력을 볼 때 씁니다. | Opening year and month (e.g. 2019-03). Use it to gauge business age. |
 
 

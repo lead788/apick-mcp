@@ -12,7 +12,7 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 법원 경매 문서 조회 | `court_auction_docs` | Get Korean court auction documents: the sale item specification (page images, image PDF and structured JSON) and the site survey report (structured JSON). 법원 경매 물건의 매각물건명세서(쪽 이미지·이미지 PDF·판독 JSON)와 현황조사서(정형 JSON)를 받습니다. d |
+| 법원 경매 문서 조회 | `court_auction_docs` | Get Korean court auction documents: the sale item specification (page images, image PDF and structured JSON) and the site survey report (structured JSON). 법원 경매 물건의 매각물건명세서(쪽 이미지·이미지 PDF·판독 JSON)와 현황조사서(정형 JSON)를 받습니다. 준 |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -146,7 +146,7 @@
 | `data.publish_from · publish_until` | string | 이 문서 종류의 공개 구간입니다(YYYY-MM-DD). 구간이 정해진 종류에만 옵니다. | Disclosure period for this document type (YYYY-MM-DD). Present only for types with a defined period. |
 | `data.docs[]` | array | 문서 파일 목록입니다. 매각물건명세서는 이미지로 만든 PDF 한 개(application/pdf), 현황조사서는 JSON 파일(application/json)입니다. 준비 완료일 때만 옵니다. | List of document files. The sale specification is a single PDF made from images (application/pdf); the status report is a JSON file (application/json). Present only when ready. |
 | `data.docs[].doc_type` | string | 문서 종류입니다(specification·status_report, 구분할 수 없으면 other). | Document type (specification·status_report, other if it cannot be determined). |
-| `data.skipped_doc_types[]` | array | 요청한 종류 중 이번에 받지 못한 종류입니다. doc_type·reason(not_published 아직 공개 전 · unsupported 제공하지 않음)이 있고, 공개 전이면 publish_from·publish_until도 옵니다. 받지 못한... | Requested types that were not received this time. Includes doc_type and reason (not_published: not yet disclosed · unsupported: not provided), and for not-yet-disclosed types also publish_from and publish_until. Types not received ... |
+| `data.skipped_doc_types[]` | array | 요청한 종류 중 이번에 받지 못한 종류입니다. doc_type·reason(not_published 아직 공개 전 · unsupported 제공하지 않음 · no_data 등록된 자료 없음)이 있고, 공개 전이면 publish_from·publi... | - |
 | `data.docs[].name` | string | 문서 이름입니다. | Document name. |
 | `data.docs[].mime · bytes · sha256` | string | 파일 형식·크기(바이트)·무결성 확인용 해시입니다. | File format, size (bytes), and hash for integrity verification. |
 | `data.docs[].seq · url` | string | 파일 번호와 받는 주소입니다. 주소는 https://apick.app 뒤에 붙이고 같은 인증 헤더로 GET 합니다. | File number and download path. Append the path to https://apick.app and send a GET with the same authentication header. |
@@ -157,11 +157,11 @@
 | `data.json.documents[]` | array | 문서별 판독 결과입니다. doc_seq(해당 PDF 의 seq, 없으면 null)·doc_type·ocr_status(ok 전체 쪽 판독 · partial 일부 쪽만 판독 · text_layer 문서에 담긴 글자 정보로 대체 · failed · ... | Per-document recognition result. doc_seq (seq of the corresponding PDF, null if none)·doc_type·ocr_status (ok: all pages read · partial: only some pages read · text_layer: substituted with the text information contained in the document · failed · ... |
 | `data.json_url` | string | 정형 JSON 파일을 따로 내려받는 주소입니다. | URL to download the structured JSON file separately. |
 | `data.charged_point` | integer | 이 작업으로 확정 차감된 포인트입니다. | Points finalized and charged for this job. |
-| `data.expires_at` | string | 파일을 받을 수 있는 마지막 시각입니다(준비 후 48시간). | Last time the files can be downloaded (48 hours after preparation). |
+| `data.expires_at` | string | 만료 시각입니다. 보관 기간이 무제한이라 실질적으로 만료되지 않는 값(9999-12-31)입니다. | - |
 | `data.cached` | boolean | 이미 준비돼 있던 문서 묶음을 바로 받았으면 true입니다(요금은 같습니다). | true if an already prepared document bundle was received immediately (the fee is the same). |
 | `api.cost` | integer | 이번 응답에서 차감된 포인트입니다. 자료를 받으면 120, 상태 조회는 0입니다. | Points charged for this response: 120 when files are returned, 0 for a status check. |
 | `본문` | string | PDF·이미지(PNG)·JSON 파일 바이너리입니다. 요청한 kind(pdf·image·text·json)와 seq는 응답의 url에 이미 들어 있습니다. | Binary of the PDF, image (PNG), or JSON file. The requested kind (pdf·image·text·json) and seq are already included in the response url. |
 | `헤더` | string | Content-Type, Content-Disposition, X-Apick-Job(작업 번호), X-Apick-Expires-At(받을 수 있는 마지막 시각) | Content-Type, Content-Disposition, X-Apick-Job (job number) and X-Apick-Expires-At (last time the file can be downloaded) |
-| `오류` | string | JSON 오류 본문으로 옵니다. 보관 기간이 지났으면 410(COURT_AUCTION_FILE_EXPIRED)입니다. | Returned as a JSON error body. 410 (COURT_AUCTION_FILE_EXPIRED) once the retention period has passed. |
+| `오류` | string | JSON 오류 본문으로 옵니다. 파일이 삭제·소실되어 찾을 수 없으면 404(COURT_AUCTION_FILE_NOT_FOUND)입니다. | - |
 
 

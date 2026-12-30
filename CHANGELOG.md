@@ -1,3 +1,10 @@
+## 5.46.0 (2026-12-31)
+
+- 법인카드(BC·신한·하나·롯데·우리·NH농협) 카드목록·이용내역·승인 상세·한도 조회와, 신한·하나·롯데·우리·NH농협카드의 명세서·결제예정·연체·월별 이용·매입전표 조회 Tool 을 추가(일부는 다시 제공)했습니다.
+- NH농협·우리은행 기업의 통장사본·외화 계좌·대출 계좌·통합 조회, 지방세 납부내역, 법원 사건 조회(`scourt_case`), 법인 대출·정책자금 등 업무 패키지 7종을 추가했습니다.
+- 더 이상 제공하지 않는 유튜브·인스타그램·X·아마존·링크드인·앱 리뷰 Tool 18개를 문서에서 뺐습니다. 브리지 동작은 바뀌지 않았습니다.
+- Added corporate card, corporate banking, local tax, court case and business package tools (133 in total). Removed 18 discontinued social media, marketplace and app review tools from the documentation. No bridge changes.
+
 ## 5.45.0 (2026-12-30)
 
 - 사업자 데이터 Tool 6개를 추가했습니다: `biz_bulk_match`(거래처 목록 일괄 정제), `biz_address_history`(주소 영업 이력), `biz_workforce`(사업장 인원 지표), `biz_bid_profile`(조달 실적 프로필), `biz_change_feed`(개업·폐업 업체 조회), `biz_data_file`(사업자 데이터 파일).

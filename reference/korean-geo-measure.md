@@ -24,7 +24,7 @@
 
 ### 좌표 거리·면적 측량 / Coordinate distance and area measurement
 
-- **하는 일 / Purpose**: 좌표 거리·면적 측량 / Coordinate distance and area measurement. REST `POST /rest/geo_measure`, 10P / 10 P.
+- **하는 일 / Purpose**: 좌표 거리·면적 측량 / Coordinate distance and area measurement. REST `POST /rest/geo_measure`, 15P / 15 P.
 - **필수 입력 / Required input**: `coordinates`.
 
 **REST 호출 예 / REST example**
@@ -87,7 +87,7 @@ curl -X POST https://apick.app/rest/geo_geojson_analyze \
     ]
   },
   "api": {
-    "cost": 10,
+    "cost": 15,
     "success": true,
     "ms": 5
   }
@@ -121,7 +121,7 @@ curl -X POST https://apick.app/rest/geo_geojson_analyze \
 
 ### GeoJSON 면적·포함 분석 / GeoJSON area and containment analysis
 
-- **하는 일 / Purpose**: GeoJSON 면적·포함 분석 / GeoJSON area and containment analysis. REST `POST /rest/geo_geojson_analyze`, 10P / 10 P.
+- **하는 일 / Purpose**: GeoJSON 면적·포함 분석 / GeoJSON area and containment analysis. REST `POST /rest/geo_geojson_analyze`, 15P / 15 P.
 - **필수 입력 / Required input**: `geojson`.
 
 **REST 호출 예 / REST example**
@@ -197,7 +197,7 @@ curl -X POST https://apick.app/rest/geo_district_boundary \
     "autoSimplified": true
   },
   "api": {
-    "cost": 10,
+    "cost": 15,
     "success": true,
     "ms": 4
   }
@@ -228,7 +228,7 @@ curl -X POST https://apick.app/rest/geo_district_boundary \
 
 ### 행정구역 경계·면적 분석 / District boundary and area analysis
 
-- **하는 일 / Purpose**: 행정구역 경계·면적 분석 / District boundary and area analysis. REST `POST /rest/geo_district_boundary`, 20P / 20 P.
+- **하는 일 / Purpose**: 행정구역 경계·면적 분석 / District boundary and area analysis. REST `POST /rest/geo_district_boundary`, 30P / 30 P.
 - **필수 입력 / Required input**: `query`.
 
 **입력값 / Parameters**
@@ -275,7 +275,7 @@ curl -X POST https://apick.app/rest/geo_district_boundary \
     "autoSimplified": false
   },
   "api": {
-    "cost": 20,
+    "cost": 30,
     "success": true,
     "ms": 180
   }

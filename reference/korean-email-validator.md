@@ -23,7 +23,7 @@
 
 ### 이메일 유효성 검사 / Email validity check
 
-- **하는 일 / Purpose**: 이메일 유효성 검사 / Email validity check. REST `POST /rest/check_email_valid`, 10P / 10 P.
+- **하는 일 / Purpose**: 이메일 유효성 검사 / Email validity check. REST `POST /rest/check_email_valid`, 15P / 15 P.
 - **필수 입력 / Required input**: `email`.
 
 **REST 호출 예 / REST example**
@@ -59,7 +59,7 @@ curl -X POST https://apick.app/rest/email_risk_batch \
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 248,
     "pl_id": 405
   }
@@ -97,7 +97,7 @@ curl -X POST https://apick.app/rest/email_risk_batch \
 
 ### 이메일 위험도 일괄 검사 / Bulk email risk check
 
-- **하는 일 / Purpose**: 이메일 위험도 일괄 검사 / Bulk email risk check. REST `POST /rest/email_risk_batch`, 20P / 20 P.
+- **하는 일 / Purpose**: 이메일 위험도 일괄 검사 / Bulk email risk check. REST `POST /rest/email_risk_batch`, 30P / 30 P.
 - **필수 입력 / Required input**: `emails`.
 
 **입력값 / Parameters**
@@ -145,7 +145,7 @@ curl -X POST https://apick.app/rest/email_risk_batch \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 12,
     "pl_id": 50234
   }
@@ -168,7 +168,7 @@ curl -X POST https://apick.app/rest/email_risk_batch \
 | `data.summary` | object | 건수 요약입니다. total, invalid, disposable, free, role_account, high, medium, low가 들어 있습니다. | Count summary. Contains total, invalid, disposable, free, role_account, high, medium, and low. |
 | `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없습니다. | Failure reason message. Absent from normal responses. |
 | `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
-| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. 여러 이메일을 한 번에 묶어 보내도 요청 1회 단가(20P)이며, 이메일 개수가 늘어도 단가가 늘어나지 않습니다. data.error가 있는 실패 응답은 0입니다. | Points deducted in this call. Even if you send multiple emails at once, it is the per-request price (20P) and does not increase with the number of emails. 0 for failure responses that have data.error. |
+| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. 여러 이메일을 한 번에 묶어 보내도 요청 1회 단가(30P)이며, 이메일 개수가 늘어도 단가가 늘어나지 않습니다. data.error가 있는 실패 응답은 0입니다. | - |
 | `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. | Time (milliseconds) taken from receiving the request to building the response. |
 
 **오류 응답(요금 차감 없음) / Error responses (not charged)**

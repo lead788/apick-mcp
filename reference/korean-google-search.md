@@ -22,7 +22,7 @@
 
 ### 구글 검색 / Google web search
 
-- **하는 일 / Purpose**: 구글 검색 / Google web search. REST `POST /rest/google_search`, 20P / 20 P.
+- **하는 일 / Purpose**: 구글 검색 / Google web search. REST `POST /rest/google_search`, 30P / 30 P.
 - **필수 입력 / Required input**: `keyword`.
 
 **입력값 / Parameters**
@@ -54,7 +54,7 @@
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 1553,
     "pl_id": 1595645
   }

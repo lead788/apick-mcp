@@ -15,8 +15,8 @@
 | 차량목록 조회 | `vehicle_catalog` | List Korean-market vehicles as flat rows of brand, model, model year and trim, with tire sizes when known. 차량을 제조사·차명·연식·등급 목록으로 조회합니다. 타이어 규격이 있으면 전륜·후륜 타이어와 휠 크기를 함께 돌려줍니다. 모든 조건을 비우면 전체 차량 목록을, maker만 넣으면 그 브랜드의 모든 차량 |
 | 차종별 차량정보 조회 | `vehicle_model_info` | Look up specifications of a Korean-market vehicle model (passenger cars and motorcycles/scooters) by brand, model name, model year and trim. 브랜드·차명·연식·등급으로 해당 차종(승용차와 오토바이·스쿠터 같은 이륜차)의 제원(배기량·연비·치수·타이어·소모품 규격 등), 사양, 등급 |
 | 배출가스 인증정보 조회 | `vehicle_emission` | Look up Korean vehicle emission certification details by emission certification number. 배출가스인증번호로 인증일·차명·제조사·제작국가·연료·배출가스차종·배기량·엔진출력·변속기·공차중량·총중량과 인증 이력을 조회합니다. 입력은 차량번호가 아니라 배출가스인증번호이며, 배출가스 등급은 제공하지 않습니다. |
-| 차량 부품정보 조회 | `vehicle_parts` | Look up vehicle parts that fit a Korean-market vehicle by brand, model name and model year. 제조사·차명·연식(선택)으로 그 차량에 적용되는 부품 목록을 조회합니다. 부품 분류(휠·전조등·후미등·브레이크·필터·엔진·구동·현가·조향·차체·외장)로 좁힐 수 있고, 응답에 품번·부품명·제조사와 기준 시점 참고가(최소·최대·판매 |
-| 차량 부품 품번 조회 | `vehicle_part` | Look up a vehicle part and the vehicles it fits by OEM part number. OEM 품번으로 부품정보(분류·부품명·제조사·참고가·판매처)와 그 부품이 맞는 적용 차량 목록(최대 200건)을 조회합니다. 하이픈·공백 표기는 자동으로 정리하고, 정확히 같은 품번이 없으면 비슷한 품번 후보를 안내합니다. 찾지 못하면 과금되지 않습니다. |
+| 차량 부품정보 조회 | `vehicle_parts` | Look up vehicle parts that fit a Korean-market vehicle by brand, model name and model year. 제조사·차명·연식(선택)으로 그 차량에 적용되는 부품 목록을 조회합니다. 부품 분류·세부분류와 엔진(engine)·바디(bodyType)·트림(trim) 조건으로 좁힐 수 있고, 응답에 품번·부품명·제조사와 기준 시점 참고가(최소 |
+| 차량 부품 품번 조회 | `vehicle_part` | Look up a vehicle part and the vehicles it fits by OEM part number. OEM 품번으로 부품정보(분류·부품명·제조사·참고가·판매처)와 그 부품이 맞는 적용 차량 목록(최대 200건), 구조화된 적용성(연식 범위·엔진·바디·트림)을 조회합니다. 하이픈·공백 표기는 자동으로 정리하고, 정확히 같은 품번이 없으면 비슷한 품번 후보를 안내합니다. 찾 |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -26,7 +26,7 @@
 
 ### 차량목록 조회 / Vehicle list lookup
 
-- **하는 일 / Purpose**: 차량목록 조회 / Vehicle list lookup. REST `POST /rest/vehicle_catalog`, 10P / 10 P.
+- **하는 일 / Purpose**: 차량목록 조회 / Vehicle list lookup. REST `POST /rest/vehicle_catalog`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -53,7 +53,7 @@ curl -X POST https://apick.app/rest/vehicle_model_info \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {
@@ -85,7 +85,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 35,
     "pl_id": -1
   }
@@ -112,7 +112,7 @@ _다른 경우 / Another case_
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 12,
     "pl_id": -1
   }
@@ -144,7 +144,7 @@ _다른 경우 / Another case_
 
 ### 차종별 차량정보 조회 / Vehicle information by model lookup
 
-- **하는 일 / Purpose**: 차종별 차량정보 조회 / Vehicle information by model lookup. REST `POST /rest/vehicle_model_info`, 20P / 20 P.
+- **하는 일 / Purpose**: 차종별 차량정보 조회 / Vehicle information by model lookup. REST `POST /rest/vehicle_model_info`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -167,7 +167,7 @@ curl -X POST https://apick.app/rest/vehicle_emission \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {
@@ -297,7 +297,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 42,
     "pl_id": 8417706
   }
@@ -349,7 +349,7 @@ _다른 경우 / Another case_
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 35,
     "pl_id": 8417706
   }
@@ -386,7 +386,7 @@ _다른 경우 / Another case_
 
 ### 배출가스 인증정보 조회 / Emission certification information lookup
 
-- **하는 일 / Purpose**: 배출가스 인증정보 조회 / Emission certification information lookup. REST `POST /rest/vehicle_emission`, 20P / 20 P.
+- **하는 일 / Purpose**: 배출가스 인증정보 조회 / Emission certification information lookup. REST `POST /rest/vehicle_emission`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -448,7 +448,7 @@ curl -X POST https://apick.app/rest/vehicle_parts \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 412,
     "pl_id": 1234567
   }
@@ -506,6 +506,10 @@ curl -X POST https://apick.app/rest/vehicle_part \
 | `maker` | string | 선택 / Optional | 제조사입니다. 예: `현대`, `기아`, `제네시스`. | Manufacturer. Example: `현대`, `기아`, `제네시스`. |
 | `modelYear` | integer | 선택 / Optional | 연식입니다. 예: `2022`. 연식을 모르는 부품은 연식 조건과 함께 찾을 때도 포함됩니다. | Model year. Example: `2022`. Parts with unknown model year are also included when searching with a year condition. |
 | `partKind` | string | 선택 / Optional | 부품 분류입니다. `wheel`·`headlamp`·`taillamp`·`brake`·`filter`·`engine`·`suspension`·`body`·`other` 중 하나이며 한글 이름도 받습니다. | Part category. One of `wheel`, `headlamp`, `taillamp`, `brake`, `filter`, `engine`, `suspension`, `body`, `other`; Korean names are also accepted. |
+| `subKind` | string | 선택 / Optional | 세부분류입니다. 예: `brake_pad`, `oil_filter`, `wiper`, `belt` 또는 한글 이름(`브레이크 패드`). | - |
+| `engine` | string | 선택 / Optional | 엔진 조건입니다. 예: `GDI`, `디젤`, `하이브리드`, `2.0L`. 적용성 정보에 해당 엔진이 있는 부품만 돌려줍니다. | - |
+| `bodyType` | string | 선택 / Optional | 바디 조건입니다. 예: `SUV`, `세단`, `4door`. | - |
+| `trim` | string | 선택 / Optional | 트림 조건입니다. 예: `Modern`. 적용성 정보의 트림·옵션 문구에 포함되는지 비교합니다. | - |
 | `limit` | integer | 선택 / Optional | 한 번에 돌려줄 최대 건수입니다. 기본 50, 최대 500입니다. | Maximum number of items to return at once. Default 50, maximum 500. |
 | `offset` | integer | 선택 / Optional | 건너뛸 건수입니다. 기본 0입니다. 응답의 `다음오프셋`을 그대로 넣습니다. | Number of items to skip. Default 0. Pass the `다음오프셋` from the response as is. |
 
@@ -578,8 +582,8 @@ curl -X POST https://apick.app/rest/vehicle_part \
 | `data.총건수` | integer | 조건에 맞는 전체 부품 수입니다. | Total number of parts matching the conditions. |
 | `data.다음오프셋` | integer | 다음 페이지가 있으면 다음 요청에 넣을 offset입니다. 마지막 페이지면 없습니다. | If there is a next page, the offset to use in the next request. Absent on the last page. |
 | `data.안내` | string | 참고가 기준 안내, 결과 0건일 때 다시 조회하는 방법입니다. | Guidance that prices are reference prices, and how to query again when there are 0 results. |
-| `data.success` | integer | 정상 조회는 1, 결과 0건은 0입니다. 0이면 과금되지 않습니다. | 1 for a normal lookup, 0 for 0 results. If 0, it is not billed. |
-| `api.cost` | integer | 차감된 포인트입니다. 결과 0건·입력 오류는 0입니다. | Points deducted. 0 for 0 results or input errors. |
+| `data.success` | integer | 정상 조회는 1, 결과 0건은 0입니다. 결과 0건도 정상 검색으로 과금됩니다. | - |
+| `api.cost` | integer | 차감된 포인트입니다. 입력 오류만 0입니다. | - |
 
 ### 차량 부품 품번 조회 / Vehicle part number lookup
 
@@ -654,10 +658,11 @@ curl -X POST https://apick.app/rest/vehicle_part \
 | `data.부품.참고가` | object | 가격 정보가 있는 부품만 옵니다. 최소·최대·통화·판매처수·기준일입니다. | Returned only for parts that have price information. Minimum, maximum, currency, number of sellers, and reference date. |
 | `data.부품.판매처[]` | array | 가격과 링크가 있는 판매처입니다. 최대 5건이며 이름·가격·링크입니다. | Sellers that have a price and link. Up to 5; each has name, price, and link. |
 | `data.적용차량[]` | array | 그 부품이 맞는 차량입니다. 최대 200건이며 제조사·차명·연식입니다. | Vehicles that the part fits. Up to 200; each has manufacturer, model name, and model year. |
+| `data.적용적합성[]` | array | 구조화된 적용성입니다. 최대 200건이며 차명·연식 범위·엔진[]·바디[]·트림·옵션입니다. 적용성 정보가 있는 부품만 표시합니다. | - |
 | `data.총건수` | integer | 적용 차량 수입니다. 부품을 찾지 못하면 0입니다. | Number of applicable vehicles. 0 if the part is not found. |
 | `data.품번후보[]` | array | 정확히 같은 품번이 없을 때 비슷한 품번입니다. 품번·분류·부품명·제조사입니다. | Similar part numbers when there is no exact match. Part number, category, part name, and manufacturer. |
 | `data.안내` | string | 참고가 기준 안내, 미발견 시 다시 조회하는 방법입니다. | Guidance that prices are reference prices, and how to query again if not found. |
-| `data.success` | integer | 정상 조회는 1, 찾지 못하면 0입니다. 0이면 과금되지 않습니다. | 1 for a normal lookup, 0 if not found. If 0, it is not billed. |
-| `api.cost` | integer | 차감된 포인트입니다. 미발견·입력 오류는 0입니다. | Points deducted. 0 if not found or on input errors. |
+| `data.success` | integer | 정상 조회는 1, 찾지 못하면 0입니다. 찾지 못해도 정상 검색으로 과금됩니다. | - |
+| `api.cost` | integer | 차감된 포인트입니다. 입력 오류만 0입니다. | - |
 
 

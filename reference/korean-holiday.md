@@ -22,7 +22,7 @@
 
 ### 공휴일 조회 / Public holiday lookup
 
-- **하는 일 / Purpose**: 공휴일 조회 / Public holiday lookup. REST `POST /rest/holiday_info`, 10P / 10 P.
+- **하는 일 / Purpose**: 공휴일 조회 / Public holiday lookup. REST `POST /rest/holiday_info`, 15P / 15 P.
 - **필수 입력 / Required input**: `year`, `month`.
 
 **입력값 / Parameters**
@@ -55,7 +55,7 @@
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 741,
     "pl_id": 1252133
   }

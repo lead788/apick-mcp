@@ -12,22 +12,22 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 전자세금계산서 매출내역 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매출내역 결과 조회 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매입내역 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매입내역 결과 조회 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매출 합계표 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매출 합계표 결과 조회 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매입 합계표 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매입 합계표 결과 조회 | (REST 전용 / REST only) | - |
-| 전자세금계산서 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 결과 조회 | (REST 전용 / REST only) | - |
-| 수정세금계산서 조회 요청 | (REST 전용 / REST only) | - |
-| 수정세금계산서 결과 조회 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매입·매출 통계 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 매입·매출 통계 결과 조회 | (REST 전용 / REST only) | - |
-| 전자세금계산서 전송 상태 조회 요청 | (REST 전용 / REST only) | - |
-| 전자세금계산서 전송 상태 결과 조회 | (REST 전용 / REST only) | - |
+| 전자세금계산서 매출내역 조회 요청 | `req_etax_sales_list` | 전자세금계산서 매출내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_sales_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 매출내역 결과 조회 | `get_etax_sales_list` | req_etax_sales_list의 transactionId로 승인 상태와 전자세금계산서 매출내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resu |
+| 전자세금계산서 매입내역 조회 요청 | `req_etax_purchase_list` | 전자세금계산서 매입내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_purchase_list에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 매입내역 결과 조회 | `get_etax_purchase_list` | req_etax_purchase_list의 transactionId로 승인 상태와 전자세금계산서 매입내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. r |
+| 전자세금계산서 매출 합계표 조회 요청 | `req_etax_sales_summary` | 전자세금계산서 매출 합계표 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_sales_summary에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 매출 합계표 결과 조회 | `get_etax_sales_summary` | req_etax_sales_summary의 transactionId로 승인 상태와 전자세금계산서 매출 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. |
+| 전자세금계산서 매입 합계표 조회 요청 | `req_etax_purchase_summary` | 전자세금계산서 매입 합계표 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_purchase_summary에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 매입 합계표 결과 조회 | `get_etax_purchase_summary` | req_etax_purchase_summary의 transactionId로 승인 상태와 전자세금계산서 매입 합계표 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마 |
+| 전자세금계산서 조회 요청 | `req_etax_issue` | 전자세금계산서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_issue에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 결과 조회 | `get_etax_issue` | req_etax_issue의 transactionId로 승인 상태와 전자세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailabl |
+| 수정세금계산서 조회 요청 | `req_etax_amend` | 수정세금계산서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_amend에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 수정세금계산서 결과 조회 | `get_etax_amend` | req_etax_amend의 transactionId로 승인 상태와 수정세금계산서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailabl |
+| 전자세금계산서 매입·매출 통계 조회 요청 | `req_etax_stats` | 전자세금계산서 매입·매출 통계 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_stats에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 매입·매출 통계 결과 조회 | `get_etax_stats` | req_etax_stats의 transactionId로 승인 상태와 전자세금계산서 매입·매출 통계 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resul |
+| 전자세금계산서 전송 상태 조회 요청 | `req_etax_status` | 전자세금계산서 전송 상태 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_etax_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 전자세금계산서 전송 상태 결과 조회 | `get_etax_status` | req_etax_status의 transactionId로 승인 상태와 전자세금계산서 전송 상태 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultA |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -59,7 +59,7 @@ curl -X POST https://apick.app/rest/get_etax_sales_list \
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
 | `businessNo` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `from` | string | 선택 / Optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 | Query start date, 8 digits (YYYYMMDD). Last 90 days if omitted |
 | `to` | string | 선택 / Optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 | Query end date, 8 digits (YYYYMMDD). Today if omitted |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
@@ -171,11 +171,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -198,7 +198,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 매출내역 결과 조회 / Electronic tax invoice sales history lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 매출내역 결과 조회 / Electronic tax invoice sales history lookup result. REST `POST /rest/get_etax_sales_list`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 매출내역 결과 조회 / Electronic tax invoice sales history lookup result. REST `POST /rest/get_etax_sales_list`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -242,7 +242,7 @@ curl -X POST https://apick.app/rest/get_etax_purchase_list \
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
 | `businessNo` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `from` | string | 선택 / Optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 | Query start date, 8 digits (YYYYMMDD). Last 90 days if omitted |
 | `to` | string | 선택 / Optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 | Query end date, 8 digits (YYYYMMDD). Today if omitted |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
@@ -354,11 +354,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -381,7 +381,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 매입내역 결과 조회 / Electronic tax invoice purchase history lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 매입내역 결과 조회 / Electronic tax invoice purchase history lookup result. REST `POST /rest/get_etax_purchase_list`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 매입내역 결과 조회 / Electronic tax invoice purchase history lookup result. REST `POST /rest/get_etax_purchase_list`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -425,7 +425,7 @@ curl -X POST https://apick.app/rest/get_etax_sales_summary \
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
 | `businessNo` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `from` | string | 선택 / Optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 | Query start date, 8 digits (YYYYMMDD). Last 90 days if omitted |
 | `to` | string | 선택 / Optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 | Query end date, 8 digits (YYYYMMDD). Today if omitted |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
@@ -522,11 +522,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -549,7 +549,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 매출 합계표 결과 조회 / Electronic tax invoice sales summary lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 매출 합계표 결과 조회 / Electronic tax invoice sales summary lookup result. REST `POST /rest/get_etax_sales_summary`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 매출 합계표 결과 조회 / Electronic tax invoice sales summary lookup result. REST `POST /rest/get_etax_sales_summary`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -593,7 +593,7 @@ curl -X POST https://apick.app/rest/get_etax_purchase_summary \
 | `authProvider` | string | 필수 / Required | 간편인증 방식 | Simple authentication method |
 | `telco` | string | 조건부 / Conditional | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) | Carrier (required when authProvider is pass: S, K, L, SA, KA, LA) |
 | `businessNo` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `from` | string | 선택 / Optional | 조회 시작일 8자리(YYYYMMDD). 없으면 최근 90일 | Query start date, 8 digits (YYYYMMDD). Last 90 days if omitted |
 | `to` | string | 선택 / Optional | 조회 종료일 8자리(YYYYMMDD). 없으면 오늘 | Query end date, 8 digits (YYYYMMDD). Today if omitted |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
@@ -690,11 +690,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -717,7 +717,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 매입 합계표 결과 조회 / Electronic tax invoice purchase summary lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 매입 합계표 결과 조회 / Electronic tax invoice purchase summary lookup result. REST `POST /rest/get_etax_purchase_summary`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 매입 합계표 결과 조회 / Electronic tax invoice purchase summary lookup result. REST `POST /rest/get_etax_purchase_summary`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -767,7 +767,7 @@ curl -X POST https://apick.app/rest/get_etax_issue \
 | `writtenDate` | string | 선택 / Optional | 작성일자 8자리(YYYYMMDD). 없으면 오늘 | Issue date, 8 digits (YYYYMMDD). Today if omitted |
 | `items` | string | 필수 / Required | 품목 목록(itemName·quantity·unitPrice· supplyAmount·taxAmount) | Item list (itemName, quantity, unitPrice, upplyAmount, taxAmount) |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -844,11 +844,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -871,7 +871,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 결과 조회 / Electronic tax invoice lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 결과 조회 / Electronic tax invoice lookup result. REST `POST /rest/get_etax_issue`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 결과 조회 / Electronic tax invoice lookup result. REST `POST /rest/get_etax_issue`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -924,7 +924,7 @@ curl -X POST https://apick.app/rest/get_etax_amend \
 | `writtenDate` | string | 선택 / Optional | 작성일자 8자리(YYYYMMDD). 없으면 오늘 | Issue date, 8 digits (YYYYMMDD). Today if omitted |
 | `items` | string | 필수 / Required | 품목 목록(itemName·quantity·unitPrice· supplyAmount·taxAmount) | Item list (itemName, quantity, unitPrice, upplyAmount, taxAmount) |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -1003,11 +1003,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1030,7 +1030,7 @@ _결과 도착 / When the result is ready_
 
 ### 수정세금계산서 결과 조회 / Amended tax invoice lookup result
 
-- **하는 일 / Purpose**: 수정세금계산서 결과 조회 / Amended tax invoice lookup result. REST `POST /rest/get_etax_amend`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 수정세금계산서 결과 조회 / Amended tax invoice lookup result. REST `POST /rest/get_etax_amend`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -1076,7 +1076,7 @@ curl -X POST https://apick.app/rest/get_etax_stats \
 | `businessNo` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `from` | string | 선택 / Optional | 조회 시작 연월 6자리(YYYYMM). 없으면 올해 1월 | Query start year-month, 6 digits (YYYYMM). January of this year if omitted |
 | `to` | string | 선택 / Optional | 조회 종료 연월 6자리(YYYYMM). 없으면 이번 달 | Query end year-month, 6 digits (YYYYMM). This month if omitted |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 | `agreed` | boolean | 선택 / Optional | 대표자 본인 확인 동의. bind_id 가 없으면 true 로 보내야 접수됩니다. 빠지면 인증을 보내지 않고 무과금으로 거절합니다. 결과에 대표자명이 있으면 응답의 bind_id 로 다음 조회에 다시 쓸 수 있습니다. | Consent to verify the representative's identity. If bind_id is absent, it must be sent as true to be accepted. If missing, authentication is not sent and the request is rejected without charge. If the result contains the representative's name, the bind_id in the response can be reused for the next lookup. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
@@ -1174,11 +1174,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1201,7 +1201,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 매입·매출 통계 결과 조회 / Electronic tax invoice purchase and sales statistics lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 매입·매출 통계 결과 조회 / Electronic tax invoice purchase and sales statistics lookup result. REST `POST /rest/get_etax_stats`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 매입·매출 통계 결과 조회 / Electronic tax invoice purchase and sales statistics lookup result. REST `POST /rest/get_etax_stats`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -1247,7 +1247,7 @@ curl -X POST https://apick.app/rest/get_etax_status \
 | `businessNo` | string | 필수 / Required | 사업자등록번호 10자리 | Business registration number, 10 digits |
 | `approval_nos` | string | 필수 / Required | 확인할 승인번호 목록(최대 100건) | List of approval numbers to check (up to 100) |
 | `agreed` | boolean | 선택 / Optional | 바인딩이 없을 때 사업자 정보 확인에 동의하면 true | Set to true to consent to checking business information when there is no binding |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -1328,11 +1328,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1355,7 +1355,7 @@ _결과 도착 / When the result is ready_
 
 ### 전자세금계산서 전송 상태 결과 조회 / Electronic tax invoice transmission status lookup result
 
-- **하는 일 / Purpose**: 전자세금계산서 전송 상태 결과 조회 / Electronic tax invoice transmission status lookup result. REST `POST /rest/get_etax_status`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 전자세금계산서 전송 상태 결과 조회 / Electronic tax invoice transmission status lookup result. REST `POST /rest/get_etax_status`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

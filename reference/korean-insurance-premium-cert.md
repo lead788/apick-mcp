@@ -12,20 +12,20 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 건강보험료 납부확인서 조회 요청 | (REST 전용 / REST only) | - |
-| 건강보험료 납부확인서 결과 조회 | (REST 전용 / REST only) | - |
-| 건강·연금보험료 납부 현황 조회 요청 | (REST 전용 / REST only) | - |
-| 건강·연금보험료 납부 현황 결과 조회 | (REST 전용 / REST only) | - |
-| 건강보험 통합조회· 조회 요청 | (REST 전용 / REST only) | - |
-| 건강보험 통합조회· 결과 조회 | (REST 전용 / REST only) | - |
+| 건강보험료 납부확인서 조회 요청 | `req_nhis_payment_certificate` | 건강보험료 납부확인서 발급을 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_payment_certificate에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 건강보험료 납부확인서 결과 조회 | `get_nhis_payment_certificate` | req_nhis_payment_certificate의 transactionId로 승인 상태와 건강보험료 납부확인서 발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마 |
+| 건강·연금보험료 납부 현황 조회 요청 | `req_nhis_premium_status` | 건강·연금보험료 납부 현황 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_premium_status에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 건강·연금보험료 납부 현황 결과 조회 | `get_nhis_premium_status` | req_nhis_premium_status의 transactionId로 승인 상태와 건강·연금보험료 납부 현황 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요 |
+| 건강보험 통합조회· 조회 요청 | `req_nhis_bundle` | 건강보험 통합조회·발급을 위한 본인 간편인증을 요청합니다. products 로 받을 항목을 고르면 고른 항목만 승인 한 번으로 실행하고, 고른 항목 단가의 합으로 과금합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_nhis_bundle에 transactionId를 전달하 |
+| 건강보험 통합조회· 결과 조회 | `get_nhis_bundle` | req_nhis_bundle의 transactionId로 승인 상태와 건강보험 통합조회·발급 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvail |
 | 국가 건강검진 결과 조회 요청 | `req_health_checkup` | 국가 건강검진 결과 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_health_checkup에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
-| 국가 건강검진 결과 결과 조회 | `get_health_checkup` | req_health_checkup의 transactionId로 승인 상태와 국가 건강검진 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 최초 결과 반환 시 과금되며 유효기간 내 재조회는 무료입니다. resultAvailable과 status, errorCode를 확인하세요. 결과는 result.heal |
-| 사업장 4대 사회보험료 조회 요청 | (REST 전용 / REST only) | - |
-| 사업장 4대 사회보험료 결과 조회 | (REST 전용 / REST only) | - |
-| 고용·산재보험 사업장 부과내역 조회 요청 | (REST 전용 / REST only) | - |
-| 고용·산재보험 사업장 부과내역 결과 조회 | (REST 전용 / REST only) | - |
-| 중소기업사업주 기준보수이력 조회 요청 | (REST 전용 / REST only) | - |
-| 중소기업사업주 기준보수이력 결과 조회 | (REST 전용 / REST only) | - |
+| 국가 건강검진 결과 결과 조회 | `get_health_checkup` | req_health_checkup의 transactionId로 승인 상태와 국가 건강검진 결과 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후 같은 ID로 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세요. resultAvailable과 status, e |
+| 사업장 4대 사회보험료 조회 요청 | `req_social_insurance_workplace` | 사업장 4대 사회보험료 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_social_insurance_workplace에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 사업장 4대 사회보험료 결과 조회 | `get_social_insurance_workplace` | req_social_insurance_workplace의 transactionId로 승인 상태와 사업장 4대 사회보험료 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하 |
+| 고용·산재보험 사업장 부과내역 조회 요청 | `req_employment_insurance_burden` | 고용·산재보험 사업장 부과내역 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_employment_insurance_burden에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 고용·산재보험 사업장 부과내역 결과 조회 | `get_employment_insurance_burden` | req_employment_insurance_burden의 transactionId로 승인 상태와 고용·산재보험 사업장 부과내역 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반 |
+| 중소기업사업주 기준보수이력 조회 요청 | `req_standard_pay_history` | 중소기업사업주 기준보수이력 조회를 위한 본인 간편인증을 요청합니다. 휴대폰 알림 발송과 접수 과금이 발생하므로 사용자 확인 후 호출하세요. transactionId와 status를 반환하면 휴대폰 승인을 안내하고, 승인 후 get_standard_pay_history에 transactionId를 전달하세요. 승인 대기 중 인증 요청을 반복하거나 자동 승인하지 마세요. |
+| 중소기업사업주 기준보수이력 결과 조회 | `get_standard_pay_history` | req_standard_pay_history의 transactionId로 승인 상태와 중소기업사업주 기준보수이력 조회 결과를 조회합니다. AUTH_WAITING이면 휴대폰 승인을 기다리고 COLLECTING이면 잠시 후(5초→10초→20초→30초) 같은 ID로 다시 조회하세요. 요금은 접수 때 결제되었고 결과는 1회 무료, 2회부터 회당 30P 이므로 받은 결과를 저장하고 반복 호출하지 마세 |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -67,7 +67,7 @@ curl -X POST https://apick.app/rest/get_nhis_payment_certificate \
 | `insurance` | string | 선택 / Optional | all(건강·장기요양, 기본)·health(건강만)·longterm(장기요양만) | all (health and long-term care, default) · health (health only) · longterm (long-term care only) |
 | `workplace` | string | 선택 / Optional | 발급할 사업장. 사업장명·사업장관리번호·1부터 시작하는 순번. 없으면 첫 번째 | Workplace to issue for. Workplace name, workplace management number, or a 1-based sequence number. The first one if omitted |
 | `format` | string | 선택 / Optional | pdf(기본) 또는 both. both 는 문서와 조회 요약을 함께 준다 | pdf (default) or both. both returns the document together with a lookup summary |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -121,14 +121,14 @@ _결과 도착 / When the result is ready_
       "nhisPaymentCertificate": {
         "조회사업장": [
           {
-            "사업장": "주식회사 코드라인",
-            "사업장관리번호": "1234567890",
-            "자격구분": "직장가입자",
-            "취득일": "20200101",
-            "상실일": ""
+            "사업장": "주식회사 예시",
+            "사업장관리번호": "76543210",
+            "자격구분": "5",
+            "취득일": "20170607",
+            "상실일": "99991231"
           }
         ],
-        "선택사업장": "주식회사 코드라인",
+        "선택사업장": "주식회사 예시",
         "PDF": "발급됨",
         "문서비밀번호안내": "개인은 생년월일 6자리(YYMMDD), 사업장은 사업자등록번호입니다."
       }
@@ -149,11 +149,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -176,7 +176,7 @@ _결과 도착 / When the result is ready_
 
 ### 건강보험료 납부확인서 결과 조회 / Health insurance premium payment confirmation lookup result
 
-- **하는 일 / Purpose**: 건강보험료 납부확인서 결과 조회 / Health insurance premium payment confirmation lookup result. REST `POST /rest/get_nhis_payment_certificate`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 건강보험료 납부확인서 결과 조회 / Health insurance premium payment confirmation lookup result. REST `POST /rest/get_nhis_payment_certificate`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -292,11 +292,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -319,7 +319,7 @@ _결과 도착 / When the result is ready_
 
 ### 건강·연금보험료 납부 현황 결과 조회 / Health and pension premium payment status lookup result
 
-- **하는 일 / Purpose**: 건강·연금보험료 납부 현황 결과 조회 / Health and pension premium payment status lookup result. REST `POST /rest/get_nhis_premium_status`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 건강·연금보험료 납부 현황 결과 조회 / Health and pension premium payment status lookup result. REST `POST /rest/get_nhis_premium_status`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -375,7 +375,7 @@ curl -X POST https://apick.app/rest/get_nhis_bundle \
 | `insurance` | string | 선택 / Optional | all(건강·장기요양, 기본)·health(건강만)·longterm(장기요양만) | all (health and long-term care, default) · health (health only) · longterm (long-term care only) |
 | `workplace` | string | 선택 / Optional | 발급할 사업장. 사업장명·사업장관리번호·1부터 시작하는 순번. 없으면 첫 번째 | Workplace to issue for. Workplace name, workplace management number, or a 1-based sequence number. The first one if omitted |
 | `format` | string | 선택 / Optional | pdf(기본) 또는 both. both 는 문서와 조회 요약을 함께 준다 | pdf (default) or both. both returns the document together with a lookup summary |
-| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 없으면 personal | Business type. For corporate, personal if absent |
+| `business_type` | string | 선택 / Optional | 사업자 구분. corporate(법인)는 공동인증서가 필수, personal(개인)은 간편인증·공동인증서 모두 가능. 없으면 personal | Business type. corporate requires a joint certificate; personal works with simple authentication or a joint certificate. Defaults to personal. |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -418,45 +418,62 @@ _결과 도착 / When the result is ready_
     "charged": true,
     "sources": [
       {
-        "source": "건강보험료 납부확인서",
-        "type": "NHIS_PAYMENT_CERTIFICATE",
+        "source": "재직·보험료 확인",
+        "type": "EMPLOYMENT",
         "status": "SUCCESS"
       },
       {
-        "source": "건강보험료 미납내역서 조회",
-        "type": "NHIS_UNPAID_STATEMENT",
+        "source": "건강보험료 납부확인서",
+        "type": "NHIS_PAYMENT_CERTIFICATE",
         "status": "SUCCESS"
       }
     ],
     "checkedAt": "2026-09-20T04:47:33+09:00",
     "resultExpiresAt": "2026-09-20T04:57:33.000+09:00",
     "result": {
+      "employment": {
+        "재직상태": "EMPLOYED",
+        "이력": [
+          {
+            "사업장": "주식회사 예시",
+            "취득일": "2021-03-02",
+            "상실일": "2023-08-31",
+            "자격구분": "가입자"
+          }
+        ],
+        "보험료연도": [
+          "2026"
+        ],
+        "보험료": [
+          {
+            "사업장": "주식회사 예시",
+            "고지년월": "2026-08",
+            "보수월액": 3800000,
+            "건강보험 산정보험료": 135280,
+            "건강보험 정산보험료": 0,
+            "건강보험 고지보험료": 135280,
+            "건강보험 연말정산보험료": 0,
+            "장기요양 산정보험료": 17490,
+            "장기요양 정산보험료": 0,
+            "장기요양 고지보험료": 17490,
+            "장기요양 연말정산보험료": 0,
+            "가입자부담금": 152770
+          }
+        ]
+      },
       "nhisPaymentCertificate": {
         "조회사업장": [
           {
-            "사업장": "주식회사 코드라인",
-            "사업장관리번호": "1234567890",
-            "자격구분": "직장가입자",
-            "취득일": "20200101",
-            "상실일": ""
+            "사업장": "주식회사 예시",
+            "사업장관리번호": "76543210",
+            "자격구분": "5",
+            "취득일": "20170607",
+            "상실일": "99991231"
           }
         ],
-        "선택사업장": "주식회사 코드라인",
+        "선택사업장": "주식회사 예시",
         "PDF": "발급됨",
         "문서비밀번호안내": "개인은 생년월일 6자리(YYMMDD), 사업장은 사업자등록번호입니다."
-      },
-      "nhisUnpaidStatement": {
-        "미납내역": [
-          {
-            "납부월": "202611",
-            "금액": 142000,
-            "상태": "미납"
-          }
-        ],
-        "합계": {
-          "건수": 1,
-          "금액": 142000
-        }
       }
     },
     "message": "인증이 완료되었습니다.",
@@ -475,11 +492,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 발급 접수 결과 | Issuance submission result |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 발급 접수 완료) | - |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -502,7 +519,7 @@ _결과 도착 / When the result is ready_
 
 ### 건강보험 통합조회· 결과 조회 / Health insurance combined lookup result
 
-- **하는 일 / Purpose**: 건강보험 통합조회· 결과 조회 / Health insurance combined lookup result. REST `POST /rest/get_nhis_bundle`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 건강보험 통합조회· 결과 조회 / Health insurance combined lookup result. REST `POST /rest/get_nhis_bundle`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -603,7 +620,7 @@ _결과 도착 / When the result is ready_
             "검진연도": "2025",
             "검진종류": "일반건강검진",
             "검진일자": "20250304",
-            "검진기관": "한빛종합병원"
+            "검진기관": "(기관명)"
           }
         ]
       }
@@ -624,11 +641,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -651,7 +668,7 @@ _결과 도착 / When the result is ready_
 
 ### 국가 건강검진 결과 결과 조회 / National health checkup lookup result
 
-- **하는 일 / Purpose**: 국가 건강검진 결과 결과 조회 / National health checkup lookup result. REST `POST /rest/get_health_checkup`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 국가 건강검진 결과 결과 조회 / National health checkup lookup result. REST `POST /rest/get_health_checkup`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -765,11 +782,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -792,7 +809,7 @@ _결과 도착 / When the result is ready_
 
 ### 사업장 4대 사회보험료 결과 조회 / Workplace four major social insurance premium lookup result
 
-- **하는 일 / Purpose**: 사업장 4대 사회보험료 결과 조회 / Workplace four major social insurance premium lookup result. REST `POST /rest/get_social_insurance_workplace`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 사업장 4대 사회보험료 결과 조회 / Workplace four major social insurance premium lookup result. REST `POST /rest/get_social_insurance_workplace`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -909,11 +926,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -936,7 +953,7 @@ _결과 도착 / When the result is ready_
 
 ### 고용·산재보험 사업장 부과내역 결과 조회 / Employment and accident insurance workplace charges lookup result
 
-- **하는 일 / Purpose**: 고용·산재보험 사업장 부과내역 결과 조회 / Employment and accident insurance workplace charges lookup result. REST `POST /rest/get_employment_insurance_burden`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 고용·산재보험 사업장 부과내역 결과 조회 / Employment and accident insurance workplace charges lookup result. REST `POST /rest/get_employment_insurance_burden`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **REST 호출 예 / REST example**
@@ -1054,11 +1071,11 @@ _결과 도착 / When the result is ready_
 
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `data` | object | 인증 요청 결과 | Authentication request result |
+| `data` | object | 조회 요청 결과 | - |
 | `data.schemaVersion` | string | 결과 스키마 버전 (고정값: "1.0") | Result schema version (fixed value: "1.0") |
 | `data.transactionId` | string | 결과 조회에 사용하는 트랜잭션 ID | Transaction ID used for result lookup |
 | `data.product` | string | 조회 항목 코드. 결과조회에도 같은 값이 오므로 어느 항목의 결과인지 대조할 수 있습니다. | Lookup item code. The same value is returned in result lookup, so you can match which item the result belongs to. |
-| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 인증 요청 완료) | Processing status (AUTH_REQUESTED: authentication request completed) |
+| `data.status` | string | 처리 상태 (AUTH_REQUESTED: 접수 완료) | Processing status (AUTH_REQUESTED: submission completed) |
 | `data.message` | string | 상태 메시지 (고정값: "인증 대기중입니다.") | Status message (fixed value: "인증 대기중입니다.") |
 | `data.approvals` | integer | 사용자가 휴대폰에서 승인해야 하는 횟수. 같은 인증으로 처리되는 조회는 묶음이어도 1회입니다. | Number of times the user must approve on their phone. Lookups handled by the same authentication count as 1 even when bundled. |
 | `data.resultAvailable` | boolean | 결과 데이터 포함 여부. 인증 요청 응답은 항상 false 입니다. | Whether result data is included. Always false in the authentication request response. |
@@ -1081,7 +1098,7 @@ _결과 도착 / When the result is ready_
 
 ### 중소기업사업주 기준보수이력 결과 조회 / Small business owner standard remuneration history lookup result
 
-- **하는 일 / Purpose**: 중소기업사업주 기준보수이력 결과 조회 / Small business owner standard remuneration history lookup result. REST `POST /rest/get_standard_pay_history`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 중소기업사업주 기준보수이력 결과 조회 / Small business owner standard remuneration history lookup result. REST `POST /rest/get_standard_pay_history`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `transactionId`.
 
 **입력값 / Parameters**

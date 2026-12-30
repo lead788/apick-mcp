@@ -39,7 +39,7 @@ curl -X POST https://apick.app/rest/form_ai_fill \
 
 | 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
 | --- | --- | --- | --- | --- |
-| `form` | string | 필수 / Required | 서식 키. 아래 200종 표 또는 `/rest/form_list` 에서 고릅니다. | Form key. Choose from the 200-form table below or from `/rest/form_list`. |
+| `form` | string | 필수 / Required | 서식 키. `/rest/form_list` 로 받은 서식 목록에서 고릅니다. | Form key. Choose one from the form list returned by `/rest/form_list`. |
 | `text` | string | 선택 / Optional | 자유 문장. 최대 20,000자. `라벨: 값` 형태가 아니어도 전화·주소·금액·날짜를 형식으로 인식합니다. | Free text, up to 20,000 characters. Phone numbers, addresses, amounts, and dates are recognized by format even without the `label: value` form. |
 | `data` | object | 선택 / Optional | 정형 필드. 같은 키는 `text` 보다 `data` 가 우선합니다. | Structured fields. For the same key, `data` takes precedence over `text`. |
 | `format` | string | 선택 / Optional | `pdf`(기본)·`docx`·`hwpx`·`rtf`·`html`·`md`·`txt`·`json`·`xlsx` | `pdf` (default), `docx`, `hwpx`, `rtf`, `html`, `md`, `txt`, `json`, `xlsx` |

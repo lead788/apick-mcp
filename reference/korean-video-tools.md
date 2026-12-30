@@ -63,7 +63,7 @@ curl -X POST https://apick.app/rest/extract_video_thumbnail \
 
 ### 동영상 미리보기 이미지 추출 / Video preview image extraction
 
-- **하는 일 / Purpose**: 동영상 미리보기 이미지 추출 / Video preview image extraction. REST `POST /rest/extract_video_thumbnail`, 10P / 10 P.
+- **하는 일 / Purpose**: 동영상 미리보기 이미지 추출 / Video preview image extraction. REST `POST /rest/extract_video_thumbnail`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -105,7 +105,7 @@ curl -X POST https://apick.app/rest/word_cloud \
 
 ### 워드클라우드 생성 / Word cloud generation
 
-- **하는 일 / Purpose**: 워드클라우드 생성 / Word cloud generation. REST `POST /rest/word_cloud`, 10P / 10 P.
+- **하는 일 / Purpose**: 워드클라우드 생성 / Word cloud generation. REST `POST /rest/word_cloud`, 15P / 15 P.
 - **필수 입력 / Required input**: `text`.
 
 **입력값 / Parameters**

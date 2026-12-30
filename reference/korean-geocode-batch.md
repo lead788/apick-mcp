@@ -157,7 +157,7 @@ curl -X POST https://apick.app/rest/geo_reverse \
 
 ### 좌표→주소·행정구역 변환 / Coordinates to address and district conversion
 
-- **하는 일 / Purpose**: 좌표→주소·행정구역 변환 / Coordinates to address and district conversion. REST `POST /rest/geo_reverse`, 20P / 20 P.
+- **하는 일 / Purpose**: 좌표→주소·행정구역 변환 / Coordinates to address and district conversion. REST `POST /rest/geo_reverse`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -213,7 +213,7 @@ curl -X POST https://apick.app/rest/geo_place_search \
     }
   },
   "api": {
-    "cost": 20,
+    "cost": 30,
     "success": true,
     "ms": 60
   }
@@ -249,7 +249,7 @@ curl -X POST https://apick.app/rest/geo_place_search \
 
 ### 장소 검색·거리 정렬 / Place search with distance sorting
 
-- **하는 일 / Purpose**: 장소 검색·거리 정렬 / Place search with distance sorting. REST `POST /rest/geo_place_search`, 20P / 20 P.
+- **하는 일 / Purpose**: 장소 검색·거리 정렬 / Place search with distance sorting. REST `POST /rest/geo_place_search`, 30P / 30 P.
 - **필수 입력 / Required input**: `query`.
 
 **입력값 / Parameters**
@@ -309,7 +309,7 @@ curl -X POST https://apick.app/rest/geo_place_search \
     ]
   },
   "api": {
-    "cost": 20,
+    "cost": 30,
     "success": true,
     "ms": 45
   }

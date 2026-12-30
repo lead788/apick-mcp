@@ -1,6 +1,6 @@
 # apick-mcp 상품별 사용법 / Per-product usage
 
-기능 하나마다 입력값(한·영), 응답 샘플, 응답 필드, 오류를 정리한 문서 120개입니다. / 120 guides covering inputs (Korean and English), sample responses, response fields and errors for each feature.
+기능 하나마다 입력값(한·영), 응답 샘플, 응답 필드, 오류를 정리한 문서 113개입니다. / 113 guides covering inputs (Korean and English), sample responses, response fields and errors for each feature.
 
 | 기능 | Feature | 문서 Guide |
 | --- | --- | --- |
@@ -56,10 +56,6 @@
 | 얼굴 인식·유사도·모자이크 | Face detection, similarity and blur | [korean-face-compare](korean-face-compare.md) |
 | 결제카드·사업자 서류 판독(OCR) | Payment card and business document OCR | [korean-card-ocr](korean-card-ocr.md) |
 | 하이패스 미납 조회 | Korean Hi-Pass unpaid toll check | [korean-hipass-unpaid](korean-hipass-unpaid.md) |
-| 유튜브 영상·채널·댓글 조회 | YouTube video, channel and comment data | [korean-youtube-data](korean-youtube-data.md) |
-| 인스타그램 프로필·게시물 조회 | Instagram profile and post data | [korean-instagram-profile](korean-instagram-profile.md) |
-| X(트위터) 프로필·게시물 조회 | X (Twitter) profile and post data | [korean-x-profile](korean-x-profile.md) |
-| 아마존 상품 정보 조회 | Amazon product data | [korean-amazon-product](korean-amazon-product.md) |
 | 연금 가입·납부 증명서 발급 | Korean pension enrollment and payment certificates | [korean-pension-cert](korean-pension-cert.md) |
 | 연금 가입·경력·수급 내역 조회 | Korean pension history and benefit records | [korean-pension-history](korean-pension-history.md) |
 | 보험료 납부·사업장 부과 내역 조회 | Korean insurance premium and workplace charge records | [korean-insurance-premium-cert](korean-insurance-premium-cert.md) |
@@ -78,7 +74,6 @@
 | 이미지로 검색하는 역검색 | Reverse image search | [korean-reverse-image-search](korean-reverse-image-search.md) |
 | 이미지 유해성 탐지와 유사도 비교 | Image moderation and similarity | [korean-image-moderation](korean-image-moderation.md) |
 | 사업자 통합 검색 | Korean business search | [korean-biz-search](korean-biz-search.md) |
-| 앱 리뷰 조회 | App store review lookup | [korean-app-reviews](korean-app-reviews.md) |
 | 서식 자동 작성과 AI 채우기 | Form document auto-fill | [korean-form-document](korean-form-document.md) |
 | 증명서·세금계산서·등기 발급 진위 확인 | Certificate and tax invoice authenticity check | [korean-tax-verify](korean-tax-verify.md) |
 | AI 영상 생성(텍스트·이미지 투 비디오) | AI video generation from text and images | [korean-ai-video](korean-ai-video.md) |
@@ -114,13 +109,11 @@
 | 거리·면적 측량과 행정구역 경계 분석 | Distance, area and district boundary analysis | [korean-geo-measure](korean-geo-measure.md) |
 | 입지 점수·주변 생활시설 분석 | Location score and neighborhood amenity analysis | [korean-location-score](korean-location-score.md) |
 | 택배 배송조회(운송사 자동 인식) | Korean parcel tracking with automatic carrier detection | [korean-parcel-auto-tracking](korean-parcel-auto-tracking.md) |
-| 링크드인 회사·채용공고 조회 | LinkedIn company and job posting lookup | [korean-linkedin-company](korean-linkedin-company.md) |
 | 법원경매 분석(주소 역조회·예상 낙찰가·권리 요약) | Korean court auction analysis | [korean-court-auction-analysis](korean-court-auction-analysis.md) |
-| 유튜브 계정 정보 조회 | YouTube account lookup | [korean-youtube-account](korean-youtube-account.md) |
 | 가격 변동 감지·검색 순위 확인 | Price change watch and search rank check | [korean-commerce-watch](korean-commerce-watch.md) |
 | 웹페이지 캡처+텍스트 좌표·URL 유사도 비교 | Web page capture with text boxes and URL similarity | [korean-url-tools](korean-url-tools.md) |
 | 한국어 웹페이지 읽기 | Korean web page reader | [korean-web-reader](korean-web-reader.md) |
 | 한국어 웹 검색 | Korean web search | [korean-web-search](korean-web-search.md) |
-| 한국어 사이트 크롤링 | Korean site crawl and URL map | [korean-web-crawl](korean-web-crawl.md) |
+| 한국어 사이트 전체 페이지 탐색 | Korean site map, full-site page reader and llms.txt | [korean-web-crawl](korean-web-crawl.md) |
 | 웹 구조화 추출·변경 감지 | Structured web extraction and change detection | [korean-web-extract](korean-web-extract.md) |
 | 한국 지원사업·채용·뉴스 피드 | Korean subsidy, hiring and news feeds | [korean-web-feeds](korean-web-feeds.md) |

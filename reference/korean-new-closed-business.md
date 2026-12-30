@@ -12,8 +12,8 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 신설 사업자·법인 검색 | (REST 전용 / REST only) | - |
-| 휴·폐업 변동 사업자 검색 | (REST 전용 / REST only) | - |
+| 신설 사업자·법인 검색 | `biz_search_fresh` | Search newly founded Korean businesses and corporations (today, 7, 30, 90 days or 1 year). 최근 1일·7일·30일·90일·1년 안에 새로 창업·설립된 사업자와 법인을 검색합니다. fresh 로 기간을 고릅니다. 조건을 하나 이상 보내야 하며, 여러 조건은 모두 만족하는 사업자만 찾습니다(AND). 결과는 page·per_ |
+| 휴·폐업 변동 사업자 검색 | `biz_search_closed` | Search Korean businesses that recently changed to suspended or closed status. 최근 휴업·폐업으로 상태가 바뀐 사업자를 검색합니다. 거래처 관리와 위험 조기 감지에 씁니다. 조건을 하나 이상 보내야 하며, 여러 조건은 모두 만족하는 사업자만 찾습니다(AND). 결과는 page·per_page·total·total_pages·item |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
 
@@ -23,7 +23,7 @@
 
 ### 신설 사업자·법인 검색 / Newly established business and corporation search
 
-- **하는 일 / Purpose**: 신설 사업자·법인 검색 / Newly established business and corporation search. REST `POST /rest/biz_search_fresh`, 20P / 20 P.
+- **하는 일 / Purpose**: 신설 사업자·법인 검색 / Newly established business and corporation search. REST `POST /rest/biz_search_fresh`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **REST 호출 예 / REST example**
@@ -70,20 +70,15 @@ curl -X POST https://apick.app/rest/biz_search_closed \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -101,14 +96,10 @@ curl -X POST https://apick.app/rest/biz_search_closed \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 ### 휴·폐업 변동 사업자 검색 / Suspended or closed business change search
 
-- **하는 일 / Purpose**: 휴·폐업 변동 사업자 검색 / Suspended or closed business change search. REST `POST /rest/biz_search_closed`, 20P / 20 P.
+- **하는 일 / Purpose**: 휴·폐업 변동 사업자 검색 / Suspended or closed business change search. REST `POST /rest/biz_search_closed`, 30P / 30 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -146,20 +137,15 @@ curl -X POST https://apick.app/rest/biz_search_closed \
       {
         "id": "doc-01",
         "name": "에이픽테크 주식회사",
-        "name_raw": "에이픽테크 주식회사",
-        "biz_no": "1234567890",
         "ceo_name": "홍길동",
         "addr": "서울특별시 강남구",
-        "industry_name": "소프트웨어 개발",
-        "status": "active",
-        "status_label": "영업",
-        "founded_at": "2023-01"
+        "biz_no": "1234567890"
       }
     ]
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 154,
     "pl_id": 1092834
   }
@@ -177,9 +163,5 @@ curl -X POST https://apick.app/rest/biz_search_closed \
 | `data.items[].name` | string | 회사명(상호)입니다. | Company name (trade name). |
 | `data.items[].ceo_name` | string | 대표자명입니다. | Representative name. |
 | `data.items[].addr` | string | 사업장 소재지(시군구)입니다. | Business location (city/district). |
-| `data.items[].industry_name` | string | 업종명입니다. | Industry name. |
-| `data.items[].status` | string | 사업자상태(active, closed, suspended)입니다. | Business status (active, closed, suspended). |
-| `data.items[].status_label` | string | 한글 사업자상태(영업, 폐업, 휴업)입니다. | Business status in Korean (영업, 폐업, 휴업). |
-| `data.items[].founded_at` | string | 설립 또는 개업 연월입니다. | Year and month of establishment or opening. |
 
 

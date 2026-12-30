@@ -126,7 +126,7 @@ curl -X POST https://apick.app/rest/check_spam_number \
 
 ### 스팸 번호 확인 / Spam number check
 
-- **하는 일 / Purpose**: 스팸 번호 확인 / Spam number check. REST `POST /rest/check_spam_number`, 20P / 20 P.
+- **하는 일 / Purpose**: 스팸 번호 확인 / Spam number check. REST `POST /rest/check_spam_number`, 30P / 30 P.
 - **필수 입력 / Required input**: `number`.
 
 **입력값 / Parameters**
@@ -149,7 +149,7 @@ curl -X POST https://apick.app/rest/check_spam_number \
   },
   "api": {
     "success": true,
-    "cost": 20,
+    "cost": 30,
     "ms": 281,
     "pl_id": 409
   }

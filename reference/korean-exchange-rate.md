@@ -22,7 +22,7 @@
 
 ### 환율 조회 / Exchange rate lookup
 
-- **하는 일 / Purpose**: 환율 조회 / Exchange rate lookup. REST `POST /rest/exchange_rate`, 10P / 10 P.
+- **하는 일 / Purpose**: 환율 조회 / Exchange rate lookup. REST `POST /rest/exchange_rate`, 15P / 15 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -35,7 +35,7 @@
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {
@@ -62,7 +62,7 @@ _접수 직후 / Right after the request_
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 312,
     "pl_id": 1252133
   }
@@ -94,7 +94,7 @@ _다른 경우 / Another case_
   },
   "api": {
     "success": true,
-    "cost": 10,
+    "cost": 15,
     "ms": 298,
     "pl_id": 1252134
   }
@@ -114,7 +114,7 @@ _다른 경우 / Another case_
 | `data.rates[].yearly_average` | number | 그 해의 연평균 환율입니다. 올해는 1월부터 조회 월까지의 평균이고, 지난 해는 연간 평균입니다. 값이 없으면 null입니다. | Annual average exchange rate for that year. For the current year, it is the average from January through the queried month; for past years, the full-year average. null if there is no value. |
 | `data.missing_currencies[]` | array | currency를 보내고 지원 목록에 없는 코드가 있을 때만 옵니다. 해당 코드는 결과에서 제외되고 정상 조회 단가가 적용됩니다. | Returned only when currency is sent and contains a code that is not in the supported list. Those codes are excluded from the result, and the normal lookup price applies. |
 | `data.success` | integer | 1이면 정상 조회입니다. | 1 means a normal lookup. |
-| `api.cost` | integer | 차감된 포인트입니다. 여러 통화 코드를 묶어 보내도 요청 1회 단가(10P)이며, 통화 개수가 늘어도 단가가 늘어나지 않습니다. 실패하면 0 입니다. | Points deducted. Even if you send multiple currency codes together, it is the per-request price (10P) and does not increase with the number of currencies. 0 on failure. |
+| `api.cost` | integer | 차감된 포인트입니다. 여러 통화 코드를 묶어 보내도 요청 1회 단가(15P)이며, 통화 개수가 늘어도 단가가 늘어나지 않습니다. 실패하면 0 입니다. | - |
 | `data.date` | string | 요청한 날짜 YYYY-MM-DD입니다. | Date requested, YYYY-MM-DD. |
 | `data.as_of_date` | string | 실제 고시일 YYYY-MM-DD입니다. 요청일이 주말·공휴일이면 직전 영업일입니다. | Actual announcement date, YYYY-MM-DD. If the requested date is a weekend or holiday, it is the previous business day. |
 | `data.base_currency` | string | 기준통화입니다. 항상 KRW입니다. | Base currency. Always KRW. |

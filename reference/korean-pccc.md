@@ -12,7 +12,7 @@
 
 | 기능 Function | 도구 Tool | 설명 Description |
 | --- | --- | --- |
-| 개인통관고유부호 조회 요청 | `req_pccc` | Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean Personal Customs Clearance Code (PCCC). 이름, 생년월일, 휴대전화번호와 간편인증 방식을 입력하면 해당 휴대폰으로 인증 요청이 발송되고, 응답을 기다리지 않고 tx_id 를 즉시 반환합니다. 인증 요청이 실제 발송된 접 |
+| 개인통관고유부호 조회 요청 | `req_pccc` | Request simple authentication (KakaoTalk, Toss, PASS, etc.) to retrieve a Korean Personal Customs Clearance Code (PCCC). 이름, 생년월일, 휴대전화번호와 간편인증 방식을 입력하면 해당 휴대폰으로 인증 요청이 발송되고, 응답을 기다리지 않고 tx_id 를 즉시 반환합니다. 인증 요청이 실제 발송되면 |
 | 개인통관고유부호 결과 조회 | `get_pccc` | Retrieve a Korean Personal Customs Clearance Code (PCCC) by transaction ID. req_pccc 로 받은 tx_id 를 입력하면 처리 상태를 확인합니다. 아직 승인 전이면 status 는 pending, message 는 "인증 대기중입니다." 이며 과금되지 않습니다. 승인이 끝나면 개인통관고유부호·주소와 함께 조회 완료 시각 check |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
@@ -102,7 +102,7 @@ _다른 경우 / Another case_
 
 ### 개인통관고유부호 결과 조회 / Personal customs ID lookup result
 
-- **하는 일 / Purpose**: 개인통관고유부호 결과 조회 / Personal customs ID lookup result. REST `POST /rest/get_pccc`, 1회 무료, 2회부터 20P / first free, then 20 P.
+- **하는 일 / Purpose**: 개인통관고유부호 결과 조회 / Personal customs ID lookup result. REST `POST /rest/get_pccc`, 1회 무료, 2회부터 30P / first free, then 30 P.
 - **필수 입력 / Required input**: `tx_id`.
 
 **입력값 / Parameters**

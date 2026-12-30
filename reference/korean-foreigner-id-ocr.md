@@ -22,7 +22,7 @@
 
 ### 외국인등록증 텍스트 추출 / Alien registration card text extraction
 
-- **하는 일 / Purpose**: 외국인등록증 텍스트 추출 / Alien registration card text extraction. REST `POST /rest/ocr_identi5`, 12P / 12 P.
+- **하는 일 / Purpose**: 외국인등록증 텍스트 추출 / Alien registration card text extraction. REST `POST /rest/ocr_identi5`, 20P / 20 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -48,7 +48,7 @@
   },
   "api": {
     "success": true,
-    "cost": 12,
+    "cost": 20,
     "ms": 447,
     "pl_id": 337
   }

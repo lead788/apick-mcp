@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 경매 목록 검색 | `court_auction_search` | Search upcoming and past Korean court auction items by case number, court, property kind, region, sale date and minimum bid price. 법원·용도·지역·매각기일·최저매각가격 조건으로 전국 경매 물건 목록을 찾습니다. status 로 지난 물건도 찾습니다. 조건은 모두 선택이며 한 번에 최대 10 |
 | 경매 사건 조회 | `court_auction` | Look up a Korean court auction case by case number and court. 법원 경매 사건번호와 법원(이름·코드)으로 사건 기본정보·매각기일·감정평가액·최저매각가격·진행상태를 조회합니다. 사건이 없으면 오류가 아니라 result 0·count 0 으로 응답하며, 과금되지 않습니다. |
-| 경매 물건 사진 | `court_auction_photos` | Get all original-resolution photos of a Korean court auction item. 법원 경매 물건의 사진 전 장(원본 해상도) 목록과 내려받기 주소를 받습니다. photos[](seq·mime·bytes·sha256·url)를 바로 돌려줍니다. 아직 준비되지 않은 물건은 COURT_AUCTION_NOT_PREPARED 로 답하고 과금하지 않으니 잠시 후 |
+| 경매 물건 사진 | `court_auction_photos` | Get all original-resolution photos of a Korean court auction item. 사진 목록은 법원 경매 사건 조회(court_auction, detail=true)의 items[].detail.photos[] 에 함께 포함됩니다. 이 API 는 사진 묶음(ZIP) 내려받기(bundle_url) 전용으로 1회 80P 고정 과금입니다. 준비 실패·시간 초과 |
 | 경매 신규·변경 피드 | `court_auction_changes` | Get Korean court auction items that are new or changed since a given time, in change order. 지정한 시각(since) 이후 새로 올라오거나 매각기일·최저매각가격·매각결과가 바뀐 법원 경매 물건을 변경 기록 순서로 받습니다. 다음 호출은 응답의 next_cursor 를 보내면 중복·누락이 없습니다. 한 번에 최대 500건( |
 
 연결: `https://apick.app/mcp/all` (전체) 또는 분야별 서버 / Connect to `https://apick.app/mcp/all`, or a domain server.
@@ -46,11 +46,12 @@ curl -X POST https://apick.app/rest/court_auction \
 | `kind` | string | 선택 / Optional | 용도입니다. `토지`·`건물`·`차량` 가운데 하나를 보내면 그 대분류 전체를, 그 밖의 글자는 용도 이름에 그 글자가 들어 있는 물건을 찾습니다. 용도 이름 예: `아파트`, `오피스텔`, `다세대`, `연립주택`, `단독주택`, `상가`, `근린시설`, `전답`, `임야`, `대지`, `자동차`. | Usage. If one of `토지`, `건물`, `차량` is sent, that entire major category is returned; any other text finds items whose usage name contains that text. Usage name examples: `아파트`, `오피스텔`, `다세대`, `연립주택`, `단독주택`, `상가`, `근린시설`, `전답`, `임야`, `대지`, `자동차`. |
 | `sido` | string | 선택 / Optional | 시도입니다. 정식 이름과 줄임 이름을 모두 받습니다(`서울특별시`·`서울`, `충청남도`·`충남`). 예: `경기도` | Province/metropolitan city. Both official and abbreviated names are accepted (`서울특별시`/`서울`, `충청남도`/`충남`). Example: `경기도` |
 | `sigungu` | string | 선택 / Optional | 시군구입니다. 예: `강남구`, `평택시` | City/county/district. Example: `강남구`, `평택시` |
+| `keyword` | string | 선택 / Optional | 매각물건명세서·현황조사서에 든 권리·물건 용어입니다(2~50자). 여러 낱말은 띄어 쓴 그대로 이어진 문구를 찾으며, 문서를 확보한 물건만 대상입니다. 유치권·법정지상권·분묘기지권·임차인·대항력·지분·위반건축물·맹지 같은 용어만 받고, 이름·번호는 받지 않습니다. 예: `유치권`, `법정지상권 성립` | - |
 | `sale_date_from` | string | 선택 / Optional | 매각기일 시작일 `YYYY-MM-DD`(또는 8자리 숫자)입니다. `status`가 `bidding`일 때 시작일과 종료일을 모두 생략하면 오늘 이후 물건만 찾습니다. | Sale date range start `YYYY-MM-DD` (or 8 digits). When `status` is `bidding` and both start and end are omitted, only items from today onward are found. |
 | `sale_date_to` | string | 선택 / Optional | 매각기일 종료일 `YYYY-MM-DD`입니다. 시작일보다 빠를 수 없습니다. | Sale date range end `YYYY-MM-DD`. Cannot be earlier than the start date. |
 | `min_price_from` | integer | 선택 / Optional | 최저매각가격 하한(원)입니다. | Lower limit of the minimum sale price (KRW). |
 | `min_price_to` | integer | 선택 / Optional | 최저매각가격 상한(원)입니다. 하한보다 작을 수 없습니다. | Upper limit of the minimum sale price (KRW). Cannot be smaller than the lower limit. |
-| `status` | string | 선택 / Optional | `bidding`(입찰 예정, 기본), `all`(지난 물건까지 전부), `ended`(지난 물건만: 매각·유찰 결과가 나왔거나 기일이 지났거나 목록에서 사라진 물건), `sold`(가장 최근 기일에 매각된 물건), `failed`(가장 최근 기일에 유찰된 물건)입니다. `sold`·`failed`는 매각기일 다음날부터 최대 7일 동안만 결과가 채워져, 그 기간의 물건만 나옵니다. `bidding`이 아니면 매각기일 범위를 생략해도 지난 기일을 포함하며, 지난 물건은 2026년 12월에 목록에 있던 물건부터 제공합니다. | `bidding` (upcoming, default), `all` (everything including past items), `ended` (past items only: a sold or failed result exists, the sale date has passed, or the item left the list), `sold` (sold on the most recent sale date) or `failed` (failed on the most recent sale date). Results for `sold` and `failed` are filled in only for up to 7 days from the day after the sale date, so only items in that window are returned. For any value other than `bidding`, past sale dates are included even without a date range; past items are available from those listed in December 2026 onward. |
+| `status` | string | 선택 / Optional | 값별 의미는 `bidding`(입찰 예정, 기본), `all`(지난 물건까지 전부), `ended`(지난 물건만: 매각·유찰 결과가 나왔거나 기일이 지났거나 목록에서 사라진 물건), `sold`(가장 최근 기일에 매각된 물건), `failed`(가장 최근 기일에 유찰된 물건)입니다. `sold`·`failed`는 매각기일 다음날부터 최대 7일 동안만 결과가 채워져, 그 기간의 물건만 나옵니다. `bidding`이 아니면 매각기일 범위를 생략해도 지난 기일을 포함하며, 지난 물건은 2026년 12월에 목록에 있던 물건부터 제공합니다. | - |
 | `page` | integer | 선택 / Optional | 쪽 번호입니다. 기본 1, 최대 500입니다. | Page number. Default 1, maximum 500. |
 | `page_size` | integer | 선택 / Optional | 한 쪽 건수입니다. 기본 50, 최대 100입니다. | Items per page. Default 50, maximum 100. |
 
@@ -148,10 +149,10 @@ curl -X POST https://apick.app/rest/court_auction \
 | `data.items[].resultPending` | boolean | 매각기일은 지났는데 결과가 아직 반영되지 않은 물건이면 true입니다. 매각결과는 기일 다음날부터 제공됩니다. | true when the sale date has passed but the result is not reflected yet. Sale results are available from the day after the sale date. |
 | `data.items[].roadAddress` | string | 도로명 소재지입니다. 없으면 null입니다. | Road-name location. null if none. |
 | `data.items[].detail` | string | 건물 구조·면적 같은 물건 설명입니다. | Property description such as building structure and area. |
+| `data.keyword_truncated` | boolean | 검색어가 든 문서가 500건을 넘어 최근에 확보한 문서만 대상으로 했을 때 true입니다. | - |
 | `data.items[].sido · sigungu · emd` | string | 시도·시군구·읍면동입니다. | 시도, 시군구, and 읍면동. |
 | `data.items[].propertyKind` | string | 용도 이름입니다. | Usage name. |
 | `data.items[].appraisedPrice` | integer | 감정평가액(원)입니다. | Appraised value (KRW). |
-| `data.items[].minimumPrice` | integer | 이번 매각기일의 최저매각가격(원)입니다. | Minimum sale price (KRW) for this sale date. |
 
 ### 경매 사건 조회 / Auction case lookup
 
@@ -178,7 +179,7 @@ curl -X POST https://apick.app/rest/court_auction_photos \
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-_접수 직후 / Right after the request_
+_예시 / Example_
 
 ```json
 {
@@ -382,7 +383,7 @@ _다른 경우 / Another case_
 
 ### 경매 물건 사진 / Auction property photos
 
-- **하는 일 / Purpose**: 경매 물건 사진 / Auction property photos. REST `POST /rest/court_auction_photos`, 30P / 30 P.
+- **하는 일 / Purpose**: 경매 물건 사진 / Auction property photos. REST `POST /rest/court_auction_photos`, 80P / 80 P.
 - **필수 입력 / Required input**: `court`, `case_no`, `item_no`.
 
 **REST 호출 예 / REST example**
@@ -413,29 +414,27 @@ curl -X POST https://apick.app/rest/court_auction_changes \
     "status": "ready",
     "success": 1,
     "photo_count": 2,
+    "bundle_url": "/<MASKED>",
     "photos": [
       {
         "seq": 1,
         "mime": "image/jpeg",
         "bytes": 52431,
-        "sha256": "eb21b62062f4d994...",
-        "url": "/<MASKED>?seq=1"
+        "sha256": "eb21b62062f4d994..."
       },
       {
         "seq": 2,
         "mime": "image/gif",
         "bytes": 150499,
-        "sha256": "b3bc1e755b579978...",
-        "url": "/<MASKED>?seq=2"
+        "sha256": "b3bc1e755b579978..."
       }
     ],
-    "charged_point": 30,
-    "expires_at": "2027-03-02T05:00:00.000Z",
+    "expires_at": "9999-12-31T23:59:59.999Z",
     "created": true
   },
   "api": {
     "success": true,
-    "cost": 30
+    "cost": 0
   }
 }
 ```
@@ -453,14 +452,14 @@ curl -X POST https://apick.app/rest/court_auction_changes \
 | `data.photos[].bytes` | integer | 파일 크기(바이트)입니다. | File size (bytes). |
 | `data.photos[].sha256` | string | 파일 내용의 SHA-256 입니다. 내려받은 파일이 온전한지 확인할 때 씁니다. | SHA-256 of the file contents. Use it to verify the downloaded file is intact. |
 | `data.photos[].url` | string | 이미지를 내려받는 주소입니다(https://apick.app 뒤에 붙입니다). | URL to download the image (append it after https://apick.app). |
-| `data.expires_at` | string | 사진을 내려받을 수 있는 마지막 시각입니다. | Last time the photo can be downloaded. |
+| `data.expires_at` | string | 만료 시각입니다. 보관 기간이 무제한이라 실질적으로 만료되지 않는 값(9999-12-31)입니다. | - |
 | `data.source` | string | 사진을 이용할 때 함께 표시해야 하는 표기 문구입니다. 이용 화면·자료에 그대로 표시해 주세요. | Attribution text that must be displayed when using the photos. Display it as-is on screens and materials where they are used. |
 | `api.success` | boolean | 요청이 처리됐는지 나타냅니다. | Indicates whether the request was processed. |
-| `api.cost` | integer | 이 응답에서 차감된 포인트입니다. | Points charged for this response. |
+| `api.cost` | integer | 이 응답에서 차감된 포인트입니다. 사진 목록 조회·상태 조회는 무과금(0)이며, 사진 묶음(ZIP) 내려받기 1회에 80P가 차감됩니다. | - |
 
 ### 경매 신규·변경 피드 / Auction new and changed feed
 
-- **하는 일 / Purpose**: 경매 신규·변경 피드 / Auction new and changed feed. REST `POST /rest/court_auction_changes`, 60P / 60 P.
+- **하는 일 / Purpose**: 경매 신규·변경 피드 / Auction new and changed feed. REST `POST /rest/court_auction_changes`, 100P / 100 P.
 - **필수 입력 / Required input**: -.
 
 **입력값 / Parameters**
@@ -472,7 +471,7 @@ curl -X POST https://apick.app/rest/court_auction_changes \
 | `limit` | integer | 선택 / Optional | 한 번에 받을 건수입니다. 기본 100, 최대 500입니다. | Number of items to receive at once. Default 100, maximum 500. |
 | `court` | string | 선택 / Optional | 법원 이름 또는 법원 코드(`B` + 숫자)입니다. 이름은 앞부분만 넣어도 됩니다(`서울중앙`). 생략하면 전국입니다. | Court name or court code (`B` + digits). The name may be a prefix only (`서울중앙`). Nationwide if omitted. |
 | `kind` | string | 선택 / Optional | 용도입니다. `토지`·`건물`·`차량` 가운데 하나를 보내면 그 대분류 전체를, 그 밖의 글자는 용도 이름에 그 글자가 들어 있는 물건을 찾습니다(`아파트`, `오피스텔`). | Usage. If one of `토지`, `건물`, `차량` is sent, that entire major category is returned; any other text finds items whose usage name contains that text (`아파트`, `오피스텔`). |
-| `change_type` | string | 선택 / Optional | `new`·`changed`·`sold`·`failed`·`removed` 가운데 하나입니다. 생략하면 전체입니다. | One of `new`, `changed`, `sold`, `failed`, `removed`. All if omitted. |
+| `change_type` | string | 선택 / Optional | 받을 변경 종류 하나입니다. 생략하면 전체입니다. 값별 의미: `new` 신규, `changed` 내용 변경, `sold` 매각, `failed` 유찰, `removed` 목록에서 빠짐. | - |
 
 **응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
@@ -527,7 +526,7 @@ curl -X POST https://apick.app/rest/court_auction_changes \
   },
   "api": {
     "success": true,
-    "cost": 60,
+    "cost": 100,
     "ms": 90,
     "pl_id": 1000003
   }
@@ -545,7 +544,7 @@ curl -X POST https://apick.app/rest/court_auction_changes \
 | `data.stale` | boolean | 갱신이 36시간 넘게 없을 때만 true로 옵니다. | Returned as true only when there has been no update for more than 36 hours. |
 | `data.changes[]` | array | 변경 목록입니다(기록 순서). 아래 필드가 변경마다 있습니다. | List of changes (in recorded order). The fields below are present for each change. |
 | `data.changes[].changeId` | integer | 변경 번호입니다. 받은 쪽을 구분하거나 중복을 거를 때 씁니다. | Change number. Use it to distinguish received pages or to filter duplicates. |
-| `data.changes[].changeType` | string | new(새로 올라옴), changed(값 변경), sold(매각), failed(유찰), removed(입찰 예정 목록에서 빠짐)입니다. | new (newly listed), changed (value changed), sold (sold), failed (failed auction), removed (dropped from the bid-scheduled list). |
+| `data.changes[].changeType` | string | 값별 의미는 new(새로 올라옴), changed(값 변경), sold(매각), failed(유찰), removed(입찰 예정 목록에서 빠짐)입니다. | - |
 | `data.changes[].changedAt` | string | 변경을 기록한 시각입니다. | Time the change was recorded. |
 | `data.changes[].court · courtCode` | string | 법원 이름과 코드입니다. | Court name and code. |
 | `data.changes[].caseNo · itemNo` | string | 사건번호와 물건 번호입니다. | Case number and property number. |
